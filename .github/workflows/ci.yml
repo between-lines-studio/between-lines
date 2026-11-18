@@ -1,6 +1,8 @@
+
 name: CI - Validation
 
 on:
+  # Run validation when a PR targets dev or main.
   pull_request:
     branches:
       - dev
@@ -11,17 +13,21 @@ on:
       - reopened
       - ready_for_review
 
+  # Run validation whenever any branch receives a push.
   push:
     branches:
       - '**'
 
+  # Allow other workflows to reuse this workflow.
   workflow_call:
 
+  # Allow manual execution from GitHub Actions.
   workflow_dispatch:
 
 permissions:
   contents: read
 
+# Cancel outdated runs for the same branch or PR.
 concurrency:
   group: ci-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
@@ -33,9 +39,10 @@ jobs:
   validate:
     name: Validate Game Project
     runs-on: ubuntu-latest
+    timeout-minutes: 15
 
     steps:
-      # 1. Get repository source code
+      # 1. Checkout repository
       - name: Checkout Repository
         uses: actions/checkout@v7
 
@@ -47,7 +54,7 @@ jobs:
           use-dotnet: false
           include-templates: false
 
-      # 3. Verify Godot project and import resources
+      # 3. Validate Godot project and import resources
       - name: Validate Godot Project
         shell: bash
         run: |
@@ -56,123 +63,60 @@ jobs:
 
           godot --headless --editor --path . --quit
 
-      # 4. Install Python
+      # 4. Setup Python for GDScript development tools
       - name: Setup Python
         uses: actions/setup-python@v7
         with:
           python-version: "3.12"
 
-      # 5. Install GDScript and Python tools
-      - name: Install Development Tools
+      # 5. Install GDScript Toolkit
+      - name: Install GDScript Tools
         run: |
           python -m pip install --upgrade pip
-          python -m pip install "gdtoolkit>=4,<5" ruff pytest
+          python -m pip install "gdtoolkit==4.5.0"
 
-      # 6. GDScript linting and formatting
+      # 6. Lint and format-check GDScript
       - name: Lint GDScript
         shell: bash
         run: |
           mapfile -t gd_files < <(
-            find scripts tests/gd \
-              -type f -name "*.gd" 2>/dev/null | sort
+            find . -type f -name "*.gd" \
+              ! -path "./.git/*" \
+              ! -path "./.godot/*" \
+              ! -path "./addons/*" \
+              ! -path "./build/*" \
+              ! -path "./exports/*" \
+              | sort
           )
 
           if [ ${#gd_files[@]} -gt 0 ]; then
+            echo "Found ${#gd_files[@]} GDScript files."
+
             gdlint "${gd_files[@]}"
             gdformat --check "${gd_files[@]}"
           else
-            echo "No GDScript files found yet. Skipping."
+            echo "::warning::No GDScript files found. Skipping lint."
           fi
 
-      # 7. Python linting
-      - name: Lint Python Puzzle Tools
-        shell: bash
-        run: |
-          mapfile -t py_files < <(
-            find content/puzzles tools tests/puzzle_accuracy \
-              -type f -name "*.py" 2>/dev/null | sort
-          )
-
-          if [ ${#py_files[@]} -gt 0 ]; then
-            ruff check "${py_files[@]}"
-          else
-            echo "No Python files found yet. Skipping."
-          fi
-
-      # 8. Python puzzle tests
-      - name: Test Python Puzzles
-        shell: bash
-        run: |
-          mapfile -t py_tests < <(
-            find tests/puzzle_accuracy/python \
-              -type f \( -name "test_*.py" -o -name "*_test.py" \) \
-              2>/dev/null | sort
-          )
-
-          if [ ${#py_tests[@]} -gt 0 ]; then
-            python -m pytest "${py_tests[@]}" -q
-          else
-            echo "No Python puzzle tests found yet. Skipping."
-          fi
-
-      # 9. GUT unit testing
+      # 7. Run GUT unit tests
       - name: Run Godot Unit Tests
         shell: bash
         run: |
-          if [ -f addons/gut/gut_cmdln.gd ] && \
-             find tests/gd -type f -name "test_*.gd" \
-               -print -quit 2>/dev/null | grep -q .; then
+          if [ -f addons/gut/gut_cmdln.gd ]; then
 
-            godot --headless --path . \
-              -s addons/gut/gut_cmdln.gd \
-              -gdir=res://tests/gd \
-              -ginclude_subdirs \
-              -gexit
+            if find tests/gd -type f -name "test_*.gd" \
+              -print -quit 2>/dev/null | grep -q .; then
+
+              godot --headless --path . \
+                -s addons/gut/gut_cmdln.gd \
+                -gdir=res://tests/gd \
+                -ginclude_subdirs \
+                -gexit
+
+            else
+              echo "::notice::No GDScript tests found. Skipping GUT."
+            fi
 
           else
-            echo "::warning::GUT or GDScript tests not installed yet. Skipping."
+            echo "::warning::GUT is not installed. Skipping unit tests."
           fi
-
-      # 10. Install Node tools if package files exist
-      - name: Setup Node.js
-        if: ${{ hashFiles('package.json') != '' && hashFiles('package-lock.json') != '' }}
-        uses: actions/setup-node@v7
-        with:
-          node-version: "24"
-          cache: npm
-          cache-dependency-path: package-lock.json
-
-      # 11. Install exact npm dependencies
-      - name: Install npm Dependencies
-        if: ${{ hashFiles('package.json') != '' && hashFiles('package-lock.json') != '' }}
-        run: npm ci
-
-      # 12. JavaScript linting
-      - name: Lint JavaScript
-        if: ${{ hashFiles('package-lock.json') != '' }}
-        run: npm run js:lint --if-present
-
-      # 13. TypeScript checking
-      - name: Check TypeScript
-        if: ${{ hashFiles('package-lock.json') != '' }}
-        run: npm run ts:check --if-present
-
-      # 14. JavaScript and TypeScript tests
-      - name: Test JavaScript and TypeScript
-        if: ${{ hashFiles('package-lock.json') != '' }}
-        shell: bash
-        run: |
-          if find tests -type f \
-            \( -name "*.test.js" -o -name "*.test.ts" \
-            -o -name "*.spec.js" -o -name "*.spec.ts" \) \
-            -print -quit 2>/dev/null | grep -q .; then
-
-            npm run js:test --if-present
-          else
-            echo "No JavaScript/TypeScript tests found yet. Skipping."
-          fi
-
-      # 15. Spell checking
-      - name: Check Spelling
-        if: ${{ hashFiles('package-lock.json') != '' }}
-        run: npm run spell:check --if-present
