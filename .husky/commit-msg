@@ -1,0 +1,6 @@
+if ! grep -q '[^[:space:]]' "$1"; then
+  echo 'Commit message must include a header.' >&2
+  exit 1
+fi
+
+npx --no -- commitlint --edit "$1"
