@@ -1,7 +1,0 @@
-puzzles/
-    ├── puzzle_manager.gd
-    ├── puzzle_validator.gd
-    ├── answer_checker.gd
-    └── puzzle_loader.gd
-
-THIS IS JUST AN EXAMPLE

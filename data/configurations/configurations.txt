@@ -1,0 +1,1 @@
+Purpose: Store project or gameplay configuration data that can be loaded by the game.

@@ -1,0 +1,1 @@
+Purpose: Store background music used in menus, office areas, and gameplay.

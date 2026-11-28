@@ -1,0 +1,1 @@
+Purpose: Organize logic that tracks stages, unlocks, and learning progress.
