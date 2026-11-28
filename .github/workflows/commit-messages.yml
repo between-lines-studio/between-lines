@@ -23,4 +23,4 @@ jobs:
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
-        run: python tools/validate_commit_message.py --range "$BASE_SHA..$HEAD_SHA"
+        run: python tools/validate_commit.py --range "$BASE_SHA..$HEAD_SHA"
