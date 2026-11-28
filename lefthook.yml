@@ -1,0 +1,4 @@
+commit-msg:
+  commands:
+    commit-lint:
+      run: python tools/validate_commit.py "{1}"
