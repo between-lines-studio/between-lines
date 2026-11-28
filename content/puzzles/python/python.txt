@@ -1,0 +1,7 @@
+python/
+    │   ├── variables/
+    │   ├── conditionals/
+    │   └── loops/
+    ....
+
+THIS IS JUST AN EXAMPLE

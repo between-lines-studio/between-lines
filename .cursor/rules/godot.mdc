@@ -1,0 +1,13 @@
+﻿---
+description: Between Lines Godot development conventions
+globs: "**/*.gd,**/*.tscn,**/*.tres"
+alwaysApply: false
+---
+
+Follow the repository instructions in AGENTS.md.
+
+Use Godot 4.x syntax and the project's installed Godot version.
+
+Preserve the existing architecture and naming conventions.
+
+Run appropriate GDScript linting and tests after modifications.

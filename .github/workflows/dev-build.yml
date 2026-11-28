@@ -1,0 +1,117 @@
+name: Development Build
+
+on:
+  push:
+    branches:
+      - dev
+      - "test/**"
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  GODOT_VERSION: "4.2.2"
+
+jobs:
+  # 1. Reuse CI workflow
+  validate:
+    name: Run CI Validation
+    uses: ./.github/workflows/ci.yml
+    permissions:
+      contents: read
+
+  # 2. Build development version
+  build:
+    name: Export Development Build
+    needs: validate
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v7
+
+      # Check whether Windows export preset exists
+      - name: Check Windows Export Preset
+        id: preset
+        shell: bash
+        run: |
+          if [ -f export_presets.cfg ] && \
+             grep -Fq 'name="Windows Desktop"' export_presets.cfg; then
+            echo "available=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "available=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      # Install Godot and templates only when ready to export
+      - name: Setup Godot
+        if: steps.preset.outputs.available == 'true'
+        uses: chickensoft-games/setup-godot@v2
+        with:
+          version: ${{ env.GODOT_VERSION }}
+          use-dotnet: false
+          include-templates: true
+
+      # Import game resources
+      - name: Import Godot Resources
+        if: steps.preset.outputs.available == 'true'
+        run: |
+          godot --headless --editor --path . --quit
+
+      # Export debug build
+      - name: Export Windows Debug Build
+        if: steps.preset.outputs.available == 'true'
+        shell: bash
+        run: |
+          mkdir -p build/windows
+
+          godot --headless --path . \
+            --export-debug "Windows Desktop" \
+            build/windows/BetweenLines.exe
+
+      # Add build information and package
+      - name: Package Development Build
+        if: steps.preset.outputs.available == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          SHORT_SHA="${GITHUB_SHA:0:7}"
+          PACKAGE_NAME="BetweenLines-dev-${SHORT_SHA}-windows.zip"
+
+          cat > build/windows/BUILD_INFO.txt <<EOF
+          Game: Between Lines
+          Build Type: Development
+          Branch: ${GITHUB_REF_NAME}
+          Commit: ${GITHUB_SHA}
+          Godot Version: ${GODOT_VERSION}
+          EOF
+
+          (
+            cd build/windows
+            zip -qr "../${PACKAGE_NAME}" .
+          )
+
+          (
+            cd build
+            sha256sum "${PACKAGE_NAME}" > "${PACKAGE_NAME}.sha256"
+          )
+
+      # Upload downloadable development build
+      - name: Upload Development Artifact
+        if: steps.preset.outputs.available == 'true'
+        uses: actions/upload-artifact@v7
+        with:
+          name: between-lines-dev
+          path: |
+            build/BetweenLines-dev-*.zip
+            build/BetweenLines-dev-*.zip.sha256
+          retention-days: 14
+          if-no-files-found: error
+
+      # Bootstrap warning
+      - name: Export Not Configured Yet
+        if: steps.preset.outputs.available != 'true'
+        run: |
+          echo "::warning::Windows export preset not configured. Development build skipped."

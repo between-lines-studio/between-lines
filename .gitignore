@@ -3,7 +3,11 @@
 
 # Godot 4+ specific ignores
 .godot/
+build/
+exports/
 .nomedia
+/android/
+
 
 # Godot-specific ignores
 .import/
@@ -27,3 +31,5 @@ mono_crash.*.json
 # Node.js commit tooling
 node_modules/
 .husky/_/
+
+*.env
