@@ -1,12 +1,29 @@
 # ✨ Feature Pull Request
 
+## Environment
+
+- Godot Version:
+- Platform:
+- Build / Branch:
+
 ## Description
 
 <!-- Describe the feature and why it is needed. -->
 
 ## Jira Issue
 
-- [01](jira.com)
+<!-- Link the related Jira issue, for example: https://YOUR-WORKSPACE.atlassian.net/browse/BLS-123 -->
+
+- [BLS-123](https://YOUR-WORKSPACE.atlassian.net/browse/BLS-123)
+
+## Acceptance Criteria
+
+<!-- Reference the acceptance criteria from the Jira issue. -->
+
+- [ ] AC1:
+- [ ] AC2:
+- [ ] AC3:
+
 
 ## Changes Made
 
@@ -44,3 +61,4 @@
 - [ ] No broken resource or scene references
 - [ ] No unrelated changes
 - [ ] Documentation updated where necessary
+- [ ] Verified Windows export, if applicable

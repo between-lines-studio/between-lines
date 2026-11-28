@@ -6,17 +6,19 @@
 
 ## Jira Issue
 
-Closes #
+<!-- Link the related Jira issue, for example: https://YOUR-WORKSPACE.atlassian.net/browse/BLS-123 -->
+
+- [BLS-123](https://YOUR-WORKSPACE.atlassian.net/browse/BLS-123)
 
 ## Chore Category
 
 - [ ] Project configuration
-- [ ] CI/CD or DevOps
 - [ ] Dependencies or addons
-- [ ] Code cleanup or refactoring
-- [ ] Documentation
 - [ ] Development tooling
+- [ ] Documentation
 - [ ] Asset organization
+- [ ] Repository maintenance
+- [ ] Export settings
 - [ ] Other
 
 ## Changes Made
@@ -28,10 +30,14 @@ Closes #
 ## Testing / Validation
 
 - [ ] Verified configuration changes
-- [ ] Verified affected workflows or scripts
+- [ ] Verified affected scripts or tools
 - [ ] Godot project imports successfully
 - [ ] Passed relevant automated tests
 - [ ] No unexpected changes to game behavior
+
+## Screenshots / Videos
+
+<!-- Attach screenshots or recordings when applicable. -->
 
 ### Validation Details
 

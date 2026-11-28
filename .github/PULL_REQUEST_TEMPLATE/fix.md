@@ -1,12 +1,20 @@
 # 🐛 Bug Fix Pull Request
 
+## Environment
+
+- Godot Version:
+- Operating System:
+- Affected Build:
+
 ## Description
 
 <!-- Describe the bug and its impact. -->
 
 ## Jira Issue
 
-Closes #
+<!-- Link the related Jira issue, for example: https://YOUR-WORKSPACE.atlassian.net/browse/BLS-123 -->
+
+- [BLS-123](https://YOUR-WORKSPACE.atlassian.net/browse/BLS-123)
 
 ## Bug Details
 
@@ -57,3 +65,5 @@ Closes #
 - [ ] No unrelated changes
 - [ ] No broken resource or scene references
 - [ ] No unnecessary generated files or `.godot/` cache files
+- [ ] Confirmed the bug no longer occurs using the original reproduction steps
+- [ ] Verified that related functionality still works
