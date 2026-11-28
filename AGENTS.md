@@ -1,4 +1,4 @@
-﻿# Between Lines - AI Development Instructions
+# Between Lines - AI Development Instructions
 
 ## Project Overview
 Between Lines is a Godot game development project.
@@ -22,13 +22,13 @@ Between Lines is a Godot game development project.
 - Never expose credentials, tokens, or secrets.
 
 ## Architecture Rules
-- scenes/ contains Godot scenes.
-- scripts/ contains GDScript logic.
-- assets/ contains game resources.
-- content/ contains educational and puzzle content.
-- tests/ contains automated and manual tests.
+- features/ groups feature-owned scenes, scripts, assets, content, resources, and tests together.
+- core/ contains systems shared across multiple features, including autoloads and project data.
+- shared/ contains assets used by multiple features.
 - tools/ contains development and validation utilities.
 - docs/ contains project documentation.
+- Keep a feature's implementation and tests inside that feature when practical.
+- Put cross-feature behavior in core/ only when multiple features depend on it.
 
 ## Coding Rules
 - Use snake_case for variables and functions.
