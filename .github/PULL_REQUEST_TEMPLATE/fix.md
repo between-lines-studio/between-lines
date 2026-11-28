@@ -4,7 +4,7 @@
 
 <!-- Describe the bug and its impact. -->
 
-## Related Issue
+## Jira Issue
 
 Closes #
 

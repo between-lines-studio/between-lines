@@ -4,7 +4,7 @@
 
 <!-- Describe the maintenance, configuration, or tooling changes. -->
 
-## Related Issue
+## Jira Issue
 
 Closes #
 
