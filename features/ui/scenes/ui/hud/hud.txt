@@ -1,0 +1,1 @@
+Purpose: Organize heads-up display scenes that show gameplay information.

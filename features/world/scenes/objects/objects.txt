@@ -1,0 +1,1 @@
+Purpose: Organize reusable scenes for interactive and decorative world objects.

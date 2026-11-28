@@ -1,0 +1,1 @@
+Purpose: Hold optional hints that help players progress through puzzles.

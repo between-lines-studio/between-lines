@@ -1,0 +1,1 @@
+Purpose: Organize scripts that control user interface behavior and presentation.

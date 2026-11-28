@@ -1,0 +1,138 @@
+
+name: CI - Validation
+
+on:
+  # Run validation when a PR targets dev or main.
+  pull_request:
+    branches:
+      - dev
+      - main
+    types:
+      - opened
+      - synchronize
+      - reopened
+      - ready_for_review
+
+  # Run validation whenever any branch receives a push.
+  push:
+    branches:
+      - '**'
+
+  # Allow other workflows to reuse this workflow.
+  workflow_call:
+
+  # Allow manual execution from GitHub Actions.
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Cancel outdated runs for the same branch or PR.
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  GODOT_VERSION: "4.2.2"
+
+jobs:
+  validate:
+    name: Validate Game Project
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      # 1. Checkout repository
+      - name: Checkout Repository
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      # 2. Install Godot
+      - name: Setup Godot
+        uses: chickensoft-games/setup-godot@v2
+        with:
+          version: ${{ env.GODOT_VERSION }}
+          use-dotnet: false
+          include-templates: false
+
+      # 3. Validate Godot project and import resources
+      - name: Validate Godot Project
+        shell: bash
+        run: |
+          godot --version
+          test -f project.godot
+
+          godot --headless --editor --path . --quit
+
+      # 4. Setup Python for GDScript development tools
+      - name: Setup Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      # 5. Install GDScript validation tools
+      - name: Install GDScript Tools
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install "gdtoolkit==4.5.0"
+
+      # 6. Validate every commit added by the pull request
+      - name: Install Commitizen
+        if: github.event_name == 'pull_request'
+        run: python -m pip install "commitizen==4.20.1"
+
+      - name: Validate Commit Messages
+        if: github.event_name == 'pull_request'
+        shell: bash
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          git fetch origin "refs/heads/${BASE_REF}:refs/remotes/origin/${BASE_REF}"
+          cz check --rev-range "origin/${BASE_REF}..HEAD"
+
+      # 7. Lint and format-check GDScript
+      - name: Lint GDScript
+        shell: bash
+        run: |
+          mapfile -t gd_files < <(
+            find . -type f -name "*.gd" \
+              ! -path "./.git/*" \
+              ! -path "./.godot/*" \
+              ! -path "./addons/*" \
+              ! -path "./build/*" \
+              ! -path "./exports/*" \
+              | sort
+          )
+
+          if [ ${#gd_files[@]} -gt 0 ]; then
+            echo "Found ${#gd_files[@]} GDScript files."
+
+            gdlint "${gd_files[@]}"
+            gdformat --check "${gd_files[@]}"
+          else
+            echo "::warning::No GDScript files found. Skipping lint."
+          fi
+
+      # 8. Run GUT unit tests
+      - name: Run Godot Unit Tests
+        shell: bash
+        run: |
+          if [ -f addons/gut/gut_cmdln.gd ]; then
+
+            if find features/puzzles/tests/gd -type f -name "test_*.gd" \
+              -print -quit 2>/dev/null | grep -q .; then
+
+              godot --headless --path . \
+                -s addons/gut/gut_cmdln.gd \
+                -gdir=res://features/puzzles/tests/gd \
+                -ginclude_subdirs \
+                -gexit
+
+            else
+              echo "::notice::No GDScript tests found. Skipping GUT."
+            fi
+
+          else
+            echo "::warning::GUT is not installed. Skipping unit tests."
+          fi

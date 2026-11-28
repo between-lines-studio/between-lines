@@ -1,19 +1,39 @@
-# Contributing to Between Lines
+﻿# Contributing to Between Lines
 
-## Commit messages
+## Branching
+- main: production
+- dev: development
+- feature-<description>: new features
+- fix/*: bug fixes
+- test/*: testing and experiments
 
-Install Python 3.10 or later and make sure `python --version` works in your terminal. Run this once per clone to activate the tracked Git hook.
-
-```sh
-git config --local core.hooksPath .githooks
-```
-
-Use the Jira-tagged commit format `type(scope): BLS-123 summary`.
+## Commit Messages
+Commitizen validates messages using `.cz.toml`. The required format is:
 
 ```text
-fix(puzzles): BLS-42 reset the timer
+<type>(<scope>): <JIRA-KEY> <description>
 ```
 
-Allowed types are `feat`, `fix`, `refactor`, `perf`, `docs`, `test`, `chore`, `ci`, `art`, `audio`, `level`, and `ui`. Start the scope with a lowercase letter or digit. The rest may also contain hyphens and underscores. Use `!` after the scope for a breaking change. Keep the summary under 72 characters, use an imperative verb, and omit the final period. Separate the header, optional body, and optional footer with blank lines.
+Example: `feat(combat): BLS-150 add parry timing window`
 
-GitHub Actions checks commits introduced by pull requests targeting `dev` or `main`. In the GitHub branch ruleset, require pull requests and the `Validate Commit Messages` check on both branches to block merges when validation fails.
+To reject invalid messages locally, install pre-commit and enable its Commitizen hook:
+
+```sh
+python -m pip install pre-commit
+pre-commit install --hook-type commit-msg
+```
+
+You can also create a guided commit with `cz commit` after installing Commitizen. GitHub Actions checks every commit in a pull request and fails CI if a message does not match `.cz.toml`.
+
+## Pull Requests
+- When a PR description is empty, its branch prefix selects the template. A conventional PR title prefix (such as `test:`) is used if the branch has no recognized type.
+- `feat` / `feature`, `art`, `audio`, `level`, and `ui` use `feature.md`.
+- `fix`, `refactor`, `chore`, and `ci` use their matching templates.
+- `perf` uses `refactor.md`; `test` and `docs` use `chore.md`.
+- Explain the change.
+- Describe testing performed.
+- Include screenshots for relevant UI changes.
+- Ensure CI passes.
+
+## Code Quality
+Follow AGENTS.md and the existing code conventions.

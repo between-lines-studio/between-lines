@@ -1,0 +1,1 @@
+Purpose: Organize scripts configured as global autoloads for shared game-wide services.

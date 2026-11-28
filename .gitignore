@@ -3,7 +3,12 @@
 
 # Godot 4+ specific ignores
 .godot/
+build/
+exports/
 .nomedia
+/android/
+/dist
+
 
 # Godot-specific ignores
 .import/
@@ -23,3 +28,19 @@ mono_crash.*.json
 *.exe
 # Uncomment if your project does not version PCK files as runtime dependencies.
 # *.pck
+
+*.env
+
+# IDE
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+!.vscode/launch.json
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.bak

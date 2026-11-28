@@ -1,0 +1,1 @@
+Purpose: Store art assets for reusable objects found in the game world.

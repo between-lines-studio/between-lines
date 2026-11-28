@@ -1,0 +1,1 @@
+Purpose: Organize saving and loading of player data and game progress.

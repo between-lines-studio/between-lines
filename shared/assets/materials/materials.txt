@@ -1,0 +1,1 @@
+Purpose: Store materials and shaders that control the appearance of game objects.
