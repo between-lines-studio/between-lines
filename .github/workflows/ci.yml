@@ -104,12 +104,12 @@ jobs:
         run: |
           if [ -f addons/gut/gut_cmdln.gd ]; then
 
-            if find tests/gd -type f -name "test_*.gd" \
+            if find features/puzzles/tests/gd -type f -name "test_*.gd" \
               -print -quit 2>/dev/null | grep -q .; then
 
               godot --headless --path . \
                 -s addons/gut/gut_cmdln.gd \
-                -gdir=res://tests/gd \
+                -gdir=res://features/puzzles/tests/gd \
                 -ginclude_subdirs \
                 -gexit
 
