@@ -7,6 +7,17 @@
 - fix/*: bug fixes
 - test/*: testing and experiments
 
+## Local Git Hooks
+
+With [Lefthook](https://lefthook.dev/installation/) and Python available on your `PATH`, run these commands from the repository root to install the `pre-commit` and `commit-msg` hooks:
+
+```sh
+python -m pip install "gdtoolkit==4.5.0"
+lefthook install
+```
+
+The pre-commit hook runs `gdlint` and `gdformat --check` on staged GDScript files and checks the staged diff for whitespace errors and conflict markers. The checks do not reformat files. Fix any reported issues and stage your fixes before committing again.
+
 ## Commit Messages
 Commitizen validates messages using `.cz.toml`. The required format is:
 
