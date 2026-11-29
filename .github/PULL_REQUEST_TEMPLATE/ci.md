@@ -6,9 +6,9 @@
 
 ## Jira Issue
 
-<!-- Link the related Jira issue, for example: https://YOUR-WORKSPACE.atlassian.net/browse/BLS-123 -->
+<!-- Link the related Jira issue, for example: https://between-lines-studio.atlassian.net/jira/browse/BLS-123 -->
 
-- [BLS-123](https://YOUR-WORKSPACE.atlassian.net/browse/BLS-123)
+- [BLS-123](https://between-lines-studio.atlassian.net/jira/browse/BLS-123)
 
 ## Workflow Details
 
