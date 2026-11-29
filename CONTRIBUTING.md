@@ -19,22 +19,7 @@ lefthook install
 The pre-commit hook runs `gdlint` and `gdformat --check` on staged GDScript files and checks the staged diff for whitespace errors and conflict markers. The checks do not reformat files. Fix any reported issues and stage your fixes before committing again.
 
 ## Commit Messages
-Commitizen validates messages using `.cz.toml`. The required format is:
-
-```text
-<type>(<scope>): <JIRA-KEY> <description>
-```
-
-Example: `feat(combat): BLS-150 add parry timing window`
-
-To reject invalid messages locally, install pre-commit and enable its Commitizen hook:
-
-```sh
-python -m pip install pre-commit
-pre-commit install --hook-type commit-msg
-```
-
-You can also create a guided commit with `cz commit` after installing Commitizen. GitHub Actions checks every commit in a pull request and fails CI if a message does not match `.cz.toml`.
+Follow Coomitizen conventions.
 
 ## Pull Requests
 - When a PR description is empty, its branch prefix selects the template. A conventional PR title prefix (such as `test:`) is used if the branch has no recognized type.
