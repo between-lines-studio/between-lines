@@ -163,7 +163,7 @@ git fetch origin main
 bls check --rev-range origin/main..HEAD
 ```
 
-Commitizen is configured in `.cz.toml`, but a local commit hook is not currently configured. Run `bls check` manually when needed. GitHub Actions currently checks the Godot project, GDScript lint and formatting, and GUT tests when installed; it does not validate commit messages.
+Install Lefthook and run `lefthook install` from the repository root to validate new commit messages locally. The hook runs `tools/validate-commit.sh` using the shell included with Git for Windows. Use `bls check` to check messages manually with Commitizen.
 
 ## Version note
 

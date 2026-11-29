@@ -15,3 +15,8 @@ pre-commit:
 
     whitespace-check:
       run: git diff --cached --check
+
+commit-msg:
+  commands:
+    commit-lint:
+      run: sh tools/validate-commit.sh "{1}"
