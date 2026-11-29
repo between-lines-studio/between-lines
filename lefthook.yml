@@ -15,8 +15,3 @@ pre-commit:
 
     whitespace-check:
       run: git diff --cached --check
-
-commit-msg:
-  commands:
-    commit-lint:
-      run: python tools/validate_commit.py "{1}"

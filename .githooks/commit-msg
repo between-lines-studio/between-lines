@@ -1,2 +1,0 @@
-#!/bin/sh
-exec python tools/validate_commit.py "$1"

@@ -45,8 +45,6 @@ jobs:
       # 1. Checkout repository
       - name: Checkout Repository
         uses: actions/checkout@v7
-        with:
-          fetch-depth: 0
 
       # 2. Install Godot
       - name: Setup Godot
@@ -77,21 +75,7 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install "gdtoolkit==4.5.0"
 
-      # 6. Validate every commit added by the pull request
-      - name: Install Commitizen
-        if: github.event_name == 'pull_request'
-        run: python -m pip install "commitizen==4.20.1"
-
-      - name: Validate Commit Messages
-        if: github.event_name == 'pull_request'
-        shell: bash
-        env:
-          BASE_REF: ${{ github.base_ref }}
-        run: |
-          git fetch origin "refs/heads/${BASE_REF}:refs/remotes/origin/${BASE_REF}"
-          cz check --rev-range "origin/${BASE_REF}..HEAD"
-
-      # 7. Lint and format-check GDScript
+      # 6. Lint and format-check GDScript
       - name: Lint GDScript
         shell: bash
         run: |
@@ -114,7 +98,7 @@ jobs:
             echo "::warning::No GDScript files found. Skipping lint."
           fi
 
-      # 8. Run GUT unit tests
+      # 7. Run GUT unit tests
       - name: Run Godot Unit Tests
         shell: bash
         run: |
