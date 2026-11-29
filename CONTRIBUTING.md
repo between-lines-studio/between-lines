@@ -22,7 +22,7 @@ Follow the commit message format defined in `.cz.toml`.
 
 Example: `feat(combat): BLS-150 add parry timing window`
 
-Lefthook checks each new local commit with `tools/validate-commit.sh`. Use a summary of up to 71 characters without a trailing period, and leave a blank line between the header and any body. You can use `cz commit` to create a guided commit if you have Commitizen installed.
+Lefthook checks each new local commit with `tools/validatd-commit.sh`. Use a summary of up to 71 characters without a trailing period, and leave a blank line between the header and any body. You can use `cz commit` to create a guided commit if you have Commitizen installed.
 
 ## Pull Requests
 - When a PR description is empty, its branch prefix selects the template. A conventional PR title prefix (such as `test:`) is used if the branch has no recognized type.
