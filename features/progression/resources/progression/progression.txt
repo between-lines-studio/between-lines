@@ -1,0 +1,1 @@
+Purpose: Store Godot resources defining progression rules, stages, or unlocks.

@@ -1,0 +1,1 @@
+Purpose: Organize dialog and popup scenes used for messages or choices.

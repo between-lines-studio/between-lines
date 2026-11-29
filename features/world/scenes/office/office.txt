@@ -1,0 +1,1 @@
+Purpose: Organize scenes that make up office spaces and their environment.

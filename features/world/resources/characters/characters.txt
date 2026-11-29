@@ -1,0 +1,1 @@
+Purpose: Store Godot resources that define character data or reusable character settings.

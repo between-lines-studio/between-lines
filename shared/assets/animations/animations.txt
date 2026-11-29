@@ -1,0 +1,1 @@
+Purpose: Store animation resources and reusable animation data for characters, objects, and interface elements.
