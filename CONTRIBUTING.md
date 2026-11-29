@@ -9,7 +9,7 @@
 
 ## Local Git Hooks
 
-With [Lefthook](https://lefthook.dev/installation/) and Python available on your `PATH`, run these commands from the repository root to install the `pre-commit` and `commit-msg` hooks:
+With [Lefthook](https://lefthook.dev/installation/) and Python available on your `PATH`, run these commands from the repository root to install the `pre-commit` hook:
 
 ```sh
 python -m pip install "gdtoolkit==4.5.0"
@@ -19,7 +19,7 @@ lefthook install
 The pre-commit hook runs `gdlint` and `gdformat --check` on staged GDScript files and checks the staged diff for whitespace errors and conflict markers. The checks do not reformat files. Fix any reported issues and stage your fixes before committing again.
 
 ## Commit Messages
-Follow Coomitizen conventions.
+Follow Commitizen conventions.
 
 ## Pull Requests
 - When a PR description is empty, its branch prefix selects the template. A conventional PR title prefix (such as `test:`) is used if the branch has no recognized type.
