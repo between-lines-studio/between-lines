@@ -22,7 +22,7 @@ message_template = "{{change_type}}({{scope}}): BLS-{{jira_number}} {{message}}"
 
 example = "feat(combat): BLS-150 add parry timing window"
 
-schema = "<type>(<scope>): <JIRA-KEY> <description>"
+schema = "<type>(<scope>): BLS-<issue-number> <description>"
 
 schema_pattern = "^(feat|fix|refactor|perf|docs|test|chore|ci|art|audio|level|ui)\\([a-z0-9-]+\\): [A-Z][A-Z0-9]+-[0-9]+ .+"
 
