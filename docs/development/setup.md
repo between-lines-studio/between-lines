@@ -43,7 +43,7 @@ Replace both placeholders with the project's clone URL and the folder Git create
 
 ### 3. Install the development tools with uv
 
-Install the project-pinned versions globally and not in the between lines PATH `C:\Users\..`:
+Install the project-pinned versions globally and not in the between lines PATH `C:\Users\\..`:
 
 ```powershell
 uv tool install "gdtoolkit==4.5.0"
@@ -62,7 +62,24 @@ Run the project installer once in the PATH `..\between-lines>`:
 
 This adds a line to your PowerShell profile that loads the project helper. It is available in the current session and future PowerShell sessions. If you move the repository, run the installer again to update the helper path.
 
-### 5. Verify the tools
+### 5. Install Lefthook and enable the commit hook
+
+Install Lefthook with WinGet.
+
+```powershell
+winget install --id evilmartians.lefthook -e
+```
+
+Open a new PowerShell window and return to the repository root. Verify that PowerShell can find Lefthook, then install the repository's Git hooks.
+
+```powershell
+lefthook --version
+lefthook install
+```
+
+When you create a commit, the `commit-msg` hook runs `tools/validate-commit.sh` using the shell included with Git for Windows.
+
+### 6. Verify the tools
 
 Check that PowerShell can find the required programs:
 
@@ -162,8 +179,6 @@ To check commits on the current branch that are not on `main`:
 git fetch origin main
 bls check --rev-range origin/main..HEAD
 ```
-
-Install Lefthook and run `lefthook install` from the repository root to validate new commit messages locally. The hook runs `tools/validate-commit.sh` using the shell included with Git for Windows. Use `bls check` to check messages manually with Commitizen.
 
 ## Version note
 
