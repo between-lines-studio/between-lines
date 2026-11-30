@@ -18,7 +18,7 @@ version_files = [
 # COMMIT MESSAGE FORMAT
 # --------------------------------------------------
 
-message_template = "{{change_type}}({{scope}}): {{jira_key}} {{message}}"
+message_template = "{{change_type}}({{scope}}): BLS-{{jira_number}} {{message}}"
 
 example = "feat(combat): BLS-150 add parry timing window"
 
@@ -90,8 +90,8 @@ message = "What specific system, module, or area was changed? (e.g., combat, cam
 
 [[tool.commitizen.customize.questions]]
 type = "input"
-name = "jira_key"
-message = "Jira Issue Key (e.g., BLS-150):"
+name = "jira_number"
+message = "Jira issue number (digits only, e.g., 150):"
 
 # --------------------------------------------------
 # COMMIT DESCRIPTION
