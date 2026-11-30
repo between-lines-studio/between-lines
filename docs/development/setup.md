@@ -11,10 +11,11 @@ Use this guide after cloning the repository. The commands below use PowerShell o
 | uv | Current version | Install and manage isolated development tools. |
 | GDScript Toolkit | 4.5.0, installed with uv | Run `gdlint` and `gdformat`, matching CI. |
 | Commitizen | 4.20.1, installed with uv | Create and check commit messages using `.cz.toml`. |
+| Lefthook | Current version | Install Git hooks that validate commit messages. |
 
 ### Global installs and `PATH`
 
-Install Git, Godot, and uv outside the repository so they are available to your user. PowerShell must be able to find `git`, `godot`, and `uv` through `PATH`. The `uv tool install` commands install Commitizen and GDScript Toolkit into isolated, user-level tool environments; uv exposes `cz`, `gdlint`, and `gdformat` on `PATH`. If those commands are not found after installation, run `uv tool update-shell` and open a new PowerShell window. The `bls` command is loaded from your PowerShell profile by the project installer, so you do not add the repository or its `tools` folder to `PATH`.
+Install Git, Godot, uv, and Lefthook outside the repository so they are available to your user. PowerShell must be able to find `git`, `godot`, `uv`, and `lefthook` through `PATH`. The `uv tool install` commands install Commitizen and GDScript Toolkit into isolated, user-level tool environments; uv exposes `cz`, `gdlint`, and `gdformat` on `PATH`. If those commands are not found after installation, run `uv tool update-shell` and open a new PowerShell window. The `bls` command is loaded from your PowerShell profile by the project installer, so you do not add the repository or its `tools` folder to `PATH`.
 
 JavaScript and TypeScript files under `features/puzzles/content/` are puzzle examples. They do not require Node.js or `package.json` for the current project.
 
@@ -91,6 +92,7 @@ uv tool list
 gdlint --version
 gdformat --version
 cz --version
+lefthook --version
 Get-Command bls
 ```
 
@@ -145,6 +147,8 @@ godot --headless --path . `
 GUT is not currently present under `addons/`, so this project has no GUT tests to run yet.
 
 ## Create and validate commit messages
+
+After you enable Lefthook in Step 5, the `commit-msg` hook validates new commit messages automatically. Use `bls check` to validate a message manually before committing.
 
 `.cz.toml` defines this format:
 
