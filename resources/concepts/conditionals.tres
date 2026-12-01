@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="FloorConcept" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://concepts/floor_concept.gd" id="1_gjmbb"]
+
+[resource]
+resource_name = "Concept - Conditionals"
+script = ExtResource("1_gjmbb")
+id = &"conditionals"
+title = "Conditionals"
+description = "Conditionals choose one path when a condition is true or false."
+target_structures = Array[String](["if", "elif", "else"])
+difficulty = 2

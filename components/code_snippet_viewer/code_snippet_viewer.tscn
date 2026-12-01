@@ -1,0 +1,127 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://components/code_snippet_viewer/code_snippet_viewer.gd" id="1_viewer"]
+
+[node name="CodeSnippetViewer" type="PanelContainer"]
+custom_minimum_size = Vector2(720, 400)
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_viewer")
+
+[node name="Layout" type="HBoxContainer" parent="."]
+layout_mode = 2
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 12
+
+[node name="CodePanel" type="PanelContainer" parent="Layout"]
+custom_minimum_size = Vector2(420, 240)
+size_flags_horizontal = 3
+size_flags_vertical = 3
+layout_mode = 2
+
+[node name="CodeLayout" type="VBoxContainer" parent="Layout/CodePanel"]
+layout_mode = 2
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 8
+
+[node name="Header" type="HBoxContainer" parent="Layout/CodePanel/CodeLayout"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 12
+
+[node name="TitleLabel" type="Label" parent="Layout/CodePanel/CodeLayout/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Code snippet"
+
+[node name="LanguageLabel" type="Label" parent="Layout/CodePanel/CodeLayout/Header"]
+layout_mode = 2
+horizontal_alignment = 2
+text = ""
+
+[node name="CodeDisplay" type="CodeEdit" parent="Layout/CodePanel/CodeLayout"]
+custom_minimum_size = Vector2(320, 200)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+editable = false
+context_menu_enabled = false
+shortcut_keys_enabled = false
+caret_draw_when_editable_disabled = false
+highlight_current_line = false
+gutters_draw_line_numbers = true
+gutters_zero_pad_line_numbers = true
+wrap_mode = 0
+text = ""
+
+[node name="OutlinePanel" type="PanelContainer" parent="Layout"]
+custom_minimum_size = Vector2(260, 240)
+size_flags_vertical = 3
+layout_mode = 2
+
+[node name="OutlineLayout" type="VBoxContainer" parent="Layout/OutlinePanel"]
+layout_mode = 2
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 8
+
+[node name="OutlineTitle" type="Label" parent="Layout/OutlinePanel/OutlineLayout"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Code structure"
+
+[node name="OutlineScroll" type="ScrollContainer" parent="Layout/OutlinePanel/OutlineLayout"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+follow_focus = false
+
+[node name="OutlineContent" type="VBoxContainer" parent="Layout/OutlinePanel/OutlineLayout/OutlineScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+
+[node name="VariablesSection" type="VBoxContainer" parent="Layout/OutlinePanel/OutlineLayout/OutlineScroll/OutlineContent"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 4
+
+[node name="VariablesTitle" type="Label" parent="Layout/OutlinePanel/OutlineLayout/OutlineScroll/OutlineContent/VariablesSection"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Initial variables"
+
+[node name="VariablesList" type="VBoxContainer" parent="Layout/OutlinePanel/OutlineLayout/OutlineScroll/OutlineContent/VariablesSection"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 4
+
+[node name="ControlFlowSection" type="VBoxContainer" parent="Layout/OutlinePanel/OutlineLayout/OutlineScroll/OutlineContent"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 4
+
+[node name="ControlFlowTitle" type="Label" parent="Layout/OutlinePanel/OutlineLayout/OutlineScroll/OutlineContent/ControlFlowSection"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Control flow"
+
+[node name="ControlFlowList" type="VBoxContainer" parent="Layout/OutlinePanel/OutlineLayout/OutlineScroll/OutlineContent/ControlFlowSection"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 4
