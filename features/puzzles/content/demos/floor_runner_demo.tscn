@@ -1,0 +1,45 @@
+[gd_scene load_steps=3 format=3 uid="uid://c7wgfhqnky3fx"]
+
+[ext_resource type="Script" path="res://features/puzzles/content/demos/floor_runner_demo.gd" id="1_demo"]
+[ext_resource type="PackedScene" path="res://features/puzzles/content/components/concept-based-snippet-structure/floor.tscn" id="2_floor"]
+
+[node name="FloorRunnerDemo" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_demo")
+
+[node name="Layout" type="VBoxContainer" parent="."]
+layout_mode = 2
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 10
+
+[node name="TopBar" type="HBoxContainer" parent="Layout"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+
+[node name="StatusLabel" type="Label" parent="Layout/TopBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "No floor loaded"
+
+[node name="NextButton" type="Button" parent="Layout/TopBar"]
+layout_mode = 2
+text = "Next Floor"
+
+[node name="FloorButtons" type="HBoxContainer" parent="Layout/TopBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+
+[node name="FloorPanel" parent="Layout" instance=ExtResource("2_floor")]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3

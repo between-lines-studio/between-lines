@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="FloorConcept" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://features/puzzles/content/components/concept-based-snippet-structure/floor_concept.gd" id="1_s6shw"]
+
+[resource]
+resource_name = "Concept - Variables"
+script = ExtResource("1_s6shw")
+id = &"variables"
+title = "Variables"
+description = "Variables store values that a player can track line by line."
+target_structures = Array[String](["var", "const"])
+difficulty = 1

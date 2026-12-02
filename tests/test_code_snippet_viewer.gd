@@ -18,15 +18,14 @@ func _process(_delta: float) -> bool:
 
 func _run_test() -> void:
 	var failures: Array[String] = []
-	var viewer_scene := preload("res://components/code_snippet_viewer/code_snippet_viewer.tscn")
-	var sample_script := preload("res://demos/sample_snippet.gd")
+	var viewer_scene := preload("res://features/puzzles/content/components/code-snippet-viewer/code_snippet_viewer.tscn")
 	var viewer = viewer_scene.instantiate()
 	root.add_child(viewer)
 
-	var snippet: CodeSnippet = sample_script.create()
+	var snippet: CodeSnippet = SampleSnippet.create()
 	viewer.open(snippet)
 
-	var code_display := viewer.get_node("Layout/CodePanel/CodeLayout/CodeDisplay") as CodeEdit
+	var code_display := _get_code_display(viewer)
 	if code_display == null:
 		failures.append("code display node is missing")
 	else:
@@ -39,8 +38,8 @@ func _run_test() -> void:
 		if code_display.syntax_highlighter == null:
 			failures.append("syntax highlighter is missing")
 
-	var variables_list := viewer.get_node("Layout/OutlinePanel/OutlineLayout/OutlineScroll/OutlineContent/VariablesSection/VariablesList") as VBoxContainer
-	var flow_list := viewer.get_node("Layout/OutlinePanel/OutlineLayout/OutlineScroll/OutlineContent/ControlFlowSection/ControlFlowList") as VBoxContainer
+	var variables_list := _get_list(viewer, "VariablesList")
+	var flow_list := _get_list(viewer, "ControlFlowList")
 	if variables_list == null or flow_list == null:
 		failures.append("outline list nodes are missing")
 	else:
@@ -64,14 +63,20 @@ func _run_test() -> void:
 	if flow_list != null and flow_list.get_child_count() != 0:
 		failures.append("clear() did not empty the control-flow outline")
 
-	if failures.is_empty():
-		print("CodeSnippetViewer smoke test: PASS")
-		quit(0)
+	_finish(failures, "CodeSnippetViewer smoke test")
+
+
+func _get_code_display(viewer: Node) -> CodeEdit:
+	return viewer.get_node("Layout/CodePanel/CodeLayout/CodeDisplay") as CodeEdit
+
+
+func _get_list(viewer: Node, leaf_name: String) -> VBoxContainer:
+	var path := "Layout/OutlinePanel/OutlineLayout/OutlineScroll/OutlineContent/"
+	if leaf_name == "VariablesList":
+		path += "VariablesSection/VariablesList"
 	else:
-		for failure in failures:
-			push_error("CodeSnippetViewer smoke test: " + failure)
-		print("CodeSnippetViewer smoke test: FAIL (%d issue(s))" % failures.size())
-		quit(1)
+		path += "ControlFlowSection/ControlFlowList"
+	return viewer.get_node(path) as VBoxContainer
 
 
 func _outline_has(list: Node, token: String) -> bool:
@@ -80,3 +85,14 @@ func _outline_has(list: Node, token: String) -> bool:
 		if label != null and label.text.contains(token):
 			return true
 	return false
+
+
+func _finish(failures: Array[String], label: String) -> void:
+	if failures.is_empty():
+		print(label + ": PASS")
+		quit(0)
+		return
+	for failure in failures:
+		push_error(label + ": " + failure)
+	print(label + ": FAIL (%d issue(s))" % failures.size())
+	quit(1)
