@@ -1,0 +1,1 @@
+Purpose: Organize puzzle validation, answer checking, and puzzle state logic.

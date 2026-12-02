@@ -1,0 +1,1 @@
+Purpose: Organize reusable interface components shared by multiple screens.

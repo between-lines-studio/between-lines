@@ -1,0 +1,1 @@
+Contains specialized Claude agent role definitions for project work.

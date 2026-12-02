@@ -1,0 +1,1 @@
+Purpose: Organize player profile and related progress summary logic.
