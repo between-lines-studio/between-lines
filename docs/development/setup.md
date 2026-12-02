@@ -11,10 +11,11 @@ Use this guide after cloning the repository. The commands below use PowerShell o
 | uv | Current version | Install and manage isolated development tools. |
 | GDScript Toolkit | 4.5.0, installed with uv | Run `gdlint` and `gdformat`, matching CI. |
 | Commitizen | 4.20.1, installed with uv | Create and check commit messages using `.cz.toml`. |
+| Lefthook | Current version | Install Git hooks that validate commit messages. |
 
 ### Global installs and `PATH`
 
-Install Git, Godot, and uv outside the repository so they are available to your user. PowerShell must be able to find `git`, `godot`, and `uv` through `PATH`. The `uv tool install` commands install Commitizen and GDScript Toolkit into isolated, user-level tool environments; uv exposes `cz`, `gdlint`, and `gdformat` on `PATH`. If those commands are not found after installation, run `uv tool update-shell` and open a new PowerShell window. The `bls` command is loaded from your PowerShell profile by the project installer, so you do not add the repository or its `tools` folder to `PATH`.
+Install Git, Godot, uv, and Lefthook outside the repository so they are available to your user. PowerShell must be able to find `git`, `godot`, `uv`, and `lefthook` through `PATH`. The `uv tool install` commands install Commitizen and GDScript Toolkit into isolated, user-level tool environments; uv exposes `cz`, `gdlint`, and `gdformat` on `PATH`. If those commands are not found after installation, run `uv tool update-shell` and open a new PowerShell window. The `bls` command is loaded from your PowerShell profile by the project installer, so you do not add the repository or its `tools` folder to `PATH`.
 
 JavaScript and TypeScript files under `features/puzzles/content/` are puzzle examples. They do not require Node.js or `package.json` for the current project.
 
@@ -43,7 +44,7 @@ Replace both placeholders with the project's clone URL and the folder Git create
 
 ### 3. Install the development tools with uv
 
-Install the project-pinned versions globally and not in the between lines PATH `C:\Users\..`:
+Install the project-pinned versions globally and not in the between lines PATH `C:\Users\\..`:
 
 ```powershell
 uv tool install "gdtoolkit==4.5.0"
@@ -62,7 +63,24 @@ Run the project installer once in the PATH `..\between-lines>`:
 
 This adds a line to your PowerShell profile that loads the project helper. It is available in the current session and future PowerShell sessions. If you move the repository, run the installer again to update the helper path.
 
-### 5. Verify the tools
+### 5. Install Lefthook and enable the commit hook
+
+Install Lefthook with WinGet.
+
+```powershell
+winget install --id evilmartians.lefthook -e
+```
+
+Open a new PowerShell window and return to the repository root. Verify that PowerShell can find Lefthook, then install the repository's Git hooks.
+
+```powershell
+lefthook --version
+lefthook install
+```
+
+When you create a commit, the `commit-msg` hook runs `tools/validate-commit.sh` using the shell included with Git for Windows.
+
+### 6. Verify the tools
 
 Check that PowerShell can find the required programs:
 
@@ -74,6 +92,7 @@ uv tool list
 gdlint --version
 gdformat --version
 cz --version
+lefthook --version
 Get-Command bls
 ```
 
@@ -129,6 +148,8 @@ GUT is not currently present under `addons/`, so this project has no GUT tests t
 
 ## Create and validate commit messages
 
+After you enable Lefthook in Step 5, the `commit-msg` hook validates new commit messages automatically. Use `bls check` to validate a message manually before committing.
+
 `.cz.toml` defines this format:
 
 ```text
@@ -162,8 +183,6 @@ To check commits on the current branch that are not on `main`:
 git fetch origin main
 bls check --rev-range origin/main..HEAD
 ```
-
-Commitizen is configured in `.cz.toml`, but a local commit hook is not currently configured. Run `bls check` manually when needed. GitHub Actions currently checks the Godot project, GDScript lint and formatting, and GUT tests when installed; it does not validate commit messages.
 
 ## Version note
 
