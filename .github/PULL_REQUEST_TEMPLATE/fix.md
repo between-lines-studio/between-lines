@@ -47,7 +47,7 @@
 
 <!-- Explain your solution. -->
 
-## Testing
+## Testing / Validation
 
 - [ ] Reproduced the bug before applying the fix
 - [ ] Verified the fix
@@ -55,7 +55,11 @@
 - [ ] Passed relevant automated tests
 - [ ] Checked for new errors in the debugger
 
-## Screenshots / Videos
+### Test Results
+
+<!-- Describe the scenarios tested and confirm the bug no longer occurs. -->
+
+## Screenshots / Videos / Logs
 
 <!-- Attach before-and-after evidence when applicable. -->
 

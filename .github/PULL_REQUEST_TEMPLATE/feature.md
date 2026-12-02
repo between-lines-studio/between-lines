@@ -38,7 +38,7 @@
 
 <!-- Explain how the feature works and important technical decisions. -->
 
-## Testing
+## Testing / Validation
 
 - [ ] Tested in Godot Editor
 - [ ] Tested using the Godot runtime
@@ -50,7 +50,7 @@
 
 <!-- Explain how you verified the feature. -->
 
-## Screenshots / Videos
+## Screenshots / Videos / Logs
 
 <!-- Attach screenshots or recordings when applicable. -->
 
