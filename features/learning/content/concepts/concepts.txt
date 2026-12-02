@@ -1,0 +1,1 @@
+Purpose: Hold learning concept content that explains programming topics taught by the game.

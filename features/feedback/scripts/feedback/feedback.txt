@@ -1,0 +1,1 @@
+Purpose: Organize logic that presents puzzle results and player feedback.

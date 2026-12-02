@@ -1,0 +1,1 @@
+Purpose: Organize logic for office areas, interactions, and environment behavior.
