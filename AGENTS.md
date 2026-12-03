@@ -49,7 +49,7 @@ Between Lines is a Godot game development project.
 ## Git Rules
 - Follow Commitizen commit conventions.
 - Use feature branches for development.
-- dev is the development branch.
+- develop is the integration branch.
 - main is the production branch.
 - Never push directly to main.
 - Use pull requests for integration.
