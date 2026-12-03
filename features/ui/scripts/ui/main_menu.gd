@@ -33,6 +33,9 @@ var _body_font: FontVariation
 
 func _ready() -> void:
 	resized.connect(queue_redraw)
+	var music_stream := $MenuMusic.stream as AudioStreamWAV
+	music_stream.loop_mode = AudioStreamWAV.LOOP_FORWARD
+	$MenuMusic.play()
 	_display_font = _bold(DISPLAY_FONT)
 	_body_font = _bold(BODY_FONT)
 	_board = Control.new()
@@ -48,14 +51,19 @@ func _ready() -> void:
 	company.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_add_label("BETWEEN", 94, INK, Rect2(72, 148, 520, 104), _display_font)
 	_add_label("LINES", 124, INK, Rect2(68, 238, 480, 128), _display_font)
+	_add_label(
+		"Trace the code. Understand the story.", 18, KRAFT_DARK, Rect2(72, 368, 540, 30), _body_font
+	)
 	_status = _add_label("", 22, INK, Rect2(72, 423, 448, 82), _body_font)
 	_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_status.text = "Read the notes. Rebuild the Work Queue. See what happens."
+	_add_label("CHOOSE YOUR SHIFT", 15, KRAFT_DARK, Rect2(680, 60, 304, 28), _display_font)
 
 	var buttons := VBoxContainer.new()
 	buttons.name = "MenuButtons"
-	buttons.position = MENU_CARD.position + Vector2(32, 28)
+	buttons.position = MENU_CARD.position + Vector2(32, 42)
 	buttons.custom_minimum_size.x = MENU_CARD.size.x - 64
-	buttons.add_theme_constant_override(&"separation", 8)
+	buttons.add_theme_constant_override(&"separation", 7)
 	_board.add_child(buttons)
 	for caption: String in MENU_LABELS:
 		buttons.add_child(_make_button(caption))
@@ -78,7 +86,7 @@ func _add_label(caption: String, pixels: int, color: Color, bounds: Rect2, font:
 func _make_button(caption: String) -> Button:
 	var button := Button.new()
 	button.text = caption
-	button.custom_minimum_size.y = 64
+	button.custom_minimum_size.y = 61
 	button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	button.add_theme_font_override(&"font", _body_font)
 	button.add_theme_font_size_override(&"font_size", 24)
@@ -97,6 +105,7 @@ func _make_button(caption: String) -> Button:
 		&"font_color", &"font_hover_color", &"font_pressed_color", &"font_focus_color"
 	]:
 		button.add_theme_color_override(state, ink)
+	button.pressed.connect(_play_button_click)
 	button.pressed.connect(_activate.bind(caption))
 	return button
 
@@ -106,6 +115,10 @@ func _activate(caption: String) -> void:
 		get_tree().quit()
 		return
 	_status.text = MENU_MESSAGES[caption]
+
+
+func _play_button_click() -> void:
+	$ButtonClickSfx.play()
 
 
 func _draw() -> void:
@@ -127,11 +140,12 @@ func _draw() -> void:
 		draw_line(Vector2(x, 570), Vector2(x, 586), grain, 2)
 
 	draw_style_box(_card(DESK, EDGE, 6, 3), Rect2(72, 72, 232, 40))
-	draw_rect(Rect2(72, 396, 96, 6), TAPE)
-	draw_line(Vector2(168, 399), Vector2(520, 399), KRAFT_DARK, 2)
 
 	draw_style_box(_card(CREAM, PAPER_EDGE, 12, 6), MENU_CARD)
+	draw_line(Vector2(680, 91), Vector2(984, 91), PAPER_EDGE, 2)
 	draw_line(Vector2(664, 521), Vector2(1000, 521), PAPER_EDGE, 2)
+	draw_rect(Rect2(72, 404, 96, 6), TAPE)
+	draw_line(Vector2(168, 407), Vector2(520, 407), KRAFT_DARK, 2)
 	_draw_tape(origin + Vector2(652, 62), -18.0)
 	_draw_tape(origin + Vector2(1012, 62), 18.0)
 	draw_set_transform(Vector2.ZERO)

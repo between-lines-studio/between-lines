@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1088" height="592" viewBox="0 0 1088 592">
+  <defs>
+    <linearGradient id="windowLight" x2="0" y2="1">
+      <stop stop-color="#F7D79A"/>
+      <stop offset="1" stop-color="#E8A86D"/>
+    </linearGradient>
+    <linearGradient id="wood" x2="0" y2="1">
+      <stop stop-color="#9B6438"/>
+      <stop offset="1" stop-color="#684127"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Warm afternoon window in the open space above the title. -->
+  <path d="M311 47L323 35H602L614 47V145H311Z" fill="#1A120B" opacity=".16"/>
+  <rect x="318" y="30" width="286" height="116" rx="8" fill="url(#wood)" stroke="#4A2A14" stroke-width="4"/>
+  <rect x="328" y="40" width="266" height="94" rx="3" fill="url(#windowLight)" stroke="#C9A86A" stroke-width="3"/>
+  <path d="M330 105L378 72L421 101L468 65L512 100L553 74L592 101V132H330Z" fill="#BD8051" opacity=".8"/>
+  <path d="M330 114L376 91L409 113L448 83L490 113L532 89L592 117V132H330Z" fill="#8A5A34" opacity=".82"/>
+  <path d="M330 122H592V132H330Z" fill="#6B482F"/>
+  <path d="M419 42V132M507 42V132M330 86H592" stroke="#6B482F" stroke-width="7"/>
+  <path d="M322 27H600V44H322Z" fill="#E3C896" stroke="#4A2A14" stroke-width="3"/>
+  <path d="M337 33V40M352 33V40M367 33V40M382 33V40M397 33V40M412 33V40M427 33V40M442 33V40M457 33V40M472 33V40M487 33V40M502 33V40M517 33V40M532 33V40M547 33V40M562 33V40M577 33V40" stroke="#C9A86A" stroke-width="2"/>
+  <path d="M308 146H614L600 158H321Z" fill="#8A5A34" stroke="#4A2A14" stroke-width="3"/>
+  <path d="M352 145L366 145L360 150L348 150ZM548 145L562 145L556 150L544 150Z" fill="#F5C842"/>
+
+  <!-- Small wall clock in the gap between the window and the folder menu. -->
+  <circle cx="625" cy="72" r="23" fill="#6B482F" opacity=".22"/>
+  <circle cx="624" cy="68" r="21" fill="#FBF3DC" stroke="#4A2A14" stroke-width="3"/>
+  <circle cx="624" cy="68" r="2.5" fill="#C0392B"/>
+  <path d="M624 68V55M624 68L634 73" stroke="#4A2A14" stroke-width="3" stroke-linecap="round"/>
+  <path d="M624 49V53M643 68H639M624 87V83M605 68H609" stroke="#8A5A34" stroke-width="2"/>
+
+  <!-- A narrow row of office binders peeks out beside the menu folder. -->
+  <path d="M1024 157H1058V293H1024Z" fill="#6B482F" stroke="#4A2A14" stroke-width="3"/>
+  <path d="M1028 165H1036V284H1028Z" fill="#C0392B" stroke="#4A2A14" stroke-width="2"/>
+  <path d="M1039 161H1047V284H1039Z" fill="#3F6B58" stroke="#4A2A14" stroke-width="2"/>
+  <path d="M1050 169H1055V284H1050Z" fill="#E3C896" stroke="#4A2A14" stroke-width="2"/>
+  <path d="M1029 181H1035M1040 181H1046M1050 188H1055" stroke="#F5C842" stroke-width="3"/>
+  <path d="M1018 291H1064V300H1018Z" fill="#8A5A34" stroke="#4A2A14" stroke-width="2"/>
+
+  <!-- Potted office plant tucked into the lower-left corner. -->
+  <ellipse cx="44" cy="551" rx="32" ry="7" fill="#1A120B" opacity=".17"/>
+  <path d="M43 502C25 486 28 470 37 467C49 469 51 488 45 502ZM42 504C21 499 13 484 19 477C31 477 43 492 45 503ZM48 502C45 480 56 468 64 472C69 484 58 498 49 505ZM42 506C30 488 35 475 44 475C53 485 49 500 45 508ZM49 507C57 490 71 487 76 494C75 505 60 511 50 511Z" fill="#4C7A45" stroke="#4A2A14" stroke-width="3"/>
+  <path d="M47 505V486M44 504L29 488M50 504L65 484" stroke="#315A35" stroke-width="3" stroke-linecap="round"/>
+  <path d="M24 511H68L62 548Q60 555 46 556Q31 555 29 548Z" fill="#C66F46" stroke="#4A2A14" stroke-width="3"/>
+  <path d="M28 521H65L63 533H30Z" fill="#E38B5B"/>
+
+  <!-- Inbox, loose memo sheets, and pencil on the desk edge. -->
+  <g transform="translate(0 17)">
+    <path d="M106 548L116 518L267 518L281 548Z" fill="#765034" stroke="#4A2A14" stroke-width="3"/>
+    <path d="M115 539L121 510L262 510L271 539Z" fill="#C79A5F" stroke="#4A2A14" stroke-width="3"/>
+    <path d="M123 510L135 494L257 494L266 510Z" fill="#FBF3DC" stroke="#8A5A34" stroke-width="2"/>
+    <path d="M135 500H245M132 505H238" stroke="#C9A86A" stroke-width="2"/>
+    <path d="M155 490L243 490L248 501L160 501Z" fill="#E3C896" stroke="#8A5A34" stroke-width="2"/>
+    <path d="M287 554L327 511" stroke="#4A2A14" stroke-width="8" stroke-linecap="round"/>
+    <path d="M287 554L325 513" stroke="#F5C842" stroke-width="4" stroke-linecap="round"/>
+    <path d="M324 510L333 504L328 518Z" fill="#4A2A14"/>
+  </g>
+
+  <!-- Coffee cup and saucer, kept clear of the title and menu controls. -->
+  <g transform="translate(0 15)">
+    <ellipse cx="385" cy="553" rx="37" ry="7" fill="#1A120B" opacity=".14"/>
+    <ellipse cx="384" cy="544" rx="34" ry="8" fill="#E3C896" stroke="#4A2A14" stroke-width="3"/>
+    <path d="M360 511H405L400 541Q398 548 383 548Q368 548 365 541Z" fill="#FBF3DC" stroke="#4A2A14" stroke-width="3"/>
+    <ellipse cx="382" cy="512" rx="22" ry="6" fill="#684127" stroke="#4A2A14" stroke-width="3"/>
+    <path d="M405 518Q428 515 424 532Q421 541 402 537" fill="none" stroke="#4A2A14" stroke-width="5"/>
+  </g>
+
+  <!-- A desk lamp casts a simple warm pool over the lower title area. -->
+  <g transform="translate(0 24)">
+    <path d="M461 554H516M485 550L492 518L470 495M492 518L514 500" fill="none" stroke="#4A2A14" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M456 555Q487 545 521 555L518 561H459Z" fill="#8A5A34" stroke="#4A2A14" stroke-width="3"/>
+    <path d="M499 489Q519 488 530 503L496 512L481 501Z" fill="#F5C842" stroke="#4A2A14" stroke-width="3"/>
+    <path d="M506 507L518 548" stroke="#E9BD69" stroke-width="7" opacity=".45"/>
+  </g>
+
+  <!-- A couple of pinned notes make the office feel occupied, not cluttered. -->
+  <path d="M31 166L63 159L67 194L35 201Z" fill="#FBF3DC" stroke="#8A5A34" stroke-width="2"/>
+  <circle cx="49" cy="164" r="4" fill="#C0392B"/>
+  <path d="M39 176L58 172M40 184L60 180M41 192L53 190" stroke="#C9A86A" stroke-width="2"/>
+  <path d="M31 219L64 222L61 255L28 252Z" fill="#E3C896" stroke="#8A5A34" stroke-width="2"/>
+  <circle cx="47" cy="222" r="4" fill="#2F6F85"/>
+  <path d="M36 234L56 236M35 242L54 244" stroke="#B98A52" stroke-width="2"/>
+</svg>
