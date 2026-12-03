@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="FloorConfig" load_steps=10 format=3]
 
-[ext_resource type="Resource" path="res://features/puzzles/content/concepts/arrays_nested.tres" id="1_iciji"]
+[ext_resource type="Resource" path="res://features/puzzles/resources/puzzles/concepts/arrays_nested.tres" id="1_iciji"]
 [ext_resource type="Script" path="res://features/puzzles/scripts/components/control_flow_node.gd" id="2_7an50"]
 [ext_resource type="Script" path="res://features/puzzles/scripts/components/code_variable.gd" id="3_cmfmy"]
 [ext_resource type="Script" path="res://features/puzzles/scripts/floors/floor_config.gd" id="4_pd2wj"]
@@ -53,13 +53,6 @@ concept = ExtResource("1_iciji")
 learning_objective = "Trace each array value through the nested decision."
 title = "Floor 5 - Arrays and Nested Logic"
 language = "GDScript"
-code = "# Floor 5: arrays hold many values; nested logic checks each one.
-var scores: Array[int] = [4, 9, 2, 7]
-var passed: int = 0
-for score in scores:
-    if score >= 5:
-        passed += 1
-    else:
-        passed -= 1"
+code_path = "res://features/puzzles/content/puzzles/gdscript/floor_05_arrays_nested.txt"
 initial_variables = Array[ExtResource("3_cmfmy")]([SubResource("Resource_s4rbg"), SubResource("Resource_c4c2m")])
 control_flow = Array[ExtResource("2_7an50")]([SubResource("Resource_7lw2c"), SubResource("Resource_gpsqa"), SubResource("Resource_4su44")])

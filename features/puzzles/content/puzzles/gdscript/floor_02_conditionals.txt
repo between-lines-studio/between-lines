@@ -1,0 +1,8 @@
+# Floor 2: conditionals choose one path.
+var score: int = 7
+if score >= 10:
+    print("win")
+elif score >= 5:
+    print("keep going")
+else:
+    print("try again")

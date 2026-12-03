@@ -156,7 +156,7 @@ func _render() -> void:
 
 	_title_label.text = _snippet.title if not _snippet.title.is_empty() else "Code snippet"
 	_language_label.text = _snippet.language.to_upper() if not _snippet.language.is_empty() else ""
-	_code_display.text = _normalize_code(_snippet.code)
+	_code_display.text = _normalize_code(_snippet.get_code())
 	_render_variables()
 	_render_control_flow()
 

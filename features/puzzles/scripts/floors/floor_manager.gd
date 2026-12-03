@@ -6,7 +6,7 @@ extends Node
 
 signal current_floor_changed(config: FloorConfig)
 
-const DEFAULT_CATALOG_PATH := "res://features/puzzles/content/floors/floor_catalog.tres"
+const DEFAULT_CATALOG_PATH := "res://features/puzzles/resources/puzzles/floors/floor_catalog.tres"
 
 @export var catalog: FloorCatalog
 

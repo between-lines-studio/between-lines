@@ -4,12 +4,13 @@ extends SceneTree
 ## Run after an editor import:
 ##   godot --headless --path . --script res://tools/build_floor_resources.gd
 ##
-## Groupmates do NOT need to run this to add floors. They can duplicate and edit
-## the generated .tres files in the Godot Inspector.
+## Groupmates do NOT need to run this to add floors. They can duplicate a floor
+## resource and its matching snippet file, then edit each in its appropriate folder.
 
-const CONCEPT_DIR := "res://features/puzzles/content/concepts"
-const FLOOR_DIR := "res://features/puzzles/content/floors"
-const CATALOG_PATH := "res://features/puzzles/content/floors/floor_catalog.tres"
+const CONCEPT_DIR := "res://features/puzzles/resources/puzzles/concepts"
+const FLOOR_DIR := "res://features/puzzles/resources/puzzles/floors"
+const CATALOG_PATH := "res://features/puzzles/resources/puzzles/floors/floor_catalog.tres"
+const SNIPPET_DIR := "res://features/puzzles/content/puzzles/gdscript"
 
 var _ran := false
 
@@ -25,6 +26,7 @@ func _process(_delta: float) -> bool:
 func _run() -> void:
 	DirAccess.make_dir_recursive_absolute(CONCEPT_DIR)
 	DirAccess.make_dir_recursive_absolute(FLOOR_DIR)
+	DirAccess.make_dir_recursive_absolute(SNIPPET_DIR)
 
 	var variables := _save_concept(
 		CONCEPT_DIR + "/variables.tres",
@@ -220,16 +222,29 @@ func _run() -> void:
 	)
 
 	var floors: Array[FloorConfig] = []
-	floors.append(_save_floor(FLOOR_DIR + "/floor_01_variables.tres", floor_1))
-	floors.append(_save_floor(FLOOR_DIR + "/floor_02_conditionals.tres", floor_2))
-	floors.append(_save_floor(FLOOR_DIR + "/floor_03_loops.tres", floor_3))
-	floors.append(_save_floor(FLOOR_DIR + "/floor_04_functions.tres", floor_4))
-	floors.append(_save_floor(FLOOR_DIR + "/floor_05_arrays_nested.tres", floor_5))
+	if not _save_floor(FLOOR_DIR + "/floor_01_variables.tres", floor_1):
+		return
+	floors.append(floor_1)
+	if not _save_floor(FLOOR_DIR + "/floor_02_conditionals.tres", floor_2):
+		return
+	floors.append(floor_2)
+	if not _save_floor(FLOOR_DIR + "/floor_03_loops.tres", floor_3):
+		return
+	floors.append(floor_3)
+	if not _save_floor(FLOOR_DIR + "/floor_04_functions.tres", floor_4):
+		return
+	floors.append(floor_4)
+	if not _save_floor(FLOOR_DIR + "/floor_05_arrays_nested.tres", floor_5):
+		return
+	floors.append(floor_5)
 
 	var catalog := FloorCatalog.new()
 	catalog.resource_name = "Floor Catalog"
 	catalog.floors = floors
-	ResourceSaver.save(catalog, CATALOG_PATH)
+	var catalog_error := ResourceSaver.save(catalog, CATALOG_PATH)
+	if catalog_error != OK:
+		push_error("Could not save %s (error %d)" % [CATALOG_PATH, catalog_error])
+		return
 
 	print("Floor resource builder: PASS (%d floors)" % floors.size())
 
@@ -277,9 +292,30 @@ static func _make_floor(
 	return floor
 
 
-static func _save_floor(path: String, floor: FloorConfig) -> FloorConfig:
-	_save(floor, path)
-	return floor
+static func _save_floor(path: String, floor: FloorConfig) -> bool:
+	var snippet_path := (
+		"%s/floor_%02d_%s.txt" % [SNIPPET_DIR, floor.floor_number, str(floor.concept.id)]
+	)
+	if not FileAccess.file_exists(snippet_path):
+		var snippet_file := FileAccess.open(snippet_path, FileAccess.WRITE)
+		if snippet_file == null:
+			push_error(
+				(
+					"Could not write code snippet %s (error %d)"
+					% [snippet_path, FileAccess.get_open_error()]
+				)
+			)
+			return false
+		snippet_file.store_string(floor.code)
+		snippet_file.close()
+	floor.code_path = snippet_path
+	floor.code = ""
+
+	var error := ResourceSaver.save(floor, path)
+	if error != OK:
+		push_error("Could not save %s (error %d)" % [path, error])
+		return false
+	return true
 
 
 static func _save(resource: Resource, path: String) -> void:

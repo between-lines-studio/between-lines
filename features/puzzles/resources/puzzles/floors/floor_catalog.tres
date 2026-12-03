@@ -1,14 +1,14 @@
 [gd_resource type="Resource" script_class="FloorCatalog" load_steps=38 format=3]
 
 [ext_resource type="Script" path="res://features/puzzles/scripts/floors/floor_config.gd" id="1_e6yr8"]
-[ext_resource type="Resource" path="res://features/puzzles/content/concepts/variables.tres" id="2_ye5y1"]
+[ext_resource type="Resource" path="res://features/puzzles/resources/puzzles/concepts/variables.tres" id="2_ye5y1"]
 [ext_resource type="Script" path="res://features/puzzles/scripts/components/control_flow_node.gd" id="3_b83nv"]
 [ext_resource type="Script" path="res://features/puzzles/scripts/components/code_variable.gd" id="4_5wd1a"]
-[ext_resource type="Resource" path="res://features/puzzles/content/concepts/conditionals.tres" id="5_13syt"]
+[ext_resource type="Resource" path="res://features/puzzles/resources/puzzles/concepts/conditionals.tres" id="5_13syt"]
 [ext_resource type="Script" path="res://features/puzzles/scripts/floors/floor_catalog.gd" id="5_m4mhq"]
-[ext_resource type="Resource" path="res://features/puzzles/content/concepts/loops.tres" id="6_eyem7"]
-[ext_resource type="Resource" path="res://features/puzzles/content/concepts/functions.tres" id="7_1r0xx"]
-[ext_resource type="Resource" path="res://features/puzzles/content/concepts/arrays_nested.tres" id="8_ls2xn"]
+[ext_resource type="Resource" path="res://features/puzzles/resources/puzzles/concepts/loops.tres" id="6_eyem7"]
+[ext_resource type="Resource" path="res://features/puzzles/resources/puzzles/concepts/functions.tres" id="7_1r0xx"]
+[ext_resource type="Resource" path="res://features/puzzles/resources/puzzles/concepts/arrays_nested.tres" id="8_ls2xn"]
 
 [sub_resource type="Resource" id="Resource_io68a"]
 script = ExtResource("4_5wd1a")
@@ -50,11 +50,7 @@ concept = ExtResource("2_ye5y1")
 learning_objective = "Trace how values are stored and combined."
 title = "Floor 1 - Variables"
 language = "GDScript"
-code = "# Floor 1: variables store values we can trace.
-var starting_score: int = 0
-var bonus_points: int = 5
-const TARGET_SCORE: int = 10
-var total_score: int = starting_score + bonus_points"
+code_path = "res://features/puzzles/content/puzzles/gdscript/floor_01_variables.txt"
 initial_variables = Array[ExtResource("4_5wd1a")]([SubResource("Resource_io68a"), SubResource("Resource_ux8u1"), SubResource("Resource_rl0ff"), SubResource("Resource_hj76o")])
 control_flow = Array[ExtResource("3_b83nv")]([])
 
@@ -98,14 +94,7 @@ concept = ExtResource("5_13syt")
 learning_objective = "Trace which branch runs for score = 7."
 title = "Floor 2 - Conditionals"
 language = "GDScript"
-code = "# Floor 2: conditionals choose one path.
-var score: int = 7
-if score >= 10:
-    print(\"win\")
-elif score >= 5:
-    print(\"keep going\")
-else:
-    print(\"try again\")"
+code_path = "res://features/puzzles/content/puzzles/gdscript/floor_02_conditionals.txt"
 initial_variables = Array[ExtResource("4_5wd1a")]([SubResource("Resource_82mc4")])
 control_flow = Array[ExtResource("3_b83nv")]([SubResource("Resource_webf8"), SubResource("Resource_fd34a"), SubResource("Resource_r8nb5")])
 
@@ -157,14 +146,7 @@ concept = ExtResource("6_eyem7")
 learning_objective = "Trace the repeated work and the early stop."
 title = "Floor 3 - Loops"
 language = "GDScript"
-code = "# Floor 3: loops repeat work and can stop early.
-var score: int = 0
-for step in range(5):
-    score += 1
-    if score == 3:
-        break
-while score < 5:
-    score += 1"
+code_path = "res://features/puzzles/content/puzzles/gdscript/floor_03_loops.txt"
 initial_variables = Array[ExtResource("4_5wd1a")]([SubResource("Resource_vd84g")])
 control_flow = Array[ExtResource("3_b83nv")]([SubResource("Resource_l85j7"), SubResource("Resource_ihtoj"), SubResource("Resource_5konv"), SubResource("Resource_x57hl")])
 
@@ -216,13 +198,7 @@ concept = ExtResource("7_1r0xx")
 learning_objective = "Trace the parameters and both return paths."
 title = "Floor 4 - Functions"
 language = "GDScript"
-code = "# Floor 4: functions package logic with parameters and a return value.
-func clamp_score(value: int, maximum: int) -> int:
-    if value > maximum:
-        return maximum
-    return value
-
-var final_score: int = clamp_score(12, 10)"
+code_path = "res://features/puzzles/content/puzzles/gdscript/floor_04_functions.txt"
 initial_variables = Array[ExtResource("4_5wd1a")]([SubResource("Resource_mmhq3")])
 control_flow = Array[ExtResource("3_b83nv")]([SubResource("Resource_ei02x"), SubResource("Resource_yy6v5"), SubResource("Resource_lqrwx"), SubResource("Resource_k3174")])
 
@@ -274,14 +250,7 @@ concept = ExtResource("8_ls2xn")
 learning_objective = "Trace each array value through the nested decision."
 title = "Floor 5 - Arrays and Nested Logic"
 language = "GDScript"
-code = "# Floor 5: arrays hold many values; nested logic checks each one.
-var scores: Array[int] = [4, 9, 2, 7]
-var passed: int = 0
-for score in scores:
-    if score >= 5:
-        passed += 1
-    else:
-        passed -= 1"
+code_path = "res://features/puzzles/content/puzzles/gdscript/floor_05_arrays_nested.txt"
 initial_variables = Array[ExtResource("4_5wd1a")]([SubResource("Resource_s4rbg"), SubResource("Resource_c4c2m")])
 control_flow = Array[ExtResource("3_b83nv")]([SubResource("Resource_7lw2c"), SubResource("Resource_gpsqa"), SubResource("Resource_4su44")])
 

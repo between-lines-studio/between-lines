@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="FloorConfig" load_steps=9 format=3]
 
-[ext_resource type="Resource" path="res://features/puzzles/content/concepts/conditionals.tres" id="1_fufc1"]
+[ext_resource type="Resource" path="res://features/puzzles/resources/puzzles/concepts/conditionals.tres" id="1_fufc1"]
 [ext_resource type="Script" path="res://features/puzzles/scripts/components/control_flow_node.gd" id="2_oj4av"]
 [ext_resource type="Script" path="res://features/puzzles/scripts/components/code_variable.gd" id="3_esq1w"]
 [ext_resource type="Script" path="res://features/puzzles/scripts/floors/floor_config.gd" id="4_gg8sw"]
@@ -45,13 +45,6 @@ concept = ExtResource("1_fufc1")
 learning_objective = "Trace which branch runs for score = 7."
 title = "Floor 2 - Conditionals"
 language = "GDScript"
-code = "# Floor 2: conditionals choose one path.
-var score: int = 7
-if score >= 10:
-    print(\"win\")
-elif score >= 5:
-    print(\"keep going\")
-else:
-    print(\"try again\")"
+code_path = "res://features/puzzles/content/puzzles/gdscript/floor_02_conditionals.txt"
 initial_variables = Array[ExtResource("3_esq1w")]([SubResource("Resource_82mc4")])
 control_flow = Array[ExtResource("2_oj4av")]([SubResource("Resource_webf8"), SubResource("Resource_fd34a"), SubResource("Resource_r8nb5")])

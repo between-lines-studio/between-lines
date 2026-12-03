@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="FloorConfig" load_steps=9 format=3]
 
-[ext_resource type="Resource" path="res://features/puzzles/content/concepts/variables.tres" id="1_bk0vu"]
+[ext_resource type="Resource" path="res://features/puzzles/resources/puzzles/concepts/variables.tres" id="1_bk0vu"]
 [ext_resource type="Script" path="res://features/puzzles/scripts/components/control_flow_node.gd" id="2_ics80"]
 [ext_resource type="Script" path="res://features/puzzles/scripts/components/code_variable.gd" id="3_gatev"]
 [ext_resource type="Script" path="res://features/puzzles/scripts/floors/floor_config.gd" id="4_paejg"]
@@ -45,10 +45,6 @@ concept = ExtResource("1_bk0vu")
 learning_objective = "Trace how values are stored and combined."
 title = "Floor 1 - Variables"
 language = "GDScript"
-code = "# Floor 1: variables store values we can trace.
-var starting_score: int = 0
-var bonus_points: int = 5
-const TARGET_SCORE: int = 10
-var total_score: int = starting_score + bonus_points"
+code_path = "res://features/puzzles/content/puzzles/gdscript/floor_01_variables.txt"
 initial_variables = Array[ExtResource("3_gatev")]([SubResource("Resource_io68a"), SubResource("Resource_ux8u1"), SubResource("Resource_rl0ff"), SubResource("Resource_hj76o")])
 control_flow = Array[ExtResource("2_ics80")]([])

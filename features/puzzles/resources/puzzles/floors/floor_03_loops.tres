@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="FloorConfig" load_steps=10 format=3]
 
-[ext_resource type="Resource" path="res://features/puzzles/content/concepts/loops.tres" id="1_vy5s5"]
+[ext_resource type="Resource" path="res://features/puzzles/resources/puzzles/concepts/loops.tres" id="1_vy5s5"]
 [ext_resource type="Script" path="res://features/puzzles/scripts/components/control_flow_node.gd" id="2_6de7x"]
 [ext_resource type="Script" path="res://features/puzzles/scripts/components/code_variable.gd" id="3_07pr2"]
 [ext_resource type="Script" path="res://features/puzzles/scripts/floors/floor_config.gd" id="4_bw45n"]
@@ -53,13 +53,6 @@ concept = ExtResource("1_vy5s5")
 learning_objective = "Trace the repeated work and the early stop."
 title = "Floor 3 - Loops"
 language = "GDScript"
-code = "# Floor 3: loops repeat work and can stop early.
-var score: int = 0
-for step in range(5):
-    score += 1
-    if score == 3:
-        break
-while score < 5:
-    score += 1"
+code_path = "res://features/puzzles/content/puzzles/gdscript/floor_03_loops.txt"
 initial_variables = Array[ExtResource("3_07pr2")]([SubResource("Resource_vd84g")])
 control_flow = Array[ExtResource("2_6de7x")]([SubResource("Resource_l85j7"), SubResource("Resource_ihtoj"), SubResource("Resource_5konv"), SubResource("Resource_x57hl")])

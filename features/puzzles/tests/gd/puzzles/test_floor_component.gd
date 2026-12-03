@@ -6,7 +6,7 @@ extends SceneTree
 ##   2. each snippet's code and structure genuinely demonstrate its concept
 ##   3. a new floor added at runtime also works (unlimited floor scalability)
 
-const CATALOG_PATH := "res://features/puzzles/content/floors/floor_catalog.tres"
+const CATALOG_PATH := "res://features/puzzles/resources/puzzles/floors/floor_catalog.tres"
 
 var _ran := false
 
@@ -94,7 +94,15 @@ func _run_test() -> void:
 			)
 
 		var code_display := _get_code_display(viewer)
-		if code_display != null and code_display.text != floor_config.code:
+		if not floor_config.code_path.begins_with(
+			"res://features/puzzles/content/puzzles/gdscript/"
+		):
+			failures.append("floor %d snippet is not stored in content" % floor_config.floor_number)
+
+		var floor_code := floor_config.get_code()
+		if floor_code.is_empty():
+			failures.append("floor %d snippet code is empty" % floor_config.floor_number)
+		if code_display != null and code_display.text != floor_code:
 			failures.append("viewer code does not match floor %d" % floor_config.floor_number)
 
 		_check_concept_structures(failures, floor_config)
@@ -152,7 +160,7 @@ func _run_test() -> void:
 		failures.append("viewer did not follow the runtime-added floor")
 
 	var custom_display := _get_code_display(viewer)
-	if custom_display != null and custom_display.text != custom_floor.code:
+	if custom_display != null and custom_display.text != custom_floor.get_code():
 		failures.append("viewer code does not match the runtime-added floor")
 
 	_finish(failures)
@@ -161,7 +169,7 @@ func _run_test() -> void:
 func _check_concept_structures(failures: Array[String], floor_config: FloorConfig) -> void:
 	for target in floor_config.concept.target_structures:
 		var keyword := str(target)
-		if not _code_has_word(floor_config.code, keyword):
+		if not _code_has_word(floor_config.get_code(), keyword):
 			failures.append(
 				"floor %d code does not contain %s" % [floor_config.floor_number, keyword]
 			)

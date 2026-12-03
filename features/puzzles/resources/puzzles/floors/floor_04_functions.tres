@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="FloorConfig" load_steps=10 format=3]
 
-[ext_resource type="Resource" path="res://features/puzzles/content/concepts/functions.tres" id="1_j3usg"]
+[ext_resource type="Resource" path="res://features/puzzles/resources/puzzles/concepts/functions.tres" id="1_j3usg"]
 [ext_resource type="Script" path="res://features/puzzles/scripts/components/control_flow_node.gd" id="2_wqf0m"]
 [ext_resource type="Script" path="res://features/puzzles/scripts/components/code_variable.gd" id="3_ty0c5"]
 [ext_resource type="Script" path="res://features/puzzles/scripts/floors/floor_config.gd" id="4_w2n37"]
@@ -53,12 +53,6 @@ concept = ExtResource("1_j3usg")
 learning_objective = "Trace the parameters and both return paths."
 title = "Floor 4 - Functions"
 language = "GDScript"
-code = "# Floor 4: functions package logic with parameters and a return value.
-func clamp_score(value: int, maximum: int) -> int:
-    if value > maximum:
-        return maximum
-    return value
-
-var final_score: int = clamp_score(12, 10)"
+code_path = "res://features/puzzles/content/puzzles/gdscript/floor_04_functions.txt"
 initial_variables = Array[ExtResource("3_ty0c5")]([SubResource("Resource_mmhq3")])
 control_flow = Array[ExtResource("2_wqf0m")]([SubResource("Resource_ei02x"), SubResource("Resource_yy6v5"), SubResource("Resource_lqrwx"), SubResource("Resource_k3174")])
