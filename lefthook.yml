@@ -20,3 +20,8 @@ commit-msg:
   commands:
     commit-lint:
       run: sh tools/validate-commit.sh "{1}"
+
+pre-push:
+  commands:
+    branch-name-validation:
+      run: sh tools/validate-branch-name.sh

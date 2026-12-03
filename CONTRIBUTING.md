@@ -8,17 +8,17 @@
 | --- | --- |
 | `main` | Production and shipped builds; keep stable. |
 | `develop` | Integration branch for the next release. |
-| `release/<version>` | Stabilize a release, for example `release/1.2.0`. |
+| `release/<major>.<minor>.<patch>` | Stabilize a release, for example `release/1.2.0`. |
 
 ### Short-lived branches
 
 Use this format for short-lived branches:
 
 ```text
-<type>/<JIRA-KEY>-<short-description>/<author>
+<type>/<JIRA-KEY>[-<JIRA-KEY>...]-<short-description>/<author>
 ```
 
-Example: `feature/BLS-1-double-jump-mechanic/kaillouss`
+Examples: `feature/BLS-1-double-jump-mechanic/kaillouss`, `ci/BLS-8-BLS-10-auto-assignment-branch-validation/dainzt`
 
 | Type | Use for | Example |
 | --- | --- | --- |
@@ -43,9 +43,10 @@ Example: `feature/BLS-1-double-jump-mechanic/kaillouss`
 | Casing | Use lowercase for the type, description, and author; preserve the Jira key's uppercase project prefix. |
 | Separators | Use hyphens in descriptions; do not use spaces or underscores. |
 | Description | Keep it to 3-5 hyphen-separated words. |
-| Jira issue | Include the Jira key in every short-lived branch. |
+| Jira issues | Include one or more uppercase Jira keys before the description, separated by hyphens. |
 | Author | Put the author's GitHub username in the final segment, especially for shared repositories. |
 | Cleanup | Delete short-lived branches after merging. |
+| Validation | Lefthook checks the current branch before pushing; GitHub Actions checks pull requests as a backstop before merge. |
 
 ## Local Git Hooks
 
@@ -55,6 +56,7 @@ Install [Lefthook](https://lefthook.dev/installation/) and run `lefthook install
 | --- | --- | --- |
 | `pre-commit` | Before a commit | Whitespace and conflict markers in staged files; lint and formatting for staged GDScript files. |
 | `commit-msg` | When a commit message is created | Validates the message with `tools/validate-commit.sh`. |
+| `pre-push` | Before a push | Runs `tools/validate-branch-name.sh` to validate the current branch name. |
 
 See the [GDScript Toolkit guide](docs/development/tools/gdtoolkit.md) for installing and running the GDScript checks. Fix reported issues, stage your fixes, and retry the commit.
 

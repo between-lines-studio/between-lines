@@ -13,6 +13,8 @@ Use this guide after cloning the repository. The commands below use PowerShell o
 | [Commitizen](./tools/commitizen.md) | 4.20.1, installed with uv | Create and check commit messages using `.cz.toml`. |
 | [Lefthook](./tools/lefthook.md) | Current version | Install Git hooks that validate commit messages. |
 
+See the [GitHub Actions workflow guide](../workflows/) for CI triggers, build artifacts, and publishing steps.
+
 ### Global installs and `PATH`
 
 Install Git, Godot, uv, and Lefthook outside the repository. PowerShell must be able to find `git`, `uv`, and `lefthook` through `PATH`. On Windows, the Godot executable often has a versioned filename such as `Godot_v4.7.2-stable_win64.exe`, so `godot` may not be recognized even if its folder is on `PATH`. Set the `$GodotExe` variable to the executable's full path as shown in Step 1, then invoke it with `& $GodotExe`. The `uv tool install` commands install Commitizen and GDScript Toolkit into isolated, user-level tool environments; uv exposes `cz`, `gdlint`, and `gdformat` on `PATH`. Lefthook calls the uv-installed GDScript Toolkit commands directly. If commands installed with uv are not found, run `uv tool update-shell` and open a new PowerShell window. The `bls` command is loaded from your PowerShell profile by the project installer, so you do not add the repository or its `tools` folder to `PATH`.
