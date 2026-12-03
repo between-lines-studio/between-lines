@@ -51,6 +51,10 @@ Create only the states needed by the object's real use. Keep one stable base mes
 
 States should remain legible without animation. Use a short, restrained pulse only to direct attention to a required action. Avoid blinking, continuous glow, or making every object animate at once.
 
+## Shader treatment
+
+Shaders may add a soft warm highlight to a focused object, a restrained pressed/in-use light to a real button or display, or a matte paper/cardboard surface variation that remains quiet. Keep shader feedback secondary to the physical state: the silhouette, label, icon, selected marker, or value must still explain the state with the effect disabled. Do not add glow to every available object, animate idle props for attention, or let a shader reduce text contrast. Match world lighting and shadow direction; use the project's soft-shadow and warm-light-pool language where appropriate instead of hard fake outlines or bright neon rims. Keep the idle material attractive and complete on its own.
+
 ## Scale and composition
 
 Design for the actual gameplay camera and target resolution. Faces, values, step numbers, and button labels must read from the normal play view; check the object beside a character and the UI that explains it. Keep approach surfaces and hand/character clearance visible. For board/stand variants, reuse established dimensions and layout from the corresponding in-game object rather than normalizing every prop to one size. In the supplied variable-easel design, the board is about 1.05 × 1.15 m and the value slip sits around 1.62 m high; in the gate design, a lane is about 1 m wide with substantial posts. Treat these as references for those object types, not universal dimensions.

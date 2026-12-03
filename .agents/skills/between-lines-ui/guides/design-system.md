@@ -1,5 +1,11 @@
 ﻿# UI design system
 
+## Shader and material effects
+
+Treat UI as tactile paper and office hardware first. Prefer the existing `StyleBoxFlat`, `_draw()`, and gradient construction for card edges, paper tone, tape, and pressed states. A shader is appropriate only when it adds a subtle reusable finish—such as restrained paper grain, a soft edge falloff, or a quiet warm highlight that cannot be expressed cleanly by the existing helpers. Keep the texture low contrast and static or nearly imperceptible; keep text, code, glyphs, focus rings, and button states on top and crisp.
+
+Do not apply the world intro grade to HUD text or the whole interface by default. Avoid animated scanlines, shimmer, chromatic shifts, glossy gradients, strong bloom, and shader-only meaning. Every control must remain legible and its state identifiable without its shader effect. Check the strongest effect setting against the listed contrast requirements and at the intended display resolutions.
+
 ## Intent
 
 The interface is ByteWorks Inc. paperwork: kraft board, cream index cards, masking tape, rubber stamps, binder clips, sticky notes, pencil/marker lettering, and manila folders. Keep the mood warm, readable, tidy, and lightly bureaucratic. Create original procedural visuals; do not copy another game's assets, characters, logos, layout, or exact palette.

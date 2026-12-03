@@ -22,6 +22,14 @@ Use descriptive lowercase `snake_case` names, stable names for referenced assets
 
 Let Godot create import metadata when it imports a file. Avoid hand-editing generated `.import` data unless the task specifically requires a setting change and the reason is documented. Do not change project-wide settings casually.
 
+## Shader resources
+
+When a visual result benefits from a shader, inspect the supplied project shaders and their use before creating a new one. The established examples cover spatial soft contact shadows and warm light pools, a canvas-item intro grade, and 2D or window-surface skies with cloud layers, city silhouettes, parallax, and weather. Preserve those distinct purposes; do not treat every example as a general-purpose filter.
+
+Use Godot 4 `.gdshader` resources and attach them through the owning material/resource convention already used by the feature. Keep genuinely shared effects in shared assets; keep scene-specific effects with their owning feature. Expose only useful, bounded parameters with defaults that look correct in the neutral state. Prefer a texture, material setting, or geometry change over shader code when it is clearer and easier to maintain. Avoid editing project renderer settings to accommodate a new effect unless explicitly requested.
+
+Check shader compilation/import and inspect the rendered result in context. Review normal and maximum effect values, bright and dim lighting, text and silhouette readability, edge aliasing/banding, and whether animated time-based effects remain calm. Keep effects inexpensive and avoid per-object full-screen passes. Do not claim a shader was visually verified unless a rendered result was inspected.
+
 ## Quality and review
 
 - Review the original and exported asset at native size and intended in-game scale.

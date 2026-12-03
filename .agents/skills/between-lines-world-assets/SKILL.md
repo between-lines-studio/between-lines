@@ -19,6 +19,12 @@ Build a friendly, compact workplace from readable blocks and repeated modules: w
 
 Use low-poly/storybook forms with clear silhouettes and controlled bevels. Materials should read at a glance: matte painted walls, warm wood, ceramic/glass highlights, soft paper, modest metal hardware. Use broad, warm key lighting and soft shadows; brighter task areas should guide attention while corners can fall darker. Avoid photorealistic grime, high-frequency clutter, random prop scattering, and a uniformly dark or uniformly saturated scene.
 
+## Shader use in the office
+
+Use shaders to reinforce room materials, time, and lighting. The project reference includes soft contact shadows for cutout characters, broad oval warm-light pools, and layered window/sky treatments for clouds, city silhouettes, parallax, and restrained weather. Match the shader to the physical source: lamp pools belong on floors near lamps, window skies stay framed by real window geometry, and contact shadows stay close to feet or object bases. Keep ordinary walls, floors, and furniture matte and visually stable.
+
+Do not use a full-scene grade as the default look for everyday rooms; reserve dramatic grading for a specifically established intro or story treatment. Keep weather and parallax subtle enough that windows still read as windows and never imply exterior movement that conflicts with the room. Avoid procedural noise that resembles dirt, strong bloom, hard-edged fake shadows, and effects that obscure routes or interactable silhouettes. Check shaders with the actual room lighting and camera, including bright and dim scenes.
+
 ## Characters and props
 
 Keep characters approachable and consistent with the game's paper-doll/chibi language: large readable head/face, simple body/clothing shapes, warm skin tones, distinctive hair/accessories, and clean front/side/back readability at intended camera distances. Preserve established characters' silhouettes and identity; inspect the source before making variants. Facial and clothing detail must not disappear at gameplay scale.

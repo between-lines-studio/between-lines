@@ -26,6 +26,7 @@ Paper-doll characters are 2D drawings displayed in 3D. Existing character helper
 - Cards and props should remain legible and discoverable without cluttering routes.
 - Do not introduce external assets or copy another game's visual identity.
 - Keep environment behavior in this feature; shared procedural rendering helpers belong where the project already centralizes them.
+- When adding a visual shader to a world scene, preserve the warm office palette and existing readability. Use effects for a clear world purpose such as grounded soft shadows, warm lamp pools, or window sky/weather layers; keep scene-wide grading scoped to authored story moments and inspect the result through both follow and overview cameras.
 
 ## Change checklist
 

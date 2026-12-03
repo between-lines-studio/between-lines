@@ -2,6 +2,8 @@
 
 Use this catalogue to keep components consistent. Implement reusable helpers in the existing UI feature and compose them rather than styling each instance independently. Gameplay and world behavior remain owned by their corresponding features.
 
+Shader effects are optional surface polish, never the source of component structure or state meaning. Preserve sharp text and icon layers above any material effect. If a shader marks focus, press, error, or completion, also retain the established border, glyph, label, or shape cue so the state is clear when motion is reduced or the effect is not visible.
+
 ## Sidebar and request memo
 
 Sidebar order: title row → request label/title → Director's request → Work Queue code → status → flexible space → controls → hint. A request memo is a cream card with a small-caps label, concise request body, and optional “Peek at the code” disclosure. The default state is collapsed; expanded may show code; disable/dim during a run. The memo must state the request, never the hidden rule.

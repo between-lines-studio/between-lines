@@ -15,6 +15,12 @@ The interface is a legible office workstation layered over the world: dark brown
 
 Promotional/title art may use deep indigo night, glowing golden paths, a large dimensional gold title, and code concepts as architecture. Keep this dramatic treatment confined to promotional or title art. Everyday office scenes stay warm and grounded.
 
+## Shader direction
+
+Use shaders as a restrained extension of the established materials and lighting. The supplied project examples use soft contact shadows for paper-doll characters, broad warm lamp pools, a shared intro grade, and layered sky/window views with clouds, weather, city lights, and parallax. Preserve these roles: ambient world shaders establish time/weather, soft shadows ground cutouts and props, and the intro grade is a scene-level treatment rather than a default filter for every screen.
+
+Keep normal office materials matte and readable. Shader color, grain, dither, outlines, or glow must support the kraft, paper, wood, ink, and brass palette rather than wash it out. Avoid strong distortion, noisy animated textures, conspicuous scanlines, neon rims, or effects that compete with faces, labels, code, or interaction states. Prefer a static material or authored texture when it gives the same result more simply. Animated effects should be subtle, purposeful, and stable at the intended camera distance.
+
 ## Consistency checks
 
 - Match camera, scale, lighting, edge treatment, palette, and detail density to the intended in-game use.
