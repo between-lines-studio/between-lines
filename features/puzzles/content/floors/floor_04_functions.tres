@@ -1,0 +1,64 @@
+[gd_resource type="Resource" script_class="FloorConfig" load_steps=10 format=3]
+
+[ext_resource type="Resource" path="res://features/puzzles/content/concepts/functions.tres" id="1_j3usg"]
+[ext_resource type="Script" path="res://features/puzzles/scripts/components/control_flow_node.gd" id="2_wqf0m"]
+[ext_resource type="Script" path="res://features/puzzles/scripts/components/code_variable.gd" id="3_ty0c5"]
+[ext_resource type="Script" path="res://features/puzzles/scripts/floors/floor_config.gd" id="4_w2n37"]
+
+[sub_resource type="Resource" id="Resource_ei02x"]
+script = ExtResource("2_wqf0m")
+kind = "func"
+condition = "clamp_score(value: int, maximum: int)"
+line = 2
+depth = 0
+description = "Named block with parameters."
+
+[sub_resource type="Resource" id="Resource_yy6v5"]
+script = ExtResource("2_wqf0m")
+kind = "if"
+condition = "value > maximum"
+line = 3
+depth = 1
+description = "Checks the upper bound."
+
+[sub_resource type="Resource" id="Resource_lqrwx"]
+script = ExtResource("2_wqf0m")
+kind = "return"
+condition = "maximum"
+line = 4
+depth = 2
+description = "Returns the capped value."
+
+[sub_resource type="Resource" id="Resource_k3174"]
+script = ExtResource("2_wqf0m")
+kind = "return"
+condition = "value"
+line = 5
+depth = 1
+description = "Returns the original value."
+
+[sub_resource type="Resource" id="Resource_mmhq3"]
+script = ExtResource("3_ty0c5")
+name = "final_score"
+type_hint = "int"
+initial_value = "clamp_score(12, 10)"
+line = 7
+description = "Stores what the function returns."
+
+[resource]
+resource_name = "Floor 4 - Functions"
+script = ExtResource("4_w2n37")
+floor_number = 4
+concept = ExtResource("1_j3usg")
+learning_objective = "Trace the parameters and both return paths."
+title = "Floor 4 - Functions"
+language = "GDScript"
+code = "# Floor 4: functions package logic with parameters and a return value.
+func clamp_score(value: int, maximum: int) -> int:
+    if value > maximum:
+        return maximum
+    return value
+
+var final_score: int = clamp_score(12, 10)"
+initial_variables = Array[ExtResource("3_ty0c5")]([SubResource("Resource_mmhq3")])
+control_flow = Array[ExtResource("2_wqf0m")]([SubResource("Resource_ei02x"), SubResource("Resource_yy6v5"), SubResource("Resource_lqrwx"), SubResource("Resource_k3174")])

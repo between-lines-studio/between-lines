@@ -7,9 +7,9 @@ extends SceneTree
 ## Groupmates do NOT need to run this to add floors. They can duplicate and edit
 ## the generated .tres files in the Godot Inspector.
 
-const CONCEPT_DIR := "res://resources/concepts"
-const FLOOR_DIR := "res://resources/floors"
-const CATALOG_PATH := "res://resources/floors/floor_catalog.tres"
+const CONCEPT_DIR := "res://features/puzzles/content/concepts"
+const FLOOR_DIR := "res://features/puzzles/content/floors"
+const CATALOG_PATH := "res://features/puzzles/content/floors/floor_catalog.tres"
 
 var _ran := false
 
@@ -80,13 +80,15 @@ func _run() -> void:
 		variables,
 		"Floor 1 - Variables",
 		"Trace how values are stored and combined.",
-		_join([
-			"# Floor 1: variables store values we can trace.",
-			"var starting_score: int = 0",
-			"var bonus_points: int = 5",
-			"const TARGET_SCORE: int = 10",
-			"var total_score: int = starting_score + bonus_points",
-		]),
+		_join(
+			[
+				"# Floor 1: variables store values we can trace.",
+				"var starting_score: int = 0",
+				"var bonus_points: int = 5",
+				"const TARGET_SCORE: int = 10",
+				"var total_score: int = starting_score + bonus_points",
+			]
+		),
 		f1_vars,
 		f1_flow
 	)
@@ -105,16 +107,18 @@ func _run() -> void:
 		conditionals,
 		"Floor 2 - Conditionals",
 		"Trace which branch runs for score = 7.",
-		_join([
-			"# Floor 2: conditionals choose one path.",
-			"var score: int = 7",
-			"if score >= 10:",
-			"    print(\"win\")",
-			"elif score >= 5:",
-			"    print(\"keep going\")",
-			"else:",
-			"    print(\"try again\")",
-		]),
+		_join(
+			[
+				"# Floor 2: conditionals choose one path.",
+				"var score: int = 7",
+				"if score >= 10:",
+				'    print("win")',
+				"elif score >= 5:",
+				'    print("keep going")',
+				"else:",
+				'    print("try again")',
+			]
+		),
 		f2_vars,
 		f2_flow
 	)
@@ -134,26 +138,32 @@ func _run() -> void:
 		loops,
 		"Floor 3 - Loops",
 		"Trace the repeated work and the early stop.",
-		_join([
-			"# Floor 3: loops repeat work and can stop early.",
-			"var score: int = 0",
-			"for step in range(5):",
-			"    score += 1",
-			"    if score == 3:",
-			"        break",
-			"while score < 5:",
-			"    score += 1",
-		]),
+		_join(
+			[
+				"# Floor 3: loops repeat work and can stop early.",
+				"var score: int = 0",
+				"for step in range(5):",
+				"    score += 1",
+				"    if score == 3:",
+				"        break",
+				"while score < 5:",
+				"    score += 1",
+			]
+		),
 		f3_vars,
 		f3_flow
 	)
 
 	# Floor 4 - functions.
 	var f4_vars: Array[CodeVariable] = [
-		_variable("final_score", "int", "clamp_score(12, 10)", 7, "Stores what the function returns."),
+		_variable(
+			"final_score", "int", "clamp_score(12, 10)", 7, "Stores what the function returns."
+		),
 	]
 	var f4_flow: Array[ControlFlowNode] = [
-		_flow("func", "clamp_score(value: int, maximum: int)", 2, 0, "Named block with parameters."),
+		_flow(
+			"func", "clamp_score(value: int, maximum: int)", 2, 0, "Named block with parameters."
+		),
 		_flow("if", "value > maximum", 3, 1, "Checks the upper bound."),
 		_flow("return", "maximum", 4, 2, "Returns the capped value."),
 		_flow("return", "value", 5, 1, "Returns the original value."),
@@ -163,15 +173,17 @@ func _run() -> void:
 		functions,
 		"Floor 4 - Functions",
 		"Trace the parameters and both return paths.",
-		_join([
-			"# Floor 4: functions package logic with parameters and a return value.",
-			"func clamp_score(value: int, maximum: int) -> int:",
-			"    if value > maximum:",
-			"        return maximum",
-			"    return value",
-			"",
-			"var final_score: int = clamp_score(12, 10)",
-		]),
+		_join(
+			[
+				"# Floor 4: functions package logic with parameters and a return value.",
+				"func clamp_score(value: int, maximum: int) -> int:",
+				"    if value > maximum:",
+				"        return maximum",
+				"    return value",
+				"",
+				"var final_score: int = clamp_score(12, 10)",
+			]
+		),
 		f4_vars,
 		f4_flow
 	)
@@ -191,16 +203,18 @@ func _run() -> void:
 		arrays_nested,
 		"Floor 5 - Arrays and Nested Logic",
 		"Trace each array value through the nested decision.",
-		_join([
-			"# Floor 5: arrays hold many values; nested logic checks each one.",
-			"var scores: Array[int] = [4, 9, 2, 7]",
-			"var passed: int = 0",
-			"for score in scores:",
-			"    if score >= 5:",
-			"        passed += 1",
-			"    else:",
-			"        passed -= 1",
-		]),
+		_join(
+			[
+				"# Floor 5: arrays hold many values; nested logic checks each one.",
+				"var scores: Array[int] = [4, 9, 2, 7]",
+				"var passed: int = 0",
+				"for score in scores:",
+				"    if score >= 5:",
+				"        passed += 1",
+				"    else:",
+				"        passed -= 1",
+			]
+		),
 		f5_vars,
 		f5_flow
 	)
@@ -284,11 +298,7 @@ static func _join(lines: Array) -> String:
 
 
 static func _variable(
-	name: String,
-	type_hint: String,
-	initial_value: String,
-	line: int,
-	description: String
+	name: String, type_hint: String, initial_value: String, line: int, description: String
 ) -> CodeVariable:
 	var variable := CodeVariable.new()
 	variable.name = name
@@ -300,11 +310,7 @@ static func _variable(
 
 
 static func _flow(
-	kind: String,
-	condition: String,
-	line: int,
-	depth: int,
-	description: String
+	kind: String, condition: String, line: int, depth: int, description: String
 ) -> ControlFlowNode:
 	var node := ControlFlowNode.new()
 	node.kind = kind

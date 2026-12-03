@@ -1,0 +1,13 @@
+pre-commit:
+  commands:
+    gdlint:
+      glob: "*.gd"
+      run: gdlint {staged_files}
+    gdformat:
+      glob: "*.gd"
+      run: gdformat --check {staged_files}
+
+commit-msg:
+  commands:
+    commitizen:
+      run: cz check --allow-abort --commit-msg-file "{1}"
