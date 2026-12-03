@@ -5,7 +5,7 @@ description: "Use for BETWEEN LINES game work. Routes implementation tasks to co
 
 # BETWEEN LINES — Game Feature Router
 
-Use this skill for work on the Godot 4.7 BETWEEN LINES project. Read only the feature guide needed for the task; use the UI skill for visual interface work.
+Use this skill for work on the Godot 4.7 BETWEEN LINES project. Read only the feature guide needed for the task; use the UI skill for visual interface work. For environment art or world props, also use `between-lines-world-assets` and `between-lines-art-direction`.
 
 ## Product invariants
 
