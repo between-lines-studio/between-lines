@@ -1,0 +1,7 @@
+# Floor 4: functions package logic with parameters and a return value.
+func clamp_score(value: int, maximum: int) -> int:
+    if value > maximum:
+        return maximum
+    return value
+
+var final_score: int = clamp_score(12, 10)

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="FloorConcept" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://features/puzzles/scripts/floors/floor_concept.gd" id="1_xuv6p"]
+
+[resource]
+resource_name = "Concept - Functions"
+script = ExtResource("1_xuv6p")
+id = &"functions"
+title = "Functions"
+description = "Functions package steps into a named block with a return value."
+target_structures = Array[String](["func", "return"])
+difficulty = 4
