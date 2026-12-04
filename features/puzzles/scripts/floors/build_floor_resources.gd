@@ -2,7 +2,7 @@ extends SceneTree
 
 ## One-time generator for the example concept/floor Resource assets.
 ## Run after an editor import:
-##   godot --headless --path . --script res://tools/build_floor_resources.gd
+## godot --headless --path . -s res://features/puzzles/scripts/floors/build_floor_resources.gd
 ##
 ## Groupmates do NOT need to run this to add floors. They can duplicate a floor
 ## resource and its matching snippet file, then edit each in its appropriate folder.
