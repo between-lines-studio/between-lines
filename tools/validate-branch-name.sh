@@ -1,7 +1,7 @@
 #!/bin/sh
 set -eu
 
-short_lived_pattern='^(feature|bugfix|hotfix|refactor|perf|docs|test|chore|ci|art|level|ui|audio)/[A-Z][A-Z0-9]*-[0-9]+(-[A-Z][A-Z0-9]*-[0-9]+)*-[a-z0-9]+(-[a-z0-9]+){2,4}/[a-z0-9]+(-[a-z0-9]+)*$'
+short_lived_pattern='^(feature|fix|bugfix|hotfix|refactor|perf|docs|test|chore|ci|art|level|ui|audio)/[A-Z][A-Z0-9]*-[0-9]+(-[A-Z][A-Z0-9]*-[0-9]+)*-[a-z0-9]+(-[a-z0-9]+){2,4}/[a-z0-9]+(-[a-z0-9]+)*$'
 release_pattern='^release/[0-9]+\.[0-9]+\.[0-9]+$'
 
 branch_name=${BRANCH_NAME:-$(git branch --show-current)}

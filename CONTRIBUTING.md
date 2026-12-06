@@ -23,6 +23,7 @@ Examples: `feature/BLS-1-double-jump-mechanic/kaillouss`, `ci/BLS-8-BLS-10-auto-
 | Type | Use for | Example |
 | --- | --- | --- |
 | `feature` | New gameplay, mechanics, or systems | `feature/BLS-142-double-jump-mechanic/kaillouss` |
+| `fix` | Bug fixes | `fix/BLS-310-camera-clipping-wall/kaillouss` |
 | `bugfix` | Non-urgent bug fixes | `bugfix/BLS-310-camera-clipping-wall/kaillouss` |
 | `hotfix` | Urgent production fixes | `hotfix/BLS-455-save-file-corruption/kaillouss` |
 | `refactor` | Code cleanup without behavior changes | `refactor/BLS-305-input-event-system/kaillouss` |
