@@ -12,6 +12,7 @@ config_version=5
 
 config/name="Between Lines"
 config/version="0.1.0"
+run/main_scene="res://features/learning/scenes/learning_flow.tscn"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 
