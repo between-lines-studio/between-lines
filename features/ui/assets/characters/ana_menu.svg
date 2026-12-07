@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="256" viewBox="0 0 192 256">
+  <defs>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="180%">
+      <feGaussianBlur stdDeviation="3"/>
+    </filter>
+  </defs>
+  <ellipse cx="101" cy="247" rx="34" ry="6" fill="#1A120B" opacity=".22" filter="url(#shadow)"/>
+  <g transform="translate(5 4)" stroke="#4A2A14" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M78 176L76 229L68 239Q67 245 74 246H96L99 237L99 180Z" fill="#B98A52"/>
+    <path d="M104 178L107 229L103 239Q102 245 110 246H132L134 238L125 228L128 178Z" fill="#B98A52"/>
+    <path d="M68 238Q81 235 96 240L97 247H71Q65 245 68 238Z" fill="#B98A52"/>
+    <path d="M105 239Q117 235 133 238L140 246Q139 250 133 250H109Q102 248 105 239Z" fill="#B98A52"/>
+    <path d="M65 112Q96 101 127 112L130 181Q96 193 70 181Z" fill="#B98A52"/>
+    <path d="M65 119L52 133L44 154L53 162L76 143Z" fill="#B98A52"/>
+    <path d="M127 119L143 134L151 153L143 161L117 143Z" fill="#B98A52"/>
+    <ellipse cx="96" cy="78" rx="43" ry="42" fill="#B98A52"/>
+    <path d="M55 70Q57 39 85 34Q116 28 137 53L140 83L130 112L115 105L68 111L54 93Z" fill="#B98A52"/>
+    <circle cx="131" cy="36" r="18" fill="#B98A52"/>
+  </g>
+  <g stroke="#4A2A14" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Charcoal trousers and sturdy office shoes. -->
+    <path d="M78 176L76 228L68 238Q67 244 74 245H96L99 236L99 180Z" fill="#4A4A5A"/>
+    <path d="M104 178L107 228L103 238Q102 244 110 245H132L134 237L125 227L128 178Z" fill="#4A4A5A"/>
+    <path d="M68 237Q81 234 96 239L97 246H71Q65 244 68 237Z" fill="#3A2414"/>
+    <path d="M105 238Q117 234 133 237L140 245Q139 249 133 249H109Q102 247 105 238Z" fill="#3A2414"/>
+    <!-- Lilac office blouse and raised wave. -->
+    <path d="M65 112Q96 101 127 112L130 181Q96 193 70 181Z" fill="#D9A0C8"/>
+    <path d="M65 119L53 134L45 154L54 162L77 143Z" fill="#C688B4"/>
+    <path d="M127 119L143 132L148 112L141 94L149 82L143 75L132 83L132 103L117 143Z" fill="#C688B4"/>
+    <path d="M44 151Q39 147 36 152L31 143Q28 137 33 135L38 143L40 132Q42 127 46 132L46 142L51 135Q55 132 57 137L51 151Q48 157 44 151Z" fill="#A86A45"/>
+    <path d="M91 112L96 121L102 112L100 135H93Z" fill="#F3D8E8" stroke-width="2"/>
+    <circle cx="97" cy="148" r="2.5" fill="#8A5A34" stroke="none"/>
+    <circle cx="97" cy="162" r="2.5" fill="#8A5A34" stroke="none"/>
+    <!-- Face, bun, and warm friendly expression. -->
+    <ellipse cx="53" cy="81" rx="8" ry="12" fill="#A86A45"/>
+    <ellipse cx="139" cy="81" rx="8" ry="12" fill="#A86A45"/>
+    <path d="M55 69Q57 39 85 34Q116 28 137 53L140 81L131 108L116 104L68 110L54 92Z" fill="#1D140E"/>
+    <circle cx="131" cy="36" r="18" fill="#1D140E"/>
+    <ellipse cx="96" cy="78" rx="42" ry="40" fill="#A86A45"/>
+    <path d="M56 71Q62 41 88 37Q115 33 134 55L131 68L120 61L108 67L97 59L82 66L70 59L62 68Z" fill="#1D140E"/>
+    <ellipse cx="81" cy="81" rx="9" ry="11" fill="#FFF8E8" stroke="none"/>
+    <ellipse cx="111" cy="81" rx="9" ry="11" fill="#FFF8E8" stroke="none"/>
+    <circle cx="84" cy="83" r="4.5" fill="#1D1410" stroke="none"/>
+    <circle cx="114" cy="83" r="4.5" fill="#1D1410" stroke="none"/>
+    <circle cx="85" cy="81" r="1.5" fill="#FFF8E8" stroke="none"/>
+    <circle cx="115" cy="81" r="1.5" fill="#FFF8E8" stroke="none"/>
+    <ellipse cx="67" cy="99" rx="6" ry="3.5" fill="#E98275" opacity=".5" stroke="none"/>
+    <ellipse cx="125" cy="99" rx="6" ry="3.5" fill="#E98275" opacity=".5" stroke="none"/>
+    <path d="M85 101Q96 111 108 101" fill="none" stroke-width="3.5"/>
+  </g>
+</svg>
