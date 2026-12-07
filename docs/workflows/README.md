@@ -13,7 +13,7 @@ Keep the branch pattern passed by the caller aligned with the [local pre-push va
 | [Production Build](../../.github/workflows/production-build.yml) | Push to `main`; manual dispatch. | Runs CI, requires the Windows export preset, exports and packages a Windows release candidate, then uploads `between-lines-production` for 90 days. |
 | [Steam Publish](../../.github/workflows/steam-publish.yml) | Manual dispatch with a production build run ID. | Downloads that run's production artifact, verifies its checksum, and publishes it using SteamCMD. |
 | [PR Assignment](../../.github/workflows/pr-assignment.yml) | Pull request opened, reopened, or marked ready for review. | Calls the [shared reusable workflow](https://github.com/between-lines-studio/.github/blob/main/docs/workflows/pr-assignment.md) to assign the PR author and request reviewers. |
-| [PR Template by Branch](../../.github/workflows/pr-template-by-branch.yml) | Pull request opened. | If the PR description is empty, selects a template from the branch prefix or title type. Existing descriptions are left unchanged. |
+| [PR Template by Branch](../../.github/workflows/pr-template-by-branch.yml) | PR opened, template label added, branch synchronized, or title edited. | Selects a template by branch or title (`template:*` labels override), filling or updating the description while preserving matching edited sections. |
 
 ## Build and publish flow
 

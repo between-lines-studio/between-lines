@@ -79,7 +79,7 @@ Example: `feat(combat): BLS-150 add parry timing window`
 | Validation | Lefthook checks each local commit. Use `cz commit` for the guided prompt or see the [Commitizen guide](docs/development/tools/commitizen.md) for manual checks. |
 
 ## Pull Requests
-When a PR description is empty, its branch prefix selects the template. If the branch has no recognized type, a conventional PR title prefix (such as `test:`) is used.
+The workflow selects a template by branch or PR title; a `template:*` label overrides the selection. It fills or updates the description while preserving edited content under matching headings.
 
 | Branch or title type | Template |
 | --- | --- |

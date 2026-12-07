@@ -1,0 +1,66 @@
+[gd_scene format=3 uid="uid://dowuxa61bwtsh"]
+
+[ext_resource type="Script" uid="uid://t22u5kp8kdfb" path="res://features/ui/scripts/ui/main_menu.gd" id="1"]
+[ext_resource type="AudioStream" uid="uid://cmqpi08wdix15" path="res://shared/assets/audio/music/menu_theme.wav" id="2"]
+[ext_resource type="Texture2D" uid="uid://3mjk3nh586mv" path="res://features/ui/assets/characters/pip_menu.svg" id="3"]
+[ext_resource type="AudioStream" path="res://shared/assets/audio/sfx/ui_click.wav" id="4"]
+[ext_resource type="Texture2D" path="res://features/ui/assets/environments/menu_office_dressing.svg" id="5"]
+[ext_resource type="Texture2D" path="res://features/ui/assets/characters/ana_menu.svg" id="6"]
+[ext_resource type="PackedScene" path="res://features/ui/scenes/ui/components/office_menu_rail.tscn" id="7"]
+[ext_resource type="Script" path="res://features/ui/scripts/ui/components/menu_character_motion.gd" id="8"]
+[ext_resource type="Script" path="res://features/ui/scripts/ui/components/menu_coffee_steam.gd" id="9"]
+
+[node name="MainMenu" type="Control" unique_id=1707397241]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1")
+
+[node name="MenuMusic" type="AudioStreamPlayer" parent="." unique_id=152206619]
+stream = ExtResource("2")
+volume_db = -19.0
+
+[node name="ButtonClickSfx" type="AudioStreamPlayer" parent="." unique_id=776054921]
+stream = ExtResource("4")
+volume_db = -7.0
+
+[node name="OfficeDressing" type="TextureRect" parent="." unique_id=1412284738]
+layout_mode = 0
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+texture = ExtResource("5")
+
+[node name="PipMenu" type="TextureRect" parent="." unique_id=1141173213]
+layout_mode = 0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+texture = ExtResource("3")
+script = ExtResource("8")
+bob_amplitude = 5.0
+bob_speed = 2.1
+tilt_degrees = 0.8
+breathing_amount = 0.009
+phase = 0.4
+
+[node name="AnaMenu" type="TextureRect" parent="." unique_id=860291647]
+layout_mode = 0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+texture = ExtResource("6")
+script = ExtResource("8")
+bob_amplitude = 3.5
+bob_speed = 1.55
+tilt_degrees = 0.65
+breathing_amount = 0.007
+phase = 1.2
+
+[node name="CoffeeSteam" type="Node2D" parent="."]
+script = ExtResource("9")
+
+[node name="MenuRail" parent="." instance=ExtResource("7")]
