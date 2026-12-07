@@ -40,7 +40,7 @@ func submit_prediction(prediction: String) -> Dictionary:
 	_has_submitted = true
 	return {
 		"is_correct": prediction.strip_edges().to_lower() == str(activity.answer).to_lower(),
-		"trace": activity.trace.duplicate(),
+		"trace": activity.trace.duplicate(true),
 		"answer": activity.answer,
 	}
 

@@ -13,18 +13,24 @@ const ACTIVITIES := {
 	[
 		{
 			"title": "Update a variable",
+			"example_language": "Python",
 			"code": "score = 2\nscore += 3\nprint(score)",
 			"question": "What value is printed?",
 			"answer": "5",
 			"trace":
 			[
-				"Start: score = 2",
-				"After line 2: score = 5",
-				"Line 3 prints 5",
+				{"line": 0, "message": "score starts at 2", "variables": {"score": "2"}},
+				{"line": 1, "message": "Add 3 to score", "variables": {"score": "5"}},
+				{
+					"line": 2,
+					"message": "Print the current score",
+					"variables": {"score": "5", "output": "5"}
+				},
 			],
 		},
 		{
 			"title": "Follow a condition",
+			"example_language": "Python",
 			"code":
 			(
 				"temperature = 18\n"
@@ -37,9 +43,26 @@ const ACTIVITIES := {
 			"answer": "cool",
 			"trace":
 			[
-				"Start: temperature = 18",
-				"18 > 20 is false, so the if body is skipped",
-				"The else branch prints cool",
+				{
+					"line": 0,
+					"message": "temperature starts at 18",
+					"variables": {"temperature": "18"}
+				},
+				{
+					"line": 1,
+					"message": "18 > 20 is false; skip the if block",
+					"variables": {"temperature": "18"}
+				},
+				{
+					"line": 3,
+					"message": "Continue into the else branch",
+					"variables": {"temperature": "18"}
+				},
+				{
+					"line": 4,
+					"message": "Print cool",
+					"variables": {"temperature": "18", "output": "cool"}
+				},
 			],
 		},
 	],
@@ -47,21 +70,27 @@ const ACTIVITIES := {
 	[
 		{
 			"title": "Update a variable",
+			"example_language": "JavaScript",
 			"code": "let score = 2;\nscore += 3;\nconsole.log(score);",
 			"question": "What value is printed?",
 			"answer": "5",
 			"trace":
 			[
-				"Start: score = 2",
-				"After line 2: score = 5",
-				"Line 3 prints 5",
+				{"line": 0, "message": "score starts at 2", "variables": {"score": "2"}},
+				{"line": 1, "message": "Add 3 to score", "variables": {"score": "5"}},
+				{
+					"line": 2,
+					"message": "Print the current score",
+					"variables": {"score": "5", "output": "5"}
+				},
 			],
 		},
 		{
 			"title": "Follow a condition",
+			"example_language": "TypeScript",
 			"code":
 			(
-				"const temperature = 18;\n"
+				"const temperature: number = 18;\n"
 				+ "if (temperature > 20) {\n"
 				+ '    console.log("warm");\n'
 				+ "} else {\n"
@@ -72,9 +101,26 @@ const ACTIVITIES := {
 			"answer": "cool",
 			"trace":
 			[
-				"Start: temperature = 18",
-				"18 > 20 is false, so the if body is skipped",
-				"The else branch prints cool",
+				{
+					"line": 0,
+					"message": "temperature starts at 18",
+					"variables": {"temperature": "18"}
+				},
+				{
+					"line": 1,
+					"message": "18 > 20 is false; skip the if block",
+					"variables": {"temperature": "18"}
+				},
+				{
+					"line": 3,
+					"message": "Continue into the else branch",
+					"variables": {"temperature": "18"}
+				},
+				{
+					"line": 4,
+					"message": "Print cool",
+					"variables": {"temperature": "18", "output": "cool"}
+				},
 			],
 		},
 	],

@@ -1,8 +1,8 @@
 [gd_scene load_steps=2 format=3]
 
-[ext_resource type="Script" path="res://features/learning/scripts/learning/learning_flow.gd" id="1_flow"]
+[ext_resource type="Script" path="res://features/ui/scripts/ui/learning_language_flow.gd" id="1_flow"]
 
-[node name="LearningFlow" type="Control"]
+[node name="LearningLanguageFlow" type="Control"]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0

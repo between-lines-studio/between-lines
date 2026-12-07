@@ -20,6 +20,13 @@ func _test_language_options_and_content() -> void:
 	assert(LanguageActivities.get_activities(LanguageActivities.PYTHON).size() == 2)
 	assert(LanguageActivities.get_activities(LanguageActivities.JAVASCRIPT_TYPESCRIPT).size() == 2)
 	assert(LanguageActivities.get_activities("unsupported").is_empty())
+	var js_ts_activities := LanguageActivities.get_activities(
+		LanguageActivities.JAVASCRIPT_TYPESCRIPT
+	)
+	assert(js_ts_activities[0].example_language == "JavaScript")
+	assert("console.log(score)" in js_ts_activities[0].code)
+	assert(js_ts_activities[1].example_language == "TypeScript")
+	assert("temperature: number" in js_ts_activities[1].code)
 
 
 func _test_python_session() -> void:
@@ -30,6 +37,8 @@ func _test_python_session() -> void:
 	var first_result := session.submit_prediction("5")
 	assert(first_result.is_correct)
 	assert(first_result.trace.size() == 3)
+	assert(first_result.trace[1].variables.score == "5")
+	assert(first_result.trace[2].variables.output == "5")
 	assert(session.advance())
 	assert(session.selected_language == LanguageActivities.PYTHON)
 	assert('print("cool")' in session.current_activity().code)
