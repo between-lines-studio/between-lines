@@ -1,3 +1,5 @@
 ﻿# Between Lines - Codex project configuration
 # Add project-scoped Codex settings here when needed.
 # Shared coding instructions are maintained in AGENTS.md.
+[features]
+multi_agent = true
