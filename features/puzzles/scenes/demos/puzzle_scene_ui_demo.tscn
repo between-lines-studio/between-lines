@@ -1,0 +1,142 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://features/puzzles/scripts/demos/puzzle_scene_ui_demo.gd" id="1_ui"]
+[ext_resource type="PackedScene" path="res://features/puzzles/scenes/floors/floor.tscn" id="2_floor"]
+
+[node name="PuzzleGameplayUIDemo" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ui")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.129412, 0.113725, 0.0980392, 1)
+
+[node name="SafeMargin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 8
+
+[node name="Layout" type="VBoxContainer" parent="SafeMargin"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Header" type="PanelContainer" parent="SafeMargin/Layout"]
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+
+[node name="HeaderContent" type="HBoxContainer" parent="SafeMargin/Layout/Header"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="GameTitle" type="Label" parent="SafeMargin/Layout/Header/HeaderContent"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Between Lines"
+
+[node name="FloorProgress" type="Label" parent="SafeMargin/Layout/Header/HeaderContent"]
+layout_mode = 2
+text = "Floor - / -"
+
+[node name="PreviousButton" type="Button" parent="SafeMargin/Layout/Header/HeaderContent"]
+custom_minimum_size = Vector2(100, 40)
+layout_mode = 2
+text = "Previous"
+
+[node name="NextButton" type="Button" parent="SafeMargin/Layout/Header/HeaderContent"]
+custom_minimum_size = Vector2(80, 40)
+layout_mode = 2
+text = "Next"
+
+[node name="Workspace" type="HBoxContainer" parent="SafeMargin/Layout"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 12
+
+[node name="LessonPanel" parent="SafeMargin/Layout/Workspace" instance=ExtResource("2_floor")]
+custom_minimum_size = Vector2(720, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="PlayArea" type="PanelContainer" parent="SafeMargin/Layout/Workspace"]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="PlayLayout" type="VBoxContainer" parent="SafeMargin/Layout/Workspace/PlayArea"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="PlayTitle" type="Label" parent="SafeMargin/Layout/Workspace/PlayArea/PlayLayout"]
+layout_mode = 2
+size_flags_horizontal = 3
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 18
+text = "Play area"
+
+[node name="Placeholder" type="PanelContainer" parent="SafeMargin/Layout/Workspace/PlayArea/PlayLayout"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="PlaceholderLayout" type="VBoxContainer" parent="SafeMargin/Layout/Workspace/PlayArea/PlayLayout/Placeholder"]
+layout_mode = 2
+size_flags_horizontal = 3
+alignment = 1
+theme_override_constants/separation = 8
+
+[node name="PlaceholderTitle" type="Label" parent="SafeMargin/Layout/Workspace/PlayArea/PlayLayout/Placeholder/PlaceholderLayout"]
+layout_mode = 2
+size_flags_horizontal = 3
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 20
+text = "Room preview"
+
+[node name="PlaceholderNote" type="Label" parent="SafeMargin/Layout/Workspace/PlayArea/PlayLayout/Placeholder/PlaceholderLayout"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.776471, 0.721569, 0.639216, 1)
+theme_override_font_sizes/font_size = 14
+text = "Gameplay world will appear here."
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Footer" type="PanelContainer" parent="SafeMargin/Layout"]
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+
+[node name="FooterContent" type="HBoxContainer" parent="SafeMargin/Layout/Footer"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="StatusLabel" type="Label" parent="SafeMargin/Layout/Footer/FooterContent"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Ready to trace."
+
+[node name="HintButton" type="Button" parent="SafeMargin/Layout/Footer/FooterContent"]
+custom_minimum_size = Vector2(76, 40)
+layout_mode = 2
+text = "Hint"
+
+[node name="RunButton" type="Button" parent="SafeMargin/Layout/Footer/FooterContent"]
+custom_minimum_size = Vector2(76, 40)
+layout_mode = 2
+text = "Run"

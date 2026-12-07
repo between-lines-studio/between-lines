@@ -16,7 +16,7 @@ compatibility/default_parent_skeleton_in_mesh_instance_3d=true
 
 config/name="Between Lines"
 config/version="0.1.0"
-run/main_scene="res://features/puzzles/scenes/demos/floor_runner_demo.tscn"
+run/main_scene="res://features/puzzles/scenes/demos/puzzle_scene_ui_demo.tscn"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 
