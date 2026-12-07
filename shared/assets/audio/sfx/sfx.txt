@@ -1,0 +1,1 @@
+Purpose: Store sound effects for player actions, interactions, puzzles, and interface feedback.

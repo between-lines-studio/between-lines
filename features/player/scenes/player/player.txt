@@ -1,0 +1,1 @@
+Purpose: Organize the player character scene and its related scene variants.

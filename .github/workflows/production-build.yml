@@ -1,0 +1,103 @@
+name: Production Build
+
+on:
+  push:
+    branches:
+      - main
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  GODOT_VERSION: "4.2.2"
+
+jobs:
+  # 1. Validate project
+  validate:
+    name: Run CI Validation
+    uses: ./.github/workflows/ci.yml
+    permissions:
+      contents: read
+
+  # 2. Production build
+  build:
+    name: Export Production Build
+    needs: validate
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v7
+
+      # Confirm export preset exists
+      - name: Verify Windows Export Preset
+        shell: bash
+        run: |
+          if [ ! -f export_presets.cfg ] || \
+             ! grep -Fq 'name="Windows Desktop"' export_presets.cfg; then
+            echo "::error::Missing Windows Desktop export preset."
+            exit 1
+          fi
+
+      # Setup Godot with export templates
+      - name: Setup Godot
+        uses: chickensoft-games/setup-godot@v2
+        with:
+          version: ${{ env.GODOT_VERSION }}
+          use-dotnet: false
+          include-templates: true
+
+      # Import project
+      - name: Import Godot Resources
+        run: |
+          godot --headless --editor --path . --quit
+
+      # Export release build
+      - name: Export Windows Release Build
+        shell: bash
+        run: |
+          mkdir -p build/windows
+
+          godot --headless --path . \
+            --export-release "Windows Desktop" \
+            build/windows/BetweenLines.exe
+
+      # Package production build
+      - name: Package Production Build
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          SHORT_SHA="${GITHUB_SHA:0:7}"
+          PACKAGE_NAME="BetweenLines-main-${SHORT_SHA}-windows.zip"
+
+          cat > build/windows/BUILD_INFO.txt <<EOF
+          Game: Between Lines
+          Build Type: Production Candidate
+          Branch: ${GITHUB_REF_NAME}
+          Commit: ${GITHUB_SHA}
+          Godot Version: ${GODOT_VERSION}
+          EOF
+
+          (
+            cd build/windows
+            zip -qr "../${PACKAGE_NAME}" .
+          )
+
+          (
+            cd build
+            sha256sum "${PACKAGE_NAME}" > "${PACKAGE_NAME}.sha256"
+          )
+
+      # Upload production candidate
+      - name: Upload Production Artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: between-lines-production
+          path: |
+            build/BetweenLines-main-*.zip
+            build/BetweenLines-main-*.zip.sha256
+          retention-days: 90
+          if-no-files-found: error

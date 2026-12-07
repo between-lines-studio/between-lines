@@ -1,0 +1,1 @@
+Purpose: Store textures and resources used by particle effects.

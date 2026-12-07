@@ -1,0 +1,1 @@
+Purpose: Store background art used behind scenes and playable areas.

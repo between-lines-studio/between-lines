@@ -1,0 +1,1 @@
+Purpose: Organize the main entry scene and top-level scenes that connect the game.

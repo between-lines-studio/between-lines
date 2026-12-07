@@ -1,0 +1,1 @@
+Purpose: Hold definitions of programming terms used in lessons and puzzles.

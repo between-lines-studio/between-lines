@@ -1,0 +1,9 @@
+Purpose: Hold JavaScript puzzle content, organized by topic or difficulty.
+
+javascript/
+        ├── variables/
+        ├── conditionals/
+        └── loops/
+        .....
+
+THIS IS JUST AN EXAMPLE

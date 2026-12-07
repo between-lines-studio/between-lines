@@ -1,0 +1,1 @@
+Purpose: Store icons used throughout menus, HUD, and other interface screens.

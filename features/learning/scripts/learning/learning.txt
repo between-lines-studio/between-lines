@@ -1,0 +1,1 @@
+Purpose: Organize logic for lessons, concept explanations, and learning support.

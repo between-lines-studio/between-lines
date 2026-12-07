@@ -1,0 +1,103 @@
+
+[tool.commitizen]
+name = "cz_customize"
+version = "0.1.0"
+version_scheme = "semver2"
+tag_format = "v$version"
+update_changelog_on_bump = true
+major_version_zero = true
+use_shortcuts = true
+
+version_files = [
+    "project.godot:config/version"
+]
+
+[tool.commitizen.customize]
+
+# --------------------------------------------------
+# COMMIT MESSAGE FORMAT
+# --------------------------------------------------
+
+message_template = "{{change_type}}({{scope}}): BLS-{{jira_number}} {{message}}"
+
+example = "feat(combat): BLS-150 add parry timing window"
+
+schema = "<type>(<scope>): BLS-<issue-number> <description>"
+
+schema_pattern = "^(feat|fix|refactor|perf|docs|test|chore|ci|art|audio|level|ui)\\([a-z0-9-]+\\): [A-Z][A-Z0-9]+-[0-9]+ .+"
+
+# --------------------------------------------------
+# VERSION BUMPING
+# --------------------------------------------------
+
+bump_pattern = "^(feat|fix|perf)"
+bump_map = {
+    "feat" = "MINOR",
+    "fix" = "PATCH",
+    "perf" = "PATCH"
+}
+
+change_type_order = [
+    "feat",
+    "fix",
+    "refactor",
+    "perf",
+    "docs",
+    "test",
+    "chore",
+    "ci",
+    "art",
+    "audio",
+    "level",
+    "ui"
+]
+
+# --------------------------------------------------
+# COMMIT TYPE
+# --------------------------------------------------
+
+[[tool.commitizen.customize.questions]]
+type = "list"
+name = "change_type"
+message = "What type of commit are you making?"
+choices = [
+    { value = "feat", name = "feat: New feature or gameplay" },
+    { value = "fix", name = "fix: Bug fix" },
+    { value = "refactor", name = "refactor: Code cleanup, no behavior change" },
+    { value = "perf", name = "perf: Performance improvement" },
+    { value = "docs", name = "docs: Documentation changes" },
+    { value = "test", name = "test: Test additions or modifications" },
+    { value = "chore", name = "chore: Maintenance or dependencies" },
+    { value = "ci", name = "ci: Pipeline or workflow changes" },
+    { value = "art", name = "art: Art assets, sprites, models, or animations" },
+    { value = "audio", name = "audio: Music or sound effects" },
+    { value = "level", name = "level: Level or scene changes" },
+    { value = "ui", name = "ui: UI/UX changes" }
+]
+
+# --------------------------------------------------
+# SCOPE
+# --------------------------------------------------
+
+[[tool.commitizen.customize.questions]]
+type = "input"
+name = "scope"
+message = "What specific system, module, or area was changed? (e.g., combat, camera, input, render):"
+
+# --------------------------------------------------
+# JIRA ISSUE
+# --------------------------------------------------
+
+[[tool.commitizen.customize.questions]]
+type = "input"
+name = "jira_number"
+message = "Jira issue number (digits only, e.g., 150):"
+
+# --------------------------------------------------
+# COMMIT DESCRIPTION
+# --------------------------------------------------
+
+[[tool.commitizen.customize.questions]]
+type = "input"
+name = "message"
+message = "Describe the changes briefly (use imperative mood):"
