@@ -1,27 +1,30 @@
-# Paste template
-
-<!-- Replace this placeholder and the sections below with the contents of one applicable file from `.github/PULL_REQUEST_TEMPLATE/`: `chore.md`, `ci.md`, `feature.md`, `fix.md`, or `refactor.md`. If none applies, fill in Description and Changes below. -->
-
-## Environment
-
-- Godot Version:
-- Platform:
-- Build / Branch:
+# Pull Request
 
 ## Description
 
-<!-- Briefly describe what changed and why. -->
+<!-- Describe what changed and why. -->
 
 ## Jira Issue
 
-<!-- Link the related Jira issue, for example: https://YOUR-WORKSPACE.atlassian.net/browse/BLS-123 -->
+<!-- Link the related Jira issue. -->
 
-- [BLS-123](https://YOUR-WORKSPACE.atlassian.net/browse/BLS-123)
+- [BLS-123](https://between-lines-studio.atlassian.net/jira/browse/BLS-123)
 
-## Changes
+## Changes Made
 
 <!-- Summarize the main changes. -->
 
-## Screenshots / Videos
+## Testing / Validation
 
-<!-- Attach screenshots or recordings when applicable. -->
+<!-- Describe how you verified the changes. -->
+
+## Screenshots / Videos / Logs
+
+<!-- Attach relevant screenshots, recordings, or logs when applicable. -->
+
+## Checklist
+
+- [ ] Changes match the description
+- [ ] Relevant testing or validation was completed
+- [ ] Documentation updated where necessary
+- [ ] No unrelated changes

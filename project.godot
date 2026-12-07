@@ -16,8 +16,8 @@ compatibility/default_parent_skeleton_in_mesh_instance_3d=true
 
 config/name="Between Lines"
 config/version="0.1.0"
-run/main_scene="res://features/puzzles/scenes/demos/puzzle_scene_ui_demo.tscn"
-config/features=PackedStringArray("4.7", "Forward Plus")
+run/main_scene="res://features/ui/scenes/ui/menus/main_menu.tscn"
+config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 
 [autoload]
@@ -26,6 +26,8 @@ Floors="*res://features/puzzles/scripts/floors/floor_manager.gd"
 
 [display]
 
+window/size/viewport_width=1280
+window/size/viewport_height=720
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 
@@ -35,4 +37,5 @@ window/stretch/aspect="expand"
 
 [rendering]
 
-rendering_device/driver.windows="d3d12"
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"

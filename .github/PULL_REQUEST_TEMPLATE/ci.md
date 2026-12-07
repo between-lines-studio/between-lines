@@ -52,7 +52,7 @@
 - Result:
 - Notes / limitations:
 
-## Screenshots / Logs
+## Screenshots / Videos / Logs
 
 <!-- Attach relevant workflow screenshots or link to GitHub Actions runs. Redact secrets and sensitive values. -->
 
