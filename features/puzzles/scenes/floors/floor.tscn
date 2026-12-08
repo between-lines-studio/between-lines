@@ -1,7 +1,7 @@
 [gd_scene load_steps=3 format=3]
 
 [ext_resource type="Script" path="res://features/puzzles/scripts/floors/floor.gd" id="1_floor"]
-[ext_resource type="PackedScene" path="res://features/puzzles/scenes/components/code_snippet_viewer.tscn" id="2_viewer"]
+[ext_resource type="PackedScene" path="res://features/ui/scenes/ui/components/code_snippet_viewer.tscn" id="2_viewer"]
 
 [node name="FloorPanel" type="PanelContainer"]
 custom_minimum_size = Vector2(780, 480)

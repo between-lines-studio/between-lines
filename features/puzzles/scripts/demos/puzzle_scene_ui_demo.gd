@@ -5,14 +5,31 @@ extends Control
 
 const FLOOR_MANAGER_PATH := ^"/root/Floors"
 
-const _TEXT_COLOR := Color("#f5ead8")
-const _MUTED_COLOR := Color("#c6b8a3")
-const _ACCENT_COLOR := Color("#e4b84f")
-const _BUTTON_COLOR := Color("#4a3b2d")
+const _INK_COLOR := Color("#2B1D10")
+const _CREAM_COLOR := Color("#FBF3DC")
+const _PAPER_EDGE_COLOR := Color("#C9A86A")
+const _KRAFT_COLOR := Color("#C79A5F")
+const _KRAFT_LIGHT_COLOR := Color("#E3C896")
+const _KRAFT_DARK_COLOR := Color("#8A5A34")
+const _TAPE_COLOR := Color("#F5C842")
+const _RUN_COLOR := Color("#C0392B")
+const _NEXT_COLOR := Color("#2F7A3F")
+const _SECONDARY_COLOR := Color("#6B5A45")
+const _MUTED_TEXT_COLOR := Color("#6B5A45")
+const _DISPLAY_FONT_PATH := "res://features/ui/assets/fonts/fredoka.ttf"
+const _BODY_FONT_PATH := "res://features/ui/assets/fonts/nunito.ttf"
+const _PLACEHOLDER_TITLE_PATH := ^"PlaceholderLayout/PlaceholderTitle"
 
 var _floor_manager: FloorManager
+var _display_font: Font
+var _body_font: Font
 
 @onready var _lesson_panel: FloorPanel = $SafeMargin/Layout/Workspace/LessonPanel
+@onready var _floor_title: Label = $SafeMargin/Layout/Workspace/LessonPanel/Layout/Header/FloorLabel
+@onready
+var _concept_label: Label = $SafeMargin/Layout/Workspace/LessonPanel/Layout/Header/ConceptLabel
+@onready
+var _objective_label: Label = $SafeMargin/Layout/Workspace/LessonPanel/Layout/Header/ObjectiveLabel
 @onready var _floor_progress: Label = $SafeMargin/Layout/Header/HeaderContent/FloorProgress
 @onready var _status_label: Label = $SafeMargin/Layout/Footer/FooterContent/StatusLabel
 @onready var _previous_button: Button = $SafeMargin/Layout/Header/HeaderContent/PreviousButton
@@ -22,6 +39,10 @@ var _floor_manager: FloorManager
 @onready var _header_panel: PanelContainer = $SafeMargin/Layout/Header
 @onready var _play_panel: PanelContainer = $SafeMargin/Layout/Workspace/PlayArea
 @onready var _footer_panel: PanelContainer = $SafeMargin/Layout/Footer
+@onready var _placeholder_panel = _play_panel.get_node(^"PlayLayout/Placeholder") as PanelContainer
+@onready var _game_title: Label = $SafeMargin/Layout/Header/HeaderContent/GameTitle
+@onready var _play_title: Label = $SafeMargin/Layout/Workspace/PlayArea/PlayLayout/PlayTitle
+@onready var _placeholder_title = _placeholder_panel.get_node(_PLACEHOLDER_TITLE_PATH) as Label
 @onready var _placeholder_note: Label = _play_panel.get_node(
 	"PlayLayout/Placeholder/PlaceholderLayout/PlaceholderNote"
 )
@@ -50,58 +71,99 @@ func _ready() -> void:
 
 
 func _apply_ui_theme() -> void:
+	_display_font = load(_DISPLAY_FONT_PATH) as Font
+	_body_font = load(_BODY_FONT_PATH) as Font
+	if _display_font == null:
+		_display_font = SystemFont.new()
+	if _body_font == null:
+		_body_font = SystemFont.new()
+
 	_header_panel.add_theme_stylebox_override(
-		"panel", _make_panel_style(Color("#413426"), Color("#65513b"), 10)
+		"panel", _make_panel_style(_KRAFT_LIGHT_COLOR, _KRAFT_DARK_COLOR, 16, 8)
 	)
 	_play_panel.add_theme_stylebox_override(
-		"panel", _make_panel_style(Color("#332b24"), Color("#65513b"), 10)
+		"panel", _make_panel_style(_KRAFT_COLOR, _KRAFT_DARK_COLOR, 16)
 	)
 	_footer_panel.add_theme_stylebox_override(
-		"panel", _make_panel_style(Color("#29231e"), Color("#65513b"), 10)
+		"panel", _make_panel_style(_CREAM_COLOR, _PAPER_EDGE_COLOR, 16, 8)
 	)
 	_lesson_panel.add_theme_stylebox_override(
-		"panel", _make_panel_style(Color("#2b251f"), Color("#65513b"), 10)
+		"panel", _make_panel_style(_CREAM_COLOR, _PAPER_EDGE_COLOR, 16)
+	)
+	_placeholder_panel.add_theme_stylebox_override(
+		"panel", _make_panel_style(_CREAM_COLOR, _PAPER_EDGE_COLOR, 12)
 	)
 
-	for button: Button in [_previous_button, _next_button, _hint_button, _run_button]:
-		button.add_theme_color_override("font_color", _TEXT_COLOR)
-		button.add_theme_color_override("font_hover_color", Color.WHITE)
-		button.add_theme_color_override("font_pressed_color", Color.WHITE)
-		button.add_theme_stylebox_override(
-			"normal", _make_panel_style(_BUTTON_COLOR, Color("#65513b"), 7)
-		)
-		button.add_theme_stylebox_override(
-			"hover", _make_panel_style(Color("#5b4937"), _ACCENT_COLOR, 7)
-		)
-		button.add_theme_stylebox_override(
-			"pressed", _make_panel_style(Color("#30271f"), _ACCENT_COLOR, 7)
-		)
-		button.add_theme_stylebox_override(
-			"disabled", _make_panel_style(Color("#302a24"), Color("#65513b"), 7)
-		)
+	_style_button(_previous_button, _SECONDARY_COLOR, Color("#5A4B3D"), Color("#4E4135"))
+	_style_button(_next_button, _NEXT_COLOR, Color("#276B38"), Color("#215B30"))
+	_style_button(_hint_button, _SECONDARY_COLOR, Color("#5A4B3D"), Color("#4E4135"))
+	_style_button(_run_button, _RUN_COLOR, Color("#A93226"), Color("#8E2A21"))
 
 	for label: Label in [
-		$SafeMargin/Layout/Header/HeaderContent/GameTitle,
-		$SafeMargin/Layout/Header/HeaderContent/FloorProgress,
-		$SafeMargin/Layout/Workspace/PlayArea/PlayLayout/PlayTitle,
-		$SafeMargin/Layout/Workspace/PlayArea/PlayLayout/Placeholder/PlaceholderLayout/PlaceholderTitle,
+		_game_title,
+		_floor_title,
+		_concept_label,
+		_objective_label,
+		_floor_progress,
+		_play_title,
+		_placeholder_title,
 		_status_label,
 	]:
-		label.add_theme_color_override("font_color", _TEXT_COLOR)
+		label.add_theme_font_override("font", _body_font)
+		label.add_theme_font_size_override("font_size", 14)
+		label.add_theme_color_override("font_color", _INK_COLOR)
 
-	$SafeMargin/Layout/Header/HeaderContent/GameTitle.add_theme_font_size_override("font_size", 21)
-	_floor_progress.add_theme_color_override("font_color", _ACCENT_COLOR)
-	_placeholder_note.add_theme_color_override("font_color", _MUTED_COLOR)
+	_game_title.add_theme_font_override("font", _display_font)
+	_game_title.add_theme_font_size_override("font_size", 20)
+	_floor_title.add_theme_font_override("font", _display_font)
+	_floor_title.add_theme_font_size_override("font_size", 20)
+	_play_title.add_theme_font_override("font", _display_font)
+	_play_title.add_theme_font_size_override("font_size", 20)
+	_placeholder_title.add_theme_font_override("font", _display_font)
+	_placeholder_title.add_theme_font_size_override("font_size", 20)
+	_concept_label.add_theme_font_size_override("font_size", 16)
+	_floor_progress.add_theme_color_override("font_color", _INK_COLOR)
+	_placeholder_note.add_theme_font_override("font", _body_font)
+	_placeholder_note.add_theme_color_override("font_color", _MUTED_TEXT_COLOR)
 	_placeholder_note.add_theme_font_size_override("font_size", 14)
 
 
-func _make_panel_style(background: Color, border: Color, radius: int) -> StyleBoxFlat:
+func _style_button(button: Button, background: Color, hover: Color, pressed: Color) -> void:
+	button.add_theme_font_override("font", _body_font)
+	button.add_theme_font_size_override("font_size", 14)
+	button.add_theme_color_override("font_color", _CREAM_COLOR)
+	button.add_theme_color_override("font_hover_color", _CREAM_COLOR)
+	button.add_theme_color_override("font_pressed_color", _CREAM_COLOR)
+	button.add_theme_color_override("font_disabled_color", _INK_COLOR)
+	button.add_theme_stylebox_override(
+		"normal", _make_panel_style(background, _KRAFT_DARK_COLOR, 9, 8)
+	)
+	button.add_theme_stylebox_override("hover", _make_panel_style(hover, _TAPE_COLOR, 9, 8))
+	button.add_theme_stylebox_override("pressed", _make_panel_style(pressed, _TAPE_COLOR, 9, 8))
+	button.add_theme_stylebox_override(
+		"disabled", _make_panel_style(_KRAFT_LIGHT_COLOR, _PAPER_EDGE_COLOR, 9, 8)
+	)
+	var focus_style := StyleBoxFlat.new()
+	focus_style.bg_color = Color(0, 0, 0, 0)
+	focus_style.border_color = _TAPE_COLOR
+	focus_style.set_border_width_all(3)
+	focus_style.set_corner_radius_all(9)
+	focus_style.set_content_margin_all(8)
+	button.add_theme_stylebox_override("focus", focus_style)
+
+
+func _make_panel_style(
+	background: Color, border: Color, radius: int, content_margin: float = 12.0
+) -> StyleBoxFlat:
 	var style := StyleBoxFlat.new()
 	style.bg_color = background
 	style.border_color = border
-	style.set_border_width_all(1)
+	style.set_border_width_all(2)
 	style.set_corner_radius_all(radius)
-	style.set_content_margin_all(8)
+	style.set_content_margin_all(content_margin)
+	style.shadow_color = Color(0.102, 0.071, 0.043, 0.24)
+	style.shadow_size = 3
+	style.shadow_offset = Vector2(0, 3)
 	return style
 
 

@@ -7,20 +7,27 @@ extends PanelContainer
 
 signal snippet_opened(snippet: CodeSnippet)
 
-const _TEXT_COLOR := Color(0.88, 0.90, 0.93)
-const _MUTED_COLOR := Color(0.62, 0.68, 0.74)
-const _SECTION_COLOR := Color(0.55, 0.78, 1.00)
-const _CONTROL_COLOR := Color(1.00, 0.68, 0.36)
-const _DECLARATION_COLOR := Color(0.40, 0.85, 0.95)
-const _KEYWORD_COLOR := Color(0.78, 0.62, 0.98)
-const _NUMBER_COLOR := Color(0.62, 0.92, 0.58)
-const _STRING_COLOR := Color(0.96, 0.78, 0.48)
-const _COMMENT_COLOR := Color(0.50, 0.58, 0.54)
-const _SYMBOL_COLOR := Color(0.82, 0.86, 0.90)
-const _FUNCTION_COLOR := Color(0.58, 0.82, 1.00)
-const _MEMBER_COLOR := Color(0.86, 0.88, 0.96)
-const _BACKGROUND_COLOR := Color(0.055, 0.065, 0.085, 1.0)
-const _PANEL_COLOR := Color(0.075, 0.085, 0.105, 1.0)
+const _TEXT_COLOR := Color("#FBF3DC")
+const _MUTED_COLOR := Color("#C9B48A")
+const _SECTION_COLOR := Color("#F5C842")
+const _CONTROL_COLOR := Color("#F1A875")
+const _DECLARATION_COLOR := Color("#7DCCDE")
+const _KEYWORD_COLOR := Color("#D3B2FF")
+const _NUMBER_COLOR := Color("#9FD98A")
+const _STRING_COLOR := Color("#FFD28A")
+const _COMMENT_COLOR := Color("#C9B48A")
+const _SYMBOL_COLOR := Color("#FBF3DC")
+const _FUNCTION_COLOR := Color("#8BC7FF")
+const _MEMBER_COLOR := Color("#EFE4CF")
+const _BACKGROUND_COLOR := Color("#1E3A2F")
+const _PANEL_COLOR := Color("#FBF3DC")
+const _INK_COLOR := Color("#2B1D10")
+const _MUTED_INK_COLOR := Color("#6B5A45")
+const _PAPER_EDGE_COLOR := Color("#C9A86A")
+const _CHALK_EDGE_COLOR := Color("#3F6B58")
+
+const _DISPLAY_FONT_PATH := "res://features/ui/assets/fonts/fredoka.ttf"
+const _BODY_FONT_PATH := "res://features/ui/assets/fonts/nunito.ttf"
 
 const _CONTROL_KEYWORDS := [
 	"if",
@@ -63,7 +70,11 @@ const _OTHER_KEYWORDS := [
 
 var _snippet: CodeSnippet
 var _mono_font: Font
+var _display_font: Font
+var _body_font: Font
 
+@onready var _code_panel: PanelContainer = $Layout/CodePanel
+@onready var _outline_panel: PanelContainer = $Layout/OutlinePanel
 @onready var _title_label: Label = $Layout/CodePanel/CodeLayout/Header/TitleLabel
 @onready var _language_label: Label = $Layout/CodePanel/CodeLayout/Header/LanguageLabel
 @onready var _code_display: CodeEdit = $Layout/CodePanel/CodeLayout/CodeDisplay
@@ -179,7 +190,7 @@ func _render_variables() -> void:
 			details += ": " + variable.type_hint
 		if not variable.initial_value.is_empty():
 			details += " = " + variable.initial_value
-		var text := "• %s%s" % [variable.name, details]
+		var text := "- %s%s" % [variable.name, details]
 		if variable.line > 0:
 			text += "  (line %d)" % variable.line
 		if not variable.description.is_empty():
@@ -198,7 +209,7 @@ func _render_control_flow() -> void:
 			continue
 		var indent := "    ".repeat(maxi(0, node.depth))
 		var kind := node.kind if not node.kind.is_empty() else "block"
-		var text := "%s▸ %s" % [indent, kind]
+		var text := "%s> %s" % [indent, kind]
 		if not node.condition.is_empty():
 			text += " " + node.condition
 		if node.line > 0:
@@ -213,9 +224,9 @@ func _make_entry(text: String, muted: bool) -> Label:
 	label.text = text
 	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	label.add_theme_font_override("font", _mono_font)
-	label.add_theme_font_size_override("font_size", 13)
-	label.add_theme_color_override("font_color", _MUTED_COLOR if muted else _TEXT_COLOR)
+	label.add_theme_font_override("font", _body_font)
+	label.add_theme_font_size_override("font_size", 14)
+	label.add_theme_color_override("font_color", _MUTED_INK_COLOR if muted else _INK_COLOR)
 	return label
 
 
@@ -226,6 +237,8 @@ func _clear_container(container: Node) -> void:
 
 
 func _apply_theme() -> void:
+	_display_font = load(_DISPLAY_FONT_PATH) as Font
+	_body_font = load(_BODY_FONT_PATH) as Font
 	_mono_font = SystemFont.new()
 	_mono_font.font_names = PackedStringArray(
 		[
@@ -248,20 +261,36 @@ func _apply_theme() -> void:
 	for label: Label in [
 		_title_label, _language_label, _outline_title, _variables_title, _control_flow_title
 	]:
-		label.add_theme_font_override("font", _mono_font)
+		label.add_theme_font_override("font", _body_font)
 		label.add_theme_font_size_override("font_size", 14)
-		label.add_theme_color_override("font_color", _TEXT_COLOR)
 
-	_title_label.add_theme_font_size_override("font_size", 17)
-	_outline_title.add_theme_color_override("font_color", _SECTION_COLOR)
-	_variables_title.add_theme_color_override("font_color", _SECTION_COLOR)
-	_control_flow_title.add_theme_color_override("font_color", _SECTION_COLOR)
+	_title_label.add_theme_font_override("font", _display_font)
+	_title_label.add_theme_font_size_override("font_size", 20)
+	_title_label.add_theme_color_override("font_color", _TEXT_COLOR)
+	_language_label.add_theme_font_size_override("font_size", 12)
+	_language_label.add_theme_color_override("font_color", _SECTION_COLOR)
+	_outline_title.add_theme_font_size_override("font_size", 20)
+	_outline_title.add_theme_color_override("font_color", _INK_COLOR)
+	_variables_title.add_theme_color_override("font_color", _MUTED_INK_COLOR)
+	_control_flow_title.add_theme_color_override("font_color", _MUTED_INK_COLOR)
 
-	var panel_style := StyleBoxFlat.new()
-	panel_style.bg_color = _PANEL_COLOR
-	panel_style.set_corner_radius_all(6)
-	panel_style.set_content_margin_all(12)
-	add_theme_stylebox_override("panel", panel_style)
+	add_theme_stylebox_override("panel", _make_panel_style(Color("#C79A5F"), _INK_COLOR, 16))
+	_code_panel.add_theme_stylebox_override(
+		"panel", _make_panel_style(_BACKGROUND_COLOR, _CHALK_EDGE_COLOR, 12)
+	)
+	_outline_panel.add_theme_stylebox_override(
+		"panel", _make_panel_style(_PANEL_COLOR, _PAPER_EDGE_COLOR, 12)
+	)
+
+
+func _make_panel_style(background: Color, border: Color, radius: int) -> StyleBoxFlat:
+	var style := StyleBoxFlat.new()
+	style.bg_color = background
+	style.border_color = border
+	style.set_border_width_all(2)
+	style.set_corner_radius_all(radius)
+	style.set_content_margin_all(12)
+	return style
 
 
 func _build_highlighter() -> CodeHighlighter:

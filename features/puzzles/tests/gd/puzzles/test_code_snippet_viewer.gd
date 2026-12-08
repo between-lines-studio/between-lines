@@ -19,7 +19,7 @@ func _process(_delta: float) -> bool:
 
 func _run_test() -> void:
 	var failures: Array[String] = []
-	var ViewerScene := preload("res://features/puzzles/scenes/components/code_snippet_viewer.tscn")
+	var ViewerScene := preload("res://features/ui/scenes/ui/components/code_snippet_viewer.tscn")
 	var viewer = ViewerScene.instantiate()
 	root.add_child(viewer)
 
