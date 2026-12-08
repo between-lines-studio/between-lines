@@ -57,7 +57,7 @@
 
 <!-- Explain the scenarios tested and confirm whether existing behavior was preserved. -->
 
-## Screenshots / Videos
+## Screenshots / Videos / Logs
 
 <!-- Attach evidence when the refactor affects visible scenes or UI. Otherwise, leave this section blank. -->
 

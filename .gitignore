@@ -45,3 +45,8 @@ Thumbs.db
 # Temporary files
 *.tmp
 *.bak
+
+# Local Graphify data and setup
+graphify-out/
+.agents/skills/graphify/
+.codex/hooks.json
