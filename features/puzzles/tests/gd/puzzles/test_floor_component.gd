@@ -1,6 +1,6 @@
 extends SceneTree
 
-## Headless acceptance test for the data-driven Floor component.
+## Headless acceptance test for the data-driven floor component.
 ## Checks:
 ##   1. current floor -> matching concept -> matching snippet in the viewer
 ##   2. each snippet's code and structure genuinely demonstrate its concept
