@@ -5,6 +5,8 @@ description: "Create or adapt original BETWEEN LINES characters, character portr
 
 # BETWEEN LINES — Character Creation
 
+For production and Godot handoff, also read `between-lines-asset-pipeline/references/asset-production.md` and `between-lines-asset-pipeline/references/godot-integration.md`.
+
 Use this skill to design, generate, revise, or review player and non-player character visuals for BETWEEN LINES. The character standard here was distilled from the character look definitions, paper-doll artwork, and gameplay captures in the ZIP supplied for the skill's creation. The written rules are self-contained; do not require that ZIP to be present for later work.
 
 The native game look is a flat, outlined, hand-drawn cardboard employee figure shown inside a warm 3D office. Create characters that read as friendly coworkers at gameplay scale, not realistic humans or generic fantasy heroes. Keep identity in a small set of distinctive, reusable traits.
@@ -20,6 +22,6 @@ The native game look is a flat, outlined, hand-drawn cardboard employee figure s
 
 ## Creation workflow
 
-Start by identifying the character's established name and role, intended use, required views/poses, and output format. Inspect any existing character asset before changing its identity. Write a compact design brief with silhouette, skin/hair/clothing colors, signature feature, and emotional tone. Create the neutral front-facing version first, then add only the requested expressions, views, or poses. Review at native size and gameplay display size; revise anything that becomes ambiguous or visually merges with the office.
+Start by identifying the character's established name and role, intended use, required views/poses, output dimensions, pivot, baseline, and format. Inspect any existing character asset and owning scene before changing its identity. Write a compact design brief with silhouette, skin/hair/clothing colors, signature feature, and emotional tone. Create the neutral front-facing version first, then add only the requested expressions, views, or poses. Prepare transparent exports with a stable canvas and foot baseline, integrate them using the appropriate `Sprite2D`, `AnimatedSprite2D`, or existing character scene, and review at native size and gameplay display size. Revise anything that becomes ambiguous or visually merges with the office.
 
-Keep visual creation separate from game behavior. Do not create GDScript, scenes, or gameplay logic as part of this skill unless explicitly requested as a separate task. Preserve user edits and report the files and views produced.
+Keep visual creation separate from game behavior. A character scene or animation resource may be created when integration is requested, but do not add gameplay logic, input, collision, or new runtime dependencies. Preserve user edits and report the files, views, node/resource setup, and checks performed.

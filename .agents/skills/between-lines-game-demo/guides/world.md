@@ -4,7 +4,7 @@
 
 ## Office composition
 
-The current compact office is about 14 × 9 m. It is intentionally dense while keeping important routes readable.
+When the active world scene exists, the compact office reference is about 14 × 9 m. It is intentionally dense while keeping important routes readable. Treat the scene currently present in the checkout as authoritative when these references conflict with it.
 
 - Back wall: windows, clock, ByteWorks sign, supply shelf, filing cabinet, Big Printer, water cooler, Director's glass office and rug.
 - Work Queue rail: approximately x -5.2 to 2.0 at z -2.3; 11 slots; Pip works left to right.

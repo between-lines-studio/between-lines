@@ -5,6 +5,8 @@ description: "Create and adapt readable interactive-object assets for BETWEEN LI
 
 # BETWEEN LINES — Interactive Object Assets
 
+For actual export, import, scene setup, and preview, also read `between-lines-asset-pipeline/references/asset-production.md` and `between-lines-asset-pipeline/references/godot-integration.md`.
+
 Use this skill to design or create in-world objects that invite, explain, or display an action in BETWEEN LINES. The visual rules and examples here were distilled from the supplied game archive: its office gameplay captures and the object designs for variable stands, decision gates, the RUN console, elevator buttons, boards, and task stations. The instructions below are self-contained; they do not require that archive to be present later.
 
 ## Core design goal
@@ -63,11 +65,12 @@ Put feature-owned object media with its owning feature under `features/world/ass
 
 ## Creation and review
 
-1. Identify the object's purpose, intended action, owning feature, camera distance, and required states.
+1. Identify the object's purpose, intended action, owning feature, camera distance, output format, and required states.
 2. Inspect the existing object and its use before changing its silhouette or labeling.
 3. Create the neutral silhouette and material blockout first; confirm that the object is recognizable without text.
 4. Add its functional face, labels, numbered evidence, and only the state variants the game needs.
 5. Review at normal gameplay scale and next to a character/UI panel. Check silhouette, text/value readability, state clarity, contrast, shadows, clipping, and visual clutter.
-6. Report the asset files and states created, what each state means, and which visual checks were actually performed.
+6. Export and integrate the asset into the owning scene with the correct 2D or 3D node/material workflow, then preview it at gameplay scale.
+7. Report the asset files and states created, the scene or node setup, and which visual checks were actually performed.
 
 This skill governs asset design and object presentation. Do not add GDScript, signals, input handling, collision, navigation, or new gameplay rules unless implementation behavior is separately requested. Do not modify global rendering settings to force an asset look.
