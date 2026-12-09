@@ -15,16 +15,16 @@ const _DECLARATION_COLOR := Color("#7DCCDE")
 const _KEYWORD_COLOR := Color("#D3B2FF")
 const _NUMBER_COLOR := Color("#9FD98A")
 const _STRING_COLOR := Color("#FFD28A")
-const _COMMENT_COLOR := Color("#C9B48A")
+const _COMMENT_COLOR := Color("#E3C58B")
 const _SYMBOL_COLOR := Color("#FBF3DC")
 const _FUNCTION_COLOR := Color("#8BC7FF")
 const _MEMBER_COLOR := Color("#EFE4CF")
-const _BACKGROUND_COLOR := Color("#1E3A2F")
+const _BACKGROUND_COLOR := Color("#244B3B")
 const _PANEL_COLOR := Color("#FBF3DC")
 const _INK_COLOR := Color("#2B1D10")
-const _MUTED_INK_COLOR := Color("#6B5A45")
-const _PAPER_EDGE_COLOR := Color("#C9A86A")
-const _CHALK_EDGE_COLOR := Color("#3F6B58")
+const _MUTED_INK_COLOR := Color("#574126")
+const _PAPER_EDGE_COLOR := Color("#D6A747")
+const _CHALK_EDGE_COLOR := Color("#6A9C75")
 
 const _DISPLAY_FONT_PATH := "res://features/ui/assets/fonts/fredoka.ttf"
 const _BODY_FONT_PATH := "res://features/ui/assets/fonts/nunito.ttf"
@@ -72,6 +72,8 @@ var _snippet: CodeSnippet
 var _mono_font: Font
 var _display_font: Font
 var _body_font: Font
+var _body_medium_font: Font
+var _body_bold_font: Font
 
 @onready var _code_panel: PanelContainer = $Layout/CodePanel
 @onready var _outline_panel: PanelContainer = $Layout/OutlinePanel
@@ -224,7 +226,7 @@ func _make_entry(text: String, muted: bool) -> Label:
 	label.text = text
 	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	label.add_theme_font_override("font", _body_font)
+	label.add_theme_font_override("font", _body_medium_font)
 	label.add_theme_font_size_override("font_size", 14)
 	label.add_theme_color_override("font_color", _MUTED_INK_COLOR if muted else _INK_COLOR)
 	return label
@@ -237,8 +239,10 @@ func _clear_container(container: Node) -> void:
 
 
 func _apply_theme() -> void:
-	_display_font = load(_DISPLAY_FONT_PATH) as Font
+	_display_font = _font_with_weight(load(_DISPLAY_FONT_PATH) as Font, 600)
 	_body_font = load(_BODY_FONT_PATH) as Font
+	_body_medium_font = _font_with_weight(_body_font, 550)
+	_body_bold_font = _font_with_weight(_body_font, 700)
 	_mono_font = SystemFont.new()
 	_mono_font.font_names = PackedStringArray(
 		[
@@ -250,18 +254,19 @@ func _apply_theme() -> void:
 		]
 	)
 
+	_mono_font.font_weight = 500
 	_code_display.add_theme_font_override("font", _mono_font)
 	_code_display.add_theme_font_size_override("font_size", 15)
 	_code_display.add_theme_color_override("font_color", _TEXT_COLOR)
 	_code_display.add_theme_color_override("font_readonly_color", _TEXT_COLOR)
 	_code_display.add_theme_color_override("background_color", _BACKGROUND_COLOR)
-	_code_display.add_theme_color_override("line_number_color", _MUTED_COLOR)
+	_code_display.add_theme_color_override("line_number_color", Color("#E3C58B"))
 	_code_display.add_theme_color_override("current_line_color", Color(0, 0, 0, 0))
 
 	for label: Label in [
 		_title_label, _language_label, _outline_title, _variables_title, _control_flow_title
 	]:
-		label.add_theme_font_override("font", _body_font)
+		label.add_theme_font_override("font", _body_medium_font)
 		label.add_theme_font_size_override("font_size", 14)
 
 	_title_label.add_theme_font_override("font", _display_font)
@@ -269,10 +274,15 @@ func _apply_theme() -> void:
 	_title_label.add_theme_color_override("font_color", _TEXT_COLOR)
 	_language_label.add_theme_font_size_override("font_size", 12)
 	_language_label.add_theme_color_override("font_color", _SECTION_COLOR)
+	_outline_title.add_theme_font_override("font", _display_font)
 	_outline_title.add_theme_font_size_override("font_size", 20)
 	_outline_title.add_theme_color_override("font_color", _INK_COLOR)
-	_variables_title.add_theme_color_override("font_color", _MUTED_INK_COLOR)
-	_control_flow_title.add_theme_color_override("font_color", _MUTED_INK_COLOR)
+	_variables_title.add_theme_font_override("font", _body_bold_font)
+	_variables_title.add_theme_font_size_override("font_size", 15)
+	_variables_title.add_theme_color_override("font_color", Color("#8A5A12"))
+	_control_flow_title.add_theme_font_override("font", _body_bold_font)
+	_control_flow_title.add_theme_font_size_override("font_size", 15)
+	_control_flow_title.add_theme_color_override("font_color", Color("#8A5A12"))
 
 	add_theme_stylebox_override("panel", _make_panel_style(Color("#C79A5F"), _INK_COLOR, 16))
 	_code_panel.add_theme_stylebox_override(
@@ -291,6 +301,14 @@ func _make_panel_style(background: Color, border: Color, radius: int) -> StyleBo
 	style.set_corner_radius_all(radius)
 	style.set_content_margin_all(12)
 	return style
+
+
+func _font_with_weight(base_font: Font, weight: int) -> FontVariation:
+	var variation := FontVariation.new()
+	variation.base_font = base_font
+	var weight_axis := TextServerManager.get_primary_interface().name_to_tag("wght")
+	variation.variation_opentype = {weight_axis: weight}
+	return variation
 
 
 func _build_highlighter() -> CodeHighlighter:

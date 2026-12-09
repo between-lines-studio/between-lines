@@ -24,7 +24,7 @@ grow_vertical = 2
 theme_override_constants/separation = 12
 
 [node name="CodePanel" type="PanelContainer" parent="Layout"]
-custom_minimum_size = Vector2(420, 240)
+custom_minimum_size = Vector2(400, 240)
 size_flags_horizontal = 3
 size_flags_vertical = 3
 layout_mode = 2
@@ -71,7 +71,7 @@ wrap_mode = 1
 text = ""
 
 [node name="OutlinePanel" type="PanelContainer" parent="Layout"]
-custom_minimum_size = Vector2(260, 240)
+custom_minimum_size = Vector2(300, 240)
 size_flags_vertical = 3
 layout_mode = 2
 

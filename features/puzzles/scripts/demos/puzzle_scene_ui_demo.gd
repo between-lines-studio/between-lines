@@ -7,15 +7,15 @@ const FLOOR_MANAGER_PATH := ^"/root/Floors"
 
 const _INK_COLOR := Color("#2B1D10")
 const _CREAM_COLOR := Color("#FBF3DC")
-const _PAPER_EDGE_COLOR := Color("#C9A86A")
+const _PAPER_EDGE_COLOR := Color("#D6A747")
 const _KRAFT_COLOR := Color("#C79A5F")
 const _KRAFT_LIGHT_COLOR := Color("#E3C896")
 const _KRAFT_DARK_COLOR := Color("#8A5A34")
 const _TAPE_COLOR := Color("#F5C842")
-const _RUN_COLOR := Color("#C0392B")
-const _NEXT_COLOR := Color("#2F7A3F")
+const _RUN_COLOR := Color("#D34632")
+const _NEXT_COLOR := Color("#378B4B")
 const _SECONDARY_COLOR := Color("#6B5A45")
-const _MUTED_TEXT_COLOR := Color("#6B5A45")
+const _MUTED_TEXT_COLOR := Color("#503A25")
 const _DISPLAY_FONT_PATH := "res://features/ui/assets/fonts/fredoka.ttf"
 const _BODY_FONT_PATH := "res://features/ui/assets/fonts/nunito.ttf"
 const _PLACEHOLDER_TITLE_PATH := ^"PlaceholderLayout/PlaceholderTitle"
@@ -23,6 +23,7 @@ const _PLACEHOLDER_TITLE_PATH := ^"PlaceholderLayout/PlaceholderTitle"
 var _floor_manager: FloorManager
 var _display_font: Font
 var _body_font: Font
+var _body_bold_font: Font
 
 @onready var _lesson_panel: FloorPanel = $SafeMargin/Layout/Workspace/LessonPanel
 @onready var _floor_title: Label = $SafeMargin/Layout/Workspace/LessonPanel/Layout/Header/FloorLabel
@@ -77,6 +78,9 @@ func _apply_ui_theme() -> void:
 		_display_font = SystemFont.new()
 	if _body_font == null:
 		_body_font = SystemFont.new()
+	_body_bold_font = _font_with_weight(_body_font, 700)
+	_display_font = _font_with_weight(_display_font, 600)
+	_body_font = _font_with_weight(_body_font, 550)
 
 	_header_panel.add_theme_stylebox_override(
 		"panel", _make_panel_style(_KRAFT_LIGHT_COLOR, _KRAFT_DARK_COLOR, 16, 8)
@@ -95,9 +99,9 @@ func _apply_ui_theme() -> void:
 	)
 
 	_style_button(_previous_button, _SECONDARY_COLOR, Color("#5A4B3D"), Color("#4E4135"))
-	_style_button(_next_button, _NEXT_COLOR, Color("#276B38"), Color("#215B30"))
+	_style_button(_next_button, _NEXT_COLOR, Color("#439B56"), Color("#276B38"))
 	_style_button(_hint_button, _SECONDARY_COLOR, Color("#5A4B3D"), Color("#4E4135"))
-	_style_button(_run_button, _RUN_COLOR, Color("#A93226"), Color("#8E2A21"))
+	_style_button(_run_button, _RUN_COLOR, Color("#E6533D"), Color("#B83224"))
 
 	for label: Label in [
 		_game_title,
@@ -121,15 +125,28 @@ func _apply_ui_theme() -> void:
 	_play_title.add_theme_font_size_override("font_size", 20)
 	_placeholder_title.add_theme_font_override("font", _display_font)
 	_placeholder_title.add_theme_font_size_override("font_size", 20)
+	_concept_label.add_theme_font_override("font", _body_bold_font)
 	_concept_label.add_theme_font_size_override("font_size", 16)
+	_floor_progress.add_theme_font_override("font", _body_bold_font)
+	_floor_progress.add_theme_font_size_override("font_size", 15)
 	_floor_progress.add_theme_color_override("font_color", _INK_COLOR)
 	_placeholder_note.add_theme_font_override("font", _body_font)
 	_placeholder_note.add_theme_color_override("font_color", _MUTED_TEXT_COLOR)
 	_placeholder_note.add_theme_font_size_override("font_size", 14)
+	_status_label.add_theme_font_override("font", _body_bold_font)
+	_status_label.add_theme_font_size_override("font_size", 15)
+
+
+func _font_with_weight(base_font: Font, weight: int) -> FontVariation:
+	var variation := FontVariation.new()
+	variation.base_font = base_font
+	var weight_axis := TextServerManager.get_primary_interface().name_to_tag("wght")
+	variation.variation_opentype = {weight_axis: weight}
+	return variation
 
 
 func _style_button(button: Button, background: Color, hover: Color, pressed: Color) -> void:
-	button.add_theme_font_override("font", _body_font)
+	button.add_theme_font_override("font", _body_bold_font)
 	button.add_theme_font_size_override("font_size", 14)
 	button.add_theme_color_override("font_color", _CREAM_COLOR)
 	button.add_theme_color_override("font_hover_color", _CREAM_COLOR)
