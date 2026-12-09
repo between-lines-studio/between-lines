@@ -35,11 +35,11 @@
 - [ ] Passed relevant automated tests
 - [ ] No unexpected changes to game behavior
 
-## Screenshots / Videos
+## Screenshots / Videos / Logs
 
 <!-- Attach screenshots or recordings when applicable. -->
 
-### Validation Details
+### Test Results
 
 <!-- Explain what was checked. -->
 

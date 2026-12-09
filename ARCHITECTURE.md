@@ -54,4 +54,4 @@ Keep tests with the feature they cover, using `tests/unit/`, `tests/integration/
 
 ## Build and Deployment
 
-GitHub Actions workflows remain under `.github/workflows/`. Document CI/CD and production export procedures here as they are implemented.
+GitHub Actions workflows are under `.github/workflows/`. See the [workflow guide](docs/workflows/) for triggers, validation, build artifacts, and publishing procedures. Keep the guide synchronized when workflow behavior changes.
