@@ -23,6 +23,11 @@ func set_rest_pose(rest_position: Vector2, figure_size: Vector2) -> void:
 	pivot_offset = figure_size * 0.5
 
 
+## Y position at a fraction of the figure's height, ignoring the idle bob.
+func get_rest_y(height_ratio: float) -> float:
+	return _rest_position.y + size.y * height_ratio
+
+
 func _process(delta: float) -> void:
 	_elapsed += delta
 	var motion := _elapsed * bob_speed + phase

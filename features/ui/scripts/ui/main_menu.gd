@@ -2,6 +2,11 @@ extends Control
 
 const PANEL_BASE_WIDTH := 380.0
 const BACKDROP_SIZE := Vector2(920.0, 720.0)
+## Coworker shoe line as a fraction of the 192x256 character art.
+const COWORKER_FOOT_RATIO := 0.965
+## Coworkers draw on either side of the manager stage, which sits at z_index 1.
+const COWORKER_BEHIND_Z := 0
+const COWORKER_IN_FRONT_Z := 2
 
 const MENU_MESSAGES := {
 	&"play": "The first request is still in the works.",
@@ -15,6 +20,7 @@ const MENU_MESSAGES := {
 @onready var _pip: MenuCharacterMotion = $PipMenu
 @onready var _ana: MenuCharacterMotion = $AnaMenu
 @onready var _coffee_steam: MenuCoffeeSteam = $CoffeeSteam
+@onready var _manager_stage: MenuManagerStage = $ManagerStage
 
 
 func _ready() -> void:
@@ -26,6 +32,13 @@ func _ready() -> void:
 	_menu_rail.focus_first_action()
 
 
+func _process(_delta: float) -> void:
+	var manager_foot_y := _manager_stage.position.y + _manager_stage.get_foot_y()
+	for coworker: MenuCharacterMotion in [_pip, _ana]:
+		var in_front := coworker.get_rest_y(COWORKER_FOOT_RATIO) > manager_foot_y
+		coworker.z_index = COWORKER_IN_FRONT_Z if in_front else COWORKER_BEHIND_Z
+
+
 func _layout_menu() -> void:
 	if not is_instance_valid(_menu_rail):
 		return
@@ -34,6 +47,8 @@ func _layout_menu() -> void:
 	var stage_width := maxf(size.x - panel_width, 1.0)
 	$OfficeDressing.position = Vector2(panel_width, 0.0)
 	$OfficeDressing.size = Vector2(stage_width, size.y)
+	_manager_stage.position = $OfficeDressing.position
+	_manager_stage.size = $OfficeDressing.size
 	var figure_size := Vector2(176.0, 235.0) * scale_factor
 	_pip.set_rest_pose(Vector2(panel_width + stage_width * 0.14, size.y * 0.51), figure_size)
 	_ana.set_rest_pose(Vector2(panel_width + stage_width * 0.60, size.y * 0.50), figure_size)

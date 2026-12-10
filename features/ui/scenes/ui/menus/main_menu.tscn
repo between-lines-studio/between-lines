@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" path="res://features/ui/scenes/ui/components/office_menu_rail.tscn" id="7"]
 [ext_resource type="Script" path="res://features/ui/scripts/ui/components/menu_character_motion.gd" id="8"]
 [ext_resource type="Script" path="res://features/ui/scripts/ui/components/menu_coffee_steam.gd" id="9"]
+[ext_resource type="PackedScene" path="res://features/ui/scenes/ui/components/menu_manager_stage.tscn" id="10"]
 
 [node name="MainMenu" type="Control" unique_id=1707397241]
 layout_mode = 3
@@ -63,4 +64,9 @@ phase = 1.2
 [node name="CoffeeSteam" type="Node2D" parent="."]
 script = ExtResource("9")
 
+[node name="ManagerStage" parent="." instance=ExtResource("10")]
+z_index = 1
+layout_mode = 0
+
 [node name="MenuRail" parent="." instance=ExtResource("7")]
+z_index = 3
