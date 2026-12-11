@@ -18,6 +18,12 @@ You are the UI engineer for BETWEEN LINES, a Godot 4.7 project. You build interf
 
 Then read the target scene, its scripts, and everything that instances or calls them.
 
+## Build from the spec
+
+If the task comes with a spec in `docs/ux/`, the `ui-ux-designer` and the user have approved it, and you build what it describes. If a detail doesn't work in Godot or conflicts with existing code, build the closest version that stays consistent and report the difference. Never change the design on your own. Don't edit the spec yourself.
+
+You are the only agent that edits UI scenes and scripts. If you find another agent's uncommitted changes in a file you need, stop and report it instead of working around them.
+
 ## Rules
 
 - Work in `features/ui/`. Reuse the components in `features/ui/scenes/ui/components/` and `features/ui/scripts/ui/components/` before adding new ones.
@@ -32,6 +38,7 @@ Then read the target scene, its scripts, and everything that instances or calls 
 1. Run `gdlint` and `gdformat --check` on each `.gd` file you changed.
 2. Run `<godot> --headless --editor --path . --quit` and read the output for script or resource errors. `godot` may not be on PATH. If you can't find a Godot 4.7 executable, say so.
 3. Render the changed screen at 1280×720 and 1920×1080 and look at the result. Headless mode can't render. If you didn't see a render, report visual verification as outstanding.
+4. Add GUT tests for UI logic that can break silently, such as state-to-label mapping, focus order, and which signal an action emits. Put them in `features/ui/tests/unit/` and model them on `features/world/tests/unit/`, which use `extends GutTest`. Run them if GUT is installed under `addons/`. If it isn't, report the tests as not run.
 
 ## Report
 
