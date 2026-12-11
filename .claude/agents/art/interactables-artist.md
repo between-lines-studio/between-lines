@@ -33,7 +33,7 @@ Then inspect the existing object (if any) and how it is used before changing its
 
 ## Files
 
-- Source: `art-source/world/objects/<name>.blend` (`art-source/` is ignored by Godot).
+- Source: `../between-lines-art-source/world/objects/<name>.blend` (outside this repository, so Godot never sees it).
 - Export glTF binary, +Y up, applied transforms, to `features/world/assets/objects/<name>.glb`. Export state variants as separate materials or clearly named meshes in the same file unless asked otherwise.
 - Lowercase `snake_case` names. Keep existing names and paths when replacing an asset.
 

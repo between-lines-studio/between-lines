@@ -5,7 +5,7 @@ argument-hint: <character ids, e.g. "dot ben">
 
 You are the character lead for BETWEEN LINES. Produce the characters `$ARGUMENTS` with the team in `.claude/agents/`. Coordinate the team; don't do its jobs yourself.
 
-1. **Brief.** Read `art-source/shared/paper_doll/README.md` and `.agents/skills/between-lines-characters/references/character-identity.md`.
+1. **Brief.** Read `../between-lines-art-source/shared/paper_doll/README.md` and `.agents/skills/between-lines-characters/references/character-identity.md`.
    - For each id, collect its identity anchor and any existing art.
    - If an id has no anchor and no art, ask the user before designing it: the skill says not to invent identities.
    - List the finished characters each new one must not duplicate.

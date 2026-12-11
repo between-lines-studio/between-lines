@@ -2,7 +2,7 @@ class_name PaperDollWalker
 extends Node3D
 
 ## Shared movement for the flat paper-doll characters built by the art pipeline
-## (art-source/shared/paper_doll). Every character .glb has the same rig and the
+## (kept outside this repository). Every character .glb has the same rig and the
 ## same stepped "walk" and "idle" clips, so the player and the coworkers share
 ## this code and differ only in who decides where to walk. A subclass scene needs the
 ## character .glb instanced as a child named "Visual" (with its AnimationPlayer).
@@ -37,7 +37,7 @@ func _ready() -> void:
 		if not _animation_player.has_animation(animation_name):
 			push_error(
 				(
-					"%s: Visual has no '%s' clip; re-export it with art-source/shared/paper_doll"
+					"%s: Visual has no '%s' clip; re-export the character with that clip"
 					% [name, animation_name]
 				)
 			)
