@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" path="res://features/world/scenes/npcs/ana.tscn" id="4"]
 [ext_resource type="PackedScene" path="res://features/world/scenes/npcs/director.tscn" id="5"]
 [ext_resource type="PackedScene" path="res://features/world/scenes/npcs/hana.tscn" id="6"]
+[ext_resource type="PackedScene" path="res://features/world/scenes/npcs/random_coworker.tscn" id="7"]
 
 [sub_resource type="Environment" id="Environment_flat"]
 ambient_light_source = 2
@@ -34,7 +35,7 @@ current = true
 fov = 30.0
 
 [node name="OperationsManager" parent="Viewport" instance=ExtResource("2")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.45)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0, 0.45)
 
 [node name="Pip" parent="Viewport" instance=ExtResource("3")]
 
@@ -43,3 +44,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.45)
 [node name="Director" parent="Viewport" instance=ExtResource("5")]
 
 [node name="Hana" parent="Viewport" instance=ExtResource("6")]
+
+[node name="RandomCoworker1" parent="Viewport" instance=ExtResource("7")]
+
+[node name="RandomCoworker2" parent="Viewport" instance=ExtResource("7")]
+
+[node name="RandomCoworker3" parent="Viewport" instance=ExtResource("7")]
+
+[node name="RandomCoworker4" parent="Viewport" instance=ExtResource("7")]

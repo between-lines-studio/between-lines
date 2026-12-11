@@ -20,6 +20,15 @@ Treat these coordinates as current layout references, not permission to create a
 
 Paper-doll characters are 2D drawings displayed in 3D. Existing character helpers support walking, path walking, posing, facing, and hold-point placement. Keep NPCs acting like office workers; they do background work during setup. Program-driven tasks must be triggered by execution events, never by a hard-coded desired outcome.
 
+### Random background coworkers
+
+`features/world/scenes/npcs/random_coworker.tscn` is a mix-and-match coworker for unnamed background staff; named characters keep their own models. Place it as often as needed and edit it on its root node. It is visual only, so never use one as evidence or as part of a challenge.
+
+- Styles, colours, weights and avoided combinations are data in `features/world/resources/characters/coworker_catalogue.tres`. The drawing rules and the steps for adding a style are in `features/world/assets/characters/npcs/parts/README.md`.
+- Coworkers in the same 3D world are cast together so that they differ. Choices made in the Inspector win over every rule, and a look seed keeps a look between runs.
+- Part SVGs must be imported as "Keep File (exported as is)", or they are missing from exported games.
+- Open `random_coworker_preview.tscn` to check changes: R re-rolls, W walks.
+
 ## World rules
 
 - Keep corridors and interaction approach points reachable after furniture/card placement changes.

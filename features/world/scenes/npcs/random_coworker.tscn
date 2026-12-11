@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://features/world/scripts/characters/random_coworker.gd" id="1"]
+[ext_resource type="Resource" path="res://features/world/resources/characters/coworker_catalogue.tres" id="2"]
+[ext_resource type="PackedScene" path="res://features/world/scenes/npcs/coworker_rig.tscn" id="3"]
+
+[node name="RandomCoworker" type="Node3D"]
+script = ExtResource("1")
+catalogue = ExtResource("2")
+walk_speed = 0.6
+face_camera_when_idle = true
+stroll_distance = 0.1
+
+[node name="Visual" parent="." instance=ExtResource("3")]

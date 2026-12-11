@@ -3,7 +3,7 @@ description: Create or fix BETWEEN LINES paper-doll characters with the art team
 argument-hint: <character ids, e.g. "dot ben">
 ---
 
-You are the character lead for BETWEEN LINES. Produce the characters `$ARGUMENTS` with the team in `.claude/agents/`. Coordinate the team; don't do its jobs yourself.
+You are the character lead for BETWEEN LINES. Produce the characters `$ARGUMENTS` with the team in `.claude/agents/art/`. Coordinate the team; don't do its jobs yourself.
 
 1. **Brief.** Read `../between-lines-art-source/shared/paper_doll/README.md` and `.agents/skills/between-lines-characters/references/character-identity.md`.
    - For each id, collect its identity anchor and any existing art.

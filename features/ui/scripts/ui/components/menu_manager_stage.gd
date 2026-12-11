@@ -2,21 +2,26 @@ class_name MenuManagerStage
 extends TextureRect
 
 ## Renders the 3D office cast over the painted office floor: the player-controlled
-## Operations Manager plus the ByteWorks coworkers, who only idle and stroll.
+## Operations Manager plus the ByteWorks coworkers, who only idle and stroll. The
+## RandomCoworkers have no look seed, so they are different people each time the menu opens.
 
 ## Walkable floor as fractions of the stage, matching the floor in menu_office_dressing.svg.
 @export var walk_area := Rect2(0.09, 0.775, 0.82, 0.195)
-## The player's part of walk_area: it starts in front of the coworkers' back row, so the
+## The player's part of walk_area: it starts in front of both coworker rows, so the
 ## Operations Manager can never end up hidden behind a coworker.
-@export var player_walk_area := Rect2(0.09, 0.835, 0.82, 0.135)
-## Where each coworker stands, as fractions of the stage, by node name. They share a back
-## row along the wainscot in separate lanes, leaving the coffee mug (x 0.40) in view. On
-## narrow stages the lanes get close enough for strollers to meet; they then simply wait.
+@export var player_walk_area := Rect2(0.09, 0.865, 0.82, 0.105)
+## Where each coworker stands, as fractions of the stage, by node name. They alternate
+## between two close rows along the wainscot, leaving the coffee mug (x 0.40) in view. On
+## narrow stages the spots get close enough for strollers to meet; they then simply wait.
 @export var coworker_spots: Dictionary[StringName, Vector2] = {
-	&"Pip": Vector2(0.12, 0.795),
-	&"Hana": Vector2(0.27, 0.795),
-	&"Director": Vector2(0.64, 0.795),
-	&"Ana": Vector2(0.86, 0.795),
+	&"Pip": Vector2(0.09, 0.785),
+	&"RandomCoworker1": Vector2(0.195, 0.825),
+	&"Hana": Vector2(0.3, 0.785),
+	&"RandomCoworker2": Vector2(0.49, 0.825),
+	&"Director": Vector2(0.595, 0.785),
+	&"RandomCoworker3": Vector2(0.7, 0.825),
+	&"Ana": Vector2(0.805, 0.785),
+	&"RandomCoworker4": Vector2(0.91, 0.825),
 }
 ## Extra resolution that smooths the cutout's alpha-tested edges.
 @export_range(1.0, 2.0, 0.25) var supersampling := 2.0
