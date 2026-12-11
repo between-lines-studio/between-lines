@@ -2,6 +2,10 @@
 
 [ext_resource type="Script" path="res://features/ui/scripts/ui/components/menu_manager_stage.gd" id="1"]
 [ext_resource type="PackedScene" path="res://features/player/scenes/player/operations_manager.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://features/world/scenes/npcs/pip.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://features/world/scenes/npcs/ana.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://features/world/scenes/npcs/director.tscn" id="5"]
+[ext_resource type="PackedScene" path="res://features/world/scenes/npcs/hana.tscn" id="6"]
 
 [sub_resource type="Environment" id="Environment_flat"]
 ambient_light_source = 2
@@ -31,3 +35,11 @@ fov = 30.0
 
 [node name="OperationsManager" parent="Viewport" instance=ExtResource("2")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.45)
+
+[node name="Pip" parent="Viewport" instance=ExtResource("3")]
+
+[node name="Ana" parent="Viewport" instance=ExtResource("4")]
+
+[node name="Director" parent="Viewport" instance=ExtResource("5")]
+
+[node name="Hana" parent="Viewport" instance=ExtResource("6")]

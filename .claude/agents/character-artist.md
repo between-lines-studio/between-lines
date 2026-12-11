@@ -23,10 +23,10 @@ You are a character artist on the BETWEEN LINES art team. You draw 2D SVG art on
 
 ## Deliver (in `art-source/<feature>/characters/<id>/`)
 - `<id>_front.svg`, `<id>_back.svg`
-- `<id>_artist_report.md`: palette (hex per area), recognition cues, deviations from existing art and why, validator output
+- `<id>_artist_report.md`: palette (hex per area), recognition cues, deviations from existing art and why, checks made
 - Add the character to `art-source/shared/paper_doll/characters.json` if it is new (NPCs: source `art-source/world/characters/<id>`, glb `features/world/assets/characters/npcs/<id>.glb`).
 
 ## Check before handing back
-1. `python3 art-source/shared/paper_doll/paper_doll_tool.py validate FRONT BACK` must print VALID. This needs `rsvg-convert`; if it is missing, say so instead of skipping the check.
-2. `python3 art-source/shared/paper_doll/paper_doll_tool.py sheet sheet.png <Manager front/back> <yours front/back>`, then look at it: proportions, outline and kraft edge against the Manager, readability at gameplay size, on dark and in greyscale.
+1. Compare both SVGs with the piece format: canvas size, group names and order, joint positions, and no `<defs>`, filters or contact shadow.
+2. Render both views to PNG outside the repository and compare them with the Manager: proportions, outline and kraft edge, readability at gameplay size, on dark and in greyscale. If you can't render SVGs here, say so instead of skipping the check.
 3. Report only checks you actually ran. Hand back to the lead with files, cues and deviations.

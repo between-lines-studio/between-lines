@@ -1,0 +1,124 @@
+class_name PaperDollWalker
+extends Node3D
+
+## Shared movement for the flat paper-doll characters built by the art pipeline
+## (art-source/shared/paper_doll). Every character .glb has the same rig and the
+## same stepped "walk" and "idle" clips, so the player and the coworkers share
+## this code and differ only in who decides where to walk. A subclass scene needs the
+## character .glb instanced as a child named "Visual" (with its AnimationPlayer).
+
+const WALK_ANIMATION := &"walk"
+const IDLE_ANIMATION := &"idle"
+
+@export_range(0.1, 5.0, 0.05) var walk_speed := 1.1
+@export_range(0.1, 3.0, 0.05) var walk_animation_speed := 1.3
+## How far the flat cutout turns toward its sideways heading. Below 90 so it never goes edge-on.
+@export_range(0.0, 80.0, 1.0) var side_turn_degrees := 24.0
+@export_range(1.0, 30.0, 0.5) var turn_speed := 12.0
+## Closest this character lets another character's feet come to its own, in metres.
+@export_range(0.0, 1.0, 0.01) var personal_space := 0.4
+## Turn back toward the camera when standing still.
+@export var face_camera_when_idle := false
+
+var _far_z := -INF
+var _near_z := INF
+var _far_half_width := INF
+var _near_half_width := INF
+var _target_yaw := 0.0
+var _others: Array[PaperDollWalker] = []
+
+@onready var _visual: Node3D = $Visual
+@onready var _animation_player: AnimationPlayer = $Visual/AnimationPlayer
+
+
+func _ready() -> void:
+	# The GLB clips import as one-shots.
+	for animation_name: StringName in [WALK_ANIMATION, IDLE_ANIMATION]:
+		if not _animation_player.has_animation(animation_name):
+			push_error(
+				(
+					"%s: Visual has no '%s' clip; re-export it with art-source/shared/paper_doll"
+					% [name, animation_name]
+				)
+			)
+			set_process(false)
+			return
+		_animation_player.get_animation(animation_name).loop_mode = Animation.LOOP_LINEAR
+	_animation_player.play(IDLE_ANIMATION)
+
+
+## Limits walking to a trapezoid of floor centered on x = 0, wider or narrower toward the camera.
+func set_walk_area(
+	far_z: float, near_z: float, far_half_width: float, near_half_width: float
+) -> void:
+	_far_z = far_z
+	_near_z = near_z
+	_far_half_width = far_half_width
+	_near_half_width = near_half_width
+	position = _clamp_to_walk_area(position)
+
+
+## Characters this one keeps its personal space from. It is ignored if listed.
+func set_other_characters(others: Array[PaperDollWalker]) -> void:
+	_others = others.filter(func(other: PaperDollWalker) -> bool: return other != self)
+
+
+## Direction x is screen right; direction y is toward the camera.
+func walk(direction: Vector2, delta: float) -> void:
+	var previous_position := position
+	var step := direction.limit_length() * walk_speed * delta
+	# Only the character that is walking steps around others; standing ones hold their ground.
+	if not step.is_zero_approx():
+		var candidate := _clamp_to_walk_area(_keep_clear(position + Vector3(step.x, 0.0, step.y)))
+		# Clamping to the floor edge can undo the side-step, so check the final spot again.
+		if not _crowds_someone(candidate):
+			position = candidate
+	if not direction.is_zero_approx():
+		_face(direction)
+	elif face_camera_when_idle:
+		_target_yaw = 0.0
+	_visual.rotation.y = lerp_angle(_visual.rotation.y, _target_yaw, 1.0 - exp(-turn_speed * delta))
+	if position.is_equal_approx(previous_position):
+		_animation_player.play(IDLE_ANIMATION)
+	else:
+		_animation_player.play(WALK_ANIMATION, -1.0, walk_animation_speed)
+
+
+func _face(direction: Vector2) -> void:
+	var side_turn := signf(direction.x) * deg_to_rad(side_turn_degrees)
+	_target_yaw = PI - side_turn if direction.y < 0.0 else side_turn
+
+
+func _keep_clear(target: Vector3) -> Vector3:
+	for other: PaperDollWalker in _others:
+		var gap := maxf(personal_space, other.personal_space)
+		var offset := Vector2(target.x - other.position.x, target.z - other.position.z)
+		if offset.length() >= gap:
+			continue
+		if offset.is_zero_approx():
+			offset = Vector2.RIGHT
+		var pushed := Vector2(other.position.x, other.position.z) + offset.normalized() * gap
+		target.x = pushed.x
+		target.z = pushed.y
+	return target
+
+
+## True if moving to target would end inside someone's personal space, closer than now.
+func _crowds_someone(target: Vector3) -> bool:
+	for other: PaperDollWalker in _others:
+		var gap := maxf(personal_space, other.personal_space)
+		var other_feet := Vector2(other.position.x, other.position.z)
+		var new_distance := Vector2(target.x, target.z).distance_to(other_feet)
+		var old_distance := Vector2(position.x, position.z).distance_to(other_feet)
+		if new_distance < gap - 0.001 and new_distance < old_distance:
+			return true
+	return false
+
+
+func _clamp_to_walk_area(target: Vector3) -> Vector3:
+	target.z = clampf(target.z, _far_z, _near_z)
+	if is_inf(_near_half_width):
+		return target
+	var half_width := remap(target.z, _far_z, _near_z, _far_half_width, _near_half_width)
+	target.x = clampf(target.x, -half_width, half_width)
+	return target

@@ -12,9 +12,9 @@ You review BETWEEN LINES assets. You did not make them, and you do not fix them.
 - For characters, `art-source/shared/paper_doll/README.md`.
 
 ## Evidence to use (characters)
-- **Contact sheet:** `python3 art-source/shared/paper_doll/paper_doll_tool.py sheet sheet.png <front back pairs...>`. It shows full size, gameplay size, on dark, and greyscale.
+- **Source art:** the front and back SVGs of the whole cast. Compare them at full size, at gameplay size, on dark and in greyscale, as far as you can render them.
 - **Blender previews:** `art-source/previews/characters/<id>/` holds the 8 walk poses from the game camera, plus front and back stills.
-- **Export checks:** `<source>/export_report.json`.
+- **Export checks:** the `.glb` itself, plus the technical artist's hand-back. An existing `<source>/export_report.json` describes an older export, so don't rely on it for a changed character.
 - **Claims to verify:** the artists' `<id>_artist_report.md`, and existing approved art such as `features/ui/assets/characters/*_menu.svg`.
 
 ## Review
@@ -23,7 +23,7 @@ Cover every checklist item for each asset and for the group:
 - **No duplicates:** no accidental matches in head shape, hair, clothing silhouette or dominant colour.
 - **Readability:** works at gameplay size, on dark and in greyscale.
 - **Front/back consistency:** nothing jumps sides, and the back view has no face.
-- **Animation:** grounded, no tearing, the same across the cast, and the report shows STEP with changes every 3 frames.
+- **Animation:** grounded, no tearing, the same across the cast, and the `.glb` uses STEP with changes every 3 frames.
 - **3D matches 2D:** no missing pieces, layering errors or mirroring.
 
 ## Output
