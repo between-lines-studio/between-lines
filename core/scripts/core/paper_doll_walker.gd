@@ -26,6 +26,10 @@ var _far_half_width := INF
 var _near_half_width := INF
 var _target_yaw := 0.0
 var _others: Array[PaperDollWalker] = []
+var _reduced_motion := false
+var _holding_rest_pose := false
+## False until _ready finds the walk and idle clips.
+var _animated := false
 
 @onready var _visual: Node3D = $Visual
 @onready var _animation_player: AnimationPlayer = $Visual/AnimationPlayer
@@ -44,7 +48,35 @@ func _ready() -> void:
 			set_process(false)
 			return
 		_animation_player.get_animation(animation_name).loop_mode = Animation.LOOP_LINEAR
+	_animated = true
 	_animation_player.play(IDLE_ANIMATION)
+	set_reduced_motion(_reduced_motion)
+	# Tests and previews run without the autoload; the figure then follows only
+	# set_reduced_motion().
+	var settings := get_node_or_null(^"/root/UserSettings")
+	if settings != null:
+		_follow_user_settings(settings)
+
+
+## With reduced motion the figure holds its rest pose instead of looping the idle clip and
+## finishes any turn in progress at once. Walking that the player starts still animates.
+## Safe to call before the node is ready; it then applies on ready.
+func set_reduced_motion(enabled: bool) -> void:
+	_reduced_motion = enabled
+	if not _animated:
+		return
+	if enabled:
+		if face_camera_when_idle:
+			_target_yaw = 0.0
+		_visual.rotation.y = _target_yaw
+		_hold_rest_pose()
+	elif _holding_rest_pose:
+		_holding_rest_pose = false
+		_animation_player.play(IDLE_ANIMATION)
+
+
+func is_reduced_motion() -> bool:
+	return _reduced_motion
 
 
 ## Limits walking to a trapezoid of floor centered on x = 0, wider or narrower toward the camera.
@@ -78,10 +110,36 @@ func walk(direction: Vector2, delta: float) -> void:
 	elif face_camera_when_idle:
 		_target_yaw = 0.0
 	_visual.rotation.y = lerp_angle(_visual.rotation.y, _target_yaw, 1.0 - exp(-turn_speed * delta))
-	if position.is_equal_approx(previous_position):
-		_animation_player.play(IDLE_ANIMATION)
-	else:
+	if not position.is_equal_approx(previous_position):
+		_holding_rest_pose = false
 		_animation_player.play(WALK_ANIMATION, -1.0, walk_animation_speed)
+	elif _reduced_motion:
+		_hold_rest_pose()
+	else:
+		_animation_player.play(IDLE_ANIMATION)
+
+
+## Follows the reduce_motion setting of a UserSettings node, now and whenever it changes.
+func _follow_user_settings(settings: Node) -> void:
+	var enabled: bool = settings.get(&"reduce_motion")
+	set_reduced_motion(enabled)
+	settings.connect(&"setting_changed", _on_setting_changed.bind(settings))
+
+
+func _on_setting_changed(key: StringName, settings: Node) -> void:
+	if key == &"reduce_motion":
+		var enabled: bool = settings.get(&"reduce_motion")
+		set_reduced_motion(enabled)
+
+
+## The first frame of the idle clip, paused.
+func _hold_rest_pose() -> void:
+	if _holding_rest_pose:
+		return
+	_holding_rest_pose = true
+	_animation_player.play(IDLE_ANIMATION)
+	_animation_player.seek(0.0, true)
+	_animation_player.pause()
 
 
 func _face(direction: Vector2) -> void:

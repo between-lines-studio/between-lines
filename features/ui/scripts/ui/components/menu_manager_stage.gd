@@ -8,8 +8,10 @@ extends TextureRect
 ## Walkable floor as fractions of the stage, matching the floor in menu_office_dressing.svg.
 @export var walk_area := Rect2(0.09, 0.775, 0.82, 0.195)
 ## The player's part of walk_area: it starts in front of both coworker rows, so the
-## Operations Manager can never end up hidden behind a coworker.
-@export var player_walk_area := Rect2(0.09, 0.865, 0.82, 0.105)
+## Operations Manager can never end up hidden behind a coworker. It is narrower than
+## walk_area so the manager, who is nearest the camera and drawn largest, keeps 24 px clear
+## of the screen edge.
+@export var player_walk_area := Rect2(0.125, 0.865, 0.75, 0.105)
 ## Where each coworker stands, as fractions of the stage, by node name. They alternate
 ## between two close rows along the wainscot, leaving the coffee mug (x 0.40) in view. On
 ## narrow stages the spots get close enough for strollers to meet; they then simply wait.
@@ -18,10 +20,10 @@ extends TextureRect
 	&"RandomCoworker1": Vector2(0.195, 0.825),
 	&"Hana": Vector2(0.3, 0.785),
 	&"RandomCoworker2": Vector2(0.49, 0.825),
-	&"Director": Vector2(0.595, 0.785),
-	&"RandomCoworker3": Vector2(0.7, 0.825),
-	&"Ana": Vector2(0.805, 0.785),
-	&"RandomCoworker4": Vector2(0.91, 0.825),
+	&"Director": Vector2(0.58, 0.785),
+	&"RandomCoworker3": Vector2(0.67, 0.825),
+	&"Ana": Vector2(0.76, 0.785),
+	&"RandomCoworker4": Vector2(0.85, 0.825),
 }
 ## Extra resolution that smooths the cutout's alpha-tested edges.
 @export_range(1.0, 2.0, 0.25) var supersampling := 2.0
@@ -46,6 +48,13 @@ func _ready() -> void:
 	# Window scaling can change the pixel density without resizing this control.
 	get_window().size_changed.connect(_update_stage)
 	_update_stage()
+
+
+## Pauses or resumes the player's WASD walking, for example while a memo covers the stage.
+func set_player_input_enabled(enabled: bool) -> void:
+	for character: PaperDollWalker in _cast:
+		if character is OperationsManager:
+			(character as OperationsManager).set_input_enabled(enabled)
 
 
 func _update_stage() -> void:

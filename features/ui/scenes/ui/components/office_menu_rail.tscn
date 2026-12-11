@@ -6,13 +6,65 @@
 [ext_resource type="PackedScene" path="res://features/ui/scenes/ui/components/office_menu_status_footer.tscn" id="4"]
 
 [node name="MenuRail" type="Panel"]
-layout_mode = 0
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_right = 380.0
+grow_vertical = 2
+mouse_filter = 1
 script = ExtResource("1")
 
-[node name="Branding" parent="." instance=ExtResource("2")]
+[node name="Column" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="Upper" type="ScrollContainer" parent="Column"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+follow_focus = true
+horizontal_scroll_mode = 0
+
+[node name="UpperMargin" type="MarginContainer" parent="Column/Upper"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 27
+theme_override_constants/margin_bottom = 0
+
+[node name="UpperStack" type="VBoxContainer" parent="Column/Upper/UpperMargin"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="Branding" parent="Column/Upper/UpperMargin/UpperStack" instance=ExtResource("2")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Actions" parent="Column/Upper/UpperMargin/UpperStack" instance=ExtResource("3")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="FlexibleSpace" type="Control" parent="Column"]
+custom_minimum_size = Vector2(0, 8)
+layout_mode = 2
 mouse_filter = 2
 
-[node name="Actions" parent="." instance=ExtResource("3")]
-
-[node name="StatusFooter" parent="." instance=ExtResource("4")]
+[node name="Lower" type="MarginContainer" parent="Column"]
+layout_mode = 2
 mouse_filter = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 27
+theme_override_constants/margin_bottom = 16
+
+[node name="StatusFooter" parent="Column/Lower" instance=ExtResource("4")]
+unique_name_in_owner = true
+layout_mode = 2
