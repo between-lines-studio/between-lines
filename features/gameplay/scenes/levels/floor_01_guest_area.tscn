@@ -1,0 +1,259 @@
+[gd_scene format=3 uid="uid://dxnrcd6ydkspt"]
+
+[ext_resource type="PackedScene" uid="uid://d2b0idoi0xcuo" path="res://features/world/assets/environments/office/modules/floor.glb" id="1_floor"]
+[ext_resource type="PackedScene" uid="uid://b6aqd81fg6rtx" path="res://features/world/assets/environments/office/modules/walls_standard.glb" id="2_walls"]
+[ext_resource type="PackedScene" uid="uid://b7gapxxu46aro" path="res://features/world/assets/environments/office/modules/windows_standard.glb" id="3_windows"]
+[ext_resource type="PackedScene" uid="uid://b7s3yg0u8r2n8" path="res://features/world/assets/environments/office/modules/elevator.glb" id="4_elevator"]
+[ext_resource type="Script" uid="uid://cnd7qlt2nqx1n" path="res://features/world/scripts/office/office_room_shell.gd" id="5_shell_script"]
+[ext_resource type="Resource" uid="uid://dcjyu224n62h4" path="res://features/world/resources/office/themes/floor_01_guest_area.tres" id="6_theme"]
+[ext_resource type="PackedScene" uid="uid://dtke3cokysatd" path="res://features/world/assets/environments/office/modules/decor/decor_company_sign.glb" id="7_company_sign"]
+[ext_resource type="PackedScene" uid="uid://xgawlyd260r" path="res://features/world/assets/environments/office/modules/decor/decor_floor_board.glb" id="8_floor_board"]
+[ext_resource type="PackedScene" uid="uid://cj2xgtdumh6lk" path="res://features/world/assets/environments/office/modules/decor/decor_dept_banner.glb" id="9_dept_banner"]
+[ext_resource type="PackedScene" uid="uid://bncrkrrprfwox" path="res://features/world/assets/environments/office/modules/decor/decor_wall_clock.glb" id="10_wall_clock"]
+[ext_resource type="PackedScene" uid="uid://c1o8wq31tkjh3" path="res://features/world/assets/environments/office/modules/decor/decor_emblem_lobby.glb" id="11_emblem"]
+[ext_resource type="FontFile" uid="uid://dp60b7s3umfia" path="res://features/ui/assets/fonts/fredoka.ttf" id="13_font"]
+[ext_resource type="PackedScene" uid="uid://cq6s2yubq8xdw" path="res://features/world/assets/environments/backgrounds/window_backdrop.glb" id="14_backdrop"]
+[ext_resource type="Script" uid="uid://dpdghatkc65s8" path="res://features/world/scripts/office/window_backdrop.gd" id="15_backdrop_script"]
+[ext_resource type="Resource" uid="uid://cy2uc5hyy2vbh" path="res://features/world/resources/office/weather/backdrop_golden.tres" id="16_weather"]
+
+[sub_resource type="Environment" id="Environment_room"]
+background_mode = 1
+background_color = Color(0.0706, 0.0392, 0.0784, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.769, 0.627, 0.753, 1)
+ambient_light_energy = 0.36
+tonemap_mode = 2
+tonemap_exposure = 0.95
+
+[node name="Floor01GuestArea" type="Node3D" unique_id=1979962607]
+
+[node name="RoomShell" type="Node3D" parent="." unique_id=79407248]
+script = ExtResource("5_shell_script")
+room_theme = ExtResource("6_theme")
+
+[node name="Floor" parent="RoomShell" unique_id=1005556167 instance=ExtResource("1_floor")]
+
+[node name="Walls" parent="RoomShell" unique_id=1811214563 instance=ExtResource("2_walls")]
+
+[node name="Windows" parent="RoomShell" unique_id=358490566 instance=ExtResource("3_windows")]
+
+[node name="Elevator" parent="RoomShell" unique_id=760203143 instance=ExtResource("4_elevator")]
+
+[node name="Decor" type="Node3D" parent="RoomShell" unique_id=1469403301]
+
+[node name="CompanySign" parent="RoomShell/Decor" unique_id=1564772478 instance=ExtResource("7_company_sign")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, -5.07)
+
+[node name="Text" type="Label3D" parent="RoomShell/Decor/CompanySign" unique_id=76627892]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.1)
+pixel_size = 0.006
+modulate = Color(0.961, 0.784, 0.259, 1)
+text = "BYTEWORKS INC."
+font = ExtResource("13_font")
+font_size = 44
+outline_size = 0
+
+[node name="FloorBoard" parent="RoomShell/Decor" unique_id=485307695 instance=ExtResource("8_floor_board")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, -5.07)
+
+[node name="Header" type="Label3D" parent="RoomShell/Decor/FloorBoard" unique_id=187725639]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.62, 0.13)
+pixel_size = 0.0055
+modulate = Color(0.961, 0.784, 0.259, 1)
+text = "FLOOR 1  ·  GUEST AREA"
+font = ExtResource("13_font")
+font_size = 40
+outline_size = 0
+
+[node name="Concept" type="Label3D" parent="RoomShell/Decor/FloorBoard" unique_id=113760390]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, 0.13)
+pixel_size = 0.0062
+modulate = Color(0.91, 0.937, 0.902, 1)
+text = "VARIABLES"
+font = ExtResource("13_font")
+font_size = 90
+outline_size = 0
+
+[node name="DeptBanner" parent="RoomShell/Decor" unique_id=2018738920 instance=ExtResource("9_dept_banner")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 2.55, -5.07)
+
+[node name="Text" type="Label3D" parent="RoomShell/Decor/DeptBanner" unique_id=1558780145]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.07)
+modulate = Color(0.957, 0.925, 0.847, 1)
+text = "LOBBY & ADMIN"
+font = ExtResource("13_font")
+font_size = 36
+outline_size = 0
+
+[node name="WallClock" parent="RoomShell/Decor" unique_id=1135169185 instance=ExtResource("10_wall_clock")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 3.3, -5.07)
+
+[node name="ChapterEmblem" parent="RoomShell/Decor" unique_id=2099755364 instance=ExtResource("11_emblem")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.92, 3, -5.07)
+
+[node name="ElevatorFloorNumber" type="Label3D" parent="RoomShell/Decor" unique_id=1214374815]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -6.71, 2.75, 0.9)
+modulate = Color(1, 0.706, 0.227, 1)
+text = "1"
+font = ExtResource("13_font")
+font_size = 64
+outline_size = 0
+
+[node name="WindowBackdrop" type="Node3D" parent="." unique_id=767259083]
+script = ExtResource("15_backdrop_script")
+weather = ExtResource("16_weather")
+
+[node name="Diorama" parent="WindowBackdrop" unique_id=1533766226 instance=ExtResource("14_backdrop")]
+
+[node name="FillBack" type="DirectionalLight3D" parent="WindowBackdrop" unique_id=2068030230]
+transform = Transform3D(0.9396926, -0.17101006, 0.2961981, 0, 0.8660254, 0.5, -0.34202012, -0.4698463, 0.81379765, 0, 0, 0)
+light_color = Color(1, 0.8, 0.596, 1)
+light_energy = 0.45
+light_specular = 0.0
+light_cull_mask = 2
+
+[node name="FillLeft" type="DirectionalLight3D" parent="WindowBackdrop" unique_id=1506574074]
+transform = Transform3D(-0.34202012, -0.4698463, 0.81379765, 0, 0.8660254, 0.5, -0.9396926, 0.17101006, -0.2961981, 0, 0, 0)
+light_color = Color(1, 0.8, 0.596, 1)
+light_energy = 0.45
+light_specular = 0.0
+light_cull_mask = 2
+
+[node name="FillRight" type="DirectionalLight3D" parent="WindowBackdrop" unique_id=183259164]
+transform = Transform3D(0.34202015, 0.4698463, -0.81379765, 0, 0.8660254, 0.5, 0.9396926, -0.17101008, 0.29619813, 0, 0, 0)
+light_color = Color(1, 0.8, 0.596, 1)
+light_energy = 0.45
+light_specular = 0.0
+light_cull_mask = 2
+
+[node name="SpotBackLeft" type="SpotLight3D" parent="WindowBackdrop" unique_id=1097608861]
+transform = Transform3D(0.9806, 0.1682, -0.1009, 0, 0.5144, 0.8575, 0.1961, -0.8409, 0.5044, -4.8, 9.2, -5.5)
+light_color = Color(1, 0.8, 0.596, 1)
+light_specular = 0.0
+light_cull_mask = 2
+shadow_enabled = true
+shadow_blur = 2.5
+spot_range = 10.0
+spot_attenuation = 0.4
+spot_angle = 80.0
+
+[node name="SpotBackRight" type="SpotLight3D" parent="WindowBackdrop" unique_id=1884483305]
+transform = Transform3D(0.9806, -0.1682, 0.1009, 0, 0.5144, 0.8575, -0.1961, -0.8409, 0.5044, 4.8, 9.2, -5.5)
+light_color = Color(1, 0.8, 0.596, 1)
+light_specular = 0.0
+light_cull_mask = 2
+shadow_enabled = true
+shadow_blur = 2.5
+spot_range = 10.0
+spot_attenuation = 0.4
+spot_angle = 80.0
+
+[node name="SpotLeftRear" type="SpotLight3D" parent="WindowBackdrop" unique_id=1047296269]
+transform = Transform3D(0.2316, -0.8771, 0.4208, 0, 0.4325, 0.9016, -0.9728, -0.2088, 0.1002, -7.3, 8.2, -2.6)
+light_color = Color(1, 0.8, 0.596, 1)
+light_specular = 0.0
+light_cull_mask = 2
+shadow_enabled = true
+shadow_blur = 2.5
+spot_range = 10.0
+spot_attenuation = 0.4
+spot_angle = 80.0
+
+[node name="SpotLeftFront" type="SpotLight3D" parent="WindowBackdrop" unique_id=252920262]
+transform = Transform3D(-0.1182, -0.8987, 0.4224, 0, 0.4253, 0.905, -0.993, 0.107, -0.0503, -7.3, 8.2, 2.9)
+light_color = Color(1, 0.8, 0.596, 1)
+light_specular = 0.0
+light_cull_mask = 2
+shadow_enabled = true
+shadow_blur = 2.5
+spot_range = 10.0
+spot_attenuation = 0.4
+spot_angle = 80.0
+
+[node name="SpotRightRear" type="SpotLight3D" parent="WindowBackdrop" unique_id=294528070]
+transform = Transform3D(0.2316, 0.8771, -0.4208, 0, 0.4325, 0.9016, 0.9728, -0.2088, 0.1002, 7.3, 8.2, -1.6)
+light_color = Color(1, 0.8, 0.596, 1)
+light_specular = 0.0
+light_cull_mask = 2
+shadow_enabled = true
+shadow_blur = 2.5
+spot_range = 10.0
+spot_attenuation = 0.4
+spot_angle = 80.0
+
+[node name="SpotRightFront" type="SpotLight3D" parent="WindowBackdrop" unique_id=1034305756]
+transform = Transform3D(-0.2316, 0.8771, -0.4208, 0, 0.4325, 0.9016, 0.9728, 0.2088, -0.1002, 7.3, 8.2, 2)
+light_color = Color(1, 0.8, 0.596, 1)
+light_specular = 0.0
+light_cull_mask = 2
+shadow_enabled = true
+shadow_blur = 2.5
+spot_range = 10.0
+spot_attenuation = 0.4
+spot_angle = 80.0
+
+[node name="Lamps" type="Node3D" parent="." unique_id=1640068233]
+
+[node name="Lamp00" type="OmniLight3D" parent="Lamps" unique_id=1068806082]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.2, -2.9)
+light_color = Color(1, 0.812, 0.541, 1)
+light_energy = 1.375
+light_cull_mask = 4294967293
+omni_range = 6.5
+omni_attenuation = 1.3
+
+[node name="Lamp01" type="OmniLight3D" parent="Lamps" unique_id=2017649522]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.2, 3, -2.6)
+light_color = Color(1, 0.812, 0.541, 1)
+light_energy = 1.375
+light_cull_mask = 4294967293
+omni_range = 6.5
+omni_attenuation = 1.3
+
+[node name="Lamp02" type="OmniLight3D" parent="Lamps" unique_id=923664845]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2, 3, -2.6)
+light_color = Color(1, 0.812, 0.541, 1)
+light_energy = 1.375
+light_cull_mask = 4294967293
+omni_range = 6.5
+omni_attenuation = 1.3
+
+[node name="Lamp03" type="OmniLight3D" parent="Lamps" unique_id=275412549]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.1, 2.8, 2.2)
+light_color = Color(1, 0.812, 0.541, 1)
+light_energy = 1.375
+light_cull_mask = 4294967293
+omni_range = 6.5
+omni_attenuation = 1.3
+
+[node name="Lamp04" type="OmniLight3D" parent="Lamps" unique_id=121933458]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.1, 2.8, 2.2)
+light_color = Color(1, 0.812, 0.541, 1)
+light_energy = 1.375
+light_cull_mask = 4294967293
+omni_range = 6.5
+omni_attenuation = 1.3
+
+[node name="PreviewCamera" type="Camera3D" parent="." unique_id=1794545383]
+transform = Transform3D(1, 0, 0, 0, 0.49999997, 0.86602545, 0, -0.86602545, 0.49999997, 0, 18.99, 9.9)
+current = true
+fov = 40.0
+
+[node name="KeyLight" type="DirectionalLight3D" parent="." unique_id=589807189]
+transform = Transform3D(-4.371139e-08, -0.40673664, 0.9135454, 0, 0.9135454, 0.40673664, -1, 1.7779023e-08, -3.993234e-08, 0, 0, 0)
+light_color = Color(1, 0.604, 0.322, 1)
+light_energy = 1.25
+light_cull_mask = 4294967293
+shadow_enabled = true
+shadow_opacity = 0.75
+shadow_blur = 2.5
+directional_shadow_max_distance = 40.0
+
+[node name="FillLight" type="DirectionalLight3D" parent="." unique_id=1794488067]
+transform = Transform3D(-0.8660254, -0.28678825, 0.4095761, 0, 0.81915206, 0.57357645, -0.50000006, 0.49673176, -0.7094065, 0, 0, 0)
+light_color = Color(0.541, 0.439, 0.784, 1)
+light_energy = 0.22
+light_cull_mask = 4294967293
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=643038137]
+environment = SubResource("Environment_room")

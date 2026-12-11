@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="OfficeRoomTheme" format=3 uid="uid://ch8bufvmrjjnw"]
+
+[ext_resource type="Script" uid="uid://bjptrxurww884" path="res://features/world/scripts/office/office_room_theme.gd" id="1_script"]
+
+[resource]
+resource_name = "Floor 15 Mail Sorting"
+script = ExtResource("1_script")

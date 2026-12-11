@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="OfficeRoomTheme" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://features/world/scripts/office/office_room_theme.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+resource_name = "Floor 16 Loading Dock"
+floor_grout = Color(0.2567, 0.2653, 0.2588, 1)
+floor_tile_dark = Color(0.4013, 0.4148, 0.4047, 1)
+floor_tile_light = Color(0.4667, 0.4824, 0.4706, 1)
+theme_trim = Color(0.8235, 0.7020, 0.2706, 1)
+walls = Color(0.7373, 0.7529, 0.7412, 1)

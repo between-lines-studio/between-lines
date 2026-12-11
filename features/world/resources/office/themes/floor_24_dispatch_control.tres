@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="OfficeRoomTheme" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://features/world/scripts/office/office_room_theme.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+resource_name = "Floor 24 Dispatch Control"
+floor_grout = Color(0.1898, 0.2329, 0.2286, 1)
+floor_tile_dark = Color(0.2968, 0.3642, 0.3575, 1)
+floor_tile_light = Color(0.3451, 0.4235, 0.4157, 1)
+theme_trim = Color(0.2980, 0.5725, 0.5647, 1)
+walls = Color(0.7765, 0.8196, 0.8118, 1)

@@ -1,0 +1,7 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://ws27xq0lyjx0"]
+
+[resource]
+resource_name = "Office_FloorGrout"
+cull_mode = 2
+albedo_color = Color(0.44313726, 0.3019608, 0.19607843, 1)
+roughness = 0.95

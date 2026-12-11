@@ -4,7 +4,7 @@
 
 The project uses a feature-based layout. Each feature owns its scenes, scripts, assets, content, resources, and tests where applicable. This keeps changes and their related tests close to the behavior they support.
 
-The current repository is a structural scaffold. Most feature files are purpose notes; game scenes and logic can be added inside the corresponding feature folders as they are implemented.
+The project remains a structural scaffold for the playable game loop, with static room-shell models for the campaign floors. Most other feature files are purpose notes; game scenes and logic can be added inside the corresponding feature folders as they are implemented.
 
 ## Technology Stack
 
@@ -38,7 +38,7 @@ Feature folders retain useful internal groupings such as `scenes/`, `scripts/`, 
 
 ## Scene Architecture
 
-Feature scenes belong under that feature's `scenes/` folder. The main entry scene and level scenes belong to `features/gameplay/scenes/`. Keep scene references local to their owning feature where practical.
+Feature scenes belong under that feature's `scenes/` folder. The main entry scene and level scenes belong to `features/gameplay/scenes/`, including `features/gameplay/scenes/levels/`. Keep scene references local to their owning feature where practical. Blender source and shared office-shell geometry variants belong to `features/world/assets/environments/office/`; per-floor Godot material themes belong to `features/world/resources/office/themes/`. Background art behind playable areas, such as the window backdrop, belongs to `features/world/assets/environments/backgrounds/`; its scripts and weather settings stay with the office ones. The gameplay level scenes assemble the shared static components without runtime room-generation logic.
 
 ## Script Architecture
 

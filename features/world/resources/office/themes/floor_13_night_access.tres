@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="OfficeRoomTheme" format=3 uid="uid://byvl5i5l87we6"]
+
+[ext_resource type="Script" uid="uid://bjptrxurww884" path="res://features/world/scripts/office/office_room_theme.gd" id="1_script"]
+
+[resource]
+resource_name = "Floor 13 Night Access"
+script = ExtResource("1_script")
+floor_grout = Color(0.151, 0.1855, 0.2222, 1)
+floor_tile_dark = Color(0.2361, 0.29, 0.3474, 1)
+floor_tile_light = Color(0.2745, 0.3373, 0.4039, 1)
+theme_trim = Color(0.8275, 0.6353, 0.3569, 1)
+walls = Color(0.6667, 0.7255, 0.7725, 1)

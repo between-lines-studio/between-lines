@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="OfficeRoomTheme" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://features/world/scripts/office/office_room_theme.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+resource_name = "Floor 12 Escort Checkpoint"
+floor_grout = Color(0.2567, 0.2718, 0.2631, 1)
+floor_tile_dark = Color(0.4013, 0.4249, 0.4115, 1)
+floor_tile_light = Color(0.4667, 0.4941, 0.4784, 1)
+theme_trim = Color(0.4667, 0.6118, 0.4510, 1)
+walls = Color(0.8314, 0.8471, 0.8392, 1)

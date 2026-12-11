@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="OfficeRoomTheme" format=3 uid="uid://bm6vmw1sh3b3m"]
+
+[ext_resource type="Script" uid="uid://bjptrxurww884" path="res://features/world/scripts/office/office_room_theme.gd" id="1_script"]
+
+[resource]
+resource_name = "Floor 09 Badge Gate"
+script = ExtResource("1_script")
+floor_grout = Color(0.2459, 0.2696, 0.2933, 1)
+floor_tile_dark = Color(0.3845, 0.4216, 0.4587, 1)
+floor_tile_light = Color(0.4471, 0.4902, 0.5333, 1)
+theme_trim = Color(0.3608, 0.4431, 0.549, 1)
+walls = Color(0.7961, 0.8235, 0.8471, 1)

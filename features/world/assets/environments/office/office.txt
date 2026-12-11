@@ -1,1 +1,8 @@
-Purpose: Store visual assets that build the office environment.
+Purpose: Store Blender source files and shared office-shell geometry used by the gameplay floor scenes.
+The shared modules are one floor, one elevator, standard/security/B1 wall variants, and standard/security window variants.
+Floor-specific colors are editable Godot resources under features/world/resources/office/themes/.
+Keep furniture, puzzle props, and runtime behavior out of these environment assets.
+Each shell follows the demo's open-front office layout, tiled floor, paneled high walls, and window bays.
+The fixed elevator fixture sits in the left wall at x=-7.0, z=0.9; it is architectural, not a puzzle prop.
+Wall decor modules (name sign, clock, picture frame, sconce) live in modules/decor/ and come from the Decor_* collections.
+Export with tools/export_office_modular_library.py.
