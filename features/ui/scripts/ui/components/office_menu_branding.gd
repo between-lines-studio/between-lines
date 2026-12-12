@@ -1,8 +1,9 @@
 class_name OfficeMenuBranding
 extends VBoxContainer
 
-## The top of the menu rail: the company stamp, the title, the subtitle and the heading
-## with its rule. Heights come from the text, so large_text reflows without overlapping.
+## The top of the menu rail: the company stamp, the title and the subtitle. Heights come
+## from the text, so large_text reflows without overlapping. The gap below the subtitle
+## belongs to the rail column.
 
 const STAMP_TEXT_SIZE := 14
 const STAMP_BORDER := 2
@@ -14,20 +15,12 @@ const TITLE_TEXT_SIZE := 52
 const TITLE_LINE_SPACING := -14
 const TITLE_SHADOW_OFFSET := 3
 const SUBTITLE_TEXT_SIZE := 15
-const HEADING_TEXT_SIZE := 14
-const RULE_HEIGHT := 2.0
-const RULE_ALPHA := 0.7
 const STAMP_GAP := 12.0
 const TITLE_GAP := 6.0
-const SUBTITLE_GAP := 20.0
-const LARGE_TEXT_SUBTITLE_GAP := 12.0
-const HEADING_GAP := 6.0
-const RULE_GAP := 12.0
 
 @export var brand_text := "BYTEWORKS INC."
 @export_multiline var title_text := "BETWEEN\nLINES"
 @export var subtitle_text := "Trace the code. Understand the story."
-@export var section_text := "CHOOSE YOUR SHIFT"
 
 var _large_text := false
 var _stamp_holder: Control
@@ -35,9 +28,6 @@ var _stamp: PanelContainer
 var _brand_label: Label
 var _title_label: Label
 var _subtitle_label: Label
-var _subtitle_gap: Control
-var _section_label: Label
-var _divider: ColorRect
 
 
 func _ready() -> void:
@@ -61,41 +51,24 @@ func _ready() -> void:
 	)
 	_subtitle_label.name = "Subtitle"
 	add_child(_subtitle_label)
-	_subtitle_gap = _add_gap(SUBTITLE_GAP)
-	_section_label = OfficeUiStyle.make_label(
-		section_text, OfficeUiStyle.TAPE, OfficeUiStyle.DISPLAY_FONT, HEADING_TEXT_SIZE, true
-	)
-	_section_label.name = "Heading"
-	add_child(_section_label)
-	_add_gap(HEADING_GAP)
-	_divider = ColorRect.new()
-	_divider.name = "PaperRule"
-	_divider.color = Color(OfficeUiStyle.PAPER_EDGE, RULE_ALPHA)
-	_divider.custom_minimum_size.y = RULE_HEIGHT
-	_divider.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(_divider)
-	_add_gap(RULE_GAP)
 	set_large_text(_large_text)
 
 
-func configure(brand: String, title: String, subtitle: String, section: String) -> void:
+func configure(brand: String, title: String, subtitle: String) -> void:
 	brand_text = brand
 	title_text = title
 	subtitle_text = subtitle
-	section_text = section
 	if not is_node_ready():
 		return
 	_brand_label.text = brand_text
 	_title_label.text = title_text
 	_subtitle_label.text = subtitle_text
-	_section_label.text = section_text
 
 
 func set_large_text(enabled: bool) -> void:
 	_large_text = enabled
 	if not is_node_ready():
 		return
-	_subtitle_gap.custom_minimum_size.y = LARGE_TEXT_SUBTITLE_GAP if enabled else SUBTITLE_GAP
 	OfficeUiStyle.apply_large_text(self, enabled)
 
 
@@ -143,9 +116,8 @@ func _stamp_style() -> StyleBoxFlat:
 	return style
 
 
-func _add_gap(height: float) -> Control:
+func _add_gap(height: float) -> void:
 	var gap := Control.new()
 	gap.custom_minimum_size.y = height
 	gap.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(gap)
-	return gap

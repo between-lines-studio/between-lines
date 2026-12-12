@@ -36,6 +36,9 @@ const OPEN_DROP := 12.0
 @export_multiline var body_text := "This closes Between Lines. The office will still be here."
 @export var cancel_text := "STAY"
 @export var confirm_text := "CLOCK OUT"
+## OfficeIcons names drawn beside each caption.
+@export var cancel_icon := &"back"
+@export var confirm_icon := &"exit"
 
 var _reduced_motion := false
 var _open_tween: Tween
@@ -154,7 +157,7 @@ func _on_button_activated(action: StringName) -> void:
 
 
 func _on_dim_input(event: InputEvent) -> void:
-	if event is InputEventMouseButton and event.is_pressed():
+	if OfficeUiStyle.is_left_press(event):
 		_dim.accept_event()
 		_cancel()
 
@@ -225,18 +228,21 @@ func _build_card() -> void:
 	buttons.alignment = BoxContainer.ALIGNMENT_END
 	buttons.add_theme_constant_override(&"separation", BUTTON_GAP)
 	content.add_child(buttons)
-	_cancel_button = _make_button(cancel_text, &"cancel", false)
+	_cancel_button = _make_button(cancel_text, &"cancel", false, cancel_icon)
 	buttons.add_child(_cancel_button)
-	_confirm_button = _make_button(confirm_text, &"confirm", true)
+	_confirm_button = _make_button(confirm_text, &"confirm", true, confirm_icon)
 	buttons.add_child(_confirm_button)
 
 
-func _make_button(caption: String, action: StringName, primary: bool) -> OfficePaperButton:
+func _make_button(
+	caption: String, action: StringName, primary: bool, icon: StringName
+) -> OfficePaperButton:
 	var button := OfficePaperButton.new()
 	button.name = String(action).to_pascal_case()
 	button.text = caption
 	button.action_id = action
 	button.primary = primary
+	button.icon_id = icon
 	button.surface = OfficePaperButton.Surface.PAPER
 	button.text_size = BUTTON_TEXT_SIZE
 	button.custom_minimum_size = BUTTON_SIZE

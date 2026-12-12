@@ -1,0 +1,14 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://features/ui/scripts/ui/components/office_menu_top_bar.gd" id="1"]
+
+[node name="MenuTopBar" type="Control"]
+layout_mode = 3
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -332.0
+offset_right = -16.0
+offset_bottom = 52.0
+grow_horizontal = 0
+mouse_filter = 2
+script = ExtResource("1")
