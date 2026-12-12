@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="OfficeRoomTheme" format=3 uid="uid://bhamqp2w788w1"]
+
+[ext_resource type="Script" path="res://features/world/scripts/office/office_room_theme.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+resource_name = "Floor 21 Incoming Records"
+floor_grout = Color(0.2738, 0.3025, 0.2623, 1)
+floor_tile_dark = Color(0.4281, 0.4730, 0.4101, 1)
+floor_tile_light = Color(0.4978, 0.5500, 0.4769, 1)
+theme_trim = Color(0.3922, 0.5294, 0.6275, 1)
+walls = Color(0.8471, 0.8902, 0.8471, 1)

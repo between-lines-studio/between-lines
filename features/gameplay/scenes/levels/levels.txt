@@ -1,1 +1,5 @@
-Purpose: Organize scenes for complete playable levels or stages.
+Purpose: Store one static Godot scene for each campaign floor.
+Each scene reuses the shared floor, elevator, and the required standard/security/B1 wall and window geometry variants under features/world/assets/environments/office/modules/.
+Each scene assigns its editable Godot theme from features/world/resources/office/themes/.
+The preview camera uses the demo's elevated 60-degree overview framing for consistent room previews.
+Keep game logic and puzzle interactions outside these room-only scenes for now.

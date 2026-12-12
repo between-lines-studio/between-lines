@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://dhmpc4v1sur2e"]
+
+[ext_resource type="PackedScene" uid="uid://bdo2cdb41dsce" path="res://features/world/scenes/office/room_shell_standard.tscn" id="1_room_shell_standard"]
+[ext_resource type="Resource" uid="uid://cnhvb52kesddp" path="res://features/world/resources/office/themes/floor_18_filing_nook.tres" id="2_floor_18_filing_nook"]
+[ext_resource type="PackedScene" uid="uid://b8r72n8senshn" path="res://features/world/assets/environments/office/modules/decor/decor_emblem_records.glb" id="3_decor_emblem_records"]
+[ext_resource type="PackedScene" uid="uid://dphtk6gmog6fu" path="res://features/world/scenes/office/lighting_snowfall.tscn" id="4_lighting_snowfall"]
+
+[node name="Floor18FilingNook" type="Node3D" unique_id=176556722]
+
+[node name="RoomShellStandard" parent="." unique_id=549417600 instance=ExtResource("1_room_shell_standard")]
+room_theme = ExtResource("2_floor_18_filing_nook")
+
+[node name="Header" parent="RoomShellStandard/Decor/FloorBoard" parent_id_path=PackedInt32Array(549417600, 1384187638) index="3" unique_id=547107837]
+text = "FLOOR 18  ·  FILING NOOK"
+font_size = 40
+
+[node name="Concept" parent="RoomShellStandard/Decor/FloorBoard" parent_id_path=PackedInt32Array(549417600, 1384187638) index="4" unique_id=552404742]
+text = "LISTS"
+font_size = 90
+
+[node name="Text" parent="RoomShellStandard/Decor/DeptBanner" parent_id_path=PackedInt32Array(549417600, 1169616932) index="1" unique_id=1896216984]
+text = "RECORDS & DISPATCH"
+
+[node name="ElevatorFloorNumber" parent="RoomShellStandard/Decor" parent_id_path=PackedInt32Array(549417600, 1442581095) index="4" unique_id=532896083]
+text = "18"
+
+[node name="ChapterEmblem" parent="RoomShellStandard/Decor" parent_id_path=PackedInt32Array(549417600, 1442581095) index="5" unique_id=1154733211 instance=ExtResource("3_decor_emblem_records")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.92, 3, -5.07)
+
+[node name="LightingSnowfall" parent="." unique_id=488986206 instance=ExtResource("4_lighting_snowfall")]
+
+[node name="PreviewCamera" type="Camera3D" parent="." unique_id=416511968]
+transform = Transform3D(1, 0, 0, 0, 0.49999997, 0.86602545, 0, -0.86602545, 0.49999997, 0, 18.99, 9.9)
+current = true
+fov = 40.0
+
+[editable path="RoomShellStandard"]

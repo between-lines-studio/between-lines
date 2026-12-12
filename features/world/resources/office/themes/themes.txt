@@ -1,0 +1,1 @@
+Purpose: Store one color theme per campaign floor, applied to the room shell by office_room_shell.gd.

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="OfficeRoomTheme" format=3 uid="uid://3yo27af4ruu3"]
+
+[ext_resource type="Script" path="res://features/world/scripts/office/office_room_theme.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+resource_name = "Floor 17 Printer Station"
+floor_grout = Color(0.2833, 0.2961, 0.3025, 1)
+floor_tile_dark = Color(0.4430, 0.4630, 0.4730, 1)
+floor_tile_light = Color(0.5151, 0.5384, 0.5500, 1)
+theme_trim = Color(0.7255, 0.3608, 0.3059, 1)
+walls = Color(0.8510, 0.8784, 0.8824, 1)

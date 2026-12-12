@@ -1,0 +1,84 @@
+[gd_scene format=3 uid="uid://di2pawd1m76j5"]
+
+[ext_resource type="Script" uid="uid://dpdghatkc65s8" path="res://features/world/scripts/office/window_backdrop.gd" id="1_window_backdrop"]
+[ext_resource type="PackedScene" uid="uid://cq6s2yubq8xdw" path="res://features/world/assets/environments/backgrounds/window_backdrop.glb" id="2_window_backdrop"]
+
+[node name="WindowBackdrop" type="Node3D" unique_id=1048663513]
+script = ExtResource("1_window_backdrop")
+
+[node name="Diorama" parent="." unique_id=1086742244 instance=ExtResource("2_window_backdrop")]
+
+[node name="FillBack" type="DirectionalLight3D" parent="." unique_id=1311976213]
+transform = Transform3D(0.9396926, -0.17101006, 0.2961981, 0, 0.8660254, 0.5, -0.34202012, -0.4698463, 0.81379765, 0, 0, 0)
+light_specular = 0.0
+light_cull_mask = 2
+
+[node name="FillLeft" type="DirectionalLight3D" parent="." unique_id=1573476915]
+transform = Transform3D(-0.34202012, -0.4698463, 0.81379765, 0, 0.8660254, 0.5, -0.9396926, 0.17101006, -0.2961981, 0, 0, 0)
+light_specular = 0.0
+light_cull_mask = 2
+
+[node name="FillRight" type="DirectionalLight3D" parent="." unique_id=920226121]
+transform = Transform3D(0.34202015, 0.4698463, -0.81379765, 0, 0.8660254, 0.5, 0.9396926, -0.17101008, 0.29619813, 0, 0, 0)
+light_specular = 0.0
+light_cull_mask = 2
+
+[node name="SpotBackLeft" type="SpotLight3D" parent="." unique_id=471116591]
+transform = Transform3D(0.9806, 0.1682, -0.1009, 0, 0.5144, 0.8575, 0.1961, -0.8409, 0.5044, -4.8, 9.2, -5.5)
+light_specular = 0.0
+light_cull_mask = 2
+shadow_enabled = true
+shadow_blur = 2.5
+spot_range = 10.0
+spot_attenuation = 0.4
+spot_angle = 80.0
+
+[node name="SpotBackRight" type="SpotLight3D" parent="." unique_id=540713621]
+transform = Transform3D(0.9806, -0.1682, 0.1009, 0, 0.5144, 0.8575, -0.1961, -0.8409, 0.5044, 4.8, 9.2, -5.5)
+light_specular = 0.0
+light_cull_mask = 2
+shadow_enabled = true
+shadow_blur = 2.5
+spot_range = 10.0
+spot_attenuation = 0.4
+spot_angle = 80.0
+
+[node name="SpotLeftRear" type="SpotLight3D" parent="." unique_id=673075277]
+transform = Transform3D(0.2316, -0.8771, 0.4208, 0, 0.4325, 0.9016, -0.9728, -0.2088, 0.1002, -7.3, 8.2, -2.6)
+light_specular = 0.0
+light_cull_mask = 2
+shadow_enabled = true
+shadow_blur = 2.5
+spot_range = 10.0
+spot_attenuation = 0.4
+spot_angle = 80.0
+
+[node name="SpotLeftFront" type="SpotLight3D" parent="." unique_id=1169536714]
+transform = Transform3D(-0.1182, -0.8987, 0.4224, 0, 0.4253, 0.905, -0.993, 0.107, -0.0503, -7.3, 8.2, 2.9)
+light_specular = 0.0
+light_cull_mask = 2
+shadow_enabled = true
+shadow_blur = 2.5
+spot_range = 10.0
+spot_attenuation = 0.4
+spot_angle = 80.0
+
+[node name="SpotRightRear" type="SpotLight3D" parent="." unique_id=1271337910]
+transform = Transform3D(0.2316, 0.8771, -0.4208, 0, 0.4325, 0.9016, 0.9728, -0.2088, 0.1002, 7.3, 8.2, -1.6)
+light_specular = 0.0
+light_cull_mask = 2
+shadow_enabled = true
+shadow_blur = 2.5
+spot_range = 10.0
+spot_attenuation = 0.4
+spot_angle = 80.0
+
+[node name="SpotRightFront" type="SpotLight3D" parent="." unique_id=490969618]
+transform = Transform3D(-0.2316, 0.8771, -0.4208, 0, 0.4325, 0.9016, 0.9728, 0.2088, -0.1002, 7.3, 8.2, 2)
+light_specular = 0.0
+light_cull_mask = 2
+shadow_enabled = true
+shadow_blur = 2.5
+spot_range = 10.0
+spot_attenuation = 0.4
+spot_angle = 80.0

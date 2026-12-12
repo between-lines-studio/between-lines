@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://dnx2vocktnnvk"]
+
+[ext_resource type="PackedScene" uid="uid://bdo2cdb41dsce" path="res://features/world/scenes/office/room_shell_standard.tscn" id="1_room_shell_standard"]
+[ext_resource type="Resource" uid="uid://3yo27af4ruu3" path="res://features/world/resources/office/themes/floor_17_printer_station.tres" id="2_floor_17_printer_station"]
+[ext_resource type="PackedScene" uid="uid://bbqndag1x482" path="res://features/world/assets/environments/office/modules/decor/decor_emblem_mailroom.glb" id="3_decor_emblem_mailroom"]
+[ext_resource type="PackedScene" uid="uid://c8sd7dur14pao" path="res://features/world/scenes/office/lighting_cloudy.tscn" id="4_lighting_cloudy"]
+
+[node name="Floor17PrinterStation" type="Node3D" unique_id=489077627]
+
+[node name="RoomShellStandard" parent="." unique_id=612997165 instance=ExtResource("1_room_shell_standard")]
+room_theme = ExtResource("2_floor_17_printer_station")
+
+[node name="Header" parent="RoomShellStandard/Decor/FloorBoard" parent_id_path=PackedInt32Array(612997165, 1384187638) index="3" unique_id=547107837]
+text = "FLOOR 17  ·  PRINTER STATION"
+
+[node name="Concept" parent="RoomShellStandard/Decor/FloorBoard" parent_id_path=PackedInt32Array(612997165, 1384187638) index="4" unique_id=552404742]
+text = "DEBUGGING LOOPS"
+font_size = 64
+
+[node name="Text" parent="RoomShellStandard/Decor/DeptBanner" parent_id_path=PackedInt32Array(612997165, 1169616932) index="1" unique_id=1896216984]
+text = "COPY & MAIL"
+
+[node name="ElevatorFloorNumber" parent="RoomShellStandard/Decor" parent_id_path=PackedInt32Array(612997165, 1442581095) index="4" unique_id=532896083]
+text = "17"
+
+[node name="ChapterEmblem" parent="RoomShellStandard/Decor" parent_id_path=PackedInt32Array(612997165, 1442581095) index="5" unique_id=1813712129 instance=ExtResource("3_decor_emblem_mailroom")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.92, 3, -5.07)
+
+[node name="LightingCloudy" parent="." unique_id=327773868 instance=ExtResource("4_lighting_cloudy")]
+
+[node name="Lamp00" parent="LightingCloudy/Lamps" parent_id_path=PackedInt32Array(327773868, 2115773929) index="0" unique_id=856639675]
+light_color = Color(0.91, 0.941, 1, 1)
+
+[node name="Lamp01" parent="LightingCloudy/Lamps" parent_id_path=PackedInt32Array(327773868, 2115773929) index="1" unique_id=1746301818]
+light_color = Color(0.91, 0.941, 1, 1)
+
+[node name="Lamp02" parent="LightingCloudy/Lamps" parent_id_path=PackedInt32Array(327773868, 2115773929) index="2" unique_id=1335870924]
+light_color = Color(0.91, 0.941, 1, 1)
+
+[node name="Lamp03" parent="LightingCloudy/Lamps" parent_id_path=PackedInt32Array(327773868, 2115773929) index="3" unique_id=1122494463]
+light_color = Color(0.91, 0.941, 1, 1)
+
+[node name="Lamp04" parent="LightingCloudy/Lamps" parent_id_path=PackedInt32Array(327773868, 2115773929) index="4" unique_id=411653355]
+light_color = Color(0.91, 0.941, 1, 1)
+
+[node name="PreviewCamera" type="Camera3D" parent="." unique_id=1261517741]
+transform = Transform3D(1, 0, 0, 0, 0.49999997, 0.86602545, 0, -0.86602545, 0.49999997, 0, 18.99, 9.9)
+current = true
+fov = 40.0
+
+[editable path="RoomShellStandard"]
+[editable path="LightingCloudy"]
+[editable path="LightingCloudy/WindowBackdrop"]

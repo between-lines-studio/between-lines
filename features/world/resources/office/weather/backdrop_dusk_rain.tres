@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="BackdropWeather" format=3 uid="uid://cgopsmkr3nlfy"]
+
+[ext_resource type="Script" uid="uid://bcv5s3ijotbd8" path="res://features/world/scripts/office/backdrop_weather.gd" id="1_weather"]
+
+[resource]
+resource_name = "Backdrop_dusk_rain"
+script = ExtResource("1_weather")
+sky_high = Color(0.353, 0.353, 0.502, 1)
+sky_mid = Color(0.478, 0.435, 0.58, 1)
+sky_low = Color(0.627, 0.549, 0.627, 1)
+sun = Color(0.961, 0.784, 0.259, 1)
+moon = Color(0.941, 0.902, 0.753, 1)
+star = Color(0.961, 0.902, 0.659, 1)
+cloud = Color(0.431, 0.416, 0.518, 1)
+hill_far = Color(0.361, 0.416, 0.439, 1)
+hill_near = Color(0.29, 0.353, 0.361, 1)
+ground = Color(0.275, 0.329, 0.306, 1)
+tree = Color(0.243, 0.306, 0.275, 1)
+trunk = Color(0.29, 0.227, 0.188, 1)
+bush = Color(0.267, 0.337, 0.29, 1)
+rain = Color(0.659, 0.753, 0.847, 1)
+snow = Color(0.98, 0.988, 1, 1)
+show_sun = false
+show_rain = true

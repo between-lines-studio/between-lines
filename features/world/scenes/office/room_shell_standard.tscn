@@ -1,0 +1,80 @@
+[gd_scene format=3 uid="uid://bdo2cdb41dsce"]
+
+[ext_resource type="Script" uid="uid://cnd7qlt2nqx1n" path="res://features/world/scripts/office/office_room_shell.gd" id="1_office_room_shell"]
+[ext_resource type="PackedScene" uid="uid://d2b0idoi0xcuo" path="res://features/world/assets/environments/office/modules/floor.glb" id="2_floor"]
+[ext_resource type="PackedScene" uid="uid://b6aqd81fg6rtx" path="res://features/world/assets/environments/office/modules/walls_standard.glb" id="3_walls_standard"]
+[ext_resource type="PackedScene" uid="uid://b7gapxxu46aro" path="res://features/world/assets/environments/office/modules/windows_standard.glb" id="4_windows_standard"]
+[ext_resource type="PackedScene" uid="uid://b7s3yg0u8r2n8" path="res://features/world/assets/environments/office/modules/elevator.glb" id="5_elevator"]
+[ext_resource type="PackedScene" uid="uid://dtke3cokysatd" path="res://features/world/assets/environments/office/modules/decor/decor_company_sign.glb" id="6_decor_company_sign"]
+[ext_resource type="FontFile" uid="uid://dp60b7s3umfia" path="res://features/ui/assets/fonts/fredoka.ttf" id="7_fredoka"]
+[ext_resource type="PackedScene" uid="uid://xgawlyd260r" path="res://features/world/assets/environments/office/modules/decor/decor_floor_board.glb" id="8_decor_floor_board"]
+[ext_resource type="PackedScene" uid="uid://cj2xgtdumh6lk" path="res://features/world/assets/environments/office/modules/decor/decor_dept_banner.glb" id="9_decor_dept_banner"]
+[ext_resource type="PackedScene" uid="uid://bncrkrrprfwox" path="res://features/world/assets/environments/office/modules/decor/decor_wall_clock.glb" id="10_decor_wall_clock"]
+
+[node name="RoomShellStandard" type="Node3D" unique_id=702535464]
+script = ExtResource("1_office_room_shell")
+
+[node name="Floor" parent="." unique_id=1046565696 instance=ExtResource("2_floor")]
+
+[node name="Walls" parent="." unique_id=567684563 instance=ExtResource("3_walls_standard")]
+
+[node name="Windows" parent="." unique_id=500680368 instance=ExtResource("4_windows_standard")]
+
+[node name="Elevator" parent="." unique_id=1946816684 instance=ExtResource("5_elevator")]
+
+[node name="Decor" type="Node3D" parent="." unique_id=1442581095]
+
+[node name="CompanySign" parent="Decor" unique_id=101991742 instance=ExtResource("6_decor_company_sign")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, -5.07)
+
+[node name="Text" type="Label3D" parent="Decor/CompanySign" unique_id=896910611]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.1)
+pixel_size = 0.006
+modulate = Color(0.961, 0.784, 0.259, 1)
+text = "BYTEWORKS INC."
+font = ExtResource("7_fredoka")
+font_size = 44
+outline_size = 0
+
+[node name="FloorBoard" parent="Decor" unique_id=1384187638 instance=ExtResource("8_decor_floor_board")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, -5.07)
+
+[node name="Header" type="Label3D" parent="Decor/FloorBoard" unique_id=547107837]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.62, 0.13)
+pixel_size = 0.0055
+modulate = Color(0.961, 0.784, 0.259, 1)
+text = "FLOOR 0  ·  ROOM NAME"
+font = ExtResource("7_fredoka")
+font_size = 39
+outline_size = 0
+
+[node name="Concept" type="Label3D" parent="Decor/FloorBoard" unique_id=552404742]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, 0.13)
+pixel_size = 0.0062
+modulate = Color(0.91, 0.937, 0.902, 1)
+text = "CONCEPT"
+font = ExtResource("7_fredoka")
+font_size = 68
+outline_size = 0
+
+[node name="DeptBanner" parent="Decor" unique_id=1169616932 instance=ExtResource("9_decor_dept_banner")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 2.55, -5.07)
+
+[node name="Text" type="Label3D" parent="Decor/DeptBanner" unique_id=1896216984]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.07)
+modulate = Color(0.957, 0.925, 0.847, 1)
+text = "DEPARTMENT"
+font = ExtResource("7_fredoka")
+font_size = 36
+outline_size = 0
+
+[node name="WallClock" parent="Decor" unique_id=1472028238 instance=ExtResource("10_decor_wall_clock")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 3.3, -5.07)
+
+[node name="ElevatorFloorNumber" type="Label3D" parent="Decor" unique_id=532896083]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -6.71, 2.75, 0.9)
+modulate = Color(1, 0.706, 0.227, 1)
+text = "0"
+font = ExtResource("7_fredoka")
+font_size = 64
+outline_size = 0

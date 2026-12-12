@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="OfficeRoomTheme" format=3 uid="uid://dhln61vu4n0sj"]
+
+[ext_resource type="Script" path="res://features/world/scripts/office/office_room_theme.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+resource_name = "Floor 06 Invoice Corner"
+floor_grout = Color(0.2243, 0.2351, 0.2459, 1)
+floor_tile_dark = Color(0.3507, 0.3676, 0.3845, 1)
+floor_tile_light = Color(0.4078, 0.4275, 0.4471, 1)
+theme_trim = Color(0.3922, 0.4863, 0.5843, 1)
+walls = Color(0.8314, 0.8627, 0.8824, 1)

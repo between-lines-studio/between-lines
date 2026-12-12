@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://cj76agxfw5am"]
+
+[ext_resource type="PackedScene" uid="uid://bdo2cdb41dsce" path="res://features/world/scenes/office/room_shell_standard.tscn" id="1_room_shell_standard"]
+[ext_resource type="Resource" uid="uid://dq0g15yojtkwb" path="res://features/world/resources/office/themes/floor_27_parameter_desk.tres" id="2_floor_27_parameter_desk"]
+[ext_resource type="PackedScene" uid="uid://b262jaq2ujdpj" path="res://features/world/assets/environments/office/modules/decor/decor_emblem_procedures.glb" id="3_decor_emblem_procedures"]
+[ext_resource type="PackedScene" uid="uid://be4u4x7g3c7wf" path="res://features/world/scenes/office/lighting_golden.tscn" id="4_lighting_golden"]
+
+[node name="Floor27ParameterDesk" type="Node3D" unique_id=872208589]
+
+[node name="RoomShellStandard" parent="." unique_id=1550950096 instance=ExtResource("1_room_shell_standard")]
+room_theme = ExtResource("2_floor_27_parameter_desk")
+
+[node name="Header" parent="RoomShellStandard/Decor/FloorBoard" parent_id_path=PackedInt32Array(1550950096, 1384187638) index="3" unique_id=547107837]
+text = "FLOOR 27  ·  PARAMETER DESK"
+font_size = 40
+
+[node name="Concept" parent="RoomShellStandard/Decor/FloorBoard" parent_id_path=PackedInt32Array(1550950096, 1384187638) index="4" unique_id=552404742]
+text = "PARAMETERS"
+font_size = 90
+
+[node name="Text" parent="RoomShellStandard/Decor/DeptBanner" parent_id_path=PackedInt32Array(1550950096, 1169616932) index="1" unique_id=1896216984]
+text = "REUSABLE PROCEDURES"
+
+[node name="ElevatorFloorNumber" parent="RoomShellStandard/Decor" parent_id_path=PackedInt32Array(1550950096, 1442581095) index="4" unique_id=532896083]
+text = "27"
+
+[node name="ChapterEmblem" parent="RoomShellStandard/Decor" parent_id_path=PackedInt32Array(1550950096, 1442581095) index="5" unique_id=356718308 instance=ExtResource("3_decor_emblem_procedures")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.92, 3, -5.07)
+
+[node name="LightingGolden" parent="." unique_id=1804151597 instance=ExtResource("4_lighting_golden")]
+
+[node name="PreviewCamera" type="Camera3D" parent="." unique_id=870666708]
+transform = Transform3D(1, 0, 0, 0, 0.49999997, 0.86602545, 0, -0.86602545, 0.49999997, 0, 18.99, 9.9)
+current = true
+fov = 40.0
+
+[editable path="RoomShellStandard"]

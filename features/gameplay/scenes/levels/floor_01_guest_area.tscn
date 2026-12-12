@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://dxnrcd6ydkspt"]
+
+[ext_resource type="PackedScene" uid="uid://bdo2cdb41dsce" path="res://features/world/scenes/office/room_shell_standard.tscn" id="1_room_shell_standard"]
+[ext_resource type="Resource" uid="uid://dcjyu224n62h4" path="res://features/world/resources/office/themes/floor_01_guest_area.tres" id="2_floor_01_guest_area"]
+[ext_resource type="PackedScene" uid="uid://c1o8wq31tkjh3" path="res://features/world/assets/environments/office/modules/decor/decor_emblem_lobby.glb" id="3_decor_emblem_lobby"]
+[ext_resource type="PackedScene" uid="uid://be4u4x7g3c7wf" path="res://features/world/scenes/office/lighting_golden.tscn" id="4_lighting_golden"]
+
+[node name="Floor01GuestArea" type="Node3D" unique_id=7898580]
+
+[node name="RoomShellStandard" parent="." unique_id=2127243072 instance=ExtResource("1_room_shell_standard")]
+room_theme = ExtResource("2_floor_01_guest_area")
+
+[node name="Header" parent="RoomShellStandard/Decor/FloorBoard" parent_id_path=PackedInt32Array(2127243072, 1384187638) index="3" unique_id=547107837]
+text = "FLOOR 1  ·  GUEST AREA"
+font_size = 40
+
+[node name="Concept" parent="RoomShellStandard/Decor/FloorBoard" parent_id_path=PackedInt32Array(2127243072, 1384187638) index="4" unique_id=552404742]
+text = "VARIABLES"
+font_size = 90
+
+[node name="Text" parent="RoomShellStandard/Decor/DeptBanner" parent_id_path=PackedInt32Array(2127243072, 1169616932) index="1" unique_id=1896216984]
+text = "LOBBY & ADMIN"
+
+[node name="ElevatorFloorNumber" parent="RoomShellStandard/Decor" parent_id_path=PackedInt32Array(2127243072, 1442581095) index="4" unique_id=532896083]
+text = "1"
+
+[node name="ChapterEmblem" parent="RoomShellStandard/Decor" parent_id_path=PackedInt32Array(2127243072, 1442581095) index="5" unique_id=1274522375 instance=ExtResource("3_decor_emblem_lobby")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.92, 3, -5.07)
+
+[node name="LightingGolden" parent="." unique_id=1173335755 instance=ExtResource("4_lighting_golden")]
+
+[node name="PreviewCamera" type="Camera3D" parent="." unique_id=116927493]
+transform = Transform3D(1, 0, 0, 0, 0.49999997, 0.86602545, 0, -0.86602545, 0.49999997, 0, 18.99, 9.9)
+current = true
+fov = 40.0
+
+[editable path="RoomShellStandard"]

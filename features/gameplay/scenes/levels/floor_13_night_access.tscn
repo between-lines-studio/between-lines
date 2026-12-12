@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://fo4rlwjdtodu"]
+
+[ext_resource type="PackedScene" uid="uid://cemfhe2uq5bi2" path="res://features/world/scenes/office/room_shell_security.tscn" id="1_room_shell_security"]
+[ext_resource type="Resource" uid="uid://byvl5i5l87we6" path="res://features/world/resources/office/themes/floor_13_night_access.tres" id="2_floor_13_night_access"]
+[ext_resource type="PackedScene" uid="uid://lmpfccxvy3q6" path="res://features/world/assets/environments/office/modules/decor/decor_emblem_security.glb" id="3_decor_emblem_security"]
+[ext_resource type="PackedScene" uid="uid://bqwg1px74gifp" path="res://features/world/scenes/office/lighting_night.tscn" id="4_lighting_night"]
+
+[node name="Floor13NightAccess" type="Node3D" unique_id=2033061293]
+
+[node name="RoomShellSecurity" parent="." unique_id=1020886609 instance=ExtResource("1_room_shell_security")]
+room_theme = ExtResource("2_floor_13_night_access")
+
+[node name="Header" parent="RoomShellSecurity/Decor/FloorBoard" parent_id_path=PackedInt32Array(1020886609, 2063946315) index="3" unique_id=2083007320]
+text = "FLOOR 13  ·  NIGHT ACCESS"
+
+[node name="Concept" parent="RoomShellSecurity/Decor/FloorBoard" parent_id_path=PackedInt32Array(1020886609, 2063946315) index="4" unique_id=1571432109]
+text = "OR"
+
+[node name="Text" parent="RoomShellSecurity/Decor/DeptBanner" parent_id_path=PackedInt32Array(1020886609, 713212952) index="1" unique_id=179816810]
+text = "SECURITY & ACCESS"
+
+[node name="ElevatorFloorNumber" parent="RoomShellSecurity/Decor" parent_id_path=PackedInt32Array(1020886609, 771275787) index="4" unique_id=1308411396]
+text = "13"
+
+[node name="ChapterEmblem" parent="RoomShellSecurity/Decor" parent_id_path=PackedInt32Array(1020886609, 771275787) index="5" unique_id=258060384 instance=ExtResource("3_decor_emblem_security")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.92, 3, -5.07)
+
+[node name="LightingNight" parent="." unique_id=1211999782 instance=ExtResource("4_lighting_night")]
+
+[node name="PreviewCamera" type="Camera3D" parent="." unique_id=139703282]
+transform = Transform3D(1, 0, 0, 0, 0.49999997, 0.86602545, 0, -0.86602545, 0.49999997, 0, 18.99, 9.9)
+current = true
+fov = 40.0
+
+[editable path="RoomShellSecurity"]

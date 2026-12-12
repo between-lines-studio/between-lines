@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://dh6q34sdneu16"]
+
+[ext_resource type="PackedScene" uid="uid://bdo2cdb41dsce" path="res://features/world/scenes/office/room_shell_standard.tscn" id="1_room_shell_standard"]
+[ext_resource type="Resource" uid="uid://d1oexn5yrg3nw" path="res://features/world/resources/office/themes/floor_16_loading_dock.tres" id="2_floor_16_loading_dock"]
+[ext_resource type="PackedScene" uid="uid://bbqndag1x482" path="res://features/world/assets/environments/office/modules/decor/decor_emblem_mailroom.glb" id="3_decor_emblem_mailroom"]
+[ext_resource type="PackedScene" uid="uid://b6li2vtbywks2" path="res://features/world/scenes/office/lighting_dusk_rain.tscn" id="4_lighting_dusk_rain"]
+
+[node name="Floor16LoadingDock" type="Node3D" unique_id=450568215]
+
+[node name="RoomShellStandard" parent="." unique_id=1020136540 instance=ExtResource("1_room_shell_standard")]
+room_theme = ExtResource("2_floor_16_loading_dock")
+
+[node name="Header" parent="RoomShellStandard/Decor/FloorBoard" parent_id_path=PackedInt32Array(1020136540, 1384187638) index="3" unique_id=547107837]
+text = "FLOOR 16  ·  LOADING DOCK"
+font_size = 40
+
+[node name="Concept" parent="RoomShellStandard/Decor/FloorBoard" parent_id_path=PackedInt32Array(1020136540, 1384187638) index="4" unique_id=552404742]
+text = "WHILE LOOPS"
+font_size = 87
+
+[node name="Text" parent="RoomShellStandard/Decor/DeptBanner" parent_id_path=PackedInt32Array(1020136540, 1169616932) index="1" unique_id=1896216984]
+text = "COPY & MAIL"
+
+[node name="ElevatorFloorNumber" parent="RoomShellStandard/Decor" parent_id_path=PackedInt32Array(1020136540, 1442581095) index="4" unique_id=532896083]
+text = "16"
+
+[node name="ChapterEmblem" parent="RoomShellStandard/Decor" parent_id_path=PackedInt32Array(1020136540, 1442581095) index="5" unique_id=783555742 instance=ExtResource("3_decor_emblem_mailroom")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.92, 3, -5.07)
+
+[node name="LightingDuskRain" parent="." unique_id=1949210798 instance=ExtResource("4_lighting_dusk_rain")]
+
+[node name="Lamp00" parent="LightingDuskRain/Lamps" parent_id_path=PackedInt32Array(1949210798, 2115773929) index="0" unique_id=856639675]
+light_color = Color(1, 0.941, 0.753, 1)
+
+[node name="Lamp01" parent="LightingDuskRain/Lamps" parent_id_path=PackedInt32Array(1949210798, 2115773929) index="1" unique_id=1746301818]
+light_color = Color(1, 0.941, 0.753, 1)
+
+[node name="Lamp02" parent="LightingDuskRain/Lamps" parent_id_path=PackedInt32Array(1949210798, 2115773929) index="2" unique_id=1335870924]
+light_color = Color(1, 0.941, 0.753, 1)
+
+[node name="Lamp03" parent="LightingDuskRain/Lamps" parent_id_path=PackedInt32Array(1949210798, 2115773929) index="3" unique_id=1122494463]
+light_color = Color(1, 0.941, 0.753, 1)
+
+[node name="Lamp04" parent="LightingDuskRain/Lamps" parent_id_path=PackedInt32Array(1949210798, 2115773929) index="4" unique_id=411653355]
+light_color = Color(1, 0.941, 0.753, 1)
+
+[node name="PreviewCamera" type="Camera3D" parent="." unique_id=1649858222]
+transform = Transform3D(1, 0, 0, 0, 0.49999997, 0.86602545, 0, -0.86602545, 0.49999997, 0, 18.99, 9.9)
+current = true
+fov = 40.0
+
+[editable path="RoomShellStandard"]
+[editable path="LightingDuskRain"]
+[editable path="LightingDuskRain/WindowBackdrop"]
