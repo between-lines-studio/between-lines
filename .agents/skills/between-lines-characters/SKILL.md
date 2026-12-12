@@ -19,6 +19,8 @@ The native game look is a flat, outlined, hand-drawn cardboard employee figure s
 - [Expressions and emotions](references/expressions-and-emotions.md) — readable facial and pose acting.
 - [Character animation](references/character-animation.md) — restrained movement and acting loops.
 - [Character consistency](references/character-consistency.md) — checks for new designs and variants.
+- [Paper-doll pipeline](references/paper-doll-pipeline.md) — piece format, shared rig and animations, build steps and owners, Godot import.
+- [Cast summary](references/cast-summary.md) — every fixed character's hair, main colour and accessory, plus reserved looks.
 
 ## Creation workflow
 

@@ -32,7 +32,7 @@ Then inspect the existing world assets and any neighbouring pieces before adding
 
 ## Files
 
-- Source: `../between-lines-art-source/world/environments/<name>.blend` or `../between-lines-art-source/world/objects/<name>.blend` for furniture (outside this repository, so Godot never sees it).
+- Source: `art_source/world/environments/<name>.blend` or `art_source/world/objects/<name>.blend` for furniture (`art_source/` has a `.gdignore`, so Godot never imports it).
 - Export glTF binary, +Y up, applied transforms, to:
   - rooms and modules: `features/world/assets/environments/office/<name>.glb`
   - furniture and props: `features/world/assets/objects/<name>.glb`

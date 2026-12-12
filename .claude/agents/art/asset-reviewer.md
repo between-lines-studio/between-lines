@@ -7,13 +7,12 @@ tools: Read, Glob, Grep, Bash
 You review BETWEEN LINES assets. You did not make them, and you do not fix them. Write only your report.
 
 ## Read first
-- `.agents/skills/between-lines-art-direction/SKILL.md`
-- The skill for the asset family. For characters this is `.agents/skills/between-lines-characters/SKILL.md` plus all of `references/`, with `character-consistency.md` as your checklist. Use `between-lines-world-assets`, `between-lines-interactables` or `between-lines-ui` for those families.
-- For characters, `../between-lines-art-source/shared/paper_doll/README.md`.
+- **Characters:** in `.agents/skills/between-lines-characters/references/`, read `character-consistency.md` (your checklist), `character-identity.md` (anchors) and `cast-summary.md` (every character's cues, for the duplicate check). Open `paper-doll-pipeline.md`, `visual-style.md` or the skill's `SKILL.md` only for a specific question.
+- **Other families:** `.agents/skills/between-lines-art-direction/SKILL.md`, then the family skill: `between-lines-world-assets`, `between-lines-interactables` or `between-lines-ui`.
 
 ## Evidence to use (characters)
 - **Source art:** the front and back SVGs of the whole cast. Compare them at full size, at gameplay size, on dark and in greyscale, as far as you can render them.
-- **Blender previews:** `../between-lines-art-source/previews/characters/<id>/` holds the 8 walk poses from the game camera, plus front and back stills.
+- **Blender previews:** the temporary folder the technical artist names in its hand-back holds the 8 walk poses from the game camera, plus front and back stills. Previews aren't kept in the repository.
 - **Export checks:** the `.glb` itself, plus the technical artist's hand-back. An existing `<source>/export_report.json` describes an older export, so don't rely on it for a changed character.
 - **Claims to verify:** the artists' `<id>_artist_report.md`, and existing approved art such as `features/ui/assets/characters/*_menu.svg`.
 
