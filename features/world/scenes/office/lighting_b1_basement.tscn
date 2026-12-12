@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://b1jrh0ngss7sx"]
+
+[ext_resource type="PackedScene" uid="uid://bo40h3n171jcr" path="res://features/world/scenes/office/lighting.tscn" id="1_lighting"]
+
+[sub_resource type="Environment" id="Environment_room"]
+background_mode = 1
+background_color = Color(0.0706, 0.0392, 0.0784, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.502, 0.533, 0.69, 1)
+ambient_light_energy = 0.32
+tonemap_mode = 2
+tonemap_exposure = 0.95
+
+[node name="LightingB1Basement" unique_id=1838333059 instance=ExtResource("1_lighting")]
+
+[node name="Lamp00" parent="Lamps" parent_id_path=PackedInt32Array(2115773929) index="0" unique_id=856639675]
+light_color = Color(0.659, 0.847, 1, 1)
+light_energy = 1.75
+
+[node name="Lamp01" parent="Lamps" parent_id_path=PackedInt32Array(2115773929) index="1" unique_id=1746301818]
+light_color = Color(0.659, 0.847, 1, 1)
+light_energy = 1.75
+
+[node name="Lamp02" parent="Lamps" parent_id_path=PackedInt32Array(2115773929) index="2" unique_id=1335870924]
+light_color = Color(0.659, 0.847, 1, 1)
+light_energy = 1.75
+
+[node name="Lamp03" parent="Lamps" parent_id_path=PackedInt32Array(2115773929) index="3" unique_id=1122494463]
+light_color = Color(0.659, 0.847, 1, 1)
+light_energy = 1.75
+
+[node name="Lamp04" parent="Lamps" parent_id_path=PackedInt32Array(2115773929) index="4" unique_id=411653355]
+light_color = Color(0.659, 0.847, 1, 1)
+light_energy = 1.75
+
+[node name="KeyLight" parent="." index="1" unique_id=66208185]
+light_color = Color(0.502, 0.565, 0.816, 1)
+light_energy = 0.35
+
+[node name="FillLight" parent="." index="2" unique_id=931145985]
+light_color = Color(0.314, 0.376, 0.627, 1)
+light_energy = 0.25
+
+[node name="WorldEnvironment" parent="." index="3" unique_id=177956261]
+environment = SubResource("Environment_room")

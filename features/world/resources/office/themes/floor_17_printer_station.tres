@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="OfficeRoomTheme" load_steps=2 format=3]
+[gd_resource type="Resource" script_class="OfficeRoomTheme" format=3 uid="uid://3yo27af4ruu3"]
 
 [ext_resource type="Script" path="res://features/world/scripts/office/office_room_theme.gd" id="1_script"]
 

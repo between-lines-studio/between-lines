@@ -1,268 +1,37 @@
-[gd_scene load_steps=17 format=3]
+[gd_scene format=3 uid="uid://cj76agxfw5am"]
 
-[ext_resource type="PackedScene" path="res://features/world/assets/environments/office/modules/floor.glb" id="1_floor"]
-[ext_resource type="PackedScene" path="res://features/world/assets/environments/office/modules/walls_standard.glb" id="2_walls"]
-[ext_resource type="PackedScene" path="res://features/world/assets/environments/office/modules/windows_standard.glb" id="3_windows"]
-[ext_resource type="PackedScene" path="res://features/world/assets/environments/office/modules/elevator.glb" id="4_elevator"]
-[ext_resource type="Script" path="res://features/world/scripts/office/office_room_shell.gd" id="5_shell_script"]
-[ext_resource type="Resource" path="res://features/world/resources/office/themes/floor_27_parameter_desk.tres" id="6_theme"]
-[ext_resource type="PackedScene" path="res://features/world/assets/environments/office/modules/decor/decor_company_sign.glb" id="7_company_sign"]
-[ext_resource type="PackedScene" path="res://features/world/assets/environments/office/modules/decor/decor_floor_board.glb" id="8_floor_board"]
-[ext_resource type="PackedScene" path="res://features/world/assets/environments/office/modules/decor/decor_dept_banner.glb" id="9_dept_banner"]
-[ext_resource type="PackedScene" path="res://features/world/assets/environments/office/modules/decor/decor_wall_clock.glb" id="10_wall_clock"]
-[ext_resource type="PackedScene" path="res://features/world/assets/environments/office/modules/decor/decor_emblem_procedures.glb" id="11_emblem"]
-[ext_resource type="FontFile" path="res://features/ui/assets/fonts/fredoka.ttf" id="13_font"]
-[ext_resource type="PackedScene" path="res://features/world/assets/environments/backgrounds/window_backdrop.glb" id="14_backdrop"]
-[ext_resource type="Script" path="res://features/world/scripts/office/window_backdrop.gd" id="15_backdrop_script"]
-[ext_resource type="Resource" path="res://features/world/resources/office/weather/backdrop_golden.tres" id="16_weather"]
+[ext_resource type="PackedScene" uid="uid://bdo2cdb41dsce" path="res://features/world/scenes/office/room_shell_standard.tscn" id="1_room_shell_standard"]
+[ext_resource type="Resource" uid="uid://dq0g15yojtkwb" path="res://features/world/resources/office/themes/floor_27_parameter_desk.tres" id="2_floor_27_parameter_desk"]
+[ext_resource type="PackedScene" uid="uid://b262jaq2ujdpj" path="res://features/world/assets/environments/office/modules/decor/decor_emblem_procedures.glb" id="3_decor_emblem_procedures"]
+[ext_resource type="PackedScene" uid="uid://be4u4x7g3c7wf" path="res://features/world/scenes/office/lighting_golden.tscn" id="4_lighting_golden"]
 
-[sub_resource type="Environment" id="Environment_room"]
-background_mode = 1
-background_color = Color(0.0706, 0.0392, 0.0784, 1)
-ambient_light_source = 2
-ambient_light_color = Color(0.769, 0.627, 0.753, 1)
-ambient_light_energy = 0.36
-tonemap_mode = 2
-tonemap_exposure = 0.95
+[node name="Floor27ParameterDesk" type="Node3D" unique_id=872208589]
 
-[node name="Floor27ParameterDesk" type="Node3D"]
+[node name="RoomShellStandard" parent="." unique_id=1550950096 instance=ExtResource("1_room_shell_standard")]
+room_theme = ExtResource("2_floor_27_parameter_desk")
 
-[node name="RoomShell" type="Node3D" parent="."]
-script = ExtResource("5_shell_script")
-room_theme = ExtResource("6_theme")
-
-[node name="Floor" parent="RoomShell" instance=ExtResource("1_floor")]
-
-[node name="Walls" parent="RoomShell" instance=ExtResource("2_walls")]
-
-[node name="Windows" parent="RoomShell" instance=ExtResource("3_windows")]
-
-[node name="Elevator" parent="RoomShell" instance=ExtResource("4_elevator")]
-
-[node name="WindowBackdrop" type="Node3D" parent="."]
-script = ExtResource("15_backdrop_script")
-weather = ExtResource("16_weather")
-
-[node name="Diorama" parent="WindowBackdrop" instance=ExtResource("14_backdrop")]
-
-[node name="FillBack" type="DirectionalLight3D" parent="WindowBackdrop"]
-rotation_degrees = Vector3(-30, 20, 0)
-light_color = Color(1, 0.8, 0.596, 1)
-light_energy = 0.45
-light_specular = 0.0
-light_cull_mask = 2
-
-[node name="FillLeft" type="DirectionalLight3D" parent="WindowBackdrop"]
-rotation_degrees = Vector3(-30, 110, 0)
-light_color = Color(1, 0.8, 0.596, 1)
-light_energy = 0.45
-light_specular = 0.0
-light_cull_mask = 2
-
-[node name="FillRight" type="DirectionalLight3D" parent="WindowBackdrop"]
-rotation_degrees = Vector3(-30, -70, 0)
-light_color = Color(1, 0.8, 0.596, 1)
-light_energy = 0.45
-light_specular = 0.0
-light_cull_mask = 2
-
-[node name="SpotBackLeft" type="SpotLight3D" parent="WindowBackdrop"]
-transform = Transform3D(0.9806, 0.1682, -0.1009, 0.0000, 0.5144, 0.8575, 0.1961, -0.8409, 0.5044, -4.8, 9.2, -5.5)
-light_color = Color(1, 0.8, 0.596, 1)
-light_energy = 1
-light_specular = 0.0
-shadow_enabled = true
-shadow_blur = 2.5
-light_cull_mask = 2
-spot_range = 10.0
-spot_attenuation = 0.4
-spot_angle = 80.0
-
-[node name="SpotBackRight" type="SpotLight3D" parent="WindowBackdrop"]
-transform = Transform3D(0.9806, -0.1682, 0.1009, 0.0000, 0.5144, 0.8575, -0.1961, -0.8409, 0.5044, 4.8, 9.2, -5.5)
-light_color = Color(1, 0.8, 0.596, 1)
-light_energy = 1
-light_specular = 0.0
-shadow_enabled = true
-shadow_blur = 2.5
-light_cull_mask = 2
-spot_range = 10.0
-spot_attenuation = 0.4
-spot_angle = 80.0
-
-[node name="SpotLeftRear" type="SpotLight3D" parent="WindowBackdrop"]
-transform = Transform3D(0.2316, -0.8771, 0.4208, 0.0000, 0.4325, 0.9016, -0.9728, -0.2088, 0.1002, -7.3, 8.2, -2.6)
-light_color = Color(1, 0.8, 0.596, 1)
-light_energy = 1
-light_specular = 0.0
-shadow_enabled = true
-shadow_blur = 2.5
-light_cull_mask = 2
-spot_range = 10.0
-spot_attenuation = 0.4
-spot_angle = 80.0
-
-[node name="SpotLeftFront" type="SpotLight3D" parent="WindowBackdrop"]
-transform = Transform3D(-0.1182, -0.8987, 0.4224, 0.0000, 0.4253, 0.9050, -0.9930, 0.1070, -0.0503, -7.3, 8.2, 2.9)
-light_color = Color(1, 0.8, 0.596, 1)
-light_energy = 1
-light_specular = 0.0
-shadow_enabled = true
-shadow_blur = 2.5
-light_cull_mask = 2
-spot_range = 10.0
-spot_attenuation = 0.4
-spot_angle = 80.0
-
-[node name="SpotRightRear" type="SpotLight3D" parent="WindowBackdrop"]
-transform = Transform3D(0.2316, 0.8771, -0.4208, 0.0000, 0.4325, 0.9016, 0.9728, -0.2088, 0.1002, 7.3, 8.2, -1.6)
-light_color = Color(1, 0.8, 0.596, 1)
-light_energy = 1
-light_specular = 0.0
-shadow_enabled = true
-shadow_blur = 2.5
-light_cull_mask = 2
-spot_range = 10.0
-spot_attenuation = 0.4
-spot_angle = 80.0
-
-[node name="SpotRightFront" type="SpotLight3D" parent="WindowBackdrop"]
-transform = Transform3D(-0.2316, 0.8771, -0.4208, 0.0000, 0.4325, 0.9016, 0.9728, 0.2088, -0.1002, 7.3, 8.2, 2)
-light_color = Color(1, 0.8, 0.596, 1)
-light_energy = 1
-light_specular = 0.0
-shadow_enabled = true
-shadow_blur = 2.5
-light_cull_mask = 2
-spot_range = 10.0
-spot_attenuation = 0.4
-spot_angle = 80.0
-
-[node name="Decor" type="Node3D" parent="RoomShell"]
-
-[node name="CompanySign" parent="RoomShell/Decor" instance=ExtResource("7_company_sign")]
-position = Vector3(0, 5, -5.07)
-
-[node name="Text" type="Label3D" parent="RoomShell/Decor/CompanySign"]
-position = Vector3(0, 0, 0.1)
-pixel_size = 0.006
-modulate = Color(0.961, 0.784, 0.259, 1)
-outline_size = 0
-text = "BYTEWORKS INC."
-font = ExtResource("13_font")
-font_size = 44
-
-[node name="FloorBoard" parent="RoomShell/Decor" instance=ExtResource("8_floor_board")]
-position = Vector3(0, 3, -5.07)
-
-[node name="Header" type="Label3D" parent="RoomShell/Decor/FloorBoard"]
-position = Vector3(0, 0.62, 0.13)
-pixel_size = 0.0055
-modulate = Color(0.961, 0.784, 0.259, 1)
-outline_size = 0
+[node name="Header" parent="RoomShellStandard/Decor/FloorBoard" parent_id_path=PackedInt32Array(1550950096, 1384187638) index="3" unique_id=547107837]
 text = "FLOOR 27  ·  PARAMETER DESK"
-font = ExtResource("13_font")
 font_size = 40
 
-[node name="Concept" type="Label3D" parent="RoomShell/Decor/FloorBoard"]
-position = Vector3(0, -0.2, 0.13)
-pixel_size = 0.0062
-modulate = Color(0.91, 0.937, 0.902, 1)
-outline_size = 0
+[node name="Concept" parent="RoomShellStandard/Decor/FloorBoard" parent_id_path=PackedInt32Array(1550950096, 1384187638) index="4" unique_id=552404742]
 text = "PARAMETERS"
-font = ExtResource("13_font")
 font_size = 90
 
-[node name="DeptBanner" parent="RoomShell/Decor" instance=ExtResource("9_dept_banner")]
-position = Vector3(-5, 2.55, -5.07)
-
-[node name="Text" type="Label3D" parent="RoomShell/Decor/DeptBanner"]
-position = Vector3(0, 0, 0.07)
-pixel_size = 0.005
-modulate = Color(0.957, 0.925, 0.847, 1)
-outline_size = 0
+[node name="Text" parent="RoomShellStandard/Decor/DeptBanner" parent_id_path=PackedInt32Array(1550950096, 1169616932) index="1" unique_id=1896216984]
 text = "REUSABLE PROCEDURES"
-font = ExtResource("13_font")
-font_size = 36
 
-[node name="WallClock" parent="RoomShell/Decor" instance=ExtResource("10_wall_clock")]
-position = Vector3(-5, 3.3, -5.07)
-
-[node name="ChapterEmblem" parent="RoomShell/Decor" instance=ExtResource("11_emblem")]
-position = Vector3(4.92, 3, -5.07)
-
-[node name="ElevatorFloorNumber" type="Label3D" parent="RoomShell/Decor"]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -6.71, 2.75, 0.9)
-pixel_size = 0.005
-modulate = Color(1, 0.706, 0.227, 1)
-outline_size = 0
+[node name="ElevatorFloorNumber" parent="RoomShellStandard/Decor" parent_id_path=PackedInt32Array(1550950096, 1442581095) index="4" unique_id=532896083]
 text = "27"
-font = ExtResource("13_font")
-font_size = 64
 
-[node name="Lamps" type="Node3D" parent="."]
+[node name="ChapterEmblem" parent="RoomShellStandard/Decor" parent_id_path=PackedInt32Array(1550950096, 1442581095) index="5" unique_id=356718308 instance=ExtResource("3_decor_emblem_procedures")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.92, 3, -5.07)
 
-[node name="Lamp00" type="OmniLight3D" parent="Lamps"]
-position = Vector3(0, 3.2, -2.9)
-light_color = Color(1, 0.812, 0.541, 1)
-light_energy = 1.375
-omni_range = 6.5
-omni_attenuation = 1.3
-light_cull_mask = 4294967293
+[node name="LightingGolden" parent="." unique_id=1804151597 instance=ExtResource("4_lighting_golden")]
 
-[node name="Lamp01" type="OmniLight3D" parent="Lamps"]
-position = Vector3(-4.2, 3, -2.6)
-light_color = Color(1, 0.812, 0.541, 1)
-light_energy = 1.375
-omni_range = 6.5
-omni_attenuation = 1.3
-light_cull_mask = 4294967293
-
-[node name="Lamp02" type="OmniLight3D" parent="Lamps"]
-position = Vector3(4.2, 3, -2.6)
-light_color = Color(1, 0.812, 0.541, 1)
-light_energy = 1.375
-omni_range = 6.5
-omni_attenuation = 1.3
-light_cull_mask = 4294967293
-
-[node name="Lamp03" type="OmniLight3D" parent="Lamps"]
-position = Vector3(-3.1, 2.8, 2.2)
-light_color = Color(1, 0.812, 0.541, 1)
-light_energy = 1.375
-omni_range = 6.5
-omni_attenuation = 1.3
-light_cull_mask = 4294967293
-
-[node name="Lamp04" type="OmniLight3D" parent="Lamps"]
-position = Vector3(3.1, 2.8, 2.2)
-light_color = Color(1, 0.812, 0.541, 1)
-light_energy = 1.375
-omni_range = 6.5
-omni_attenuation = 1.3
-light_cull_mask = 4294967293
-
-[node name="PreviewCamera" type="Camera3D" parent="."]
-position = Vector3(0, 18.99, 9.9)
-rotation_degrees = Vector3(-60, 0, 0)
-fov = 40.0
+[node name="PreviewCamera" type="Camera3D" parent="." unique_id=870666708]
+transform = Transform3D(1, 0, 0, 0, 0.49999997, 0.86602545, 0, -0.86602545, 0.49999997, 0, 18.99, 9.9)
 current = true
+fov = 40.0
 
-[node name="KeyLight" type="DirectionalLight3D" parent="."]
-rotation_degrees = Vector3(-24, 90, 0)
-light_color = Color(1, 0.604, 0.322, 1)
-light_energy = 1.25
-shadow_enabled = true
-shadow_opacity = 0.75
-shadow_blur = 2.5
-directional_shadow_max_distance = 40.0
-light_cull_mask = 4294967293
-
-[node name="FillLight" type="DirectionalLight3D" parent="."]
-rotation_degrees = Vector3(-35, 150, 0)
-light_color = Color(0.541, 0.439, 0.784, 1)
-light_energy = 0.22
-light_cull_mask = 4294967293
-
-[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
-environment = SubResource("Environment_room")
+[editable path="RoomShellStandard"]

@@ -1,1 +1,6 @@
 Purpose: Organize scenes that make up office spaces and their environment.
+room_shell_<variant>.tscn: the room modules and back-wall decor for standard, security and B1 floors.
+lighting.tscn: the layout of the room lights and environment, shared by every weather.
+window_backdrop.tscn: the diorama and the layout of its lights.
+lighting_<weather>.tscn: inherits lighting.tscn and adds the backdrop; keeps only that weather's colors and weather file.
+Each floor scene in features/gameplay/scenes/levels/ places one of each and sets its own text and theme.
