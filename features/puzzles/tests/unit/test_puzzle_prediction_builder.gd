@@ -1,0 +1,96 @@
+extends SceneTree
+
+## Headless unit tests for PuzzlePredictionBuilder bridging CodeSnippet / FloorConfig
+## into PredictionTarget arrays.
+
+const FLOOR_01_PATH := "res://features/puzzles/resources/puzzles/floors/floor_01_variables.tres"
+
+var _failures: Array[String] = []
+
+
+func _initialize() -> void:
+	_test_build_from_null_and_empty_variable()
+	_test_build_from_floor_01_resource_with_bindings_and_filter()
+	_test_session_integration_with_built_targets()
+
+	if _failures.is_empty():
+		print("PuzzlePredictionBuilder tests: PASS")
+		quit(0)
+		return
+
+	for failure in _failures:
+		push_error("FAIL: %s" % failure)
+	quit(1)
+
+
+func _expect(condition: bool, message: String) -> void:
+	if not condition:
+		_failures.append(message)
+
+
+func _test_build_from_null_and_empty_variable() -> void:
+	_expect(
+		PuzzlePredictionBuilder.build_target_from_variable(null) == null,
+		"null variable must return null target"
+	)
+	var empty_var := CodeVariable.new()
+	empty_var.name = "   "
+	_expect(
+		PuzzlePredictionBuilder.build_target_from_variable(empty_var) == null,
+		"blank variable name must return null target"
+	)
+	_expect(
+		PuzzlePredictionBuilder.build_targets_from_snippet(null).is_empty(),
+		"null snippet must return empty target list"
+	)
+
+
+func _test_build_from_floor_01_resource_with_bindings_and_filter() -> void:
+	var floor_01 := ResourceLoader.load(FLOOR_01_PATH) as FloorConfig
+	_expect(floor_01 != null, "floor_01_variables.tres must load as FloorConfig")
+	if floor_01 == null:
+		return
+
+	var all_targets := PuzzlePredictionBuilder.build_targets_from_snippet(floor_01)
+	_expect(all_targets.size() == 4, "floor_01 must produce 4 targets for its 4 variables")
+
+	var filtered_targets := PuzzlePredictionBuilder.build_targets_from_snippet(
+		floor_01, {"total_score": &"stand_total_score"}, ["total_score"]
+	)
+	_expect(filtered_targets.size() == 1, "filtered list must contain only total_score")
+	if filtered_targets.is_empty():
+		return
+
+	var target := filtered_targets[0]
+	_expect(target.target_id == &"total_score", "target_id must match variable name")
+	_expect(target.object_id == &"stand_total_score", "object_id must reflect object_bindings")
+	_expect(target.line_number == 5, "line_number must match CodeVariable.line")
+	_expect(target.value_type_hint == "int", "value_type_hint must match CodeVariable.type_hint")
+	_expect(
+		target.target_kind == PredictionTarget.TargetKind.VARIABLE_VALUE,
+		"target_kind must be VARIABLE_VALUE"
+	)
+
+
+func _test_session_integration_with_built_targets() -> void:
+	var floor_01 := ResourceLoader.load(FLOOR_01_PATH) as FloorConfig
+	if floor_01 == null:
+		return
+
+	var targets := PuzzlePredictionBuilder.build_targets_from_snippet(
+		floor_01, {&"total_score": &"stand_total_score"}, ["total_score"]
+	)
+	var session := OutcomePredictionSession.new()
+	_expect(
+		session.begin_session(&"floor_01_variables", targets),
+		"session must accept targets built from FloorConfig"
+	)
+	_expect(
+		session.record_prediction_by_object(&"stand_total_score", 5),
+		"recording via bound object_id must succeed"
+	)
+	var submission := session.submit_prediction()
+	_expect(
+		submission != null and submission.to_value_map().get(&"total_score") == 5,
+		"submission must capture total_score = 5"
+	)
