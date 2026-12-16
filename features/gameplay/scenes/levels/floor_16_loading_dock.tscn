@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dh6q34sdneu16"]
 
-[ext_resource type="PackedScene" uid="uid://adhuuqa02ghx" path="res://features/world/scenes/office/room_shell_loft.tscn" id="1_room_shell_loft"]
+[ext_resource type="PackedScene" uid="uid://dhuuqa02ghx" path="res://features/world/scenes/office/room_shell_loft.tscn" id="1_room_shell_loft"]
 [ext_resource type="Resource" uid="uid://bo2rsbeqfvdfg" path="res://features/world/resources/office/themes/floor_16_loading_dock.tres" id="2_floor_16_loading_dock"]
 [ext_resource type="PackedScene" uid="uid://bbqndag1x482" path="res://features/world/assets/environments/office/modules/decor/decor_emblem_mailroom.glb" id="3_decor_emblem_mailroom"]
 [ext_resource type="PackedScene" uid="uid://b6li2vtbywks2" path="res://features/world/scenes/office/lighting_dusk_rain.tscn" id="4_lighting_dusk_rain"]
@@ -102,7 +102,7 @@ light_color = Color(1, 0.941, 0.753, 1)
 [node name="Lamp04" parent="LightingDuskRain/Lamps" parent_id_path=PackedInt32Array(1949210798, 2115773929) index="4" unique_id=411653355]
 light_color = Color(1, 0.941, 0.753, 1)
 
-[node name="Lightning" parent="LightingDuskRain" parent_id_path=PackedInt32Array(1949210798) index="5" unique_id=258449977]
+[node name="Lightning" parent="LightingDuskRain" index="5" unique_id=258449977]
 autoplay = &"storm_c"
 
 [node name="PreviewCamera" type="Camera3D" parent="." unique_id=1649858222]
@@ -131,9 +131,7 @@ spot_angle = 48.0
 spot_angle_attenuation = 1.6
 
 [node name="Flicker" type="AnimationPlayer" parent="." unique_id=1290476631]
-libraries = {
-&"": SubResource("AnimationLibrary_flicker")
-}
+libraries/ = SubResource("AnimationLibrary_flicker")
 autoplay = &"flicker"
 
 [editable path="RoomShellLoft"]

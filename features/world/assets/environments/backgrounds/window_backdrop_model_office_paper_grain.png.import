@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c34rw0y1mcqqu"
-path.s3tc="res://.godot/imported/window_backdrop_office_paper_grain.png-9cfe22b571444593c348487eead34b13.s3tc.ctex"
+path.s3tc="res://.godot/imported/window_backdrop_model_office_paper_grain.png-c73adc09063b937b4505af77a78b4a8f.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -14,8 +14,8 @@ generator_parameters={
 
 [deps]
 
-source_file="res://features/world/assets/environments/backgrounds/window_backdrop_office_paper_grain.png"
-dest_files=["res://.godot/imported/window_backdrop_office_paper_grain.png-9cfe22b571444593c348487eead34b13.s3tc.ctex"]
+source_file="res://features/world/assets/environments/backgrounds/window_backdrop_model_office_paper_grain.png"
+dest_files=["res://.godot/imported/window_backdrop_model_office_paper_grain.png-c73adc09063b937b4505af77a78b4a8f.s3tc.ctex"]
 
 [params]
 

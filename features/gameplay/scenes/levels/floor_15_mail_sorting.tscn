@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://d1axwksc8l8cj"]
 
-[ext_resource type="PackedScene" uid="uid://adhuuqa02ghx" path="res://features/world/scenes/office/room_shell_loft.tscn" id="1_room_shell_loft"]
+[ext_resource type="PackedScene" uid="uid://dhuuqa02ghx" path="res://features/world/scenes/office/room_shell_loft.tscn" id="1_room_shell_loft"]
 [ext_resource type="Resource" uid="uid://ch8bufvmrjjnw" path="res://features/world/resources/office/themes/floor_15_mail_sorting.tres" id="2_floor_15_mail_sorting"]
 [ext_resource type="PackedScene" uid="uid://bbqndag1x482" path="res://features/world/assets/environments/office/modules/decor/decor_emblem_mailroom.glb" id="3_decor_emblem_mailroom"]
 [ext_resource type="PackedScene" uid="uid://be4u4x7g3c7wf" path="res://features/world/scenes/office/lighting_golden.tscn" id="4_lighting_golden"]

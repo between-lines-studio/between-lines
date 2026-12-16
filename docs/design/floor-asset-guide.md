@@ -110,7 +110,7 @@ The parts every floor repeats are saved once in `features/world/scenes/office/`,
 | `room_shell_security.tscn` | the same with control-room security walls and windows, plus the control-room decor (`ControlRoom` node) and a rearranged back wall | Floors 9-13 |
 | `room_shell_b1.tscn` | the same with B1 walls and no windows, plus the data-center decor (`DataCenter` node) | Floor 25 |
 | `lighting.tscn` | the layout of the room lights: the 5 lamps, the key and fill lights (positions, angles, ranges, shadows) and the environment settings shared by every weather | the weather scenes below |
-| `window_backdrop.tscn` | the diorama and the layout of its 9 lights | the windowed weather scenes |
+| `window_backdrop.tscn` | the backdrop model (`WindowBackdropModel`) and the layout of its 9 lights | the windowed weather scenes |
 | `lighting_<weather>.tscn` | inherits `lighting.tscn` and adds `window_backdrop.tscn`; keeps only that weather's light colors and energies, ambient light and backdrop weather file | the floors with that weather |
 | `lighting_b1_basement.tscn` | inherits `lighting.tscn` with no window backdrop. Lamps, key, fill and ambient are a dark, low-saturation grey-blue (about half the saturation of a plain blue) so the room still reads as cardboard and the cyan status lights and amber beacons stay the accents; avoid strong blue light here | Floor 25 |
 
@@ -160,7 +160,7 @@ Turning Editable Children off reverts that node's children to the shared scene, 
 | Shared library | `features/world/assets/environments/office/source/office_modular_library.blend` |
 | `Shared_<Name>` collection | exports to `modules/<name>.glb` |
 | `Decor_<Name>` collection | exports to `modules/decor/decor_<name>.glb` |
-| `Shared_WindowBackdrop` collection | background art: exports to `features/world/assets/environments/backgrounds/window_backdrop.glb` |
+| `Shared_WindowBackdrop` collection | background art: exports to `features/world/assets/environments/backgrounds/window_backdrop_model.glb` |
 | Removed | the original 30-floor `office_floor_shells.blend`, because it duplicated the same room 30 times |
 
 Edit and save the shared module collections in `office_modular_library.blend`, then export the modules (commands at the end of this guide).
@@ -205,7 +205,7 @@ Each group of floors has its own room style, built from the reference photos: ar
 | `decor_security_wall_panels` | `ControlRoom/WallPanels` | navy padded acoustic panels on the solid side-wall stretches (1.12-3.92 m), clear of windows, pilasters and the elevator; no LED edges, so the walls stay calm |
 | `decor_security_wainscot` | `ControlRoom/Wainscot` | a grey card band (`Decor_SecurityWainscot`, 0.10-0.86 m) under a 12 cm wayfinding stripe in `Office_ThemeTrim` (0.86-0.98 m), round the back and side walls; broken at the elevator and the tall right-hand windows. The stripe takes each floor's theme trim color, so floors 9-13 each show their own color |
 | `decor_security_cameras` | `ControlRoom/Cameras` | 6 cardboard CCTV cameras at about 5 m (back corners, the two back pilasters beside the video wall, and the two front side-wall corners). Each is a fixed `SecurityCameras_<Name>_Mount` (wall plate and arm) and a `SecurityCameras_<Name>_Pan` head (off-white body `Decor_CameraBody`, sun hood, theme-trim band, dark lens) that pivots on a vertical axis at the arm's end and faces the room centre at rest, with a red `SecurityCameras_<Name>_Led` (`Decor_CameraLed`, glow strength 1.2 so it stays red) on top. The room shell's `CameraSweep` `AnimationPlayer` (`sweep`, 8 s loop, autoplay) turns every head ±25° with a 1 s pause at each end, each camera at a different point in the sweep, and blinks each light on for 0.4 s every second, out of step with the others. Change the timing there; re-exporting the cameras keeps the node names the tracks use |
-| `decor_security_site_plan` | `ControlRoom/SitePlan` | a cork pinboard (`Decor_Cork`) right of the video wall, where the back acoustic panel used to be: a paper floor plan (`Decor_PlanPaper`) with dark wall lines, theme-trim and red pins, three note cards, and a navy plaque above it whose `PlaqueText` Label3D reads AUTHORIZED PERSONNEL ONLY |
+| `decor_security_site_plan` | `ControlRoom/SitePlan` | a cork pinboard (`Decor_Cork`) right of the video wall, where the back acoustic panel used to be, in a rounded aluminum frame (`Decor_TrayMetal`) with theme-trim corner caps. On it: a slightly tilted paper floor plan (`Decor_PlanPaper`) with a curled corner, dark wall lines and a red hatched restricted zone; green and red push pins; red string from the incident pins to a taped suspect photo and a yellow sticky note; and a clipboard checklist with three ticks. Above it, a rounded navy plaque with corner bolts whose `PlaqueText` Label3D reads AUTHORIZED PERSONNEL ONLY. The bevels stay live modifiers in Blender |
 | `decor_security_downlights`, `decor_security_cable_trays`, `decor_security_task_lights` | `ControlRoom/Downlights`, `ControlRoom/CableTrays`, `ControlRoom/TaskLights` | 20 downlights on the bulkhead face along the wall tops; cable trays with dark navy (`Decor_CableNavy`) and black cables at about 7.7 m; 5 flush wall lights at about 6.2 m (a 0.6 m dark housing on the side wall with a glow strip on its front-bottom edge and underside), kept about 0.3 m clear of corners, columns and windows |
 | `decor_security_board`, `decor_security_company_sign` | `Decor/FloorBoard`, `Decor/CompanySign` | a board frame with steel corner brackets, wall rails and soft cyan LED edges; a name sign with end mounts and a soft cyan LED underline. Glowing accents in the security room stay on these two and the video wall only, all in `Decor_SecurityLed`. B1 keeps its own `Decor_StatusLight`; both are now the same soft cyan, so change them separately |
 | `decor_security_slot_diffuser` | `ControlRoom/SlotDiffusers` | four slim slot diffusers in the bulkhead face (two on the back wall, one on each side) with pale two-segment ribbons |
@@ -233,7 +233,7 @@ Each group of floors has its own room style, built from the reference photos: ar
 
 | Detail | Rule |
 | --- | --- |
-| Video wall picture | `features/world/assets/environments/office/textures/office_security_screens.png`, a cardboard cut-out night city map. Its source diorama is the `Source_SecurityScreenArt` collection in `office_modular_library.blend` (outside `OfficeModularLibrary`, so it is never exported; excluded from the view layer). To change it, edit the diorama and re-render with an orthographic camera at (60, 0, 20) looking straight down, ortho scale 16, 1600 × 866, Standard view transform. |
+| Video wall picture | `features/world/assets/environments/office/textures/office_security_screens.png`, a cardboard cut-out night city map. Its source is the `Source_SecurityScreenArt` collection in `office_modular_library.blend` (outside `OfficeModularLibrary`, so it is never exported; excluded from the view layer). To change it, edit that collection and re-render with an orthographic camera at (60, 0, 20) looking straight down, ortho scale 16, 1600 × 866, Standard view transform. |
 | B1 sign text | `DataCenter/SignLeft` ("COLD AISLE") and `DataCenter/SignRight` ("SERVERS") are `Label3D` nodes 1 cm in front of the blank sign plates |
 | Glow | emissive colors come from the Blender materials (`Decor_StatusLight` (B1 only, soft cyan at strength 1.6), `Decor_SecurityLed` (security), `Decor_CameraLed` (the blinking red camera lights, strength 1.2), `Decor_SecurityLightBar` (also the B1 bulkhead lamps), `Decor_SecurityScreen`, `Decor_LoungeRingGlow`, `Decor_ArchedSconceGlow`, `Decor_LoftBulbGlow`) |
 | Opening windows | `windows_arched` (side sashes on the right and left-front windows, a pair of leaves in the back-right window), `windows_loft` (top-pivot hoppers on the right and left-rear windows and one back pane, closed at rest) and `windows_lounge` (left rear window, one top pane of the glass wall) have `<Module>_<Window>_Hinge` pivots. The fixed frame stays behind, so an open sash shows the backdrop |
@@ -266,6 +266,7 @@ Wall depth matches the demo on the arched, loft, lounge and B1 walls: pilasters,
 | --- | --- | --- |
 | Plain wall panels (`WallLower`, `WallUpper`, `WindowBase*`, `WindowTopUpper`, `UpperWall`, `WallAboveDoor`), wainscots, rails, crowns | sharp edges, flat shading | they meet edge to edge; rounded edges there show up as thin bright lines |
 | Freestanding pieces (pilasters, window and elevator frames, signs) | keep their bevel modifier ("Soft structural edges" or "Soften") | — |
+| Front ledge (`Walls<Style>_FrontBase`, `Walls<Style>_FrontTrim`) | keep their "Soft structural edges" bevel | the base the room stands on, like a display model's, along the open front edge facing the camera: a 0.3 m deep block in `Office_Wainscot` from 0.29 m below the floor to 0.05 m above it, capped by a thin `Office_Trim` strip. Every wall style has one pair |
 | `WindowBaseRail` | carries the rail under windows that start above rail height (back and left walls) | the right-wall windows start below it, so their sill takes the rail's place |
 | `WindowBaseCrown`, `LeftElevatorBay_WallCrown` | carry the crown over the back-wall window sections and the elevator | the crown runs continuously along the top of the lower wall, stopping only where a tall window passes through |
 | Elevator indicator | no light; the `ElevatorFloorNumber` label sits 1 cm in front of the indicator panel | — |
@@ -280,7 +281,7 @@ The demo look is baked into the library rather than scripted:
 | --- | --- |
 | Card-stock textures | `features/world/assets/environments/office/textures/` (corrugated walls, paper grain, beveled floor-tile atlas). Every large room surface carries one: corrugated on `Office_Walls`, `Office_Wainscot` and `Office_Pilaster`; paper grain on the trims, frames, loft concrete and `Office_UpperWalls` (the walls above the trim line, added in its `.tres` only). Only glass, glows, the elevator, the chalkboard and sign paint stay plain. Keep glows soft and cables dark so no floor reads as neon. |
 | Outlines | none. Inverted-hull outlines (a `Solidify` "Ink" modifier) were removed because they covered the walls, signs and text in the Godot editor. Edges come from bevels, trim colors and lighting. |
-| Window glass | clear (`Office_WindowGlass`, 12% opacity), with a cardboard diorama behind it, not a picture |
+| Window glass | clear (`Office_WindowGlass`, 12% opacity), with the cardboard window backdrop behind it, not a picture |
 | Lighting per weather | each `lighting_<weather>.tscn` sets the colors of the lamps, key/fill lights and environment; the light layout comes from `lighting.tscn` |
 | Window sunlight | on sunny floors the key light shines through the windows and draws the window bars on the floor. `lighting_afternoon.tscn` (floors 2, 3, 5, 11, 14, 21, 26) and `lighting_golden.tscn` (floors 1, 8, 15, 20, 23, 27) turn the `KeyLight` to come from the right (afternoon higher, golden lower for longer streaks) and set its `shadow_caster_mask` to skip render layer 2, so the window backdrop no longer blocks it. The backdrop keeps its own shadows from its spot lights. The other weathers keep the default angle and let the backdrop block the sun, so overcast, rain, snow and night floors get no window patches. The `KeyLight` uses one orthogonal shadow map over 30 m (`directional_shadow_mode = 0`, `directional_shadow_max_distance = 30` in `lighting.tscn`), which covers the whole room from the preview camera with sharper edges than the default 4 split maps over 40 m; keep the distance above about 27 m or the back of the room loses its shadows. The window glass never casts shadows: `mesh_instance/cast_shadow = Off` on every `*Glass` node in the four `windows_*.glb.import` files (keep this if you add a window, and add the new glass node there) |
 
@@ -310,17 +311,17 @@ The floor, wall and window modules (`floor` and every `walls_*` and `windows_*` 
 | How they apply | the room shell script applies the colors to cloned surface materials, so a theme never edits the imported GLB material or another floor's appearance |
 | Geometry | changes belong in the shared Blender collections; only the security and B1 shapes remain separate geometry variants |
 
-### Window backdrop (cardboard diorama)
+### Window backdrop
 
 | What | Where |
 | --- | --- |
-| Diorama art and animation | `features/world/assets/environments/backgrounds/window_backdrop.glb` |
+| Backdrop model and animation | `features/world/assets/environments/backgrounds/window_backdrop_model.glb` |
 | Scene | `features/world/scenes/office/window_backdrop.tscn` |
 | Scripts | `features/world/scripts/office/` (`window_backdrop.gd`, `backdrop_weather.gd`) |
 | Weathers | `features/world/resources/office/weather/` |
 | Blender source | the `Shared_WindowBackdrop` collection in `office_modular_library.blend` |
 
-`window_backdrop.glb` is three shallow cardboard boxes behind the back, left and right walls. Every piece is a cut-out with real thickness, a bevelled edge and a corrugated cut edge (`Backdrop_CardEdge`). From the window outward:
+`window_backdrop_model.glb` is three shallow cardboard boxes behind the back, left and right walls. Every piece is a cut-out with real thickness, a bevelled edge and a corrugated cut edge (`Backdrop_CardEdge`). From the window outward:
 
 | Layer | Pieces | Movement |
 | --- | --- | --- |
@@ -353,7 +354,7 @@ Lightning shows only on the rainy floors (6, 12, 16 and 24, the `dusk_rain` weat
 
 | Lightning | Rule |
 | --- | --- |
-| Bolts | 8 flat cardboard zig-zags (`Backdrop_<Box>_Bolt<NN>_Lightning`, yellow `Backdrop_Lightning` with a soft 0.7 glow, card edge and a thick dark outline card) standing in front of the hills, behind the rain: 4 small ones on the back box (x -5.95, -4.55, 4.8, 5.75, 1 m tall, about 4.1-5.35 m up), 2 on the left (rear z -4.5, front z 2.42) and 2 on the right (z -1.0 and 0.12), 2.5-3 m tall from about 2.1 m up. These spots are where the game camera (`PreviewCamera`) looks through a window in the arched, security and loft rooms: it looks down steeply, so it sees only a low strip of the diorama (about 4.4-5.3 m on the back wall, up to about 5 m on the sides). The security room has no back-right window, so `Back_Bolt01` and `Back_Bolt03` never show there. Check new bolts from the game camera, not a standing-height view |
+| Bolts | 8 flat cardboard zig-zags (`Backdrop_<Box>_Bolt<NN>_Lightning`, yellow `Backdrop_Lightning` with a soft 0.7 glow, card edge and a thick dark outline card) standing in front of the hills, behind the rain: 4 small ones on the back box (x -5.95, -4.55, 4.8, 5.75, 1 m tall, about 4.1-5.35 m up), 2 on the left (rear z -4.5, front z 2.42) and 2 on the right (z -1.0 and 0.12), 2.5-3 m tall from about 2.1 m up. These spots are where the game camera (`PreviewCamera`) looks through a window in the arched, security and loft rooms: it looks down steeply, so it sees only a low strip of the backdrop (about 4.4-5.3 m on the back wall, up to about 5 m on the sides). The security room has no back-right window, so `Back_Bolt01` and `Back_Bolt03` never show there. Check new bolts from the game camera, not a standing-height view |
 | Flash | the `Lightning` `AnimationPlayer` in `lighting_dusk_rain.tscn` holds 4 storms. Each strike shows one bolt and lifts the 9 backdrop lights (fills 0.342 → about 0.75, spots 0.76 → about 1.25, a little stronger or weaker per strike; brighter washes the yellow bolt out to white). It never touches the room lights, so the puzzle stays evenly lit. Every storm hides all 8 bolts between strikes, so a new storm must key every bolt |
 | Storms | `storm_a` 29 s (the default, floor 6), `storm_b` 31 s (floor 12, never the two back-right bolts), `storm_c` 37 s (floor 16), `storm_d` 41 s (floor 24). A floor picks its storm by overriding `autoplay` on `LightingDuskRain/Lightning`; a new rainy floor gets `storm_a` unless it sets one |
 | Timing | 6-9 strikes per loop at uneven gaps (mostly 3-9 s, sometimes a quick follow-up 1.3-2.2 s after). About a third are a double flicker (0.08 s, gap, 0.12 s), the rest a single 0.10-0.15 s flash. Never more than 2 flashes in a strike, under the 3-flashes-per-second photosensitivity limit |
@@ -364,13 +365,13 @@ Lightning shows only on the rainy floors (6, 12, 16 and 24, the `dusk_rain` weat
 
 | Does | How |
 | --- | --- |
-| Paints the diorama | every `Backdrop_<Role>` material gets its color from a `BackdropWeather` file (`features/world/resources/office/weather/backdrop_<weather>.tres`) |
+| Paints the backdrop | every `Backdrop_<Role>` material gets its color from a `BackdropWeather` file (`features/world/resources/office/weather/backdrop_<weather>.tres`) |
 | Shows only the weather's pieces | a mesh whose name contains `_Sun`, `_Moon`, `_Stars`, `_Rain`, `_Snow` or `_Lightning` follows `show_sun`, `show_moon`, `show_stars`, `show_rain`, `show_snow` or `show_lightning` (`WEATHER_PIECES`); everything else always shows |
 | Plays the animation | the Blender animation loops in the game (not in the editor) |
 
 | Backdrop lighting | Setting |
 | --- | --- |
-| Render layer | the diorama renders on layer 2 only |
+| Render layer | the backdrop model renders on layer 2 only |
 | Backdrop lights | three shadowless `Fill*` directional lights and six `Spot*` spotlights just outside the window walls, lighting only layer 2. The spotlights cast the cut-outs' shadows onto the layers behind. |
 | Room lights | the lamps and key/fill lights use cull mask `4294967293` (every layer except 2), so the two never mix |
 | Specular | off on the backdrop lights, because cardboard is matte |

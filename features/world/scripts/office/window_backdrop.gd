@@ -1,10 +1,10 @@
 @tool
 class_name WindowBackdrop
 extends Node3D
-## Paints and animates the cardboard diorama seen through a floor's windows.
+## Paints and animates the cardboard backdrop seen through a floor's windows.
 ##
-## The diorama is a Blender module (window_backdrop.glb): shallow cardboard
-## boxes behind the back, left and right walls, filled with layered cut-outs
+## The backdrop model is a Blender module (window_backdrop_model.glb): shallow
+## cardboard boxes behind the back, left and right walls, filled with layered cut-outs
 ## (sky, sun, clouds, hills, trees, rain, snow). All of its movement is
 ## keyframed in Blender as one looping animation.
 ##
@@ -14,7 +14,7 @@ extends Node3D
 ##   lightning; the lighting scene's own AnimationPlayer flashes the bolts),
 ## - plays the Blender animation on a loop (in the game, not in the editor).
 ##
-## The diorama is drawn on its own render layer. The lights under this node
+## The backdrop model is drawn on its own render layer. The lights under this node
 ## light only that layer, and the room's lights leave it out, so the two
 ## never mix.
 
@@ -47,7 +47,7 @@ const WEATHER_PIECES := {
 const FALLING_PIECES := ["_Rain", "_Snow"]
 const JUMP_SECONDS := 0.001
 
-## The weather to paint. Changing it in the inspector repaints the diorama.
+## The weather to paint. Changing it in the inspector repaints the backdrop.
 @export var weather: BackdropWeather:
 	set(value):
 		_stop_listening_to_weather()
@@ -77,7 +77,7 @@ func _exit_tree() -> void:
 		_reimport_signal().disconnect(_on_reimported)
 
 
-# In the editor, re-importing a diorama (for example after a Blender export)
+# In the editor, re-importing the backdrop model (for example after a Blender export)
 # swaps its mesh data, which drops the preview weather. Repaint after any
 # re-import, once the editor has finished.
 func _on_reimported(_paths: PackedStringArray) -> void:
@@ -99,7 +99,7 @@ func _reimport_signal() -> Signal:
 	return editor.get_resource_filesystem().resources_reimported
 
 
-## Paints the diorama and shows only the pieces the weather needs.
+## Paints the backdrop and shows only the pieces the weather needs.
 func apply_weather() -> void:
 	if weather == null or not is_inside_tree():
 		return
@@ -193,7 +193,7 @@ func _set_shown(mesh_instance: MeshInstance3D, shown: bool) -> void:
 		mesh_instance.visible = shown
 
 
-## Plays the diorama's Blender animation (clouds, trees, sun, rain, snow) forever.
+## Plays the backdrop model's Blender animation (clouds, trees, sun, rain, snow) forever.
 func _play_animation_loop() -> void:
 	var players := find_children("*", "AnimationPlayer", true, false)
 	if players.is_empty():

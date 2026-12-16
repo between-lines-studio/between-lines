@@ -21,7 +21,7 @@ Read these before you model anything:
 | Root collection | `OfficeModularLibrary` (one child collection per module) |
 | `Shared_<Name>` | exports to `features/world/assets/environments/office/modules/<name>.glb` |
 | `Decor_<Name>` | exports to `modules/decor/decor_<name>.glb` |
-| `Shared_WindowBackdrop` | exports to `features/world/assets/environments/backgrounds/window_backdrop.glb` |
+| `Shared_WindowBackdrop` | exports to `features/world/assets/environments/backgrounds/window_backdrop_model.glb` |
 | Textures | `features/world/assets/environments/office/textures/` (`office_paper_grain.png`, `office_corrugated.png`, `office_floor_tile.png`) |
 
 Collection names are PascalCase after the prefix. The exporter turns them into snake_case file names (`Shared_WallsB1` becomes `walls_b1.glb`).

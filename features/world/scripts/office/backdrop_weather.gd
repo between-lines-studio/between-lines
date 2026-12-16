@@ -1,16 +1,16 @@
 @tool
 class_name BackdropWeather
 extends Resource
-## The paint colors and weather pieces for the cardboard diorama behind the windows.
+## The paint colors and weather pieces for the cardboard backdrop behind the windows.
 ##
 ## Each weather has its own file in features/world/resources/office/weather/.
-## The window backdrop (window_backdrop.gd) reads it and paints the diorama.
+## The window backdrop (window_backdrop.gd) reads it and paints the backdrop.
 ##
 ## Colors are display colors (sRGB), exactly as picked in the color picker.
 ## Each color belongs to a role. A role matches a Blender material named
 ## "Backdrop_<Role>", for example "Backdrop_SkyHigh".
 
-## Every role a weather can color. Each one is a material in window_backdrop.glb.
+## Every role a weather can color. Each one is a material in window_backdrop_model.glb.
 ## The string and the cut cardboard edges keep their own colors.
 const COLOR_ROLES: Array[String] = [
 	"SkyHigh",

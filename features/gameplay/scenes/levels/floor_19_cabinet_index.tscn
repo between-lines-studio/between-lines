@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://qsvjdrwxlefs"]
 
-[ext_resource type="PackedScene" uid="uid://adhuuqa02ghx" path="res://features/world/scenes/office/room_shell_loft.tscn" id="1_room_shell_loft"]
+[ext_resource type="PackedScene" uid="uid://dhuuqa02ghx" path="res://features/world/scenes/office/room_shell_loft.tscn" id="1_room_shell_loft"]
 [ext_resource type="Resource" uid="uid://dxi40f7bdmdoo" path="res://features/world/resources/office/themes/floor_19_cabinet_index.tres" id="2_floor_19_cabinet_index"]
 [ext_resource type="PackedScene" uid="uid://b8r72n8senshn" path="res://features/world/assets/environments/office/modules/decor/decor_emblem_records.glb" id="3_decor_emblem_records"]
 [ext_resource type="PackedScene" uid="uid://bqwg1px74gifp" path="res://features/world/scenes/office/lighting_night.tscn" id="4_lighting_night"]

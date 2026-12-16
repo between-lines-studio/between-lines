@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://adhuuqa02ghx"]
+[gd_scene format=3 uid="uid://dhuuqa02ghx"]
 
 [ext_resource type="Script" uid="uid://cnd7qlt2nqx1n" path="res://features/world/scripts/office/office_room_shell.gd" id="1_office_room_shell"]
 [ext_resource type="PackedScene" uid="uid://d2b0idoi0xcuo" path="res://features/world/assets/environments/office/modules/floor.glb" id="2_floor"]
