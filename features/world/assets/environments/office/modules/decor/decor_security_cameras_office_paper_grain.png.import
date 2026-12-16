@@ -2,8 +2,8 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cqr176xrctrva"
-path.s3tc="res://.godot/imported/decor_security_light_strips_office_paper_grain.png-77ed794d4dc38f3b18ab1907277a3ff0.s3tc.ctex"
+uid="uid://dox42u7700dln"
+path.s3tc="res://.godot/imported/decor_security_cameras_office_paper_grain.png-bcfa94f29bc80778bbad70989cc0f2a2.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -14,8 +14,8 @@ generator_parameters={
 
 [deps]
 
-source_file="res://features/world/assets/environments/office/modules/decor/decor_security_light_strips_office_paper_grain.png"
-dest_files=["res://.godot/imported/decor_security_light_strips_office_paper_grain.png-77ed794d4dc38f3b18ab1907277a3ff0.s3tc.ctex"]
+source_file="res://features/world/assets/environments/office/modules/decor/decor_security_cameras_office_paper_grain.png"
+dest_files=["res://.godot/imported/decor_security_cameras_office_paper_grain.png-bcfa94f29bc80778bbad70989cc0f2a2.s3tc.ctex"]
 
 [params]
 

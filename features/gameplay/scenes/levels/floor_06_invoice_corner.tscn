@@ -5,6 +5,40 @@
 [ext_resource type="PackedScene" uid="uid://c1o8wq31tkjh3" path="res://features/world/assets/environments/office/modules/decor/decor_emblem_lobby.glb" id="3_decor_emblem_lobby"]
 [ext_resource type="PackedScene" uid="uid://b6li2vtbywks2" path="res://features/world/scenes/office/lighting_dusk_rain.tscn" id="4_lighting_dusk_rain"]
 
+[sub_resource type="Animation" id="Animation_flicker"]
+resource_name = "flicker"
+length = 7.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("LightingDuskRain/Lamps/Lamp00:light_energy")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 3.0, 3.08, 3.25, 3.6, 3.7, 3.75, 5.5, 5.58),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [1.5, 0.15, 1.5, 0.15, 1.5, 0.15, 1.5, 0.15, 1.5]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("RoomShellArched/Arched/Lights/ArchedLights_PictureLight_Glow:visible")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 3.0, 3.08, 3.25, 3.6, 3.7, 3.75, 5.5, 5.58),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [true, false, true, false, true, false, true, false, true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_flicker"]
+_data = {
+&"flicker": SubResource("Animation_flicker")
+}
+
 [node name="Floor06InvoiceCorner" type="Node3D" unique_id=1467247789]
 
 [node name="RoomShellArched" parent="." unique_id=1607319878 instance=ExtResource("1_room_shell_arched")]
@@ -33,5 +67,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.92, 3, -5.07)
 transform = Transform3D(1, 0, 0, 0, 0.49999997, 0.86602545, 0, -0.86602545, 0.49999997, 0, 18.99, 9.9)
 current = true
 fov = 40.0
+
+[node name="Flicker" type="AnimationPlayer" parent="." unique_id=1904417753]
+libraries = {
+&"": SubResource("AnimationLibrary_flicker")
+}
+autoplay = &"flicker"
 
 [editable path="RoomShellArched"]

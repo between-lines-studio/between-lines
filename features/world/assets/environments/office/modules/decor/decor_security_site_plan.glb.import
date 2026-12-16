@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://ei7u6u3xl53n"
-path="res://.godot/imported/decor_security_light_strips.glb-7f22891bb8128a7a3e436a728093a179.scn"
+uid="uid://x00ywmfqljn4"
+path="res://.godot/imported/decor_security_site_plan.glb-1d13c59fce0081f1fd77f810ece14c78.scn"
 
 [deps]
 
-source_file="res://features/world/assets/environments/office/modules/decor/decor_security_light_strips.glb"
-dest_files=["res://.godot/imported/decor_security_light_strips.glb-7f22891bb8128a7a3e436a728093a179.scn"]
+source_file="res://features/world/assets/environments/office/modules/decor/decor_security_site_plan.glb"
+dest_files=["res://.godot/imported/decor_security_site_plan.glb-1d13c59fce0081f1fd77f810ece14c78.scn"]
 
 [params]
 

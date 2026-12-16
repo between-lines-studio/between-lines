@@ -36,6 +36,8 @@ light_color = Color(1, 0.812, 0.541, 1)
 light_energy = 1.188
 
 [node name="KeyLight" parent="." index="1" unique_id=66208185]
+transform = Transform3D(-0.33035, -0.590646, 0.73621, 0, 0.780001, 0.625779, -0.943858, 0.206726, -0.257674, 0, 0, 0)
+shadow_caster_mask = 4294967293
 light_color = Color(1, 0.816, 0.627, 1)
 light_energy = 1.3
 

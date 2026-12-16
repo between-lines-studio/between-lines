@@ -1,102 +1,612 @@
+Below is the integrated version with the floor theme, concept, props, obstacle, and four detailed challenges together. Each challenge has its own complete snippet, expected result, and player steps.
 
+Every challenge follows Read, Act, Run, Check. Guide adds a hint about where to start, without giving the answer. Explain is a question after checking. Debug starts with an incorrect result, then asks the player to locate and fix the faulty value. Floors 1-25 use the current game subset. Floors 26-30 introduce concepts in campaign scope that require interpreter support before they can run.
 
-Below is the integrated version with the floor theme, concept, props, obstacle, and four detailed challenges together. Each challenge has its own complete snippet, expected result, and player steps.Every challenge follows Read, Act, Run, Check. Guide adds a hint about where to start, without giving the answer. Explain is a question after checking. Debug starts with an incorrect result, then asks the player to locate and fix the faulty value. Floors 1-25 use the current game subset. Floors 26-30 introduce concepts in campaign scope that require interpreter support before they can run.Chapter 1: Lobby and AdministrationFloor 1: Guest AreaObjective: Open the visitor register and welcome the first guests.Concept: Variables and assignment.Props: Guest tokens, register board, reception counter.Obstacle: A delivery trolley blocks the main entrance. The player enters through the marked side door.C1, Guidedguests = 0Expected: guests is 0.Steps: Read the request. The guide points to the register board. Place zero guest tokens there. Run the code and check the counter.C2, Actbadges = 2Expected: badges is 2.Steps: Read the badge request. Place two badge tokens by the counter. Run and check.C3, Actchairs = 4Expected: chairs is 4.Steps: Count four visitor chairs. Run and compare the displayed count.C4, Explainvisitors = 1Expected: visitors is 1.Steps: Place one visitor token. Run and check. Explain what the assignment stores and where.Floor 2: Reception DeskObjective: Keep visitor counts current as guests arrive.Concept: Reassignment practice.Props: Visitor counter, badge reader, reception board.Obstacle: A lobby sign flickers. Follow the floor markings to the counter.C1, Actguests = 2
-guests = 5Expected: guests is 5.Steps: Set the counter to two, then update it to five. Run and check which value remains.C2, Actbadges = 1
-badges = 4Expected: badges is 4.Steps: Set one badge on the counter, replace it with four, then Run and Check.C3, Actchairs = 6
-chairs = 3Expected: chairs is 3.Steps: Set six chairs on the display, update the display to three, then Run and Check.C4, Explainforms = 0
+## Chapter 1: Lobby and Administration
+
+### Floor 1: Guest Area
+
+| Detail | Description |
+|---|---|
+| Objective | Open the visitor register and welcome the first guests. |
+| Concept | Variables and assignment. |
+| Props | Guest tokens, register board, reception counter. |
+| Obstacle | A delivery trolley blocks the main entrance. The player enters through the marked side door. |
+
+#### C1: Guided
+
+```python
+guests = 0
+```
+
+**Expected:** guests is 0.
+
+**Steps:** Read the request. The guide points to the register board. Place zero guest tokens there. Run the code and check the counter.
+
+#### C2: Act
+
+```python
+badges = 2
+```
+
+**Expected:** badges is 2.
+
+**Steps:** Read the badge request. Place two badge tokens by the counter. Run and check.
+
+#### C3: Act
+
+```python
+chairs = 4
+```
+
+**Expected:** chairs is 4.
+
+**Steps:** Count four visitor chairs. Run and compare the displayed count.
+
+#### C4: Explain
+
+```python
+visitors = 1
+```
+
+**Expected:** visitors is 1.
+
+**Steps:** Place one visitor token. Run and check. Explain what the assignment stores and where.
+
+### Floor 2: Reception Desk
+
+| Detail | Description |
+|---|---|
+| Objective | Keep visitor counts current as guests arrive. |
+| Concept | Reassignment practice. |
+| Props | Visitor counter, badge reader, reception board. |
+| Obstacle | A lobby sign flickers. Follow the floor markings to the counter. |
+
+#### C1: Act
+
+```python
+guests = 2
+guests = 5
+```
+
+**Expected:** guests is 5.
+
+**Steps:** Set the counter to two, then update it to five. Run and check which value remains.
+
+#### C2: Act
+
+```python
+badges = 1
+badges = 4
+```
+
+**Expected:** badges is 4.
+
+**Steps:** Set one badge on the counter, replace it with four, then Run and Check.
+
+#### C3: Act
+
+```python
+chairs = 6
+chairs = 3
+```
+
+**Expected:** chairs is 3.
+
+**Steps:** Set six chairs on the display, update the display to three, then Run and Check.
+
+#### C4: Explain
+
+```python
+forms = 0
 forms = 2
-forms = 5Expected: forms is 5.Steps: Follow each update on the form counter. Run and check. Explain why the earlier values are no longer stored in forms.Floor 3: Visitor Log NookObjective: Save an intake snapshot while the live visitor count changes.Concept: Assigning a value from another variable.Props: Sign-in cards, live counter, intake counter.Obstacle: A spill blocks the direct path. Use the dry strip around the desk.C1, Actsigned = 4
+forms = 5
+```
+
+**Expected:** forms is 5.
+
+**Steps:** Follow each update on the form counter. Run and check. Explain why the earlier values are no longer stored in forms.
+
+### Floor 3: Visitor Log Nook
+
+| Detail | Description |
+|---|---|
+| Objective | Save an intake snapshot while the live visitor count changes. |
+| Concept | Assigning a value from another variable. |
+| Props | Sign-in cards, live counter, intake counter. |
+| Obstacle | A spill blocks the direct path. Use the dry strip around the desk. |
+
+#### C1: Act
+
+```python
+signed = 4
 copy = signed
-signed = 6Expected: copy is 4 and signed is 6.Steps: Set the live count to four. Copy it to the intake counter. Update the live count to six. Run and compare both counters.C2, Actstock = 3
+signed = 6
+```
+
+**Expected:** copy is 4 and signed is 6.
+
+**Steps:** Set the live count to four. Copy it to the intake counter. Update the live count to six. Run and compare both counters.
+
+#### C2: Act
+
+```python
+stock = 3
 saved = stock
-stock = 5Expected: saved is 3 and stock is 5.Steps: Record the original stock, copy it to the saved counter, then update stock. Run and check both.C3, Actqueue = 2
+stock = 5
+```
+
+**Expected:** saved is 3 and stock is 5.
+
+**Steps:** Record the original stock, copy it to the saved counter, then update stock. Run and check both.
+
+#### C3: Act
+
+```python
+queue = 2
 snapshot = queue
-queue = 1Expected: snapshot is 2 and queue is 1.Steps: Set the queue, take its snapshot, then change the queue. Run and check.C4, Explainvisitors = 7
+queue = 1
+```
+
+**Expected:** snapshot is 2 and queue is 1.
+
+**Steps:** Set the queue, take its snapshot, then change the queue. Run and check.
+
+#### C4: Explain
+
+```python
+visitors = 7
 intake = visitors
-visitors = 9Expected: intake is 7 and visitors is 9.Steps: Act out all three lines. Run and compare the counters. Explain why the intake value stayed at seven.Floor 4: Supply CounterObjective: Add deliveries to existing stock.Concept: Addition.Props: Stock board, supply bins, delivery tokens.Obstacle: Boxes block the short aisle. Take the alternate aisle.C1, Guidedstock = 3
-stock = stock + 2Expected: stock is 5.Steps: The guide highlights the stock board. Place three tokens, add two delivery tokens, Run, and Check.C2, Actforms = 4
-forms = forms + 3Expected: forms is 7.Steps: Set four forms, add three, then Run and check the total.C3, Actvisitors = 2
+visitors = 9
+```
+
+**Expected:** intake is 7 and visitors is 9.
+
+**Steps:** Act out all three lines. Run and compare the counters. Explain why the intake value stayed at seven.
+
+### Floor 4: Supply Counter
+
+| Detail | Description |
+|---|---|
+| Objective | Add deliveries to existing stock. |
+| Concept | Addition. |
+| Props | Stock board, supply bins, delivery tokens. |
+| Obstacle | Boxes block the short aisle. Take the alternate aisle. |
+
+#### C1: Guided
+
+```python
+stock = 3
+stock = stock + 2
+```
+
+**Expected:** stock is 5.
+
+**Steps:** The guide highlights the stock board. Place three tokens, add two delivery tokens, Run, and Check.
+
+#### C2: Act
+
+```python
+forms = 4
+forms = forms + 3
+```
+
+**Expected:** forms is 7.
+
+**Steps:** Set four forms, add three, then Run and check the total.
+
+#### C3: Act
+
+```python
+visitors = 2
 arrivals = 3
-total = visitors + arrivalsExpected: total is 5.Steps: Set two visitor tokens and three arrival tokens. Combine the two counts, Run, and Check.C4, Explaintrays = 2
+total = visitors + arrivals
+```
+
+**Expected:** total is 5.
+
+**Steps:** Set two visitor tokens and three arrival tokens. Combine the two counts, Run, and Check.
+
+#### C4: Explain
+
+```python
+trays = 2
 per_tray = 3
 extra = 1
-total = trays + per_tray + extraExpected: total is 6.Steps: Place each value at its station, combine them in order, Run, and Check. Explain which values contributed to the result.Floor 5: Copy PrepObjective: Calculate forms packed across boxes.Concept: Multiplication.Props: Form bundles, labeled boxes, total display.Obstacle: A stuck trolley narrows the route. Go around by the open walkway.C1, Guidedboxes = 3
+total = trays + per_tray + extra
+```
+
+**Expected:** total is 6.
+
+**Steps:** Place each value at its station, combine them in order, Run, and Check. Explain which values contributed to the result.
+
+### Floor 5: Copy Prep
+
+| Detail | Description |
+|---|---|
+| Objective | Calculate forms packed across boxes. |
+| Concept | Multiplication. |
+| Props | Form bundles, labeled boxes, total display. |
+| Obstacle | A stuck trolley narrows the route. Go around by the open walkway. |
+
+#### C1: Guided
+
+```python
+boxes = 3
 forms_per_box = 4
-total = boxes * forms_per_boxExpected: total is 12.Steps: The guide points to the boxes and bundles. Make three groups of four forms, Run, and Check.C2, Actboxes = 2
+total = boxes * forms_per_box
+```
+
+**Expected:** total is 12.
+
+**Steps:** The guide points to the boxes and bundles. Make three groups of four forms, Run, and Check.
+
+#### C2: Act
+
+```python
+boxes = 2
 forms_per_box = 5
-total = boxes * forms_per_boxExpected: total is 10.Steps: Make two groups of five forms. Run and check the total.C3, Actstacks = 4
+total = boxes * forms_per_box
+```
+
+**Expected:** total is 10.
+
+**Steps:** Make two groups of five forms. Run and check the total.
+
+#### C3: Act
+
+```python
+stacks = 4
 forms_per_stack = 3
-total = stacks * forms_per_stackExpected: total is 12.Steps: Arrange four stacks with three forms in each stack. Run and compare.C4, Explaintrays = 5
+total = stacks * forms_per_stack
+```
+
+**Expected:** total is 12.
+
+**Steps:** Arrange four stacks with three forms in each stack. Run and compare.
+
+#### C4: Explain
+
+```python
+trays = 5
 items_per_tray = 2
-total = trays * items_per_trayExpected: total is 10.Steps: Arrange the five trays and two items per tray. Run and check. Explain why multiplication fits this grouping.Floor 6: Invoice CornerObjective: Check invoices with base amounts and repeated fees.Concept: Order of operations.Props: Invoice board, fee tokens, base-value tiles, total display.Obstacle: Lights flicker by the board. Use the emergency-lit route.C1, Guidedbase = 10
+total = trays * items_per_tray
+```
+
+**Expected:** total is 10.
+
+**Steps:** Arrange the five trays and two items per tray. Run and check. Explain why multiplication fits this grouping.
+
+### Floor 6: Invoice Corner
+
+| Detail | Description |
+|---|---|
+| Objective | Check invoices with base amounts and repeated fees. |
+| Concept | Order of operations. |
+| Props | Invoice board, fee tokens, base-value tiles, total display. |
+| Obstacle | Lights flicker by the board. Use the emergency-lit route. |
+
+#### C1: Guided
+
+```python
+base = 10
 fee = 2
-total = base + fee * 3Expected: total is 16.Steps: The guide points to the fee operation. Calculate the repeated fee first, add the base amount, Run, and Check.C2, Actstarting = 20
+total = base + fee * 3
+```
+
+**Expected:** total is 16.
+
+**Steps:** The guide points to the fee operation. Calculate the repeated fee first, add the base amount, Run, and Check.
+
+#### C2: Act
+
+```python
+starting = 20
 used = 3
-total = starting - used * 2Expected: total is 14.Steps: Calculate the multiplied amount before subtracting it from the starting value.C3, Acta = 4
+total = starting - used * 2
+```
+
+**Expected:** total is 14.
+
+**Steps:** Calculate the multiplied amount before subtracting it from the starting value.
+
+#### C3: Act
+
+```python
+a = 4
 b = 2
 c = 3
-total = a + b * cExpected: total is 10.Steps: Work out the multiplication first, then add the remaining value. Run and Check.C4, Explainbase = 6
+total = a + b * c
+```
+
+**Expected:** total is 10.
+
+**Steps:** Work out the multiplication first, then add the remaining value. Run and Check.
+
+#### C4: Explain
+
+```python
+base = 6
 rate = 2
 extra = 4
-total = base * rate + extraExpected: total is 16.Steps: Act out multiplication, then addition. Run and Check. Explain why the multiplication happens first.Floor 7: Stock ReconciliationObjective: Resolve mismatched office totals.Concept: Arithmetic integration. No new concept.Props: Running-total board, delivery trays, stock cards.Obstacle: A maintenance cart narrows one aisle. Use the route around the records table.C1, Acttotal = 0
+total = base * rate + extra
+```
+
+**Expected:** total is 16.
+
+**Steps:** Act out multiplication, then addition. Run and Check. Explain why the multiplication happens first.
+
+### Floor 7: Stock Reconciliation
+
+| Detail | Description |
+|---|---|
+| Objective | Resolve mismatched office totals. |
+| Concept | Arithmetic integration. No new concept. |
+| Props | Running-total board, delivery trays, stock cards. |
+| Obstacle | A maintenance cart narrows one aisle. Use the route around the records table. |
+
+#### C1: Act
+
+```python
+total = 0
 total = total + 4
-total = total + 3Expected: total is 7.Steps: Start at zero, add four, then add three. Run and compare the running total.C2, Actstock = 10
+total = total + 3
+```
+
+**Expected:** total is 7.
+
+**Steps:** Start at zero, add four, then add three. Run and compare the running total.
+
+#### C2: Act
+
+```python
+stock = 10
 used = 3
-left = stock - usedExpected: left is 7.Steps: Set ten stock tokens, remove three, Run, and Check.C3, Actboxes = 2
+left = stock - used
+```
+
+**Expected:** left is 7.
+
+**Steps:** Set ten stock tokens, remove three, Run, and Check.
+
+#### C3: Act
+
+```python
+boxes = 2
 items_per_box = 3
 extra = 1
-total = boxes * items_per_box + extraExpected: total is 7.Steps: Count the grouped items, add the extra item, then Run and Check.C4, Explainbase = 5
+total = boxes * items_per_box + extra
+```
+
+**Expected:** total is 7.
+
+**Steps:** Count the grouped items, add the extra item, then Run and Check.
+
+#### C4: Explain
+
+```python
+base = 5
 copies = 2
 used = 3
-total = base * copies - usedExpected: total is 7.Steps: Multiply the base by the copy count, subtract the used amount, Run, and Check. Explain which operation happens first.Floor 8: Accounts CheckpointObjective: Find why an invoice requests too many pages. The work order requests three copies.Concept: Debugging a faulty numeric value.Props: Work order, copy dial, page stack, invoice display.Obstacle: A cart blocks the direct route. Use the side entrance.C1, Actcopies = 3
+total = base * copies - used
+```
+
+**Expected:** total is 7.
+
+**Steps:** Multiply the base by the copy count, subtract the used amount, Run, and Check. Explain which operation happens first.
+
+### Floor 8: Accounts Checkpoint
+
+| Detail | Description |
+|---|---|
+| Objective | Find why an invoice requests too many pages. The work order requests three copies. |
+| Concept | Debugging a faulty numeric value. |
+| Props | Work order, copy dial, page stack, invoice display. |
+| Obstacle | A cart blocks the direct route. Use the side entrance. |
+
+#### C1: Act
+
+```python
+copies = 3
 pages_per_copy = 2
-pages = copies * pages_per_copyExpected: pages is 6.Steps: Set three copies and two pages per copy. Run and check the expected total.C2, Actbase = 10
+pages = copies * pages_per_copy
+```
+
+**Expected:** pages is 6.
+
+**Steps:** Set three copies and two pages per copy. Run and check the expected total.
+
+#### C2: Act
+
+```python
+base = 10
 fee = 2
-total = base + fee * 3Expected: total is 16.Steps: Act out the fee calculation and addition. Run and check.C3, Actboxes = 3
+total = base + fee * 3
+```
+
+**Expected:** total is 16.
+
+**Steps:** Act out the fee calculation and addition. Run and check.
+
+#### C3: Act
+
+```python
+boxes = 3
 items_per_box = 4
-total = boxes * items_per_boxExpected: total is 12.Steps: Count the items represented by the boxes. Run and compare.C4, Debugcopies = 4
+total = boxes * items_per_box
+```
+
+**Expected:** total is 12.
+
+**Steps:** Count the items represented by the boxes. Run and compare.
+
+#### C4: Debug
+
+```python
+copies = 4
 pages_per_copy = 2
-pages = copies * pages_per_copyExpected before fix: pages is 8.Expected after fix: Change copies to 3; pages becomes 6.Steps: Read the work order. Run or observe the faulty result. Find the incorrect copy count. Fix it to three. Act out the corrected job, Run again, Check, and explain the mismatch.Chapter 2: Security and AccessFloor 9: Badge GateObjective: Open the gate for a valid badge.Concept: Conditional tests. Comparisons are introduced as part of if.Props: Badge reader, badge tokens, gate indicator.Obstacle: A corridor light is out. Follow lit floor markers.C1, Guidedbadge = 1
+pages = copies * pages_per_copy
+```
+
+**Expected before fix:** pages is 8.
+
+**Expected after fix:** Change copies to 3; pages becomes 6.
+
+**Steps:** Read the work order. Run or observe the faulty result. Find the incorrect copy count. Fix it to three. Act out the corrected job, Run again, Check, and explain the mismatch.
+
+## Chapter 2: Security and Access
+
+### Floor 9: Badge Gate
+
+| Detail | Description |
+|---|---|
+| Objective | Open the gate for a valid badge. |
+| Concept | Conditional tests. Comparisons are introduced as part of if. |
+| Props | Badge reader, badge tokens, gate indicator. |
+| Obstacle | A corridor light is out. Follow lit floor markers. |
+
+#### C1: Guided
+
+```python
+badge = 1
 gate = 0
 
 if badge == 1:
-    gate = 1Expected: gate is 1.Steps: The guide points to the badge reader. Compare the badge value with the required value. Set the gate when the condition passes. Run and Check.C2, Actbadge = 0
+    gate = 1
+```
+
+**Expected:** gate is 1.
+
+**Steps:** The guide points to the badge reader. Compare the badge value with the required value. Set the gate when the condition passes. Run and Check.
+
+#### C2: Act
+
+```python
+badge = 0
 gate = 0
 
 if badge == 1:
-    gate = 1Expected: gate is 0.Steps: Use the invalid badge. Follow the condition, Run, and Check that the gate stays closed.C3, Actbadge = 2
+    gate = 1
+```
+
+**Expected:** gate is 0.
+
+**Steps:** Use the invalid badge. Follow the condition, Run, and Check that the gate stays closed.
+
+#### C3: Act
+
+```python
+badge = 2
 gate = 0
 
 if badge > 0:
-    gate = 1Expected: gate is 1.Steps: Compare the badge with zero. Act out the passing condition, Run, and Check.C4, Explainbadge = 0
+    gate = 1
+```
+
+**Expected:** gate is 1.
+
+**Steps:** Compare the badge with zero. Act out the passing condition, Run, and Check.
+
+#### C4: Explain
+
+```python
+badge = 0
 gate = 0
 
 if badge > 0:
-    gate = 1Expected: gate is 0.Steps: Trace the comparison, Run, and Check. Explain why the conditional body does not run.Floor 10: Two-Lane EntryObjective: Route visitors through one of two lanes.Concept: else.Props: Two-lane gate, badge reader, lane indicators.Obstacle: A spill blocks one approach. Use the open walkway.C1, Guidedbadge = 1
+    gate = 1
+```
+
+**Expected:** gate is 0.
+
+**Steps:** Trace the comparison, Run, and Check. Explain why the conditional body does not run.
+
+### Floor 10: Two-Lane Entry
+
+| Detail | Description |
+|---|---|
+| Objective | Route visitors through one of two lanes. |
+| Concept | else. |
+| Props | Two-lane gate, badge reader, lane indicators. |
+| Obstacle | A spill blocks one approach. Use the open walkway. |
+
+#### C1: Guided
+
+```python
+badge = 1
 gate = 0
 
 if badge == 1:
     gate = 1
 else:
-    gate = 2Expected: gate is 1.Steps: The guide identifies the badge reader. Follow the passing condition to lane one, Run, and Check.C2, Actbadge = 0
+    gate = 2
+```
+
+**Expected:** gate is 1.
+
+**Steps:** The guide identifies the badge reader. Follow the passing condition to lane one, Run, and Check.
+
+#### C2: Act
+
+```python
+badge = 0
 gate = 0
 
 if badge == 1:
     gate = 1
 else:
-    gate = 2Expected: gate is 2.Steps: Follow the failing condition into the alternative lane. Run and Check.C3, Actbadge = 2
+    gate = 2
+```
+
+**Expected:** gate is 2.
+
+**Steps:** Follow the failing condition into the alternative lane. Run and Check.
+
+#### C3: Act
+
+```python
+badge = 2
 gate = 0
 
 if badge == 1:
     gate = 1
 else:
-    gate = 2Expected: gate is 2.Steps: Compare the badge, select the alternative route, Run, and Check.C4, Explainbadge = 1
+    gate = 2
+```
+
+**Expected:** gate is 2.
+
+**Steps:** Compare the badge, select the alternative route, Run, and Check.
+
+#### C4: Explain
+
+```python
+badge = 1
 gate = 0
 
 if badge == 1:
     gate = 1
 else:
-    gate = 2Expected: gate is 1.Steps: Act out the true branch, Run, and Check. Explain when the else block would run.Floor 11: Priority RoutingObjective: Send service tickets to the correct lane.Concept: elif.Props: Numbered tickets, three lane signs, routing board.Obstacle: Boxes narrow the route. Take the marked alternate aisle.C1, Guidedpriority = 1
+    gate = 2
+```
+
+**Expected:** gate is 1.
+
+**Steps:** Act out the true branch, Run, and Check. Explain when the else block would run.
+
+### Floor 11: Priority Routing
+
+| Detail | Description |
+|---|---|
+| Objective | Send service tickets to the correct lane. |
+| Concept | elif. |
+| Props | Numbered tickets, three lane signs, routing board. |
+| Obstacle | Boxes narrow the route. Take the marked alternate aisle. |
+
+#### C1: Guided
+
+```python
+priority = 1
 lane = 0
 
 if priority == 1:
@@ -104,7 +614,17 @@ if priority == 1:
 elif priority == 2:
     lane = 2
 else:
-    lane = 3Expected: lane is 1.Steps: The guide points to the priority ticket. Follow the first matching branch, Run, and Check.C2, Actpriority = 2
+    lane = 3
+```
+
+**Expected:** lane is 1.
+
+**Steps:** The guide points to the priority ticket. Follow the first matching branch, Run, and Check.
+
+#### C2: Act
+
+```python
+priority = 2
 lane = 0
 
 if priority == 1:
@@ -112,7 +632,17 @@ if priority == 1:
 elif priority == 2:
     lane = 2
 else:
-    lane = 3Expected: lane is 2.Steps: Check the first condition, then the elif condition. Run and Check the selected lane.C3, Actpriority = 4
+    lane = 3
+```
+
+**Expected:** lane is 2.
+
+**Steps:** Check the first condition, then the elif condition. Run and Check the selected lane.
+
+#### C3: Act
+
+```python
+priority = 4
 lane = 0
 
 if priority == 1:
@@ -120,7 +650,17 @@ if priority == 1:
 elif priority == 2:
     lane = 2
 else:
-    lane = 3Expected: lane is 3.Steps: Test each condition in order. When neither matches, use the fallback lane.C4, Explainpriority = 2
+    lane = 3
+```
+
+**Expected:** lane is 3.
+
+**Steps:** Test each condition in order. When neither matches, use the fallback lane.
+
+#### C4: Explain
+
+```python
+priority = 2
 lane = 0
 
 if priority == 1:
@@ -128,174 +668,875 @@ if priority == 1:
 elif priority == 2:
     lane = 2
 else:
-    lane = 3Expected: lane is 2.Steps: Follow the matching elif, Run, and Check. Explain why the fallback branch does not run.Floor 12: Escort CheckpointObjective: Admit a visitor only when both checks pass.Concept: Logical and.Props: Paired readers, indicator lights, entry gate.Obstacle: Alarm noise is distracting but leaves indicators visible. Follow the safety stripe.C1, Guidedbadge = 1
+    lane = 3
+```
+
+**Expected:** lane is 2.
+
+**Steps:** Follow the matching elif, Run, and Check. Explain why the fallback branch does not run.
+
+### Floor 12: Escort Checkpoint
+
+| Detail | Description |
+|---|---|
+| Objective | Admit a visitor only when both checks pass. |
+| Concept | Logical and. |
+| Props | Paired readers, indicator lights, entry gate. |
+| Obstacle | Alarm noise is distracting but leaves indicators visible. Follow the safety stripe. |
+
+#### C1: Guided
+
+```python
+badge = 1
 escort = 1
 admitted = 0
 
 if badge == 1 and escort == 1:
-    admitted = 1Expected: admitted is 1.Steps: The guide points to both readers. Pass both checks, Run, and Check.C2, Actbadge = 1
+    admitted = 1
+```
+
+**Expected:** admitted is 1.
+
+**Steps:** The guide points to both readers. Pass both checks, Run, and Check.
+
+#### C2: Act
+
+```python
+badge = 1
 escort = 0
 admitted = 0
 
 if badge == 1 and escort == 1:
-    admitted = 1Expected: admitted is 0.Steps: Pass the badge check but fail the escort check. Run and Check.C3, Actbadge = 0
+    admitted = 1
+```
+
+**Expected:** admitted is 0.
+
+**Steps:** Pass the badge check but fail the escort check. Run and Check.
+
+#### C3: Act
+
+```python
+badge = 0
 escort = 1
 admitted = 0
 
 if badge == 1 and escort == 1:
-    admitted = 1Expected: admitted is 0.Steps: Fail the badge check but pass the escort check. Run and Check.C4, Explainbadge = 0
+    admitted = 1
+```
+
+**Expected:** admitted is 0.
+
+**Steps:** Fail the badge check but pass the escort check. Run and Check.
+
+#### C4: Explain
+
+```python
+badge = 0
 escort = 0
 admitted = 0
 
 if badge == 1 and escort == 1:
-    admitted = 1Expected: admitted is 0.Steps: Fail both checks, Run, and Check. Explain what must be true for admission.Floor 13: Night AccessObjective: Permit access when a badge or escort is present.Concept: Logical or.Props: Badge reader, escort panel, access indicator.Obstacle: Main lights are out. Use emergency lighting.C1, Guidedbadge = 1
+    admitted = 1
+```
+
+**Expected:** admitted is 0.
+
+**Steps:** Fail both checks, Run, and Check. Explain what must be true for admission.
+
+### Floor 13: Night Access
+
+| Detail | Description |
+|---|---|
+| Objective | Permit access when a badge or escort is present. |
+| Concept | Logical or. |
+| Props | Badge reader, escort panel, access indicator. |
+| Obstacle | Main lights are out. Use emergency lighting. |
+
+#### C1: Guided
+
+```python
+badge = 1
 escort = 0
 admitted = 0
 
 if badge == 1 or escort == 1:
-    admitted = 1Expected: admitted is 1.Steps: The guide points to the two possible access checks. Pass the badge check, Run, and Check.C2, Actbadge = 0
+    admitted = 1
+```
+
+**Expected:** admitted is 1.
+
+**Steps:** The guide points to the two possible access checks. Pass the badge check, Run, and Check.
+
+#### C2: Act
+
+```python
+badge = 0
 escort = 1
 admitted = 0
 
 if badge == 1 or escort == 1:
-    admitted = 1Expected: admitted is 1.Steps: Fail the badge check, pass the escort check, Run, and Check.C3, Actbadge = 1
+    admitted = 1
+```
+
+**Expected:** admitted is 1.
+
+**Steps:** Fail the badge check, pass the escort check, Run, and Check.
+
+#### C3: Act
+
+```python
+badge = 1
 escort = 1
 admitted = 0
 
 if badge == 1 or escort == 1:
-    admitted = 1Expected: admitted is 1.Steps: Pass both checks, Run, and Check.C4, Explainbadge = 0
+    admitted = 1
+```
+
+**Expected:** admitted is 1.
+
+**Steps:** Pass both checks, Run, and Check.
+
+#### C4: Explain
+
+```python
+badge = 0
 escort = 0
 admitted = 0
 
 if badge == 1 or escort == 1:
-    admitted = 1Expected: admitted is 0.Steps: Fail both checks, Run, and Check. Explain why neither access route passes.Chapter 3: Copy and Mail OperationsFloor 14: Copy RoomObjective: Process print jobs with a known number of repetitions.Concept: Counted for loop using range.Props: Copier, job cards, output counter.Obstacle: A service cart blocks the copier approach. Use the marked service path.C1, Guidedcopies = 0
+    admitted = 1
+```
+
+**Expected:** admitted is 0.
+
+**Steps:** Fail both checks, Run, and Check. Explain why neither access route passes.
+
+## Chapter 3: Copy and Mail Operations
+
+### Floor 14: Copy Room
+
+| Detail | Description |
+|---|---|
+| Objective | Process print jobs with a known number of repetitions. |
+| Concept | Counted for loop using range. |
+| Props | Copier, job cards, output counter. |
+| Obstacle | A service cart blocks the copier approach. Use the marked service path. |
+
+#### C1: Guided
+
+```python
+copies = 0
 
 for i in range(3):
-    copies = copies + 1Expected: copies is 3.Steps: The guide points to the copier counter. Act out one increment per pass, Run, and Check.C2, Actcopies = 0
+    copies = copies + 1
+```
+
+**Expected:** copies is 3.
+
+**Steps:** The guide points to the copier counter. Act out one increment per pass, Run, and Check.
+
+#### C2: Act
+
+```python
+copies = 0
 
 for i in range(4):
-    copies = copies + 1Expected: copies is 4.Steps: Act through all four passes. Run and compare the final counter.C3, Actcopies = 0
+    copies = copies + 1
+```
+
+**Expected:** copies is 4.
+
+**Steps:** Act through all four passes. Run and compare the final counter.
+
+#### C3: Act
+
+```python
+copies = 0
 
 for i in range(2):
-    copies = copies + 1Expected: copies is 2.Steps: Act through both passes. Run and Check.C4, Explaincopies = 0
+    copies = copies + 1
+```
+
+**Expected:** copies is 2.
+
+**Steps:** Act through both passes. Run and Check.
+
+#### C4: Explain
+
+```python
+copies = 0
 
 for i in range(5):
-    copies = copies + 1Expected: copies is 5.Steps: Track each pass, Run, and Check. Explain what determines the number of passes.Floor 15: Mail SortingObjective: Track a running total across repeated batches.Concept: Accumulator pattern. Reuses loops and addition.Props: Sorting trays, batch cards, running-total board.Obstacle: A cart blocks the direct route. Use the open aisle.C1, Guidedtotal = 0
+    copies = copies + 1
+```
+
+**Expected:** copies is 5.
+
+**Steps:** Track each pass, Run, and Check. Explain what determines the number of passes.
+
+### Floor 15: Mail Sorting
+
+| Detail | Description |
+|---|---|
+| Objective | Track a running total across repeated batches. |
+| Concept | Accumulator pattern. Reuses loops and addition. |
+| Props | Sorting trays, batch cards, running-total board. |
+| Obstacle | A cart blocks the direct route. Use the open aisle. |
+
+#### C1: Guided
+
+```python
+total = 0
 
 for i in range(3):
-    total = total + 2Expected: total is 6.Steps: The guide points to the total board. Add two on each of three passes, Run, and Check.C2, Acttotal = 0
+    total = total + 2
+```
+
+**Expected:** total is 6.
+
+**Steps:** The guide points to the total board. Add two on each of three passes, Run, and Check.
+
+#### C2: Act
+
+```python
+total = 0
 
 for i in range(4):
-    total = total + 1Expected: total is 4.Steps: Add one per pass across four passes. Run and Check.C3, Acttotal = 0
+    total = total + 1
+```
+
+**Expected:** total is 4.
+
+**Steps:** Add one per pass across four passes. Run and Check.
+
+#### C3: Act
+
+```python
+total = 0
 
 for i in range(3):
-    total = total + 3Expected: total is 9.Steps: Add three per pass across three passes. Run and Check.C4, Explaintotal = 0
+    total = total + 3
+```
+
+**Expected:** total is 9.
+
+**Steps:** Add three per pass across three passes. Run and Check.
+
+#### C4: Explain
+
+```python
+total = 0
 
 for i in range(2):
-    total = total + 5Expected: total is 10.Steps: Add five on each pass, Run, and Check. Explain how each pass changes the running total.Floor 16: Loading DockObjective: Process parcels until none remain.Concept: while loop.Props: Parcel tokens, remaining-count display, dock markers.Obstacle: Dock lights flicker. Follow the emergency-lit strip.C1, Guidedremaining = 2
+    total = total + 5
+```
+
+**Expected:** total is 10.
+
+**Steps:** Add five on each pass, Run, and Check. Explain how each pass changes the running total.
+
+### Floor 16: Loading Dock
+
+| Detail | Description |
+|---|---|
+| Objective | Process parcels until none remain. |
+| Concept | while loop. |
+| Props | Parcel tokens, remaining-count display, dock markers. |
+| Obstacle | Dock lights flicker. Follow the emergency-lit strip. |
+
+#### C1: Guided
+
+```python
+remaining = 2
 passes = 0
 
 while remaining > 0:
     remaining = remaining - 1
-    passes = passes + 1Expected: passes is 2 and remaining is 0.Steps: The guide points to the remaining counter. Reduce it one parcel per pass until the condition fails. Run and Check.C2, Actremaining = 3
+    passes = passes + 1
+```
+
+**Expected:** passes is 2 and remaining is 0.
+
+**Steps:** The guide points to the remaining counter. Reduce it one parcel per pass until the condition fails. Run and Check.
+
+#### C2: Act
+
+```python
+remaining = 3
 passes = 0
 
 while remaining > 0:
     remaining = remaining - 1
-    passes = passes + 1Expected: passes is 3 and remaining is 0.Steps: Act out three countdown passes. Run and Check.C3, Actremaining = 4
+    passes = passes + 1
+```
+
+**Expected:** passes is 3 and remaining is 0.
+
+**Steps:** Act out three countdown passes. Run and Check.
+
+#### C3: Act
+
+```python
+remaining = 4
 passes = 0
 
 while remaining > 0:
     remaining = remaining - 1
-    passes = passes + 1Expected: passes is 4 and remaining is 0.Steps: Act out each countdown pass. Run and Check.C4, Explainremaining = 6
+    passes = passes + 1
+```
+
+**Expected:** passes is 4 and remaining is 0.
+
+**Steps:** Act out each countdown pass. Run and Check.
+
+#### C4: Explain
+
+```python
+remaining = 6
 passes = 0
 
 while remaining > 0:
     remaining = remaining - 2
-    passes = passes + 1Expected: passes is 3 and remaining is 0.Steps: Remove two parcels per pass. Run and Check. Explain what makes the condition become false.Floor 17: Printer StationObjective: Fix a print run that repeats once too many.Concept: Debug a faulty loop value.Props: Print request, copy-count display, output counter.Obstacle: A spill blocks the printer approach. Use the dry route.C1, Actcopies = 0
+    passes = passes + 1
+```
+
+**Expected:** passes is 3 and remaining is 0.
+
+**Steps:** Remove two parcels per pass. Run and Check. Explain what makes the condition become false.
+
+### Floor 17: Printer Station
+
+| Detail | Description |
+|---|---|
+| Objective | Fix a print run that repeats once too many. |
+| Concept | Debug a faulty loop value. |
+| Props | Print request, copy-count display, output counter. |
+| Obstacle | A spill blocks the printer approach. Use the dry route. |
+
+#### C1: Act
+
+```python
+copies = 0
 
 for i in range(2):
-    copies = copies + 1Expected: copies is 2.Steps: Practise a known loop count. Act each pass, Run, and Check.C2, Actcopies = 0
+    copies = copies + 1
+```
+
+**Expected:** copies is 2.
+
+**Steps:** Practise a known loop count. Act each pass, Run, and Check.
+
+#### C2: Act
+
+```python
+copies = 0
 
 for i in range(3):
-    copies = copies + 1Expected: copies is 3.Steps: Act out three passes, Run, and Check.C3, Actcopies = 0
+    copies = copies + 1
+```
+
+**Expected:** copies is 3.
+
+**Steps:** Act out three passes, Run, and Check.
+
+#### C3: Act
+
+```python
+copies = 0
 
 for i in range(5):
-    copies = copies + 1Expected: copies is 5.Steps: Act out five passes, Run, and Check.C4, Debugcopies = 4
+    copies = copies + 1
+```
+
+**Expected:** copies is 5.
+
+**Steps:** Act out five passes, Run, and Check.
+
+#### C4: Debug
+
+```python
+copies = 4
 printed = 0
 
 for i in range(copies):
-    printed = printed + 1Expected before fix: printed is 4.Expected after fix: Change copies to 3; printed is 3.Steps: Read the print request for three copies. Observe the four-copy result. Find the faulty value, fix it, Act out the corrected count, Run again, Check, and explain why the extra pass happened.Chapter 4: Records and DispatchFloor 18: Filing NookObjective: Organize stock records as an ordered collection.Concept: Lists.Props: Labeled bins, stock card, filing shelf.Obstacle: Boxes block one aisle. Use the alternate shelf aisle.C1, Guidedstock = [2, 4, 1]Expected: The list contains 2, 4, and 1 in that order.Steps: The guide points to the first bin. Place each value in list order, Run, and Check.C2, Actfolders = [3, 1]Expected: The list contains 3 and 1 in that order.Steps: Place the two folder values in order. Run and Check.C3, Actdeliveries = [5, 2, 2]Expected: The list contains 5, 2, and 2 in that order.Steps: Arrange the delivery values in order, Run, and Check.C4, Explaintickets = [1, 4, 3]Expected: The list contains 1, 4, and 3 in that order.Steps: Arrange and verify the ticket values. Explain what information their order preserves.Floor 19: Cabinet IndexObjective: Retrieve a record from a specified position.Concept: List indexing.Props: Indexed drawer slots, stock card, retrieval tray.Obstacle: Light is out by the cabinets. Use the emergency lamp and open aisle.C1, Guidedstock = [2, 4, 1]
-picked = stock[0]Expected: picked is 2.Steps: The guide highlights the first slot. Retrieve index zero, Run, and Check.C2, Actstock = [2, 4, 1]
-picked = stock[1]Expected: picked is 4.Steps: Retrieve the value at index one. Run and Check.C3, Actstock = [2, 4, 1]
-picked = stock[2]Expected: picked is 1.Steps: Retrieve the value at index two. Run and Check.C4, Explainfolders = [3, 5, 7]
-picked = folders[0]Expected: picked is 3.Steps: Retrieve the first folder value, Run, and Check. Explain why the first position is index zero.Floor 20: Records UpdateObjective: Correct one stock entry without changing the others.Concept: Updating a list item.Props: Record slots, correction cards, update counter.Obstacle: A spill blocks one cabinet front. Use the adjacent drawer.C1, Guidedstock = [2, 4, 1]
-stock[1] = 5Expected: stock is [2, 5, 1].Steps: The guide highlights index one. Replace that entry with five, Run, and Check.C2, Actstock = [2, 4, 1]
-stock[0] = 3Expected: stock is [3, 4, 1].Steps: Replace the first entry. Run and check that the other two remain unchanged.C3, Actstock = [2, 4, 1]
-stock[2] = 6Expected: stock is [2, 4, 6].Steps: Replace the last entry. Run and Check.C4, Explainstock = [2, 4, 1]
+    printed = printed + 1
+```
+
+**Expected before fix:** printed is 4.
+
+**Expected after fix:** Change copies to 3; printed is 3.
+
+**Steps:** Read the print request for three copies. Observe the four-copy result. Find the faulty value, fix it, Act out the corrected count, Run again, Check, and explain why the extra pass happened.
+
+## Chapter 4: Records and Dispatch
+
+### Floor 18: Filing Nook
+
+| Detail | Description |
+|---|---|
+| Objective | Organize stock records as an ordered collection. |
+| Concept | Lists. |
+| Props | Labeled bins, stock card, filing shelf. |
+| Obstacle | Boxes block one aisle. Use the alternate shelf aisle. |
+
+#### C1: Guided
+
+```python
+stock = [2, 4, 1]
+```
+
+**Expected:** The list contains 2, 4, and 1 in that order.
+
+**Steps:** The guide points to the first bin. Place each value in list order, Run, and Check.
+
+#### C2: Act
+
+```python
+folders = [3, 1]
+```
+
+**Expected:** The list contains 3 and 1 in that order.
+
+**Steps:** Place the two folder values in order. Run and Check.
+
+#### C3: Act
+
+```python
+deliveries = [5, 2, 2]
+```
+
+**Expected:** The list contains 5, 2, and 2 in that order.
+
+**Steps:** Arrange the delivery values in order, Run, and Check.
+
+#### C4: Explain
+
+```python
+tickets = [1, 4, 3]
+```
+
+**Expected:** The list contains 1, 4, and 3 in that order.
+
+**Steps:** Arrange and verify the ticket values. Explain what information their order preserves.
+
+### Floor 19: Cabinet Index
+
+| Detail | Description |
+|---|---|
+| Objective | Retrieve a record from a specified position. |
+| Concept | List indexing. |
+| Props | Indexed drawer slots, stock card, retrieval tray. |
+| Obstacle | Light is out by the cabinets. Use the emergency lamp and open aisle. |
+
+#### C1: Guided
+
+```python
+stock = [2, 4, 1]
+picked = stock[0]
+```
+
+**Expected:** picked is 2.
+
+**Steps:** The guide highlights the first slot. Retrieve index zero, Run, and Check.
+
+#### C2: Act
+
+```python
+stock = [2, 4, 1]
+picked = stock[1]
+```
+
+**Expected:** picked is 4.
+
+**Steps:** Retrieve the value at index one. Run and Check.
+
+#### C3: Act
+
+```python
+stock = [2, 4, 1]
+picked = stock[2]
+```
+
+**Expected:** picked is 1.
+
+**Steps:** Retrieve the value at index two. Run and Check.
+
+#### C4: Explain
+
+```python
+folders = [3, 5, 7]
+picked = folders[0]
+```
+
+**Expected:** picked is 3.
+
+**Steps:** Retrieve the first folder value, Run, and Check. Explain why the first position is index zero.
+
+### Floor 20: Records Update
+
+| Detail | Description |
+|---|---|
+| Objective | Correct one stock entry without changing the others. |
+| Concept | Updating a list item. |
+| Props | Record slots, correction cards, update counter. |
+| Obstacle | A spill blocks one cabinet front. Use the adjacent drawer. |
+
+#### C1: Guided
+
+```python
+stock = [2, 4, 1]
 stock[1] = 5
-picked = stock[1]Expected: picked is 5 and stock is [2, 5, 1].Steps: Update the middle entry, retrieve it, Run, and Check. Explain which entry changed.Floor 21: Incoming RecordsObjective: Add new stock records as deliveries arrive.Concept: append.Props: Incoming-record tray, stock slots, item tokens.Obstacle: A cart narrows the passage. Take the side aisle.C1, Guidedstock = [2, 4]
-stock.append(1)Expected: stock is [2, 4, 1].Steps: The guide points to the end of the collection. Add the new item there, Run, and Check.C2, Actstock = [3]
-stock.append(5)Expected: stock is [3, 5].Steps: Add the incoming item after the existing item. Run and Check.C3, Actstock = [1, 2]
-stock.append(3)Expected: stock is [1, 2, 3].Steps: Place the new item at the end. Run and Check.C4, Explainstock = [4, 1]
-stock.append(2)Expected: stock is [4, 1, 2].Steps: Add the final item, Run, and Check. Explain where append places it.Floor 22: Inventory CountObjective: Find the number of records in each collection.Concept: len.Props: Inventory rack, entry markers, count display.Obstacle: An alarm is noisy but leaves labels visible. Take the quiet side route.C1, Guidedstock = [2, 4]
-count = len(stock)Expected: count is 2.Steps: The guide points to the two entries. Count them, Run, and Check.C2, Actstock = [2, 4, 1]
-count = len(stock)Expected: count is 3.Steps: Count the entries, not their values. Run and Check.C3, Actstock = [5, 1, 3, 2]
-count = len(stock)Expected: count is 4.Steps: Count the four positions, Run, and Check.C4, Explainstock = [7]
-count = len(stock)Expected: count is 1.Steps: Count the entries, Run, and Check. Explain why the result is not seven.Floor 23: Records SweepObjective: Visit every record and calculate the total quantity.Concept: for item in list. Reuses loops and accumulation.Props: Stock cards, labeled bins, running-total board.Obstacle: Lights flicker on the main aisle. Use the emergency-lit side route.C1, Guidedstock = [2, 4, 1]
+```
+
+**Expected:** stock is [2, 5, 1].
+
+**Steps:** The guide highlights index one. Replace that entry with five, Run, and Check.
+
+#### C2: Act
+
+```python
+stock = [2, 4, 1]
+stock[0] = 3
+```
+
+**Expected:** stock is [3, 4, 1].
+
+**Steps:** Replace the first entry. Run and check that the other two remain unchanged.
+
+#### C3: Act
+
+```python
+stock = [2, 4, 1]
+stock[2] = 6
+```
+
+**Expected:** stock is [2, 4, 6].
+
+**Steps:** Replace the last entry. Run and Check.
+
+#### C4: Explain
+
+```python
+stock = [2, 4, 1]
+stock[1] = 5
+picked = stock[1]
+```
+
+**Expected:** picked is 5 and stock is [2, 5, 1].
+
+**Steps:** Update the middle entry, retrieve it, Run, and Check. Explain which entry changed.
+
+### Floor 21: Incoming Records
+
+| Detail | Description |
+|---|---|
+| Objective | Add new stock records as deliveries arrive. |
+| Concept | append. |
+| Props | Incoming-record tray, stock slots, item tokens. |
+| Obstacle | A cart narrows the passage. Take the side aisle. |
+
+#### C1: Guided
+
+```python
+stock = [2, 4]
+stock.append(1)
+```
+
+**Expected:** stock is [2, 4, 1].
+
+**Steps:** The guide points to the end of the collection. Add the new item there, Run, and Check.
+
+#### C2: Act
+
+```python
+stock = [3]
+stock.append(5)
+```
+
+**Expected:** stock is [3, 5].
+
+**Steps:** Add the incoming item after the existing item. Run and Check.
+
+#### C3: Act
+
+```python
+stock = [1, 2]
+stock.append(3)
+```
+
+**Expected:** stock is [1, 2, 3].
+
+**Steps:** Place the new item at the end. Run and Check.
+
+#### C4: Explain
+
+```python
+stock = [4, 1]
+stock.append(2)
+```
+
+**Expected:** stock is [4, 1, 2].
+
+**Steps:** Add the final item, Run, and Check. Explain where append places it.
+
+### Floor 22: Inventory Count
+
+| Detail | Description |
+|---|---|
+| Objective | Find the number of records in each collection. |
+| Concept | len. |
+| Props | Inventory rack, entry markers, count display. |
+| Obstacle | An alarm is noisy but leaves labels visible. Take the quiet side route. |
+
+#### C1: Guided
+
+```python
+stock = [2, 4]
+count = len(stock)
+```
+
+**Expected:** count is 2.
+
+**Steps:** The guide points to the two entries. Count them, Run, and Check.
+
+#### C2: Act
+
+```python
+stock = [2, 4, 1]
+count = len(stock)
+```
+
+**Expected:** count is 3.
+
+**Steps:** Count the entries, not their values. Run and Check.
+
+#### C3: Act
+
+```python
+stock = [5, 1, 3, 2]
+count = len(stock)
+```
+
+**Expected:** count is 4.
+
+**Steps:** Count the four positions, Run, and Check.
+
+#### C4: Explain
+
+```python
+stock = [7]
+count = len(stock)
+```
+
+**Expected:** count is 1.
+
+**Steps:** Count the entries, Run, and Check. Explain why the result is not seven.
+
+### Floor 23: Records Sweep
+
+| Detail | Description |
+|---|---|
+| Objective | Visit every record and calculate the total quantity. |
+| Concept | for item in list. Reuses loops and accumulation. |
+| Props | Stock cards, labeled bins, running-total board. |
+| Obstacle | Lights flicker on the main aisle. Use the emergency-lit side route. |
+
+#### C1: Guided
+
+```python
+stock = [2, 4, 1]
 total = 0
 
 for amount in stock:
-    total = total + amountExpected: total is 7.Steps: The guide points to the first stock card. Visit every card in order and add its value to the running total. Run and Check.C2, Actstock = [3, 3]
+    total = total + amount
+```
+
+**Expected:** total is 7.
+
+**Steps:** The guide points to the first stock card. Visit every card in order and add its value to the running total. Run and Check.
+
+#### C2: Act
+
+```python
+stock = [3, 3]
 total = 0
 
 for amount in stock:
-    total = total + amountExpected: total is 6.Steps: Process both entries once. Run and Check.C3, Actstock = [5, 1, 2]
+    total = total + amount
+```
+
+**Expected:** total is 6.
+
+**Steps:** Process both entries once. Run and Check.
+
+#### C3: Act
+
+```python
+stock = [5, 1, 2]
 total = 0
 
 for amount in stock:
-    total = total + amountExpected: total is 8.Steps: Follow the list order and update the total at each entry. Run and Check.C4, Explainstock = [1, 1, 1, 1]
+    total = total + amount
+```
+
+**Expected:** total is 8.
+
+**Steps:** Follow the list order and update the total at each entry. Run and Check.
+
+#### C4: Explain
+
+```python
+stock = [1, 1, 1, 1]
 total = 0
 
 for amount in stock:
-    total = total + amountExpected: total is 4.Steps: Visit all four entries, Run, and Check. Explain how many times the loop body runs and why.Floor 24: Dispatch ControlObjective: Count queued jobs with positive quantities and prepare the report.Concept: Integration. No new concept.Props: Dispatch board, queue trays, ready-count display.Obstacle: Boxes block the direct aisle. Take the marked route around dispatch.C1, Actqueue = [2, 0, 3]
+    total = total + amount
+```
+
+**Expected:** total is 4.
+
+**Steps:** Visit all four entries, Run, and Check. Explain how many times the loop body runs and why.
+
+### Floor 24: Dispatch Control
+
+| Detail | Description |
+|---|---|
+| Objective | Count queued jobs with positive quantities and prepare the report. |
+| Concept | Integration. No new concept. |
+| Props | Dispatch board, queue trays, ready-count display. |
+| Obstacle | Boxes block the direct aisle. Take the marked route around dispatch. |
+
+#### C1: Act
+
+```python
+queue = [2, 0, 3]
 ready = 0
 
 for item in queue:
     if item > 0:
-        ready = ready + 1Expected: ready is 2.Steps: Inspect each queue entry. Add one to the ready counter only when the entry is positive. Run and Check.C2, Actqueue = [0, 0, 4]
+        ready = ready + 1
+```
+
+**Expected:** ready is 2.
+
+**Steps:** Inspect each queue entry. Add one to the ready counter only when the entry is positive. Run and Check.
+
+#### C2: Act
+
+```python
+queue = [0, 0, 4]
 ready = 0
 
 for item in queue:
     if item > 0:
-        ready = ready + 1Expected: ready is 1.Steps: Check each entry. Only the final entry qualifies. Run and Check.C3, Actqueue = [1, 2, 3]
+        ready = ready + 1
+```
+
+**Expected:** ready is 1.
+
+**Steps:** Check each entry. Only the final entry qualifies. Run and Check.
+
+#### C3: Act
+
+```python
+queue = [1, 2, 3]
 ready = 0
 
 for item in queue:
     if item > 0:
-        ready = ready + 1Expected: ready is 3.Steps: Check each entry and count each positive value. Run and Check.C4, Main request and Explainqueue = [2, 0, 3, 1]
+        ready = ready + 1
+```
+
+**Expected:** ready is 3.
+
+**Steps:** Check each entry and count each positive value. Run and Check.
+
+#### C4: Main request and Explain
+
+```python
+queue = [2, 0, 3, 1]
 ready = 0
 
 for item in queue:
     if item > 0:
-        ready = ready + 1Expected: ready is 3.Steps: Read the full dispatch request. Trace the queue one item at a time. Act out the ready count. Run and Check. Explain why the zero entry is skipped.Chapter 5: B1 Core SystemsFloor 25: B1, Core SystemsObjective: Restore the clearance system after finding its threshold misconfigured.Concept: Debug and integration. No new concept.Props: Load panel, system racks, threshold dial, clearance counter.Obstacle: A power outage darkens the lower corridor. Follow emergency floor lights to the panel.C1, Actloads = [2, 4, 1]
-rack_count = len(loads)Expected: rack_count is 3.Steps: Inspect the load panel and count its entries. Run and Check.C2, Actloads = [2, 4, 1]
+        ready = ready + 1
+```
+
+**Expected:** ready is 3.
+
+**Steps:** Read the full dispatch request. Trace the queue one item at a time. Act out the ready count. Run and Check. Explain why the zero entry is skipped.
+
+## Chapter 5: B1 Core Systems
+
+### Floor 25: B1 Core Systems
+
+| Detail | Description |
+|---|---|
+| Objective | Restore the clearance system after finding its threshold misconfigured. |
+| Concept | Debug and integration. No new concept. |
+| Props | Load panel, system racks, threshold dial, clearance counter. |
+| Obstacle | A power outage darkens the lower corridor. Follow emergency floor lights to the panel. |
+
+#### C1: Act
+
+```python
+loads = [2, 4, 1]
+rack_count = len(loads)
+```
+
+**Expected:** rack_count is 3.
+
+**Steps:** Inspect the load panel and count its entries. Run and Check.
+
+#### C2: Act
+
+```python
+loads = [2, 4, 1]
 total = 0
 
 for load in loads:
-    total = total + loadExpected: total is 7.Steps: Visit each rack and add its load to the total. Run and Check.C3, Actloads = [2, 4, 1]
+    total = total + load
+```
+
+**Expected:** total is 7.
+
+**Steps:** Visit each rack and add its load to the total. Run and Check.
+
+#### C3: Act
+
+```python
+loads = [2, 4, 1]
 limit = 3
 cleared = 0
 
 for load in loads:
     if load < limit:
-        cleared = cleared + 1Expected: cleared is 2.Steps: Compare each load with the threshold. Count each load below three. Run and Check.C4, Debug, Main request, and Explainloads = [2, 4, 1]
+        cleared = cleared + 1
+```
+
+**Expected:** cleared is 2.
+
+**Steps:** Compare each load with the threshold. Count each load below three. Run and Check.
+
+#### C4: Debug, Main request, and Explain
+
+```python
+loads = [2, 4, 1]
 limit = 1
 cleared = 0
 
 for load in loads:
     if load < limit:
-        cleared = cleared + 1Expected before fix: cleared is 0.Expected after fix: Change limit to 3; cleared is 2.Steps: Read the full system-repair request. Observe that no racks clear. Find the threshold value. Fix it to three. Act through each load, Run again, and Check. Explain why loads two and one pass while load four does not.
+        cleared = cleared + 1
+```
+
+**Expected before fix:** cleared is 0.
+
+**Expected after fix:** Change limit to 3; cleared is 2.
+
+**Steps:** Read the full system-repair request. Observe that no racks clear. Find the threshold value. Fix it to three. Act through each load, Run again, and Check. Explain why loads two and one pass while load four does not.
 
 ## Concept coverage from the chart
 

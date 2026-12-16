@@ -1,6 +1,6 @@
 [gd_resource type="StandardMaterial3D" format=3 uid="uid://2a2dobodwf1d"]
 
-[ext_resource type="Texture2D" uid="uid://7me0iiqchhsb" path="res://features/world/assets/environments/office/modules/walls_b1_office_paper_grain.png" id="1_nmfeb"]
+[ext_resource type="Texture2D" uid="uid://6mrnhwn70nr5" path="res://features/world/assets/environments/office/textures/office_paper_grain.png" id="1_nmfeb"]
 
 [resource]
 resource_name = "Decor_RackBody"

@@ -1,6 +1,6 @@
 [gd_resource type="StandardMaterial3D" format=3 uid="uid://crr5mpppjtrsq"]
 
-[ext_resource type="Texture2D" uid="uid://82w0regis8w4" path="res://features/world/assets/environments/office/modules/walls_loft_office_paper_grain.png" id="1_5jbbr"]
+[ext_resource type="Texture2D" uid="uid://6mrnhwn70nr5" path="res://features/world/assets/environments/office/textures/office_paper_grain.png" id="1_5jbbr"]
 
 [resource]
 resource_name = "Office_LoftSteel"

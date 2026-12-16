@@ -13,6 +13,850 @@ ambient_light_energy = 0.4
 tonemap_mode = 2
 tonemap_exposure = 0.95
 
+[sub_resource type="Animation" id="Animation_lightning_storm_a"]
+resource_name = "storm_a"
+length = 29.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("WindowBackdrop/Diorama/Backdrop_Back_Bolt00_Lightning:visible")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("WindowBackdrop/Diorama/Backdrop_Back_Bolt01_Lightning:visible")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("WindowBackdrop/Diorama/Backdrop_Back_Bolt02_Lightning:visible")
+tracks/2/interp = 0
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 27.416, 27.493, 27.577, 27.681),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [false, true, false, true, false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("WindowBackdrop/Diorama/Backdrop_Back_Bolt03_Lightning:visible")
+tracks/3/interp = 0
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 21.043, 21.121, 21.209, 21.318),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [false, true, false, true, false]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("WindowBackdrop/Diorama/Backdrop_LeftRear_Bolt00_Lightning:visible")
+tracks/4/interp = 0
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 7.902, 8.007),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("WindowBackdrop/Diorama/Backdrop_LeftFront_Bolt00_Lightning:visible")
+tracks/5/interp = 0
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("WindowBackdrop/Diorama/Backdrop_Right_Bolt00_Lightning:visible")
+tracks/6/interp = 0
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 10.035, 10.165, 22.695, 22.785, 22.904, 23.038),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [false, true, false, true, false, true, false]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("WindowBackdrop/Diorama/Backdrop_Right_Bolt01_Lightning:visible")
+tracks/7/interp = 0
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 1.905, 2.048, 17.599, 17.659, 17.76, 17.863),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [false, true, false, true, false, true, false]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("WindowBackdrop/FillBack:light_energy")
+tracks/8/interp = 0
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 1.905, 2.048, 7.902, 8.007, 10.035, 10.165, 17.599, 17.659, 17.76, 17.863, 21.043, 21.121, 21.209, 21.318, 22.695, 22.785, 22.904, 23.038, 27.416, 27.493, 27.577, 27.681),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0.342, 0.712, 0.342, 0.726, 0.342, 0.737, 0.342, 0.712, 0.342, 0.712, 0.342, 0.725, 0.342, 0.725, 0.342, 0.775, 0.342, 0.775, 0.342, 0.724, 0.342, 0.724, 0.342]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("WindowBackdrop/FillLeft:light_energy")
+tracks/9/interp = 0
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0, 1.905, 2.048, 7.902, 8.007, 10.035, 10.165, 17.599, 17.659, 17.76, 17.863, 21.043, 21.121, 21.209, 21.318, 22.695, 22.785, 22.904, 23.038, 27.416, 27.493, 27.577, 27.681),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0.342, 0.712, 0.342, 0.726, 0.342, 0.737, 0.342, 0.712, 0.342, 0.712, 0.342, 0.725, 0.342, 0.725, 0.342, 0.775, 0.342, 0.775, 0.342, 0.724, 0.342, 0.724, 0.342]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("WindowBackdrop/FillRight:light_energy")
+tracks/10/interp = 0
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0, 1.905, 2.048, 7.902, 8.007, 10.035, 10.165, 17.599, 17.659, 17.76, 17.863, 21.043, 21.121, 21.209, 21.318, 22.695, 22.785, 22.904, 23.038, 27.416, 27.493, 27.577, 27.681),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0.342, 0.712, 0.342, 0.726, 0.342, 0.737, 0.342, 0.712, 0.342, 0.712, 0.342, 0.725, 0.342, 0.725, 0.342, 0.775, 0.342, 0.775, 0.342, 0.724, 0.342, 0.724, 0.342]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("WindowBackdrop/SpotBackLeft:light_energy")
+tracks/11/interp = 0
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0, 1.905, 2.048, 7.902, 8.007, 10.035, 10.165, 17.599, 17.659, 17.76, 17.863, 21.043, 21.121, 21.209, 21.318, 22.695, 22.785, 22.904, 23.038, 27.416, 27.493, 27.577, 27.681),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0.76, 1.204, 0.76, 1.221, 0.76, 1.235, 0.76, 1.204, 0.76, 1.204, 0.76, 1.22, 0.76, 1.22, 0.76, 1.281, 0.76, 1.281, 0.76, 1.219, 0.76, 1.219, 0.76]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("WindowBackdrop/SpotBackRight:light_energy")
+tracks/12/interp = 0
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(0, 1.905, 2.048, 7.902, 8.007, 10.035, 10.165, 17.599, 17.659, 17.76, 17.863, 21.043, 21.121, 21.209, 21.318, 22.695, 22.785, 22.904, 23.038, 27.416, 27.493, 27.577, 27.681),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0.76, 1.204, 0.76, 1.221, 0.76, 1.235, 0.76, 1.204, 0.76, 1.204, 0.76, 1.22, 0.76, 1.22, 0.76, 1.281, 0.76, 1.281, 0.76, 1.219, 0.76, 1.219, 0.76]
+}
+tracks/13/type = "value"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("WindowBackdrop/SpotLeftRear:light_energy")
+tracks/13/interp = 0
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"times": PackedFloat32Array(0, 1.905, 2.048, 7.902, 8.007, 10.035, 10.165, 17.599, 17.659, 17.76, 17.863, 21.043, 21.121, 21.209, 21.318, 22.695, 22.785, 22.904, 23.038, 27.416, 27.493, 27.577, 27.681),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0.76, 1.204, 0.76, 1.221, 0.76, 1.235, 0.76, 1.204, 0.76, 1.204, 0.76, 1.22, 0.76, 1.22, 0.76, 1.281, 0.76, 1.281, 0.76, 1.219, 0.76, 1.219, 0.76]
+}
+tracks/14/type = "value"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath("WindowBackdrop/SpotLeftFront:light_energy")
+tracks/14/interp = 0
+tracks/14/loop_wrap = true
+tracks/14/keys = {
+"times": PackedFloat32Array(0, 1.905, 2.048, 7.902, 8.007, 10.035, 10.165, 17.599, 17.659, 17.76, 17.863, 21.043, 21.121, 21.209, 21.318, 22.695, 22.785, 22.904, 23.038, 27.416, 27.493, 27.577, 27.681),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0.76, 1.204, 0.76, 1.221, 0.76, 1.235, 0.76, 1.204, 0.76, 1.204, 0.76, 1.22, 0.76, 1.22, 0.76, 1.281, 0.76, 1.281, 0.76, 1.219, 0.76, 1.219, 0.76]
+}
+tracks/15/type = "value"
+tracks/15/imported = false
+tracks/15/enabled = true
+tracks/15/path = NodePath("WindowBackdrop/SpotRightRear:light_energy")
+tracks/15/interp = 0
+tracks/15/loop_wrap = true
+tracks/15/keys = {
+"times": PackedFloat32Array(0, 1.905, 2.048, 7.902, 8.007, 10.035, 10.165, 17.599, 17.659, 17.76, 17.863, 21.043, 21.121, 21.209, 21.318, 22.695, 22.785, 22.904, 23.038, 27.416, 27.493, 27.577, 27.681),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0.76, 1.204, 0.76, 1.221, 0.76, 1.235, 0.76, 1.204, 0.76, 1.204, 0.76, 1.22, 0.76, 1.22, 0.76, 1.281, 0.76, 1.281, 0.76, 1.219, 0.76, 1.219, 0.76]
+}
+tracks/16/type = "value"
+tracks/16/imported = false
+tracks/16/enabled = true
+tracks/16/path = NodePath("WindowBackdrop/SpotRightFront:light_energy")
+tracks/16/interp = 0
+tracks/16/loop_wrap = true
+tracks/16/keys = {
+"times": PackedFloat32Array(0, 1.905, 2.048, 7.902, 8.007, 10.035, 10.165, 17.599, 17.659, 17.76, 17.863, 21.043, 21.121, 21.209, 21.318, 22.695, 22.785, 22.904, 23.038, 27.416, 27.493, 27.577, 27.681),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0.76, 1.204, 0.76, 1.221, 0.76, 1.235, 0.76, 1.204, 0.76, 1.204, 0.76, 1.22, 0.76, 1.22, 0.76, 1.281, 0.76, 1.281, 0.76, 1.219, 0.76, 1.219, 0.76]
+}
+
+[sub_resource type="Animation" id="Animation_lightning_storm_b"]
+resource_name = "storm_b"
+length = 31.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("WindowBackdrop/Diorama/Backdrop_Back_Bolt00_Lightning:visible")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 9.007, 9.149),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("WindowBackdrop/Diorama/Backdrop_Back_Bolt01_Lightning:visible")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("WindowBackdrop/Diorama/Backdrop_Back_Bolt02_Lightning:visible")
+tracks/2/interp = 0
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 25.588, 25.708),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("WindowBackdrop/Diorama/Backdrop_Back_Bolt03_Lightning:visible")
+tracks/3/interp = 0
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("WindowBackdrop/Diorama/Backdrop_LeftRear_Bolt00_Lightning:visible")
+tracks/4/interp = 0
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 1.024, 1.144),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("WindowBackdrop/Diorama/Backdrop_LeftFront_Bolt00_Lightning:visible")
+tracks/5/interp = 0
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 22.297, 22.446),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("WindowBackdrop/Diorama/Backdrop_Right_Bolt00_Lightning:visible")
+tracks/6/interp = 0
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 15.638, 15.726, 15.809, 15.932),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [false, true, false, true, false]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("WindowBackdrop/Diorama/Backdrop_Right_Bolt01_Lightning:visible")
+tracks/7/interp = 0
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 13.92, 14.006, 14.11, 14.212, 27.598, 27.719),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [false, true, false, true, false, true, false]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("WindowBackdrop/FillBack:light_energy")
+tracks/8/interp = 0
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 1.024, 1.144, 9.007, 9.149, 13.92, 14.006, 14.11, 14.212, 15.638, 15.726, 15.809, 15.932, 22.297, 22.446, 25.588, 25.708, 27.598, 27.719),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0.342, 0.709, 0.342, 0.767, 0.342, 0.724, 0.342, 0.724, 0.342, 0.755, 0.342, 0.755, 0.342, 0.722, 0.342, 0.786, 0.342, 0.723, 0.342]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("WindowBackdrop/FillLeft:light_energy")
+tracks/9/interp = 0
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0, 1.024, 1.144, 9.007, 9.149, 13.92, 14.006, 14.11, 14.212, 15.638, 15.726, 15.809, 15.932, 22.297, 22.446, 25.588, 25.708, 27.598, 27.719),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0.342, 0.709, 0.342, 0.767, 0.342, 0.724, 0.342, 0.724, 0.342, 0.755, 0.342, 0.755, 0.342, 0.722, 0.342, 0.786, 0.342, 0.723, 0.342]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("WindowBackdrop/FillRight:light_energy")
+tracks/10/interp = 0
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0, 1.024, 1.144, 9.007, 9.149, 13.92, 14.006, 14.11, 14.212, 15.638, 15.726, 15.809, 15.932, 22.297, 22.446, 25.588, 25.708, 27.598, 27.719),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0.342, 0.709, 0.342, 0.767, 0.342, 0.724, 0.342, 0.724, 0.342, 0.755, 0.342, 0.755, 0.342, 0.722, 0.342, 0.786, 0.342, 0.723, 0.342]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("WindowBackdrop/SpotBackLeft:light_energy")
+tracks/11/interp = 0
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0, 1.024, 1.144, 9.007, 9.149, 13.92, 14.006, 14.11, 14.212, 15.638, 15.726, 15.809, 15.932, 22.297, 22.446, 25.588, 25.708, 27.598, 27.719),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0.76, 1.201, 0.76, 1.271, 0.76, 1.218, 0.76, 1.218, 0.76, 1.256, 0.76, 1.256, 0.76, 1.217, 0.76, 1.293, 0.76, 1.217, 0.76]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("WindowBackdrop/SpotBackRight:light_energy")
+tracks/12/interp = 0
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(0, 1.024, 1.144, 9.007, 9.149, 13.92, 14.006, 14.11, 14.212, 15.638, 15.726, 15.809, 15.932, 22.297, 22.446, 25.588, 25.708, 27.598, 27.719),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0.76, 1.201, 0.76, 1.271, 0.76, 1.218, 0.76, 1.218, 0.76, 1.256, 0.76, 1.256, 0.76, 1.217, 0.76, 1.293, 0.76, 1.217, 0.76]
+}
+tracks/13/type = "value"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("WindowBackdrop/SpotLeftRear:light_energy")
+tracks/13/interp = 0
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"times": PackedFloat32Array(0, 1.024, 1.144, 9.007, 9.149, 13.92, 14.006, 14.11, 14.212, 15.638, 15.726, 15.809, 15.932, 22.297, 22.446, 25.588, 25.708, 27.598, 27.719),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0.76, 1.201, 0.76, 1.271, 0.76, 1.218, 0.76, 1.218, 0.76, 1.256, 0.76, 1.256, 0.76, 1.217, 0.76, 1.293, 0.76, 1.217, 0.76]
+}
+tracks/14/type = "value"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath("WindowBackdrop/SpotLeftFront:light_energy")
+tracks/14/interp = 0
+tracks/14/loop_wrap = true
+tracks/14/keys = {
+"times": PackedFloat32Array(0, 1.024, 1.144, 9.007, 9.149, 13.92, 14.006, 14.11, 14.212, 15.638, 15.726, 15.809, 15.932, 22.297, 22.446, 25.588, 25.708, 27.598, 27.719),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0.76, 1.201, 0.76, 1.271, 0.76, 1.218, 0.76, 1.218, 0.76, 1.256, 0.76, 1.256, 0.76, 1.217, 0.76, 1.293, 0.76, 1.217, 0.76]
+}
+tracks/15/type = "value"
+tracks/15/imported = false
+tracks/15/enabled = true
+tracks/15/path = NodePath("WindowBackdrop/SpotRightRear:light_energy")
+tracks/15/interp = 0
+tracks/15/loop_wrap = true
+tracks/15/keys = {
+"times": PackedFloat32Array(0, 1.024, 1.144, 9.007, 9.149, 13.92, 14.006, 14.11, 14.212, 15.638, 15.726, 15.809, 15.932, 22.297, 22.446, 25.588, 25.708, 27.598, 27.719),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0.76, 1.201, 0.76, 1.271, 0.76, 1.218, 0.76, 1.218, 0.76, 1.256, 0.76, 1.256, 0.76, 1.217, 0.76, 1.293, 0.76, 1.217, 0.76]
+}
+tracks/16/type = "value"
+tracks/16/imported = false
+tracks/16/enabled = true
+tracks/16/path = NodePath("WindowBackdrop/SpotRightFront:light_energy")
+tracks/16/interp = 0
+tracks/16/loop_wrap = true
+tracks/16/keys = {
+"times": PackedFloat32Array(0, 1.024, 1.144, 9.007, 9.149, 13.92, 14.006, 14.11, 14.212, 15.638, 15.726, 15.809, 15.932, 22.297, 22.446, 25.588, 25.708, 27.598, 27.719),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0.76, 1.201, 0.76, 1.271, 0.76, 1.218, 0.76, 1.218, 0.76, 1.256, 0.76, 1.256, 0.76, 1.217, 0.76, 1.293, 0.76, 1.217, 0.76]
+}
+
+[sub_resource type="Animation" id="Animation_lightning_storm_c"]
+resource_name = "storm_c"
+length = 37.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("WindowBackdrop/Diorama/Backdrop_Back_Bolt00_Lightning:visible")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 29.788, 29.93),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("WindowBackdrop/Diorama/Backdrop_Back_Bolt01_Lightning:visible")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 15.169, 15.255, 15.349, 15.479),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [false, true, false, true, false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("WindowBackdrop/Diorama/Backdrop_Back_Bolt02_Lightning:visible")
+tracks/2/interp = 0
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("WindowBackdrop/Diorama/Backdrop_Back_Bolt03_Lightning:visible")
+tracks/3/interp = 0
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 2.097, 2.181, 2.276, 2.405),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [false, true, false, true, false]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("WindowBackdrop/Diorama/Backdrop_LeftRear_Bolt00_Lightning:visible")
+tracks/4/interp = 0
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 8.355, 8.485),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("WindowBackdrop/Diorama/Backdrop_LeftFront_Bolt00_Lightning:visible")
+tracks/5/interp = 0
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 19.489, 19.609),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("WindowBackdrop/Diorama/Backdrop_Right_Bolt00_Lightning:visible")
+tracks/6/interp = 0
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("WindowBackdrop/Diorama/Backdrop_Right_Bolt01_Lightning:visible")
+tracks/7/interp = 0
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 27.719, 27.792, 27.909, 28.037),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [false, true, false, true, false]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("WindowBackdrop/FillBack:light_energy")
+tracks/8/interp = 0
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 2.097, 2.181, 2.276, 2.405, 8.355, 8.485, 15.169, 15.255, 15.349, 15.479, 19.489, 19.609, 27.719, 27.792, 27.909, 28.037, 29.788, 29.93),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0.342, 0.749, 0.342, 0.749, 0.342, 0.696, 0.342, 0.703, 0.342, 0.703, 0.342, 0.724, 0.342, 0.706, 0.342, 0.706, 0.342, 0.7, 0.342]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("WindowBackdrop/FillLeft:light_energy")
+tracks/9/interp = 0
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0, 2.097, 2.181, 2.276, 2.405, 8.355, 8.485, 15.169, 15.255, 15.349, 15.479, 19.489, 19.609, 27.719, 27.792, 27.909, 28.037, 29.788, 29.93),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0.342, 0.749, 0.342, 0.749, 0.342, 0.696, 0.342, 0.703, 0.342, 0.703, 0.342, 0.724, 0.342, 0.706, 0.342, 0.706, 0.342, 0.7, 0.342]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("WindowBackdrop/FillRight:light_energy")
+tracks/10/interp = 0
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0, 2.097, 2.181, 2.276, 2.405, 8.355, 8.485, 15.169, 15.255, 15.349, 15.479, 19.489, 19.609, 27.719, 27.792, 27.909, 28.037, 29.788, 29.93),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0.342, 0.749, 0.342, 0.749, 0.342, 0.696, 0.342, 0.703, 0.342, 0.703, 0.342, 0.724, 0.342, 0.706, 0.342, 0.706, 0.342, 0.7, 0.342]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("WindowBackdrop/SpotBackLeft:light_energy")
+tracks/11/interp = 0
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0, 2.097, 2.181, 2.276, 2.405, 8.355, 8.485, 15.169, 15.255, 15.349, 15.479, 19.489, 19.609, 27.719, 27.792, 27.909, 28.037, 29.788, 29.93),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0.76, 1.248, 0.76, 1.248, 0.76, 1.186, 0.76, 1.194, 0.76, 1.194, 0.76, 1.219, 0.76, 1.197, 0.76, 1.197, 0.76, 1.19, 0.76]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("WindowBackdrop/SpotBackRight:light_energy")
+tracks/12/interp = 0
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(0, 2.097, 2.181, 2.276, 2.405, 8.355, 8.485, 15.169, 15.255, 15.349, 15.479, 19.489, 19.609, 27.719, 27.792, 27.909, 28.037, 29.788, 29.93),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0.76, 1.248, 0.76, 1.248, 0.76, 1.186, 0.76, 1.194, 0.76, 1.194, 0.76, 1.219, 0.76, 1.197, 0.76, 1.197, 0.76, 1.19, 0.76]
+}
+tracks/13/type = "value"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("WindowBackdrop/SpotLeftRear:light_energy")
+tracks/13/interp = 0
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"times": PackedFloat32Array(0, 2.097, 2.181, 2.276, 2.405, 8.355, 8.485, 15.169, 15.255, 15.349, 15.479, 19.489, 19.609, 27.719, 27.792, 27.909, 28.037, 29.788, 29.93),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0.76, 1.248, 0.76, 1.248, 0.76, 1.186, 0.76, 1.194, 0.76, 1.194, 0.76, 1.219, 0.76, 1.197, 0.76, 1.197, 0.76, 1.19, 0.76]
+}
+tracks/14/type = "value"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath("WindowBackdrop/SpotLeftFront:light_energy")
+tracks/14/interp = 0
+tracks/14/loop_wrap = true
+tracks/14/keys = {
+"times": PackedFloat32Array(0, 2.097, 2.181, 2.276, 2.405, 8.355, 8.485, 15.169, 15.255, 15.349, 15.479, 19.489, 19.609, 27.719, 27.792, 27.909, 28.037, 29.788, 29.93),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0.76, 1.248, 0.76, 1.248, 0.76, 1.186, 0.76, 1.194, 0.76, 1.194, 0.76, 1.219, 0.76, 1.197, 0.76, 1.197, 0.76, 1.19, 0.76]
+}
+tracks/15/type = "value"
+tracks/15/imported = false
+tracks/15/enabled = true
+tracks/15/path = NodePath("WindowBackdrop/SpotRightRear:light_energy")
+tracks/15/interp = 0
+tracks/15/loop_wrap = true
+tracks/15/keys = {
+"times": PackedFloat32Array(0, 2.097, 2.181, 2.276, 2.405, 8.355, 8.485, 15.169, 15.255, 15.349, 15.479, 19.489, 19.609, 27.719, 27.792, 27.909, 28.037, 29.788, 29.93),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0.76, 1.248, 0.76, 1.248, 0.76, 1.186, 0.76, 1.194, 0.76, 1.194, 0.76, 1.219, 0.76, 1.197, 0.76, 1.197, 0.76, 1.19, 0.76]
+}
+tracks/16/type = "value"
+tracks/16/imported = false
+tracks/16/enabled = true
+tracks/16/path = NodePath("WindowBackdrop/SpotRightFront:light_energy")
+tracks/16/interp = 0
+tracks/16/loop_wrap = true
+tracks/16/keys = {
+"times": PackedFloat32Array(0, 2.097, 2.181, 2.276, 2.405, 8.355, 8.485, 15.169, 15.255, 15.349, 15.479, 19.489, 19.609, 27.719, 27.792, 27.909, 28.037, 29.788, 29.93),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0.76, 1.248, 0.76, 1.248, 0.76, 1.186, 0.76, 1.194, 0.76, 1.194, 0.76, 1.219, 0.76, 1.197, 0.76, 1.197, 0.76, 1.19, 0.76]
+}
+
+[sub_resource type="Animation" id="Animation_lightning_storm_d"]
+resource_name = "storm_d"
+length = 41.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("WindowBackdrop/Diorama/Backdrop_Back_Bolt00_Lightning:visible")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("WindowBackdrop/Diorama/Backdrop_Back_Bolt01_Lightning:visible")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 2.313, 2.456, 24.891, 25.026),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [false, true, false, true, false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("WindowBackdrop/Diorama/Backdrop_Back_Bolt02_Lightning:visible")
+tracks/2/interp = 0
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 11.448, 11.513, 11.612, 11.749),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [false, true, false, true, false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("WindowBackdrop/Diorama/Backdrop_Back_Bolt03_Lightning:visible")
+tracks/3/interp = 0
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 29.016, 29.106, 29.225, 29.344),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [false, true, false, true, false]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("WindowBackdrop/Diorama/Backdrop_LeftRear_Bolt00_Lightning:visible")
+tracks/4/interp = 0
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 17.804, 17.883, 17.968, 18.083, 34.775, 34.885),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [false, true, false, true, false, true, false]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("WindowBackdrop/Diorama/Backdrop_LeftFront_Bolt00_Lightning:visible")
+tracks/5/interp = 0
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 36.263, 36.334, 36.421, 36.53),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [false, true, false, true, false]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("WindowBackdrop/Diorama/Backdrop_Right_Bolt00_Lightning:visible")
+tracks/6/interp = 0
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 8.028, 8.118, 8.21, 8.33),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [false, true, false, true, false]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("WindowBackdrop/Diorama/Backdrop_Right_Bolt01_Lightning:visible")
+tracks/7/interp = 0
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 6.495, 6.611),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("WindowBackdrop/FillBack:light_energy")
+tracks/8/interp = 0
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 2.313, 2.456, 6.495, 6.611, 8.028, 8.118, 8.21, 8.33, 11.448, 11.513, 11.612, 11.749, 17.804, 17.883, 17.968, 18.083, 24.891, 25.026, 29.016, 29.106, 29.225, 29.344, 34.775, 34.885, 36.263, 36.334, 36.421, 36.53),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0.342, 0.781, 0.342, 0.71, 0.342, 0.767, 0.342, 0.767, 0.342, 0.738, 0.342, 0.738, 0.342, 0.693, 0.342, 0.693, 0.342, 0.783, 0.342, 0.71, 0.342, 0.71, 0.342, 0.718, 0.342, 0.759, 0.342, 0.759, 0.342]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("WindowBackdrop/FillLeft:light_energy")
+tracks/9/interp = 0
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0, 2.313, 2.456, 6.495, 6.611, 8.028, 8.118, 8.21, 8.33, 11.448, 11.513, 11.612, 11.749, 17.804, 17.883, 17.968, 18.083, 24.891, 25.026, 29.016, 29.106, 29.225, 29.344, 34.775, 34.885, 36.263, 36.334, 36.421, 36.53),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0.342, 0.781, 0.342, 0.71, 0.342, 0.767, 0.342, 0.767, 0.342, 0.738, 0.342, 0.738, 0.342, 0.693, 0.342, 0.693, 0.342, 0.783, 0.342, 0.71, 0.342, 0.71, 0.342, 0.718, 0.342, 0.759, 0.342, 0.759, 0.342]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("WindowBackdrop/FillRight:light_energy")
+tracks/10/interp = 0
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0, 2.313, 2.456, 6.495, 6.611, 8.028, 8.118, 8.21, 8.33, 11.448, 11.513, 11.612, 11.749, 17.804, 17.883, 17.968, 18.083, 24.891, 25.026, 29.016, 29.106, 29.225, 29.344, 34.775, 34.885, 36.263, 36.334, 36.421, 36.53),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0.342, 0.781, 0.342, 0.71, 0.342, 0.767, 0.342, 0.767, 0.342, 0.738, 0.342, 0.738, 0.342, 0.693, 0.342, 0.693, 0.342, 0.783, 0.342, 0.71, 0.342, 0.71, 0.342, 0.718, 0.342, 0.759, 0.342, 0.759, 0.342]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("WindowBackdrop/SpotBackLeft:light_energy")
+tracks/11/interp = 0
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0, 2.313, 2.456, 6.495, 6.611, 8.028, 8.118, 8.21, 8.33, 11.448, 11.513, 11.612, 11.749, 17.804, 17.883, 17.968, 18.083, 24.891, 25.026, 29.016, 29.106, 29.225, 29.344, 34.775, 34.885, 36.263, 36.334, 36.421, 36.53),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0.76, 1.287, 0.76, 1.202, 0.76, 1.27, 0.76, 1.27, 0.76, 1.236, 0.76, 1.236, 0.76, 1.182, 0.76, 1.182, 0.76, 1.289, 0.76, 1.202, 0.76, 1.202, 0.76, 1.211, 0.76, 1.261, 0.76, 1.261, 0.76]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("WindowBackdrop/SpotBackRight:light_energy")
+tracks/12/interp = 0
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(0, 2.313, 2.456, 6.495, 6.611, 8.028, 8.118, 8.21, 8.33, 11.448, 11.513, 11.612, 11.749, 17.804, 17.883, 17.968, 18.083, 24.891, 25.026, 29.016, 29.106, 29.225, 29.344, 34.775, 34.885, 36.263, 36.334, 36.421, 36.53),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0.76, 1.287, 0.76, 1.202, 0.76, 1.27, 0.76, 1.27, 0.76, 1.236, 0.76, 1.236, 0.76, 1.182, 0.76, 1.182, 0.76, 1.289, 0.76, 1.202, 0.76, 1.202, 0.76, 1.211, 0.76, 1.261, 0.76, 1.261, 0.76]
+}
+tracks/13/type = "value"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("WindowBackdrop/SpotLeftRear:light_energy")
+tracks/13/interp = 0
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"times": PackedFloat32Array(0, 2.313, 2.456, 6.495, 6.611, 8.028, 8.118, 8.21, 8.33, 11.448, 11.513, 11.612, 11.749, 17.804, 17.883, 17.968, 18.083, 24.891, 25.026, 29.016, 29.106, 29.225, 29.344, 34.775, 34.885, 36.263, 36.334, 36.421, 36.53),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0.76, 1.287, 0.76, 1.202, 0.76, 1.27, 0.76, 1.27, 0.76, 1.236, 0.76, 1.236, 0.76, 1.182, 0.76, 1.182, 0.76, 1.289, 0.76, 1.202, 0.76, 1.202, 0.76, 1.211, 0.76, 1.261, 0.76, 1.261, 0.76]
+}
+tracks/14/type = "value"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath("WindowBackdrop/SpotLeftFront:light_energy")
+tracks/14/interp = 0
+tracks/14/loop_wrap = true
+tracks/14/keys = {
+"times": PackedFloat32Array(0, 2.313, 2.456, 6.495, 6.611, 8.028, 8.118, 8.21, 8.33, 11.448, 11.513, 11.612, 11.749, 17.804, 17.883, 17.968, 18.083, 24.891, 25.026, 29.016, 29.106, 29.225, 29.344, 34.775, 34.885, 36.263, 36.334, 36.421, 36.53),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0.76, 1.287, 0.76, 1.202, 0.76, 1.27, 0.76, 1.27, 0.76, 1.236, 0.76, 1.236, 0.76, 1.182, 0.76, 1.182, 0.76, 1.289, 0.76, 1.202, 0.76, 1.202, 0.76, 1.211, 0.76, 1.261, 0.76, 1.261, 0.76]
+}
+tracks/15/type = "value"
+tracks/15/imported = false
+tracks/15/enabled = true
+tracks/15/path = NodePath("WindowBackdrop/SpotRightRear:light_energy")
+tracks/15/interp = 0
+tracks/15/loop_wrap = true
+tracks/15/keys = {
+"times": PackedFloat32Array(0, 2.313, 2.456, 6.495, 6.611, 8.028, 8.118, 8.21, 8.33, 11.448, 11.513, 11.612, 11.749, 17.804, 17.883, 17.968, 18.083, 24.891, 25.026, 29.016, 29.106, 29.225, 29.344, 34.775, 34.885, 36.263, 36.334, 36.421, 36.53),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0.76, 1.287, 0.76, 1.202, 0.76, 1.27, 0.76, 1.27, 0.76, 1.236, 0.76, 1.236, 0.76, 1.182, 0.76, 1.182, 0.76, 1.289, 0.76, 1.202, 0.76, 1.202, 0.76, 1.211, 0.76, 1.261, 0.76, 1.261, 0.76]
+}
+tracks/16/type = "value"
+tracks/16/imported = false
+tracks/16/enabled = true
+tracks/16/path = NodePath("WindowBackdrop/SpotRightFront:light_energy")
+tracks/16/interp = 0
+tracks/16/loop_wrap = true
+tracks/16/keys = {
+"times": PackedFloat32Array(0, 2.313, 2.456, 6.495, 6.611, 8.028, 8.118, 8.21, 8.33, 11.448, 11.513, 11.612, 11.749, 17.804, 17.883, 17.968, 18.083, 24.891, 25.026, 29.016, 29.106, 29.225, 29.344, 34.775, 34.885, 36.263, 36.334, 36.421, 36.53),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0.76, 1.287, 0.76, 1.202, 0.76, 1.27, 0.76, 1.27, 0.76, 1.236, 0.76, 1.236, 0.76, 1.182, 0.76, 1.182, 0.76, 1.289, 0.76, 1.202, 0.76, 1.202, 0.76, 1.211, 0.76, 1.261, 0.76, 1.261, 0.76]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_lightning"]
+_data = {
+&"storm_a": SubResource("Animation_lightning_storm_a"),
+&"storm_b": SubResource("Animation_lightning_storm_b"),
+&"storm_c": SubResource("Animation_lightning_storm_c"),
+&"storm_d": SubResource("Animation_lightning_storm_d")
+}
+
 [node name="LightingDuskRain" unique_id=1468405411 instance=ExtResource("1_lighting")]
 
 [node name="Lamp00" parent="Lamps" parent_id_path=PackedInt32Array(2115773929) index="0" unique_id=856639675]
@@ -84,5 +928,11 @@ light_energy = 0.76
 [node name="SpotRightFront" parent="WindowBackdrop" index="9" unique_id=490969618]
 light_color = Color(0.816, 0.769, 0.847, 1)
 light_energy = 0.76
+
+[node name="Lightning" type="AnimationPlayer" parent="." unique_id=258449977]
+libraries = {
+&"": SubResource("AnimationLibrary_lightning")
+}
+autoplay = &"storm_a"
 
 [editable path="WindowBackdrop"]

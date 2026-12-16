@@ -140,6 +140,13 @@ const COLOR_ROLES: Array[String] = [
 		show_snow = value
 		emit_changed()
 
+## Shows the cardboard lightning bolts. The weather's lighting scene flashes them
+## with its own AnimationPlayer; without one they stay lit.
+@export var show_lightning: bool = false:
+	set(value):
+		show_lightning = value
+		emit_changed()
+
 
 ## Returns true when this weather has a color for [param role].
 func has_color_for_role(role: String) -> bool:

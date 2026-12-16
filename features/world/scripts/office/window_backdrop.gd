@@ -10,7 +10,8 @@ extends Node3D
 ##
 ## This node only does three things:
 ## - paints each "Backdrop_<Role>" material with the color from [member weather],
-## - shows the weather pieces this weather needs (sun, moon, stars, rain, snow),
+## - shows the weather pieces this weather needs (sun, moon, stars, rain, snow,
+##   lightning; the lighting scene's own AnimationPlayer flashes the bolts),
 ## - plays the Blender animation on a loop (in the game, not in the editor).
 ##
 ## The diorama is drawn on its own render layer. The lights under this node
@@ -25,8 +26,9 @@ const BACKDROP_LAYER := 2
 
 ## Pieces that cast no shadow. The hanging clouds and strings swing right next to
 ## the backdrop lights, so their shadows would land on the sky blown up and
-## swimming. Rain, snow and outline cards are too thin to cast a clean shadow.
-const NO_SHADOW_PIECES := ["_CloudNear", "_Rain", "_Snow", "_Outline"]
+## swimming. Rain, snow and outline cards are too thin to cast a clean shadow,
+## and the glowing lightning bolts should not darken the sky behind them.
+const NO_SHADOW_PIECES := ["_CloudNear", "_Rain", "_Snow", "_Outline", "_Lightning"]
 
 ## Pieces that only some weathers show: part of the piece name -> weather setting.
 const WEATHER_PIECES := {
@@ -35,6 +37,7 @@ const WEATHER_PIECES := {
 	"_Stars": "show_stars",
 	"_Rain": "show_rain",
 	"_Snow": "show_snow",
+	"_Lightning": "show_lightning",
 }
 
 ## Falling pieces. Each one falls one pattern repeat, then jumps back to the top,
@@ -114,7 +117,8 @@ func apply_weather() -> void:
 func _weather_shows(piece_name: String) -> bool:
 	for name_part in WEATHER_PIECES:
 		if name_part in piece_name:
-			return weather.get(WEATHER_PIECES[name_part])
+			# A weather file saved before a switch existed has no value for it: hide the piece.
+			return weather.get(WEATHER_PIECES[name_part]) == true
 	return true
 
 

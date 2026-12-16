@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b8je3mhqc8e82"
-path="res://.godot/imported/walls_lounge_office_paper_grain.png-81e7a0e3b7145a3d0559b1bdc5274465.ctex"
+path.s3tc="res://.godot/imported/walls_lounge_office_paper_grain.png-81e7a0e3b7145a3d0559b1bdc5274465.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "6fe493dc12cdad6bd370529b52255ecd"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://features/world/assets/environments/office/modules/walls_lounge_office_paper_grain.png"
-dest_files=["res://.godot/imported/walls_lounge_office_paper_grain.png-81e7a0e3b7145a3d0559b1bdc5274465.ctex"]
+dest_files=["res://.godot/imported/walls_lounge_office_paper_grain.png-81e7a0e3b7145a3d0559b1bdc5274465.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
@@ -40,4 +41,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=1
+detect_3d/compress_to=0

@@ -5,6 +5,28 @@
 [ext_resource type="PackedScene" uid="uid://c1o8wq31tkjh3" path="res://features/world/assets/environments/office/modules/decor/decor_emblem_lobby.glb" id="3_decor_emblem_lobby"]
 [ext_resource type="PackedScene" uid="uid://dw5rlw5ojohwk" path="res://features/world/scenes/office/lighting_afternoon.tscn" id="4_lighting_afternoon"]
 
+[sub_resource type="Animation" id="Animation_flicker"]
+resource_name = "flicker"
+length = 8.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("RoomShellLounge/Decor/CompanySign/Text:modulate")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 4.6, 4.7, 4.85, 5.2, 5.3, 5.35, 6.9, 6.95),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Color(0.961, 0.784, 0.259, 1), Color(0.36, 0.29, 0.12, 1), Color(0.961, 0.784, 0.259, 1), Color(0.36, 0.29, 0.12, 1), Color(0.961, 0.784, 0.259, 1), Color(0.36, 0.29, 0.12, 1), Color(0.961, 0.784, 0.259, 1), Color(0.36, 0.29, 0.12, 1), Color(0.961, 0.784, 0.259, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_flicker"]
+_data = {
+&"flicker": SubResource("Animation_flicker")
+}
+
 [node name="Floor02ReceptionDesk" type="Node3D" unique_id=332998274]
 
 [node name="RoomShellLounge" parent="." unique_id=356300786 instance=ExtResource("1_room_shell_lounge")]
@@ -48,6 +70,10 @@ light_color = Color(0.91, 0.941, 1, 1)
 transform = Transform3D(1, 0, 0, 0, 0.49999997, 0.86602545, 0, -0.86602545, 0.49999997, 0, 18.99, 9.9)
 current = true
 fov = 40.0
+
+[node name="Flicker" type="AnimationPlayer" parent="." unique_id=1738260412]
+libraries/ = SubResource("AnimationLibrary_flicker")
+autoplay = &"flicker"
 
 [editable path="RoomShellLounge"]
 [editable path="LightingAfternoon"]

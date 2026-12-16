@@ -12,11 +12,13 @@
 [ext_resource type="PackedScene" uid="uid://bncrkrrprfwox" path="res://features/world/assets/environments/office/modules/decor/decor_wall_clock.glb" id="10_decor_wall_clock"]
 [ext_resource type="PackedScene" uid="uid://kqgvt1lduln6" path="res://features/world/assets/environments/office/modules/decor/decor_security_video_wall.glb" id="11_decor_security_video_wall"]
 [ext_resource type="PackedScene" uid="uid://pk5qbqhivksb" path="res://features/world/assets/environments/office/modules/decor/decor_security_wall_panels.glb" id="12_decor_security_wall_panels"]
-[ext_resource type="PackedScene" uid="uid://ei7u6u3xl53n" path="res://features/world/assets/environments/office/modules/decor/decor_security_light_strips.glb" id="13_decor_security_light_strips"]
 [ext_resource type="PackedScene" uid="uid://bxf31r012qxc1" path="res://features/world/assets/environments/office/modules/decor/decor_security_downlights.glb" id="14_decor_security_downlights"]
 [ext_resource type="PackedScene" uid="uid://fb8gllqmq2g0" path="res://features/world/assets/environments/office/modules/decor/decor_security_cable_trays.glb" id="15_decor_security_cable_trays"]
 [ext_resource type="PackedScene" uid="uid://c4yeyamoq6mij" path="res://features/world/assets/environments/office/modules/decor/decor_security_task_lights.glb" id="16_decor_security_task_lights"]
 [ext_resource type="PackedScene" uid="uid://cryi7sb4ck2qo" path="res://features/world/assets/environments/office/modules/decor/decor_security_slot_diffuser.glb" id="17_decor_security_slot_diffuser"]
+[ext_resource type="PackedScene" uid="uid://cibcgyh82s52h" path="res://features/world/assets/environments/office/modules/decor/decor_security_wainscot.glb" id="18_decor_security_wainscot"]
+[ext_resource type="PackedScene" uid="uid://bwusxa8l3qk4l" path="res://features/world/assets/environments/office/modules/decor/decor_security_cameras.glb" id="19_decor_security_cameras"]
+[ext_resource type="PackedScene" uid="uid://x00ywmfqljn4" path="res://features/world/assets/environments/office/modules/decor/decor_security_site_plan.glb" id="20_decor_security_site_plan"]
 
 [sub_resource type="Animation" id="Animation_wind"]
 resource_name = "wind"
@@ -206,6 +208,130 @@ _data = {
 &"flutter": SubResource("Animation_flutter")
 }
 
+[sub_resource type="Animation" id="Animation_camera_sweep"]
+resource_name = "sweep"
+length = 8.0
+loop_mode = 1
+tracks/0/type = "rotation_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ControlRoom/Cameras/SecurityCameras_BackLeft_Pan")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, 0, -0.52280, 0, 0.85246, 0.25, 1, 0, -0.52280, 0, 0.85246, 0.5, 1, 0, -0.52280, 0, 0.85246, 0.75, 1, 0, -0.52280, 0, 0.85246, 1, 1, 0, -0.52280, 0, 0.85246, 1.25, 1, 0, -0.51546, 0, 0.85691, 1.5, 1, 0, -0.49498, 0, 0.86891, 1.75, 1, 0, -0.46351, 0, 0.88609, 2, 1, 0, -0.42323, 0, 0.90602, 2.25, 1, 0, -0.37649, 0, 0.92642, 2.5, 1, 0, -0.32590, 0, 0.94540, 2.75, 1, 0, -0.27436, 0, 0.96163, 3, 1, 0, -0.22498, 0, 0.97436, 3.25, 1, 0, -0.18097, 0, 0.98349, 3.5, 1, 0, -0.14560, 0, 0.98934, 3.75, 1, 0, -0.12208, 0, 0.99252, 4, 1, 0, -0.11355, 0, 0.99353, 4.25, 1, 0, -0.11355, 0, 0.99353, 4.5, 1, 0, -0.11355, 0, 0.99353, 4.75, 1, 0, -0.11355, 0, 0.99353, 5, 1, 0, -0.11355, 0, 0.99353, 5.25, 1, 0, -0.12208, 0, 0.99252, 5.5, 1, 0, -0.14560, 0, 0.98934, 5.75, 1, 0, -0.18097, 0, 0.98349, 6, 1, 0, -0.22498, 0, 0.97436, 6.25, 1, 0, -0.27436, 0, 0.96163, 6.5, 1, 0, -0.32590, 0, 0.94540, 6.75, 1, 0, -0.37649, 0, 0.92642, 7, 1, 0, -0.42323, 0, 0.90602, 7.25, 1, 0, -0.46351, 0, 0.88609, 7.5, 1, 0, -0.49498, 0, 0.86891, 7.75, 1, 0, -0.51546, 0, 0.85691, 8, 1, 0, -0.52280, 0, 0.85246)
+tracks/1/type = "rotation_3d"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("ControlRoom/Cameras/SecurityCameras_BackRight_Pan")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = PackedFloat32Array(0, 1, 0, -0.85246, 0, 0.52280, 0.25, 1, 0, -0.85246, 0, 0.52280, 0.5, 1, 0, -0.85246, 0, 0.52280, 0.75, 1, 0, -0.85246, 0, 0.52280, 1, 1, 0, -0.85246, 0, 0.52280, 1.25, 1, 0, -0.85691, 0, 0.51546, 1.5, 1, 0, -0.86891, 0, 0.49498, 1.75, 1, 0, -0.88609, 0, 0.46351, 2, 1, 0, -0.90602, 0, 0.42323, 2.25, 1, 0, -0.92642, 0, 0.37649, 2.5, 1, 0, -0.94540, 0, 0.32590, 2.75, 1, 0, -0.96163, 0, 0.27436, 3, 1, 0, -0.97436, 0, 0.22498, 3.25, 1, 0, -0.98349, 0, 0.18097, 3.5, 1, 0, -0.98934, 0, 0.14560, 3.75, 1, 0, -0.99252, 0, 0.12208, 4, 1, 0, -0.99353, 0, 0.11355, 4.25, 1, 0, -0.99353, 0, 0.11355, 4.5, 1, 0, -0.99353, 0, 0.11355, 4.75, 1, 0, -0.99353, 0, 0.11355, 5, 1, 0, -0.99353, 0, 0.11355, 5.25, 1, 0, -0.99252, 0, 0.12208, 5.5, 1, 0, -0.98934, 0, 0.14560, 5.75, 1, 0, -0.98349, 0, 0.18097, 6, 1, 0, -0.97436, 0, 0.22498, 6.25, 1, 0, -0.96163, 0, 0.27436, 6.5, 1, 0, -0.94540, 0, 0.32590, 6.75, 1, 0, -0.92642, 0, 0.37649, 7, 1, 0, -0.90602, 0, 0.42323, 7.25, 1, 0, -0.88609, 0, 0.46351, 7.5, 1, 0, -0.86891, 0, 0.49498, 7.75, 1, 0, -0.85691, 0, 0.51546, 8, 1, 0, -0.85246, 0, 0.52280)
+tracks/2/type = "rotation_3d"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("ControlRoom/Cameras/SecurityCameras_ColumnLeft_Pan")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = PackedFloat32Array(0, 1, 0, -0.56730, 0, 0.82351, 0.25, 1, 0, -0.52458, 0, 0.85136, 0.5, 1, 0, -0.47783, 0, 0.87845, 0.75, 1, 0, -0.42969, 0, 0.90298, 1, 1, 0, -0.38309, 0, 0.92371, 1.25, 1, 0, -0.34120, 0, 0.93999, 1.5, 1, 0, -0.30728, 0, 0.95162, 1.75, 1, 0, -0.28461, 0, 0.95864, 2, 1, 0, -0.27637, 0, 0.96105, 2.25, 1, 0, -0.27637, 0, 0.96105, 2.5, 1, 0, -0.27637, 0, 0.96105, 2.75, 1, 0, -0.27637, 0, 0.96105, 3, 1, 0, -0.27637, 0, 0.96105, 3.25, 1, 0, -0.28461, 0, 0.95864, 3.5, 1, 0, -0.30728, 0, 0.95162, 3.75, 1, 0, -0.34120, 0, 0.93999, 4, 1, 0, -0.38309, 0, 0.92371, 4.25, 1, 0, -0.42969, 0, 0.90298, 4.5, 1, 0, -0.47783, 0, 0.87845, 4.75, 1, 0, -0.52458, 0, 0.85136, 5, 1, 0, -0.56730, 0, 0.82351, 5.25, 1, 0, -0.60373, 0, 0.79719, 5.5, 1, 0, -0.63192, 0, 0.77503, 5.75, 1, 0, -0.65014, 0, 0.75982, 6, 1, 0, -0.65663, 0, 0.75421, 6.25, 1, 0, -0.65663, 0, 0.75421, 6.5, 1, 0, -0.65663, 0, 0.75421, 6.75, 1, 0, -0.65663, 0, 0.75421, 7, 1, 0, -0.65663, 0, 0.75421, 7.25, 1, 0, -0.65014, 0, 0.75982, 7.5, 1, 0, -0.63192, 0, 0.77503, 7.75, 1, 0, -0.60373, 0, 0.79719, 8, 1, 0, -0.56730, 0, 0.82351)
+tracks/3/type = "rotation_3d"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("ControlRoom/Cameras/SecurityCameras_ColumnRight_Pan")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = PackedFloat32Array(0, 1, 0, -0.82351, 0, 0.56730, 0.25, 1, 0, -0.85136, 0, 0.52458, 0.5, 1, 0, -0.87845, 0, 0.47783, 0.75, 1, 0, -0.90298, 0, 0.42969, 1, 1, 0, -0.92371, 0, 0.38309, 1.25, 1, 0, -0.93999, 0, 0.34120, 1.5, 1, 0, -0.95162, 0, 0.30728, 1.75, 1, 0, -0.95864, 0, 0.28461, 2, 1, 0, -0.96105, 0, 0.27637, 2.25, 1, 0, -0.96105, 0, 0.27637, 2.5, 1, 0, -0.96105, 0, 0.27637, 2.75, 1, 0, -0.96105, 0, 0.27637, 3, 1, 0, -0.96105, 0, 0.27637, 3.25, 1, 0, -0.95864, 0, 0.28461, 3.5, 1, 0, -0.95162, 0, 0.30728, 3.75, 1, 0, -0.93999, 0, 0.34120, 4, 1, 0, -0.92371, 0, 0.38309, 4.25, 1, 0, -0.90298, 0, 0.42969, 4.5, 1, 0, -0.87845, 0, 0.47783, 4.75, 1, 0, -0.85136, 0, 0.52458, 5, 1, 0, -0.82351, 0, 0.56730, 5.25, 1, 0, -0.79719, 0, 0.60373, 5.5, 1, 0, -0.77503, 0, 0.63192, 5.75, 1, 0, -0.75982, 0, 0.65014, 6, 1, 0, -0.75421, 0, 0.65663, 6.25, 1, 0, -0.75421, 0, 0.65663, 6.5, 1, 0, -0.75421, 0, 0.65663, 6.75, 1, 0, -0.75421, 0, 0.65663, 7, 1, 0, -0.75421, 0, 0.65663, 7.25, 1, 0, -0.75982, 0, 0.65014, 7.5, 1, 0, -0.77503, 0, 0.63192, 7.75, 1, 0, -0.79719, 0, 0.60373, 8, 1, 0, -0.82351, 0, 0.56730)
+tracks/4/type = "rotation_3d"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("ControlRoom/Cameras/SecurityCameras_FrontLeft_Pan")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = PackedFloat32Array(0, 1, 0, 0.46696, 0, 0.88428, 0.25, 1, 0, 0.45935, 0, 0.88826, 0.5, 1, 0, 0.43814, 0, 0.89891, 0.75, 1, 0, 0.40563, 0, 0.91404, 1, 1, 0, 0.36415, 0, 0.93134, 1.25, 1, 0, 0.31620, 0, 0.94869, 1.5, 1, 0, 0.26450, 0, 0.96439, 1.75, 1, 0, 0.21202, 0, 0.97726, 2, 1, 0, 0.16192, 0, 0.98680, 2.25, 1, 0, 0.11742, 0, 0.99308, 2.5, 1, 0, 0.08175, 0, 0.99665, 2.75, 1, 0, 0.05807, 0, 0.99831, 3, 1, 0, 0.04950, 0, 0.99877, 3.25, 1, 0, 0.04950, 0, 0.99877, 3.5, 1, 0, 0.04950, 0, 0.99877, 3.75, 1, 0, 0.04950, 0, 0.99877, 4, 1, 0, 0.04950, 0, 0.99877, 4.25, 1, 0, 0.05807, 0, 0.99831, 4.5, 1, 0, 0.08175, 0, 0.99665, 4.75, 1, 0, 0.11742, 0, 0.99308, 5, 1, 0, 0.16192, 0, 0.98680, 5.25, 1, 0, 0.21202, 0, 0.97726, 5.5, 1, 0, 0.26450, 0, 0.96439, 5.75, 1, 0, 0.31620, 0, 0.94869, 6, 1, 0, 0.36415, 0, 0.93134, 6.25, 1, 0, 0.40563, 0, 0.91404, 6.5, 1, 0, 0.43814, 0, 0.89891, 6.75, 1, 0, 0.45935, 0, 0.88826, 7, 1, 0, 0.46696, 0, 0.88428, 7.25, 1, 0, 0.46696, 0, 0.88428, 7.5, 1, 0, 0.46696, 0, 0.88428, 7.75, 1, 0, 0.46696, 0, 0.88428, 8, 1, 0, 0.46696, 0, 0.88428)
+tracks/5/type = "rotation_3d"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("ControlRoom/Cameras/SecurityCameras_FrontRight_Pan")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = PackedFloat32Array(0, 1, 0, 0.88428, 0, 0.46696, 0.25, 1, 0, 0.88826, 0, 0.45935, 0.5, 1, 0, 0.89891, 0, 0.43814, 0.75, 1, 0, 0.91404, 0, 0.40563, 1, 1, 0, 0.93134, 0, 0.36415, 1.25, 1, 0, 0.94869, 0, 0.31620, 1.5, 1, 0, 0.96439, 0, 0.26450, 1.75, 1, 0, 0.97726, 0, 0.21202, 2, 1, 0, 0.98680, 0, 0.16192, 2.25, 1, 0, 0.99308, 0, 0.11742, 2.5, 1, 0, 0.99665, 0, 0.08175, 2.75, 1, 0, 0.99831, 0, 0.05807, 3, 1, 0, 0.99877, 0, 0.04950, 3.25, 1, 0, 0.99877, 0, 0.04950, 3.5, 1, 0, 0.99877, 0, 0.04950, 3.75, 1, 0, 0.99877, 0, 0.04950, 4, 1, 0, 0.99877, 0, 0.04950, 4.25, 1, 0, 0.99831, 0, 0.05807, 4.5, 1, 0, 0.99665, 0, 0.08175, 4.75, 1, 0, 0.99308, 0, 0.11742, 5, 1, 0, 0.98680, 0, 0.16192, 5.25, 1, 0, 0.97726, 0, 0.21202, 5.5, 1, 0, 0.96439, 0, 0.26450, 5.75, 1, 0, 0.94869, 0, 0.31620, 6, 1, 0, 0.93134, 0, 0.36415, 6.25, 1, 0, 0.91404, 0, 0.40563, 6.5, 1, 0, 0.89891, 0, 0.43814, 6.75, 1, 0, 0.88826, 0, 0.45935, 7, 1, 0, 0.88428, 0, 0.46696, 7.25, 1, 0, 0.88428, 0, 0.46696, 7.5, 1, 0, 0.88428, 0, 0.46696, 7.75, 1, 0, 0.88428, 0, 0.46696, 8, 1, 0, 0.88428, 0, 0.46696)
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("ControlRoom/Cameras/SecurityCameras_BackLeft_Pan/SecurityCameras_BackLeft_Led:visible")
+tracks/6/interp = 0
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 0, 0.4, 1, 1.4, 2, 2.4, 3, 3.4, 4, 4.4, 5, 5.4, 6, 6.4, 7, 7.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [false, true, false, true, false, true, false, true, false, true, false, true, false, true, false, true, false]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("ControlRoom/Cameras/SecurityCameras_BackRight_Pan/SecurityCameras_BackRight_Led:visible")
+tracks/7/interp = 0
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 0.25, 0.65, 1.25, 1.65, 2.25, 2.65, 3.25, 3.65, 4.25, 4.65, 5.25, 5.65, 6.25, 6.65, 7.25, 7.65),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [false, true, false, true, false, true, false, true, false, true, false, true, false, true, false, true, false]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("ControlRoom/Cameras/SecurityCameras_ColumnLeft_Pan/SecurityCameras_ColumnLeft_Led:visible")
+tracks/8/interp = 0
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 0.5, 0.9, 1.5, 1.9, 2.5, 2.9, 3.5, 3.9, 4.5, 4.9, 5.5, 5.9, 6.5, 6.9, 7.5, 7.9),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [false, true, false, true, false, true, false, true, false, true, false, true, false, true, false, true, false]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("ControlRoom/Cameras/SecurityCameras_ColumnRight_Pan/SecurityCameras_ColumnRight_Led:visible")
+tracks/9/interp = 0
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0, 0.75, 1.15, 1.75, 2.15, 2.75, 3.15, 3.75, 4.15, 4.75, 5.15, 5.75, 6.15, 6.75, 7.15, 7.75, 7.999),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [false, true, false, true, false, true, false, true, false, true, false, true, false, true, false, true, false]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("ControlRoom/Cameras/SecurityCameras_FrontLeft_Pan/SecurityCameras_FrontLeft_Led:visible")
+tracks/10/interp = 0
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0, 0.35, 0.75, 1.35, 1.75, 2.35, 2.75, 3.35, 3.75, 4.35, 4.75, 5.35, 5.75, 6.35, 6.75, 7.35, 7.75),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [false, true, false, true, false, true, false, true, false, true, false, true, false, true, false, true, false]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("ControlRoom/Cameras/SecurityCameras_FrontRight_Pan/SecurityCameras_FrontRight_Led:visible")
+tracks/11/interp = 0
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0, 0.6, 1, 1.6, 2, 2.6, 3, 3.6, 4, 4.6, 5, 5.6, 6, 6.6, 7, 7.6, 7.999),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [false, true, false, true, false, true, false, true, false, true, false, true, false, true, false, true, false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_camera_sweep"]
+_data = {
+&"sweep": SubResource("Animation_camera_sweep")
+}
+
 [node name="RoomShellSecurity" type="Node3D" unique_id=2095629971]
 script = ExtResource("1_office_room_shell")
 
@@ -280,8 +406,6 @@ outline_size = 0
 
 [node name="WallPanels" parent="ControlRoom" unique_id=683073575 instance=ExtResource("12_decor_security_wall_panels")]
 
-[node name="LightStrips" parent="ControlRoom" unique_id=1605218611 instance=ExtResource("13_decor_security_light_strips")]
-
 [node name="Downlights" parent="ControlRoom" unique_id=181525317 instance=ExtResource("14_decor_security_downlights")]
 
 [node name="CableTrays" parent="ControlRoom" unique_id=1954708093 instance=ExtResource("15_decor_security_cable_trays")]
@@ -289,6 +413,20 @@ outline_size = 0
 [node name="TaskLights" parent="ControlRoom" unique_id=124490372 instance=ExtResource("16_decor_security_task_lights")]
 
 [node name="SlotDiffusers" parent="ControlRoom" unique_id=1799805739 instance=ExtResource("17_decor_security_slot_diffuser")]
+
+[node name="Wainscot" parent="ControlRoom" unique_id=1779248275 instance=ExtResource("18_decor_security_wainscot")]
+
+[node name="Cameras" parent="ControlRoom" unique_id=1404154683 instance=ExtResource("19_decor_security_cameras")]
+
+[node name="SitePlan" parent="ControlRoom" unique_id=1742008454 instance=ExtResource("20_decor_security_site_plan")]
+
+[node name="PlaqueText" type="Label3D" parent="ControlRoom/SitePlan" unique_id=295310187]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.925, 3.55, -5.0)
+modulate = Color(0.957, 0.925, 0.847, 1)
+text = "AUTHORIZED PERSONNEL ONLY"
+font = ExtResource("7_fredoka")
+font_size = 24
+outline_size = 0
 
 [node name="Wind" type="AnimationPlayer" parent="." unique_id=1702655531]
 libraries = {
@@ -301,3 +439,9 @@ libraries = {
 &"": SubResource("AnimationLibrary_flutter")
 }
 autoplay = &"flutter"
+
+[node name="CameraSweep" type="AnimationPlayer" parent="." unique_id=557717315]
+libraries = {
+&"": SubResource("AnimationLibrary_camera_sweep")
+}
+autoplay = &"sweep"

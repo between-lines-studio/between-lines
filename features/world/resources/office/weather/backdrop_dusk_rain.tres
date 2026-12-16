@@ -22,3 +22,4 @@ rain = Color(0.659, 0.753, 0.847, 1)
 snow = Color(0.98, 0.988, 1, 1)
 show_sun = false
 show_rain = true
+show_lightning = true
