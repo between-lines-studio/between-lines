@@ -10,7 +10,7 @@ extends Control
 const WIDTH := 300.0
 const LARGE_TEXT_WIDTH := 340.0
 const TEXT_SIZE := 14
-const MAX_LINES := 3
+const MAX_LINES := 2
 const BORDER := 2
 const RADIUS := 10
 const PADDING := Vector2(12.0, 10.0)

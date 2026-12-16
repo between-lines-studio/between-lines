@@ -11,7 +11,7 @@ This pass polishes the current menu. It does not replace it. Keep the dark left 
 The player has just launched the game, after the developer splash. They want to start, learn what the game is, change settings or leave. They should see the game's name, one obvious way to start, and the office they will work in.
 
 - **Enter:** from `developer_splash.tscn`, or by returning from Settings.
-- **Leave:** NEW GAME and LEVELS open gameplay when it exists. SETTINGS opens the settings surface. EXIT asks for confirmation, then quits.
+- **Leave:** NEW GAME opens the learning flow (`learning_language_flow.tscn`). LEVELS opens gameplay when it exists. SETTINGS opens the settings surface. EXIT asks for confirmation, then quits.
 
 ## Scope
 
@@ -170,7 +170,8 @@ ACHIEVEMENTS is removed (see open question 1). SETTINGS is shown only when the s
 | Player action | Visible | Audible |
 |---|---|---|
 | Activate any button | Pressed state | Existing click (`ButtonClickSfx`) on the **SFX** bus |
-| NEW GAME, LEVELS, HOW TO PLAY or ABOUT while the feature is still a placeholder | The status slip appears, or updates, with that item's message | Click only |
+| NEW GAME | The scene changes to the learning flow, which starts at the language picker | Click |
+| LEVELS, HOW TO PLAY or ABOUT while the feature is still a placeholder | The status slip appears, or updates, with that item's message | Click only |
 | Activate the same item again | The slip goes back to its new-note border (4 px `tape`, expanded 2 px past its edge) (and replays the flap in standard motion), so a repeat press is always visible. The border holds until the next input. | Click |
 | EXIT, Esc or B | The dim and the exit memo appear | Click |
 | STAY | The memo closes and focus returns to the button that was focused when it opened | Click |
@@ -236,7 +237,6 @@ Verified pairs used: `ink` on `cream` 14.74 (slip and memo), `#A8957A` on `sideb
 | Subtitle | Trace the code. Understand the story. |
 | Heading | CHOOSE YOUR SHIFT |
 | Buttons | NEW GAME · LEVELS · HOW TO PLAY · SETTINGS · ABOUT · EXIT |
-| Slip: NEW GAME | The first request is still in the works. |
 | Slip: LEVELS | The level folders are still empty. |
 | Slip: HOW TO PLAY | Read the evidence, rebuild the Work Queue, and watch Pip run it. |
 | Slip: ABOUT | A ByteWorks puzzle game about reading code through its results. |

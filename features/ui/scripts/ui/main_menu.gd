@@ -1,8 +1,9 @@
 extends Control
 
 ## The title screen: the menu rail on the left, the top bar on the right and the illustrated
-## office with its staff between them. It turns rail actions into placeholder messages or
-## the exit memo, opens the profile drop-down, the notices panel, the personnel file and the
+## office with its staff between them. NEW GAME opens the learning flow, EXIT opens the exit
+## memo and other rail actions show placeholder messages. The menu also opens the profile
+## drop-down, the notices panel, the personnel file and the
 ## settings memo, keeps focus moving between the rail and the bar, follows the player's
 ## motion and text-size settings, and passes profile choices to ProfileSession. It never
 ## decides game state.
@@ -18,10 +19,11 @@ const AXIS_THRESHOLD := 0.5
 const PANEL_GAP := 6.0
 const PANEL_RAIL_CLEARANCE := 16.0
 const CONTINUE_ACTION := OfficeMenuRail.CONTINUE_ACTION
+const NEW_GAME_ACTION := OfficeMenuRail.NEW_GAME_ACTION
 const EXIT_ACTION := &"exit"
+const LEARNING_FLOW_SCENE := "res://features/ui/scenes/ui/menus/learning_language_flow.tscn"
 const MENU_MESSAGES: Dictionary[StringName, String] = {
 	CONTINUE_ACTION: "Your record is saved. Resuming a floor comes later.",
-	&"play": "The first request is still in the works.",
 	&"how_to_play": "Read the evidence, rebuild the Work Queue, and watch Pip run it.",
 }
 const SWITCH_FAILED_TEXT := "That profile file couldn't be opened."
@@ -190,6 +192,8 @@ func return_from_settings() -> void:
 
 func _activate_menu_action(action: StringName) -> void:
 	match action:
+		NEW_GAME_ACTION:
+			get_tree().change_scene_to_file(LEARNING_FLOW_SCENE)
 		EXIT_ACTION:
 			_open_exit_memo()
 		CONTINUE_ACTION:
