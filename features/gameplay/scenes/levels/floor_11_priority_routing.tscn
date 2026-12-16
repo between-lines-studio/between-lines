@@ -39,10 +39,6 @@ light_color = Color(0.812, 0.878, 1, 1)
 [node name="Lamp04" parent="LightingAfternoon/Lamps" parent_id_path=PackedInt32Array(1154033813, 2115773929) index="4" unique_id=411653355]
 light_color = Color(0.812, 0.878, 1, 1)
 
-[node name="KeyLight" parent="LightingAfternoon" index="1" unique_id=66208185]
-directional_shadow_mode = 2
-directional_shadow_max_distance = 40.0
-
 [node name="PreviewCamera" type="Camera3D" parent="." unique_id=286752983]
 transform = Transform3D(1, 0, 0, 0, 0.49999997, 0.86602545, 0, -0.86602545, 0.49999997, 0, 18.99, 9.9)
 current = true
