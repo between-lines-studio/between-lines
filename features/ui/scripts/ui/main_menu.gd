@@ -2,9 +2,9 @@ extends Control
 
 const PANEL_BASE_WIDTH := 380.0
 const BACKDROP_SIZE := Vector2(920.0, 720.0)
+const LEARNING_FLOW_SCENE := "res://features/ui/scenes/ui/menus/learning_language_flow.tscn"
 
 const MENU_MESSAGES := {
-	&"play": "The first request is still in the works.",
 	&"levels": "The level folders are still empty.",
 	&"how_to_play": "Read the evidence, rebuild the Work Queue, and watch Pip run it.",
 	&"achievements": "No stamps in the achievement file yet.",
@@ -45,6 +45,9 @@ func _layout_menu() -> void:
 
 
 func _activate_menu_action(action: StringName) -> void:
+	if action == &"play":
+		get_tree().change_scene_to_file(LEARNING_FLOW_SCENE)
+		return
 	if action == &"exit":
 		get_tree().quit()
 		return

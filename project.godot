@@ -8,6 +8,10 @@
 
 config_version=5
 
+[animation]
+
+compatibility/default_parent_skeleton_in_mesh_instance_3d=true
+
 [application]
 
 config/name="Between Lines"
@@ -15,6 +19,10 @@ config/version="0.1.0"
 run/main_scene="res://features/ui/scenes/ui/menus/main_menu.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
+
+[autoload]
+
+Floors="*res://features/puzzles/scripts/floors/floor_manager.gd"
 
 [display]
 
