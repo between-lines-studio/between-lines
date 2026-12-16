@@ -50,3 +50,6 @@ Thumbs.db
 graphify-out/
 .agents/skills/graphify/
 .codex/hooks.json
+
+# Local Godot AI editor addon (personal dev tool)
+/addons/godot_ai/
