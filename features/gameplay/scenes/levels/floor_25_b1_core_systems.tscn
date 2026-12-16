@@ -10,10 +10,10 @@
 [node name="RoomShellB1" parent="." unique_id=1402457745 instance=ExtResource("1_room_shell_b1")]
 room_theme = ExtResource("2_floor_25_b1_core_systems")
 
-[node name="Header" parent="RoomShellB1/Decor/FloorBoard" parent_id_path=PackedInt32Array(1402457745, 732406409) index="3" unique_id=1016810499]
+[node name="Header" parent="RoomShellB1/Decor/FloorBoard" parent_id_path=PackedInt32Array(1402457745, 732406409) index="5" unique_id=1016810499]
 text = "BASEMENT B1  ·  CORE SYSTEMS"
 
-[node name="Concept" parent="RoomShellB1/Decor/FloorBoard" parent_id_path=PackedInt32Array(1402457745, 732406409) index="4" unique_id=466964111]
+[node name="Concept" parent="RoomShellB1/Decor/FloorBoard" parent_id_path=PackedInt32Array(1402457745, 732406409) index="6" unique_id=466964111]
 text = "SYSTEM REPAIR"
 
 [node name="Text" parent="RoomShellB1/Decor/DeptBanner" parent_id_path=PackedInt32Array(1402457745, 2000507716) index="1" unique_id=1099547719]

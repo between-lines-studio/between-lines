@@ -5,3 +5,8 @@
 [resource]
 resource_name = "Floor 15 Mail Sorting"
 script = ExtResource("1_script")
+floor_grout = Color(0.2549, 0.2902, 0.3412, 1)
+floor_tile_dark = Color(0.4118, 0.4706, 0.549, 1)
+floor_tile_light = Color(0.5098, 0.5765, 0.6588, 1)
+theme_trim = Color(0.8784, 0.4902, 0.1961, 1)
+walls = Color(0.8941, 0.8706, 0.8196, 1)

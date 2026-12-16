@@ -95,8 +95,8 @@ The floor scenes share the same exported geometry wherever its shape is identica
 | --- | --- |
 | Floor | one, used by every floor |
 | Elevator | one |
-| Walls | standard, security, B1 |
-| Windows | standard, security (B1 has none) |
+| Walls | arched, loft, lounge, security, B1 |
+| Windows | arched, loft, lounge, security (B1 has none) |
 
 ### Shared office scenes
 
@@ -104,9 +104,11 @@ The parts every floor repeats are saved once in `features/world/scenes/office/`,
 
 | Scene | Contains | Used by |
 | --- | --- | --- |
-| `room_shell_standard.tscn` | floor, standard walls and windows, elevator, and the back-wall decor (company sign, board, department banner, clock, floor number) | 24 floors |
-| `room_shell_security.tscn` | the same with security walls and windows | Floors 9-13 |
-| `room_shell_b1.tscn` | the same with B1 walls and no windows | Floor 25 |
+| `room_shell_arched.tscn` | floor, arched-window walls and windows, elevator, and the back-wall decor (its own board and company sign, department banner, clock, floor number), plus brass sconces and a picture light (`Arched` node) | Floors 3-8, 26-27 |
+| `room_shell_loft.tscn` | the same with concrete-loft walls and steel factory windows, its own board and company sign, plus pendant lights, pipes and a duct (`Loft` node) | Floors 14-24, 28, 30 |
+| `room_shell_lounge.tscn` | the same with classic lounge walls and a framed glass wall, plus the lounge decor (`Lounge` node) | Floors 1, 2, 29 |
+| `room_shell_security.tscn` | the same with control-room security walls and windows, plus the control-room decor (`ControlRoom` node) and a rearranged back wall | Floors 9-13 |
+| `room_shell_b1.tscn` | the same with B1 walls and no windows, plus the data-center decor (`DataCenter` node) | Floor 25 |
 | `lighting.tscn` | the layout of the room lights: the 5 lamps, the key and fill lights (positions, angles, ranges, shadows) and the environment settings shared by every weather | the weather scenes below |
 | `window_backdrop.tscn` | the diorama and the layout of its 9 lights | the windowed weather scenes |
 | `lighting_<weather>.tscn` | inherits `lighting.tscn` and adds `window_backdrop.tscn`; keeps only that weather's light colors and energies, ambient light and backdrop weather file | the floors with that weather |
@@ -118,7 +120,7 @@ The weather scenes are Godot inherited scenes.
 | --- | --- | --- |
 | A light's position, range or shadow | `lighting.tscn` or `window_backdrop.tscn` | every weather and floor |
 | A weather's light colors | its `lighting_<weather>.tscn` | the floors with that weather |
-| A decor position | all three `room_shell_*.tscn` (the decor is copied in each) | every floor |
+| A decor position | every `room_shell_*.tscn` (the decor is copied in each; the security and loft shells have their own back-wall layout) | every floor |
 | A floor's own text or lamp tint | the floor scene | that floor only |
 
 | To add | Steps |
@@ -129,7 +131,7 @@ In a floor scene, each placed scene's node is named after its file, so the Scene
 
 | Scene file | Node name in the floor |
 | --- | --- |
-| `room_shell_standard.tscn` | `RoomShellStandard` |
+| `room_shell_arched.tscn` | `RoomShellArched` |
 | `lighting_dusk_rain.tscn` | `LightingDuskRain` |
 
 If you swap a floor to another variant or weather, rename the node to match.
@@ -139,7 +141,7 @@ A floor scene keeps only what is its own:
 | Node | What the floor sets |
 | --- | --- |
 | `RoomShell<Variant>` | its `room_theme`, the board `Header` and `Concept` text, the department banner text, the floor number, and font sizes that differ from the shared scene. The shared scenes show placeholders such as "CONCEPT" until a floor sets them. |
-| `ChapterEmblem` | added under `RoomShell<Variant>/Decor`, because each chapter uses a different emblem model |
+| `ChapterEmblem` | added under `RoomShell<Variant>/Decor`, because each chapter uses a different emblem model; its position depends on the shell (see the back-wall layout table) |
 | `Lighting<Weather>` | lamp colors, only where the floor differs from its weather's usual tint |
 | `PreviewCamera` | the floor's camera |
 
@@ -178,7 +180,7 @@ Wall decor follows the Between Lines demo's back-wall layout. Sign text is a `La
 | `decor_floor_board` | green board showing "FLOOR n · NAME" and the floor's concept |
 | `decor_dept_banner` | chapter banner under the clock |
 | `decor_wall_clock` | dark-rim, cream-face clock |
-| `decor_emblem_<chapter>` | a flush painted roundel in the floor's accent color with a cream chapter icon, right of the board |
+| `decor_emblem_<chapter>` | a flush painted roundel in the floor's accent color with a cream chapter icon, right of the board (under the back-left windows on security floors) |
 
 Every floor uses the demo checker floor (`floor`), colored by its theme. Each chapter is told apart by its emblem:
 
@@ -192,9 +194,69 @@ Every floor uses the demo checker floor (`floor`), colored by its theme. Each ch
 | Reusable Procedures (26-27) | gear (`decor_emblem_procedures`) |
 | Structured Records (28-30) | table (`decor_emblem_structured_records`) |
 
+### Room styles and their decor
+
+Each group of floors has its own room style, built from the reference photos: arched windows (office and process floors), a concrete loft (workroom, mail, records, dispatch and archive floors), a glass lounge (lobby floors and Floor 29), a control room (security) and a data center (B1). The arched, loft and lounge rooms share one classic structure (wood wainscot, chair rail, crown, pilasters, dark upper wall; the source collections `Shared_WallsStandard` and `Shared_WindowsStandard` stay in the .blend as the base, but are no longer exported) and add their own windows and details. Decor sits on the walls and along the wall tops only: nothing stands on the walkable floor, and nothing crosses the room overhead, so the high camera always sees the floor.
+
+| Decor module | Room shell node | Looks like |
+| --- | --- | --- |
+| `decor_security_video_wall` | `ControlRoom/VideoWall` | 5.5 × 3 m gently curved 4 × 3 screen wall between the two centre back pilasters, under the crown, with a blue LED strip under it |
+| `decor_security_wall_panels` | `ControlRoom/WallPanels` | navy padded acoustic panels with blue LED edges on the solid wall stretches, clear of windows, pilasters and the elevator |
+| `decor_security_light_strips` | `ControlRoom/LightStrips` | short cool-white light bars along the wall tops (about 4.5 m), broken at every window and pilaster |
+| `decor_security_downlights`, `decor_security_cable_trays`, `decor_security_task_lights` | `ControlRoom/Downlights`, `ControlRoom/CableTrays`, `ControlRoom/TaskLights` | 20 downlights on the bulkhead face along the wall tops; cable trays with blue and black cables at about 7.7 m; 5 slim arm task lamps at about 6.1 m, clear of the windows |
+| `decor_security_board`, `decor_security_company_sign` | `Decor/FloorBoard`, `Decor/CompanySign` | a board frame with steel corner brackets, wall rails and blue LED edges; a name sign with end mounts and an LED underline |
+| `decor_security_slot_diffuser` | `ControlRoom/SlotDiffusers` | four slim slot diffusers in the bulkhead face (two on the back wall, one on each side) with pale two-segment ribbons |
+| `decor_b1_server_racks` | `DataCenter/ServerRacks` | 13 shallow server-rack fronts against the side walls (2.4 m tall, 0.4 m deep) with cyan status lights, 3 amber beacons, cable drops and 2 blank sign plates |
+| `decor_b1_cable_trays` | `DataCenter/CableTrays` | open cable trays with blue cables along the left, right and back wall tops (about 4.4 m) |
+| `decor_b1_duct`, `decor_b1_conduits`, `decor_b1_cable_ladders`, `decor_b1_bulkhead_lights` | `DataCenter/Duct`, `DataCenter/Conduits`, `DataCenter/CableLadders`, `DataCenter/BulkheadLights` | a galvanised supply duct with grilles along the back and right wall tops (8.3-8.8 m); three conduits (one in the theme trim color) with junction boxes and cyan lights; a cable ladder on the left wall; 7 caged bulkhead lamps on the columns and left wall |
+| `decor_b1_board`, `decor_b1_company_sign` | `Decor/FloorBoard`, `Decor/CompanySign` | a rack-style board bezel with vents, bolts, a cyan status strip and amber hazard corners; a name sign bezel with metal ears and status dots |
+| `decor_b1_duct_streamers` | `DataCenter/DuctStreamers` | pale ribbons on the duct's back and right supply grilles, each in three jointed segments |
+| `walls_arched`, `windows_arched` | `Walls`, `Windows` | classic walls with round-top arched windows: stone surrounds, a keystone in the theme trim color, fan muntins and stone sills. The side walls go narrow, wide, narrow; the back windows sit in the outer bays above the crown. A stone-banded cornice runs round at 7.45-7.75 m. |
+| `decor_arched_lights` | `Arched/Lights` | brass wall sconces with glowing shades on the pilasters (double ones either side of the board) and a brass picture light over the board |
+| `decor_arched_board`, `decor_arched_company_sign` | `Decor/FloorBoard`, `Decor/CompanySign` | a moulded wood board frame with brass trim and stone corner rosettes; a brass name plaque with round end caps |
+| `decor_arched_wainscot_panels`, `decor_arched_heater_covers`, `decor_arched_corbels`, `decor_arched_brass_bands` | `Arched/WainscotPanels`, `Arched/HeaterCovers`, `Arched/Corbels`, `Arched/BrassBands` | raised moulding panels on the wainscot; 5 wall-hung wood heater cabinets with brass grilles under the side windows (up to 0.9 m, 0.28 m deep); stone corbels under the cornice; brass bands on the pilasters |
+| `decor_arched_wall_vent`, `decor_arched_curtains` | `Arched/WallVent`, `Arched/Curtains` | two round-top brass wall vents high on the back wall (x ±2 m) with ribbons in the theme trim color; sheer curtains (three strips on a brass rod, `Decor_CurtainSheer`, cream at 45% opacity) beside the front side windows that open |
+| `walls_loft`, `windows_loft` | `Walls`, `Windows` | board-formed concrete walls made from geometry (board strips in the floor's wall color with dark edges in `Office_LoftTie`, a dark `*_BoardJoints` backing behind the joints, tie-hole dots), a concrete plinth, a steel I-beam ledger at 4.1-4.42 m, steel H-columns, concrete lifts above and a steel top band. Heavy steel factory windows with concrete sills and bolted lintels (a single row of large flat bolts); the glazing bars are 40 x 60 mm and the panes about 0.65 m, the same proportions as the arched windows, so they read as card rather than fine steel; top-pivot hopper panes that blow open in the wind (closed at rest). |
+| `decor_loft_lights` | `Loft/Lights` | six enamel dome pendants (shades in the theme trim color) hanging on 30 mm rods from chunky steel arms (36 mm flanges, matching the security task-light arms) that reach about 1.4 m out from the walls and columns, so from the game camera they sit against the walls. Each pendant's rod, shade and glow hang under a `LoftLights_<Pendant>_Swing` pivot at the arm tip (7.67 m) so they can swing |
+| `decor_loft_pipes`, `decor_loft_duct` | `Loft/Pipes`, `Loft/Duct` | a supply pipe in the theme trim color and a galvanised return along the back and right wall tops, with a drop pipe and valve wheel; a big round duct along the left wall top |
+| `decor_loft_duct_streamers` | `Loft/DuctStreamers` | short ribbons in the theme trim color on two diffusers of the left-wall duct, each in three jointed segments |
+| `decor_loft_board`, `decor_loft_company_sign` | `Decor/FloorBoard`, `Decor/CompanySign` | a steel board frame with corner gussets and bolts; a bolted name sign |
+| `walls_lounge`, `windows_lounge` | `Walls`, `Windows` | classic walls (wood wainscot, rail, crown, pilasters) and framed back and left windows (the left rear window moved forward to clear the living wall), and a big framed glass wall on the right: wood sill on the wainscot line, four large panes, a band of 12 small panes over a transom, a thick wood head beam and end pilasters |
+| `decor_lounge_planters` | `Lounge/Planters` | 18 loose plant groups in white, terracotta and dark pots of different sizes, in uneven clusters along the walls: a 3.3 m fiddle-leaf fig and a 2.6 m palm in corners, a bird-of-paradise, snake plants, bushes and trailing plants |
+| `decor_lounge_living_wall` | `Lounge/LivingWall` | one plant wall on the left wall's back corner with an uneven top edge, plants spilling over it and trailing below |
+| `decor_lounge_ring_lights` | `Lounge/RingLights` | brass sconces on the pilasters and a warm cove light under the glass wall's head beam (the module keeps its first name so the Godot link stays) |
+| `decor_lounge_wainscot_panels`, `decor_lounge_picture_rail`, `decor_lounge_beam_ends` | `Lounge/WainscotPanels`, `Lounge/PictureRail`, `Lounge/BeamEnds` | wainscot panels with a brass bead (not behind the living wall or glass wall); a wood-and-brass picture rail at about 3.75 m on the back and left walls; 10 timber beam ends with brass straps along the wall tops |
+| `decor_lounge_wall_vent`, `decor_lounge_curtains` | `Lounge/WallVent`, `Lounge/Curtains` | two louvred brass wall vents high on the back wall (x ±2 m) with ribbons in the theme trim color; a sheer curtain beside the left rear window, and a tall sheer drape on a brass ceiling track along the whole glass wall, stacked 0.7 m wide at the end with the opening top pane so the glass stays clear. The drape stops at the sill (2.25 m for the strip above the tall plant) so it clears the plants when it billows |
+
+| Detail | Rule |
+| --- | --- |
+| Video wall picture | `features/world/assets/environments/office/textures/office_security_screens.png`, a cardboard cut-out night city map. Its source diorama is the `Source_SecurityScreenArt` collection in `office_modular_library.blend` (outside `OfficeModularLibrary`, so it is never exported; excluded from the view layer). To change it, edit the diorama and re-render with an orthographic camera at (60, 0, 20) looking straight down, ortho scale 16, 1600 × 866, Standard view transform. |
+| B1 sign text | `DataCenter/SignLeft` ("COLD AISLE") and `DataCenter/SignRight` ("SERVERS") are `Label3D` nodes 1 cm in front of the blank sign plates |
+| Glow | emissive colors come from the Blender materials (`Decor_StatusLight`, `Decor_SecurityLightBar` (also the B1 bulkhead lamps), `Decor_SecurityScreen`, `Decor_LoungeRingGlow`, `Decor_ArchedSconceGlow`, `Decor_LoftBulbGlow`) |
+| Opening windows | `windows_arched` (side sashes on the right and left-front windows, a pair of leaves in the back-right window), `windows_loft` (top-pivot hoppers on the right and left-rear windows and one back pane, closed at rest) and `windows_lounge` (left rear window, one top pane of the glass wall) have `<Module>_<Window>_Hinge` pivots. The fixed frame stays behind, so an open sash shows the backdrop |
+| Distance Fade | not used: nothing crosses the room, so nothing blocks the view |
+| Moving decor | two looping `AnimationPlayer` nodes at each room shell's root, with no scripts, that autoplay when the floor loads. `Wind` (24 s) has a calm stretch, then a gust from about 8 s that peaks near 9.5 s and settles by 17 s: windows swing inward on their `_Hinge` pivots (24-32° for the arched and lounge casements, 28-30° for the loft hoppers), curtain strips billow about 4° on their `_Billow` pivots (about 1.5° for the long glass-wall drape, so its hem moves under 0.2 m), vent streamers lift from about 20° to about 50-58° on their root `_Flutter` pivots, the loft pendants swing about 2° on their `_Swing` pivots and lean about 4° in the gust, and the lounge plants sway about their pot base (0.6° for snake plants, 1° for the tall fig, palm and bush, 1.6° for bushes, 2.2° for trailing plants) and lean further in the gust. `VentFlutter` (1.2 s) ripples the streamers' nested `Seg2_Flutter` and `Seg3_Flutter` pivots. Every period divides its loop, so the loops have no jump, and each piece has its own phase. The security windows stay closed, and B1 has none. If a pivot is renamed in Blender, update its track path |
+| Collision | none needed for the security decor; the B1 racks take about 0.4 m off each side wall up to 2.4 m, and the B1 steel columns take 0.3 m (0.2 m at the back corners) between them; the arched heater cabinets take 0.28 m under the side windows |
+| B1 walls | `walls_b1` is concrete block in running bond (theme wall color, dark joints) on a concrete plinth, a steel mid band with a theme-trim stripe at 4.3-4.6 m, ribbed grey upper concrete with a girt, and 8 steel H-columns with amber and black hazard guards |
+| Security bulkhead | `walls_security` adds a bulkhead along the wall tops (8.75-9.72 m) with a theme-trim reveal, and bases and caps on the columns |
+| Lounge plants | plants stand along the walls and corners, so the props on floors 1, 2 and 29 should leave about 1 m free along the walls. Floors 28 and 30 use the loft instead, so their shelves and racks can stand against the walls |
+| Arched storage floors | floors 4 and 7 hide the heater cabinets (`Arched/HeaterCovers`, `visible = false` in the floor scene) so STO-01 and STO-02 can stand against the side walls. Keep anything under a side window below its sill, because the sashes swing up to about 0.4 m into the room in the gust, or put tall shelves on the back wall or between the windows |
+| Security walls | `walls_security`, `windows_security` are control-room walls: no wainscot, rail, crown or wood pilasters; smooth panels with a shallow panel-joint grid, a recessed baseboard, a reveal at 4.30-4.36 m in the theme trim color, slim dark full-height columns (a thin blue LED edge on the two beside the video wall) and slim dark window frames. Floors 9-13 use dark `walls` colors in their themes, which color the lower walls; the upper walls use the shared, unthemed dark `Office_UpperWalls`. Together the room reads as a control room. |
+| Loft back wall | the board-formed concrete stands about 2 cm proud of the wall line, so the loft shell's `Decor` node sits 2.5 cm forward (z +0.025) and its board hangs at height 2.8 m, under the steel ledger |
+| B1 rack puzzle | the wall racks are decor, not the STO-02 puzzle racks Floor 25's C1 asks players to count. Make the puzzle racks clearly different when they are built. |
+
+The video wall takes the back wall's centre below the crown, so the security shell moves the back-wall decor above it. The loft shell hangs its board a little lower. Positions are inside each shell's `Decor` node:
+
+| Piece | Standard, B1, arched and lounge shells | Loft shell | Security shell |
+| --- | --- | --- | --- |
+| `FloorBoard` | (0, 3, -5.07) | (0, 2.8, -5.07) | (0, 5.4, -5.07), scale 0.8 |
+| `CompanySign` | (0, 5, -5.07) | (0, 5, -5.07) | (4.92, 5, -5.07), scale 0.85, above the back-right panels |
+| `ChapterEmblem` (set by each floor) | (4.92, 3, -5.07) | (4.92, 3, -5.07) | (-4.8, 5.1, -5.07), scale 0.75, under the back-left windows |
+| `WallClock`, `DeptBanner` | x = -5, back-left bay | unchanged | unchanged |
+
 ### Wall edges and depth
 
-Wall depth matches the demo: pilasters, rails, crowns, top beams, window frames and the elevator frame keep their full depth. These edge rules keep the walls free of bright seam lines:
+Wall depth matches the demo on the arched, loft, lounge and B1 walls: pilasters, rails, crowns, top beams, window frames and the elevator frame keep their full depth. The security walls are a modern variant without that trim (see "Room styles and their decor"). These edge rules keep the walls free of bright seam lines:
 
 | Pieces | Edges | Why |
 | --- | --- | --- |
@@ -219,7 +281,7 @@ The demo look is baked into the library rather than scripted:
 
 ### Room materials and texture filtering
 
-The floor, wall and window modules (`floor`, `walls_standard`, `walls_security`, `walls_b1`, `windows_standard`, `windows_security`) use their materials from `features/world/resources/office/materials/`, not from inside the `.glb`. Their import setting is **Extract Materials: Extract Once**, so all six modules share one file per material name.
+The floor, wall and window modules (`floor` and every `walls_*` and `windows_*` module) use their materials from `features/world/resources/office/materials/`, not from inside the `.glb`. Their import setting is **Extract Materials: Extract Once**, so all these modules share one file per material name.
 
 | Topic | Rule |
 | --- | --- |
@@ -308,7 +370,7 @@ blender --background "features/world/assets/environments/office/source/office_mo
 Export selected modules by passing their names after Blender's `--` separator:
 
 ```powershell
-blender --background "features/world/assets/environments/office/source/office_modular_library.blend" --python "tools/export_office_modular_library.py" -- --modules floor walls_standard
+blender --background "features/world/assets/environments/office/source/office_modular_library.blend" --python "tools/export_office_modular_library.py" -- --modules floor walls_arched
 ```
 
 ### Summary

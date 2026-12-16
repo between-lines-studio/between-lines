@@ -5,8 +5,8 @@
 [resource]
 resource_name = "Floor 25 B1 Core Systems"
 script = ExtResource("1_script")
-floor_grout = Color(0.1023, 0.1462, 0.1650, 1)
-floor_tile_dark = Color(0.1600, 0.2286, 0.2580, 1)
-floor_tile_light = Color(0.1860, 0.2658, 0.3000, 1)
+floor_grout = Color(0.1023, 0.1462, 0.165, 1)
+floor_tile_dark = Color(0.16, 0.2286, 0.258, 1)
+floor_tile_light = Color(0.186, 0.2658, 0.3, 1)
 theme_trim = Color(0.2941, 0.7176, 0.7098, 1)
 walls = Color(0.2462, 0.2918, 0.3231, 1)

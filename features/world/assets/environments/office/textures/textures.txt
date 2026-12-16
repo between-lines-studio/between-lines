@@ -1,1 +1,1 @@
-Purpose: Store the original office textures (paper grain, corrugated card, floor tile) used by Blender and the shared office materials.
+Purpose: Store the original office textures (paper grain, corrugated card, floor tile) used by Blender and the shared office materials, and the security video wall's screen picture.

@@ -10,11 +10,11 @@
 [node name="RoomShellSecurity" parent="." unique_id=194483319 instance=ExtResource("1_room_shell_security")]
 room_theme = ExtResource("2_floor_12_escort_checkpoint")
 
-[node name="Header" parent="RoomShellSecurity/Decor/FloorBoard" parent_id_path=PackedInt32Array(194483319, 2063946315) index="3" unique_id=2083007320]
+[node name="Header" parent="RoomShellSecurity/Decor/FloorBoard" parent_id_path=PackedInt32Array(194483319, 2063946315) index="4" unique_id=2083007320]
 text = "FLOOR 12  ·  ESCORT CHECKPOINT"
 font_size = 37
 
-[node name="Concept" parent="RoomShellSecurity/Decor/FloorBoard" parent_id_path=PackedInt32Array(194483319, 2063946315) index="4" unique_id=1571432109]
+[node name="Concept" parent="RoomShellSecurity/Decor/FloorBoard" parent_id_path=PackedInt32Array(194483319, 2063946315) index="5" unique_id=1571432109]
 text = "AND"
 
 [node name="Text" parent="RoomShellSecurity/Decor/DeptBanner" parent_id_path=PackedInt32Array(194483319, 713212952) index="1" unique_id=179816810]
@@ -24,7 +24,7 @@ text = "SECURITY & ACCESS"
 text = "12"
 
 [node name="ChapterEmblem" parent="RoomShellSecurity/Decor" parent_id_path=PackedInt32Array(194483319, 771275787) index="5" unique_id=423997595 instance=ExtResource("3_decor_emblem_security")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.92, 3, -5.07)
+transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, -4.8, 5.1, -5.07)
 
 [node name="LightingDuskRain" parent="." unique_id=1634228180 instance=ExtResource("4_lighting_dusk_rain")]
 

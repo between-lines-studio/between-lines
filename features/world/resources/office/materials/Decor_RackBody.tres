@@ -1,0 +1,11 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://2a2dobodwf1d"]
+
+[ext_resource type="Texture2D" uid="uid://7me0iiqchhsb" path="res://features/world/assets/environments/office/modules/walls_b1_office_paper_grain.png" id="1_nmfeb"]
+
+[resource]
+resource_name = "Decor_RackBody"
+cull_mode = 2
+albedo_color = Color(0.16007765, 0.17184411, 0.18974829, 1)
+albedo_texture = ExtResource("1_nmfeb")
+roughness = 0.95
+metadata/_gltf_primary_texture_coord = 0
