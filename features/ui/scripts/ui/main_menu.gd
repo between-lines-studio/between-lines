@@ -26,7 +26,7 @@ const MENU_MESSAGES: Dictionary[StringName, String] = {
 	CONTINUE_ACTION: "Your record is saved. Resuming a floor comes later.",
 	&"how_to_play": "Read the evidence, rebuild the Work Queue, and watch Pip run it.",
 }
-const SWITCH_FAILED_TEXT := "That profile file couldn't be opened."
+const SWITCH_FAILED_TEXT := "That profile couldn't be opened or saved."
 ## Shown when CONTINUE is pressed with no unfinished floor to resume.
 const NOTHING_TO_CONTINUE_TEXT := "Nothing to resume yet. Choose NEW GAME to start a floor."
 

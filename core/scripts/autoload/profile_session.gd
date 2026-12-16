@@ -43,21 +43,22 @@ func has_profile(profile_id: String) -> bool:
 	return _roster.has_profile(profile_id)
 
 
-## Clocks in as the saved profile. False if it can't be loaded.
+## Clocks in as the saved profile. False if it can't be loaded or the clock-in can't be saved;
+## whoever was clocked in then stays clocked in.
 func switch_to(profile_id: String) -> bool:
 	var profile := _roster.load_profile(profile_id)
 	if profile == null:
 		return false
-	_activate(profile)
-	return true
+	return _activate(profile) == OK
 
 
 ## Makes a profile and clocks in as it. Null if the code is invalid, already taken, or the
-## profile can't be saved. An empty code makes the no-code profile.
+## profile or the clock-in can't be saved. If only the clock-in failed, the new profile stays on
+## disk and switch_to can retry it. An empty code makes the no-code profile.
 func create_profile(participant_code: String, language: PlayerProfile.Language) -> PlayerProfile:
 	var profile := _roster.create_profile(participant_code, language, _now())
-	if profile != null:
-		_activate(profile)
+	if profile == null or _activate(profile) != OK:
+		return null
 	return profile
 
 
@@ -134,13 +135,20 @@ func open_profiles_folder() -> Error:
 	return OS.shell_open(profiles_folder_path())
 
 
-func _activate(profile: PlayerProfile) -> void:
+## Saves the clock-in, then makes profile active. If either save fails, the active profile
+## stays as it was and no signal is emitted.
+func _activate(profile: PlayerProfile) -> Error:
 	profile.last_played_unix = _now()
-	_roster.save_profile(profile)
-	_roster.set_last_active_id(profile.id())
+	var error := _roster.save_profile(profile)
+	if error != OK:
+		return error
+	error = _roster.set_last_active_id(profile.id())
+	if error != OK:
+		return error
 	_active = profile
 	active_profile_changed.emit()
 	notices_changed.emit()
+	return OK
 
 
 func _now() -> int:
