@@ -1,0 +1,80 @@
+[gd_scene format=3 uid="uid://b3r6g7cq8w744"]
+
+[ext_resource type="PackedScene" uid="uid://vm0wmggmfen0" path="res://features/world/scenes/office/room_shell_lounge.tscn" id="1_room_shell_lounge"]
+[ext_resource type="Resource" uid="uid://bdejgnivjfug2" path="res://features/world/resources/office/themes/floor_02_reception_desk.tres" id="2_floor_02_reception_desk"]
+[ext_resource type="PackedScene" uid="uid://c1o8wq31tkjh3" path="res://features/world/assets/environments/office/modules/decor/decor_emblem_lobby.glb" id="3_decor_emblem_lobby"]
+[ext_resource type="PackedScene" uid="uid://dw5rlw5ojohwk" path="res://features/world/scenes/office/lighting_afternoon.tscn" id="4_lighting_afternoon"]
+
+[sub_resource type="Animation" id="Animation_flicker"]
+resource_name = "flicker"
+length = 8.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("RoomShellLounge/Decor/CompanySign/Text:modulate")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 4.6, 4.7, 4.85, 5.2, 5.3, 5.35, 6.9, 6.95),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Color(0.961, 0.784, 0.259, 1), Color(0.36, 0.29, 0.12, 1), Color(0.961, 0.784, 0.259, 1), Color(0.36, 0.29, 0.12, 1), Color(0.961, 0.784, 0.259, 1), Color(0.36, 0.29, 0.12, 1), Color(0.961, 0.784, 0.259, 1), Color(0.36, 0.29, 0.12, 1), Color(0.961, 0.784, 0.259, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_flicker"]
+_data = {
+&"flicker": SubResource("Animation_flicker")
+}
+
+[node name="Floor02ReceptionDesk" type="Node3D" unique_id=332998274]
+
+[node name="RoomShellLounge" parent="." unique_id=356300786 instance=ExtResource("1_room_shell_lounge")]
+room_theme = ExtResource("2_floor_02_reception_desk")
+
+[node name="Header" parent="RoomShellLounge/Decor/FloorBoard" parent_id_path=PackedInt32Array(356300786, 1384187638) index="3" unique_id=547107837]
+text = "FLOOR 2  ·  RECEPTION DESK"
+font_size = 40
+
+[node name="Concept" parent="RoomShellLounge/Decor/FloorBoard" parent_id_path=PackedInt32Array(356300786, 1384187638) index="4" unique_id=552404742]
+text = "REASSIGNMENT"
+font_size = 80
+
+[node name="Text" parent="RoomShellLounge/Decor/DeptBanner" parent_id_path=PackedInt32Array(356300786, 1169616932) index="1" unique_id=1896216984]
+text = "LOBBY & ADMIN"
+
+[node name="ElevatorFloorNumber" parent="RoomShellLounge/Decor" parent_id_path=PackedInt32Array(356300786, 1442581095) index="4" unique_id=532896083]
+text = "2"
+
+[node name="ChapterEmblem" parent="RoomShellLounge/Decor" parent_id_path=PackedInt32Array(356300786, 1442581095) index="5" unique_id=216338852 instance=ExtResource("3_decor_emblem_lobby")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.92, 3, -5.07)
+
+[node name="LightingAfternoon" parent="." unique_id=1047065789 instance=ExtResource("4_lighting_afternoon")]
+
+[node name="Lamp00" parent="LightingAfternoon/Lamps" parent_id_path=PackedInt32Array(1047065789, 2115773929) index="0" unique_id=856639675]
+light_color = Color(0.91, 0.941, 1, 1)
+
+[node name="Lamp01" parent="LightingAfternoon/Lamps" parent_id_path=PackedInt32Array(1047065789, 2115773929) index="1" unique_id=1746301818]
+light_color = Color(0.91, 0.941, 1, 1)
+
+[node name="Lamp02" parent="LightingAfternoon/Lamps" parent_id_path=PackedInt32Array(1047065789, 2115773929) index="2" unique_id=1335870924]
+light_color = Color(0.91, 0.941, 1, 1)
+
+[node name="Lamp03" parent="LightingAfternoon/Lamps" parent_id_path=PackedInt32Array(1047065789, 2115773929) index="3" unique_id=1122494463]
+light_color = Color(0.91, 0.941, 1, 1)
+
+[node name="Lamp04" parent="LightingAfternoon/Lamps" parent_id_path=PackedInt32Array(1047065789, 2115773929) index="4" unique_id=411653355]
+light_color = Color(0.91, 0.941, 1, 1)
+
+[node name="PreviewCamera" type="Camera3D" parent="." unique_id=1562402173]
+transform = Transform3D(1, 0, 0, 0, 0.49999997, 0.86602545, 0, -0.86602545, 0.49999997, 0, 18.99, 9.9)
+current = true
+fov = 40.0
+
+[node name="Flicker" type="AnimationPlayer" parent="." unique_id=1738260412]
+libraries/ = SubResource("AnimationLibrary_flicker")
+autoplay = &"flicker"
+
+[editable path="RoomShellLounge"]
+[editable path="LightingAfternoon"]
+[editable path="LightingAfternoon/WindowBackdrop"]

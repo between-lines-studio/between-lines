@@ -1,0 +1,1 @@
+Purpose: Store the Blender source file for the office modules. Godot ignores this folder (.gdignore); edit here, then export to modules/.

@@ -1,0 +1,400 @@
+## Variant key
+
+| Variant | Meaning |
+| --- | --- |
+| **Material variant** | Same Blender mesh, different color, finish, or label. Usually set in Godot. |
+| **Geometry variant** | A changed shape. Make this in Blender only when the shape needs to look or work differently. |
+| **Instance variant** | Same model placed more than once, or given a different puzzle value in Godot. |
+| **Unique model** | A new Blender model for a distinctive prop. |
+
+| Why reuse models | |
+| --- | --- |
+| Recognition | A desk, reader, shelf, or tray should remain recognizable across rooms. |
+| Effort | Reuse saves modelling time and lets players focus on each floor's puzzle. |
+| Challenges | C1 through C4 on one floor reuse the same room and props; Godot resets or changes their puzzle values. |
+
+## 1. Shared assets to create first
+
+| Asset ID | Blender base asset | Reused on | Why it is reused and how it varies |
+| --- | --- | --- | --- |
+| ENV-01 | Wall, floor, ceiling, and corner modules | Floors 1-30 | Shared structure keeps the building consistent. Godot assembles different room layouts and applies floor-specific materials. |
+| ENV-02 | Standard office door and frame | Floors 1-8, 14-24, 26-30 | Reused for ordinary office rooms. Make a separate Blender shape variant for reinforced security doors and the B1 service door. |
+| ENV-03 | Window modules | Floors 1-8, 14-24, 26-30 | Same shapes, different placement and materials. The security areas and B1 can have fewer or no windows. |
+| ENV-04 | Standard light fixture | Floors 1-30 | Reuse the model. Godot controls whether it is on, dim, or flickering. |
+| FUR-01 | Desk and counter base | Floors 1-4, 6, 8, 24, 27 | Same work surface supports reception, supplies, accounts, dispatch, and parameterized job requests. Use Godot materials for room-specific finishes. |
+| FUR-02 | Visitor chair and office chair | Floors 1-2, 6 | Reuse seating where it appears. Change material or arrangement. |
+| FUR-03 | Work table | Floors 5, 7, 14-15, 23-24, 26, 29 | Reuse for copy, mail, records, dispatch, procedure, and object-workshop activities. Change table contents and layout. |
+| STO-01 | Shelf and filing cabinet base | Floors 4, 7, 18-23, 28, 30 | Reuse for supplies, records, dictionaries, and recursive record tracing. Create a Blender geometry variant only if a low shelf or different cabinet shape is needed. |
+| STO-02 | Storage bins and open rack | Floors 4, 7, 16, 18, 22-23, 25, 28-30 | Reuse recognizable storage shapes. Godot changes contents, labels, and materials. |
+| UI-01 | Board, sign, and display frame | Floors 1-2, 4, 6-8, 10-11, 13, 15-16, 23-30 | Same frame can be a register board, route sign, dispatch board, procedure guide, dictionary index, or call-stack board. Put changeable text in Godot. |
+| UI-02 | Numeric counter or display housing | Floors 1-10, 12-14, 16-17, 20, 22-30 | Reuse the housing. Godot displays the changing puzzle value and procedure, object, or call-stack state. |
+| PRP-01 | Cards, tokens, folders, job cards, parcel tokens | Floors 1-11, 14-23, 26-30 | Reuse simple small-prop shapes for records, parameters, dictionary entries, object cards, and recursion frames. Change their numbers and labels in Godot. |
+| PRP-02 | Trays and paper stacks | Floors 5, 7-8, 14-15, 17, 19, 21, 24, 26, 28, 30 | Reuse for forms, printing, mail, records retrieval, procedure cards, dictionary records, and recursion frames. Change the contents in Godot. |
+| SEC-01 | Badge reader | Floors 2, 9-10, 12-13 | Same reader wherever the player checks a badge. Floor 12 uses two instances. |
+| SEC-02 | Modular gate section | Floors 9-10, 12 | Repeat the same sections for single or two-lane gates. |
+| OBS-01 | Boxes and crates | Floors 4-5, 7, 11, 18, 24, 27 | Reusable boxes for puzzle grouping and route obstacles. Godot changes their contents and position. |
+| OBS-02 | Cart and trolley | Floors 1, 5, 7-8, 14-16, 21, 26, 29 | Reusable route obstacles. Godot changes their position. |
+| OBS-03 | Spill decal or simple spill mesh | Floors 3, 10, 17, 20, 28 | Reuse the same simple asset in different locations. |
+| OBS-04 | Emergency-light fixture | Floors 6, 9, 13, 16, 19, 23, 25, 30 | Reuse the fixture. Godot controls its brightness and emergency behavior. Make a portable-lamp geometry variant for Floor 19. |
+| OBS-05 | Alarm beacon | Floors 12, 22, 30 | Reuse the beacon. Godot controls flashing and sound. |
+| OBS-06 | Pallet | Floor 16 | Reuse in the loading dock and future storage areas. |
+
+## 2. Floor-by-floor themes and asset variants
+
+| Floor | Theme | Reused Blender assets | Variant on this floor | Challenges using the props | Obstacle |
+| --- | --- | --- | --- | --- | --- |
+| 1. Guest Area | warm wood, cream, and soft green | ENV-01, ENV-02, FUR-01, FUR-02, PRP-01, UI-01, UI-02 | **Material variant:** warm desk and chair finishes. Register is a shared board with a Godot label. | C1 register and guest count; C2 badges; C3 chairs; C4 visitor count. | OBS-02 trolley by the entrance. |
+| 2. Reception Desk | brighter white and blue | ENV-01, FUR-01, FUR-02, SEC-01, PRP-01, UI-01, UI-02 | **Material variant:** cleaner, brighter counter finish. Reuse the badge reader model. | C1 guest count; C2 badge count; C3 chair count; C4 form count. | Flickering sign uses UI-01. Godot animates the flicker. |
+| 3. Visitor Log Nook | muted green and cream | ENV-01, FUR-01, PRP-01, UI-02 | **Godot label variant:** live and snapshot counters use the same display style. Use the shared PRP-01 sign-in cards. | C1 signed and copied values; C2 stock and saved values; C3 queue and snapshot; C4 visitor and intake values. | OBS-03 spill beside the desk. |
+| 4. Supply Counter | practical storage with clear bin colors | ENV-01, FUR-01, STO-01, STO-02, PRP-01, UI-01, UI-02 | **Material and label variant:** bins use distinct Godot colors and labels. Keep the bin mesh the same. | C1 stock; C2 forms; C3 visitors and arrivals; C4 tray values. | OBS-01 boxes narrow an aisle. |
+| 5. Copy Prep | bright work area with paper and cardboard tones | ENV-01, FUR-03, OBS-01, PRP-01, PRP-02, UI-02 | **Instance variant:** reuse OBS-01 boxes and PRP-02 form bundles in groups. Use UI-02 for the total display. No chair model is needed. | C1 and C2 boxes and forms; C3 stacks and forms; C4 trays and items. | OBS-02 trolley beside the walkway. |
+| 6. Invoice Corner | formal dark blue and grey | ENV-01, ENV-04, FUR-01, FUR-02, PRP-01, UI-01, UI-02, OBS-04 | **Material variant:** darker desk finish. Invoice values use Godot text on the shared display. | C1 base and fee; C2 starting and used values; C3 expression values; C4 base, rate, and extra. | ENV-04 light flickers; OBS-04 provides emergency-route lighting. |
+| 7. Stock Reconciliation | grey work area with green accents | ENV-01, FUR-03, STO-01, STO-02, PRP-01, PRP-02, UI-01, UI-02 | **Material and label variant:** reuse Floor 4 bins with a green total display. | C1 running total; C2 stock used; C3 boxes and extras; C4 base, copies, and used. | Reuse OBS-01 boxes and OBS-02 cart. |
+| 8. Accounts Checkpoint | orderly office with a red discrepancy accent | ENV-01, FUR-01, PRP-01, PRP-02, UI-01, UI-02 | **Puzzle-state variant:** Godot highlights the incorrect copy count. Do not model a separate error prop. | C1 page calculation; C2 invoice calculation; C3 box calculation; C4 debug copy count. | OBS-02 delivery cart blocks the short route. |
+| 9. Badge Gate | secure navy and steel | ENV-01, SEC-01, SEC-02, PRP-01, UI-02, security-door variant | **Geometry variant:** security gate and reinforced door. Reuse the reader from Floor 2. | C1 valid badge; C2 invalid badge; C3 positive comparison; C4 failed comparison. | OBS-04 emergency light. |
+| 10. Two-Lane Entry | symmetrical, high-contrast lane colors | ENV-01, SEC-01, SEC-02, PRP-01, UI-01, UI-02 | **Instance and layout variant:** duplicate gate modules and add a divider. Set lane colors and labels in Godot. | C1 valid-badge lane; C2 and C3 alternative lane; C4 branch explanation. | OBS-03 spill beside one approach. |
+| 11. Priority Routing | directional and color-coded | ENV-01, PRP-01, UI-01 | **Godot label variant:** use one sign frame with editable lane numbers and colors. | C1 priority one; C2 priority two; C3 fallback lane; C4 branch explanation. | OBS-01 boxes near the route. |
+| 12. Escort Checkpoint | controlled grey with green indicators | ENV-01, SEC-01, SEC-02, UI-02 | **Instance variant:** place two copies of the shared badge reader. Godot controls indicator lights as reader or gate states. Add a Blender stand only if the existing stand shape does not fit. | C1 both checks pass; C2 badge only; C3 escort only; C4 both fail. | OBS-05 alarm beacon. |
+| 13. Night Access | dim blue with warm emergency accents | ENV-01, SEC-01, UI-01, UI-02, OBS-04 | **Material and lighting variant:** reuse the access panel and reader. Godot creates the night lighting. | C1 badge only; C2 escort only; C3 both; C4 neither. | Reuse OBS-04; Godot turns on emergency lighting. |
+| 14. Copy Room | white, grey, and yellow workroom | ENV-01, FUR-03, PRP-01, PRP-02, UI-02 | **Unique model:** copier. Paper and job cards remain shared assets. Use UI-02 for the output counter. | C1 three copies; C2 four; C3 two; C4 five and explain. | OBS-02 service cart. |
+| 15. Mail Sorting | organized orange and blue workflow | ENV-01, FUR-03, PRP-01, PRP-02, UI-01 | **Material and label variant:** reuse trays with mail colors and Godot labels. | C1 three batches of two; C2 four of one; C3 three of three; C4 two of five. | OBS-02 cart. |
+| 16. Loading Dock | concrete, steel, and hazard yellow | ENV-01, STO-02, PRP-01, UI-01, UI-02, OBS-04, OBS-06, OBS-02 | **Geometry variant:** dock platform or ramp. Reuse the pallet, cart, and parcel tokens. Use UI-02 for the remaining-count display. | C1-C3 countdown from different values; C4 countdown by two. | Godot controls flickering and emergency lights. |
+| 17. Printer Station | technical and cooler-toned with a red status accent | ENV-01, PRP-01, PRP-02, UI-02 | **Unique model:** printer, visibly distinct from the copier. Reuse paper and output-tray models. | C1 two copies; C2 three; C3 five; C4 debug count. | OBS-03 spill. |
+| 18. Filing Nook | quiet records space with muted wood and green | ENV-01, STO-01, STO-02, PRP-01 | **Geometry variant only if needed:** use a low shelf only if the room layout requires a different height. Otherwise reuse the standard shelf. | C1 stock list; C2 folder list; C3 deliveries; C4 tickets. | OBS-01 boxes. |
+| 19. Cabinet Index | orderly blue-grey archive | ENV-01, STO-01, PRP-01, PRP-02, OBS-04 | **Godot label and geometry variants:** put drawer numbers on shared cabinet fronts. Use PRP-02 as the retrieval tray and the portable-lamp geometry variant of OBS-04. | C1 index zero; C2 index one; C3 index two; C4 first-folder explanation. | OBS-04 portable emergency lamp by the cabinets. |
+| 20. Records Update | neutral workbench with amber highlights | ENV-01, STO-01, PRP-01, UI-02 | **Layout and material variant:** reuse the cabinet and cards. Godot highlights the selected record. | C1 update middle; C2 update first; C3 update last; C4 update and read back. | OBS-03 spill. |
+| 21. Incoming Records | brighter green and blue intake area | ENV-01, STO-01, PRP-01, PRP-02, OBS-02 | **Material and label variant:** reuse a tray and add an editable incoming label in Godot. | C1-C4 append values to different lists. | OBS-02 cart. |
+| 22. Inventory Count | industrial green and grey storage | ENV-01, STO-01, STO-02, PRP-01, UI-02, OBS-05 | **Layout variant:** arrange the same shelves and bins as an inventory rack. | C1 list of two; C2 list of three; C3 list of four; C4 list of one. | OBS-05 alarm beacon. |
+| 23. Records Sweep | subdued archive with warm amber lighting | ENV-01, FUR-03, STO-01, STO-02, PRP-01, UI-01, UI-02, OBS-04 | **Material variant:** reuse the table and bins with a darker archive finish. Keep list values in Godot. | C1-C4 sum different lists. | OBS-04 emergency lighting. |
+| 24. Dispatch Control | efficient charcoal and teal operations room | ENV-01, FUR-01, FUR-03, PRP-02, UI-01, UI-02 | **Material and label variant:** reuse the board and trays. Use teal materials and Godot text for dispatch. | C1-C3 count positive queue values; C4 full dispatch request. | OBS-01 boxes. |
+| 25. B1 Core Systems | dark industrial room with cyan controls and amber warnings | ENV-01, STO-02, UI-01, UI-02, OBS-04 | **Unique hero model:** core control panel with a Godot-controlled threshold dial. Reuse rack shapes, panels, lights, and warning signs where they fit. | C1 count racks; C2 total loads; C3 test the correct threshold; C4 debug the faulty threshold. | OBS-04 emergency lights. Godot creates the outage effect. |
+| 26. Workflow Templates | calm process room with cream, green, and paper tones | ENV-01, ENV-02, ENV-04, FUR-03, PRP-01, PRP-02, UI-01, UI-02, OBS-02 | **Godot content variant:** use shared procedure cards and board to show function definitions, calls, and returned results. No unique Blender model is needed. | C1-C4 define and call reusable functions. | OBS-02 service cart. |
+| 27. Parameter Desk | job-processing station with warm wood and clear labels | ENV-01, ENV-02, ENV-04, FUR-01, PRP-01, UI-01, UI-02, OBS-01 | **Godot label variant:** reuse the desk and job cards. Show parameter names and argument values as editable labels. | C1-C4 pass different arguments to functions and inspect returned values. | OBS-01 boxes near the aisle. |
+| 28. Directory Archive | organized records room with color-coded folders | ENV-01, ENV-02, ENV-04, STO-01, STO-02, PRP-01, PRP-02, UI-01, UI-02, OBS-03 | **Godot label and state variant:** folder labels represent dictionary keys and their contents represent values. Reuse shelves and trays. | C1-C4 create, look up, update, and add dictionary entries. | OBS-03 spill near the records table. |
+| 29. Prototype Workshop | practical lab with worktables and reusable storage bins | ENV-01, ENV-02, ENV-04, FUR-03, STO-02, PRP-01, UI-01, UI-02, OBS-02 | **Instance and state variant:** the shared bins represent separate objects. The board shows the class blueprint; Godot displays each object's attributes and method results. No new mesh is required. | C1-C4 define a class, create objects, and use attributes and methods. | OBS-02 cart between worktables. |
+| 30. Recursive Records Vault | quiet archive with a focused call-stack display and emergency accents | ENV-01, ENV-02, ENV-04, STO-01, STO-02, PRP-01, PRP-02, UI-01, UI-02, OBS-04, OBS-05 | **Godot state variant:** reuse cards and the board to visualize recursive calls and returns. Godot updates the call-stack display; no unique Blender model is needed. | C1-C4 trace base cases, recursive calls, returned values, and a faulty base case. | OBS-04 emergency light and OBS-05 alarm beacon. |
+
+## 3. Blender-to-Godot workflow
+
+| Step | Blender | Godot |
+| --- | --- | --- |
+| **1. Graybox** | Do not model detailed assets yet. | Block out one room to check camera, scale, and walking paths. |
+| **2. Build the shared kit** | Model ENV, FUR, STO, UI, PRP, SEC, and OBS base assets. | Import a few assets and check scale and readability. |
+| **3. Make visual variants** | Create a new mesh only when the shape changes, such as a reinforced door. | Create color, finish, label, and lighting variants using materials and editable text. |
+| **4. Export** | Export reusable models as .glb. Keep changing text and puzzle numbers out of the mesh. | Import the .glb files and save reusable scenes. |
+| **5. Assemble each floor** | Model only the floor-specific geometry variants and unique hero props. | Assemble rooms from reusable scenes. Add collisions and interactions. |
+| **6. Connect challenges** | Do not model a separate room or prop for every challenge. | Reuse the floor scene. Change puzzle data and reset prop states between C1 and C4. |
+| **7. Place obstacles** | Reuse the box, cart, spill, light, and beacon models. | Position obstacles by floor. Add flicker, alarm, and emergency-light behavior. |
+| **8. Test** | Adjust models if they are hard to recognize. | Test room scale, visibility, collisions, and challenge resets in-game. |
+
+### Modular Blender-to-Godot floor scenes
+
+The floor scenes share the same exported geometry wherever its shape is identical; no floor owns a duplicate set of room meshes.
+
+| Shared kit piece | Variants |
+| --- | --- |
+| Floor | one, used by every floor |
+| Elevator | one |
+| Walls | arched, loft, lounge, security, B1 |
+| Windows | arched, loft, lounge, security (B1 has none) |
+
+### Shared office scenes
+
+The parts every floor repeats are saved once in `features/world/scenes/office/`, and each floor places two of them:
+
+| Scene | Contains | Used by |
+| --- | --- | --- |
+| `room_shell_arched.tscn` | floor, arched-window walls and windows, elevator, and the back-wall decor (its own board and company sign, department banner, clock, floor number), plus brass sconces and a picture light (`Arched` node) | Floors 3-8, 26-27 |
+| `room_shell_loft.tscn` | the same with concrete-loft walls and steel factory windows, its own board and company sign, plus pendant lights, pipes and a duct (`Loft` node) | Floors 14-24, 28, 30 |
+| `room_shell_lounge.tscn` | the same with classic lounge walls and a framed glass wall, plus the lounge decor (`Lounge` node) | Floors 1, 2, 29 |
+| `room_shell_security.tscn` | the same with control-room security walls and windows, plus the control-room decor (`ControlRoom` node) and a rearranged back wall | Floors 9-13 |
+| `room_shell_b1.tscn` | the same with B1 walls and no windows, plus the data-center decor (`DataCenter` node) | Floor 25 |
+| `lighting.tscn` | the layout of the room lights: the 5 lamps, the key and fill lights (positions, angles, ranges, shadows) and the environment settings shared by every weather | the weather scenes below |
+| `window_backdrop.tscn` | the backdrop model (`WindowBackdropModel`) and the layout of its 9 lights | the windowed weather scenes |
+| `lighting_<weather>.tscn` | inherits `lighting.tscn` and adds `window_backdrop.tscn`; keeps only that weather's light colors and energies, ambient light and backdrop weather file | the floors with that weather |
+| `lighting_b1_basement.tscn` | inherits `lighting.tscn` with no window backdrop. Lamps, key, fill and ambient are a dark, low-saturation grey-blue (about half the saturation of a plain blue) so the room still reads as cardboard and the cyan status lights and amber beacons stay the accents; avoid strong blue light here | Floor 25 |
+
+The weather scenes are Godot inherited scenes.
+
+| To change | Edit | Who follows |
+| --- | --- | --- |
+| A light's position, range or shadow | `lighting.tscn` or `window_backdrop.tscn` | every weather and floor |
+| A weather's light colors, or the sun angle on sunny weathers | its `lighting_<weather>.tscn` | the floors with that weather |
+| A decor position | every `room_shell_*.tscn` (the decor is copied in each; the security and loft shells have their own back-wall layout) | every floor |
+| A floor's own text or lamp tint | the floor scene | that floor only |
+
+| To add | Steps |
+| --- | --- |
+| A new weather | In the FileSystem, right-click `lighting.tscn` → **New Inherited Scene**. Add `window_backdrop.tscn` as a child, then set the colors and weather file. |
+
+In a floor scene, each placed scene's node is named after its file, so the Scene tree shows which variant and weather the floor uses:
+
+| Scene file | Node name in the floor |
+| --- | --- |
+| `room_shell_arched.tscn` | `RoomShellArched` |
+| `lighting_dusk_rain.tscn` | `LightingDuskRain` |
+
+If you swap a floor to another variant or weather, rename the node to match.
+
+A floor scene keeps only what is its own:
+
+| Node | What the floor sets |
+| --- | --- |
+| `RoomShell<Variant>` | its `room_theme`, the board `Header` and `Concept` text, the department banner text, the floor number, and font sizes that differ from the shared scene. The shared scenes show placeholders such as "CONCEPT" until a floor sets them. |
+| `ChapterEmblem` | added under `RoomShell<Variant>/Decor`, because each chapter uses a different emblem model; its position depends on the shell (see the back-wall layout table) |
+| `Lighting<Weather>` | lamp colors, only where the floor differs from its weather's usual tint; on rainy floors 12, 16 and 24, the storm its `Lightning` player autoplays (`storm_b`, `storm_c`, `storm_d`; floor 6 keeps the default `storm_a`) |
+| `PreviewCamera` | the floor's camera |
+| `Flicker` | only on floors 2, 6, 16 and 23: an `AnimationPlayer` that flickers a sign or light (see "Flickering lights"); floors 16 and 23 also add their `FlickerLight_<Pendant>` spot lights |
+
+| Editable Children is on for | Floors | Why |
+| --- | --- | --- |
+| `RoomShell<Variant>` | all 30 | each floor sets its own text |
+| `Lighting<Weather>` | the 13 that change lamp colors, plus floor 24 | they change the lamps inside it; floor 24 only sets its storm |
+
+Turning Editable Children off reverts that node's children to the shared scene, so leave it on where it is.
+
+### Blender source and export
+
+| What | Where |
+| --- | --- |
+| Shared library | `features/world/assets/environments/office/source/office_modular_library.blend` |
+| `Shared_<Name>` collection | exports to `modules/<name>.glb` |
+| `Decor_<Name>` collection | exports to `modules/decor/decor_<name>.glb` |
+| `Shared_WindowBackdrop` collection | background art: exports to `features/world/assets/environments/backgrounds/window_backdrop_model.glb` |
+| Removed | the original 30-floor `office_floor_shells.blend`, because it duplicated the same room 30 times |
+
+Edit and save the shared module collections in `office_modular_library.blend`, then export the modules (commands at the end of this guide).
+
+### Elevator and wall decor
+
+| Piece | What it is |
+| --- | --- |
+| Elevator module | the elevator, its lit car (red carpet behind glass doors), and the shaft |
+| Wall above the elevator doorway | part of each wall variant (`LeftElevatorBay` pieces) |
+| `ElevatorFloorNumber` | an amber `Label3D` above the doors, added by the room shell scenes; each floor sets its number |
+
+Wall decor follows the Between Lines demo's back-wall layout. Sign text is a `Label3D` in the room shell scenes, not part of the mesh; each floor sets its own text.
+
+| Decor module | Looks like |
+| --- | --- |
+| `decor_company_sign` | navy "BYTEWORKS INC." board high on the back wall |
+| `decor_floor_board` | green board showing "FLOOR n · NAME" and the floor's concept |
+| `decor_dept_banner` | chapter banner under the clock |
+| `decor_wall_clock` | dark-rim, cream-face clock |
+| `decor_emblem_<chapter>` | a flush painted roundel in the floor's accent color with a cream chapter icon, right of the board (under the back-left windows on security floors) |
+
+Every floor uses the demo checker floor (`floor`), colored by its theme. Each chapter is told apart by its emblem:
+
+| Chapter | Emblem |
+| --- | --- |
+| Lobby & Admin (1-8) | clipboard (`decor_emblem_lobby`) |
+| Security & Access (9-13) | keyhole (`decor_emblem_security`) |
+| Copy & Mail (14-17) | envelope (`decor_emblem_mailroom`) |
+| Records & Dispatch (18-24) | folder (`decor_emblem_records`) |
+| B1 Core Systems (25) | chip (`decor_emblem_core_systems`) |
+| Reusable Procedures (26-27) | gear (`decor_emblem_procedures`) |
+| Structured Records (28-30) | table (`decor_emblem_structured_records`) |
+
+### Room styles and their decor
+
+Each group of floors has its own room style, built from the reference photos: arched windows (office and process floors), a concrete loft (workroom, mail, records, dispatch and archive floors), a glass lounge (lobby floors and Floor 29), a control room (security) and a data center (B1). The arched, loft and lounge rooms share one classic structure (wood wainscot, chair rail, crown, pilasters, dark upper wall; the source collections `Shared_WallsStandard` and `Shared_WindowsStandard` stay in the .blend as the base, but are no longer exported) and add their own windows and details. Decor sits on the walls and along the wall tops only: nothing stands on the walkable floor, and nothing crosses the room overhead, so the high camera always sees the floor.
+
+| Decor module | Room shell node | Looks like |
+| --- | --- | --- |
+| `decor_security_video_wall` | `ControlRoom/VideoWall` | 5.5 × 3 m gently curved 4 × 3 screen wall between the two centre back pilasters, under the crown, with a soft cyan LED strip under it (`Decor_SecurityLed`) |
+| `decor_security_wall_panels` | `ControlRoom/WallPanels` | navy padded acoustic panels on the solid side-wall stretches (1.12-3.92 m), clear of windows, pilasters and the elevator; no LED edges, so the walls stay calm |
+| `decor_security_wainscot` | `ControlRoom/Wainscot` | a grey card band (`Decor_SecurityWainscot`, 0.10-0.86 m) under a 12 cm wayfinding stripe in `Office_ThemeTrim` (0.86-0.98 m), round the back and side walls; broken at the elevator and the tall right-hand windows. The stripe takes each floor's theme trim color, so floors 9-13 each show their own color |
+| `decor_security_cameras` | `ControlRoom/Cameras` | 6 cardboard CCTV cameras at about 5 m (back corners, the two back pilasters beside the video wall, and the two front side-wall corners). Each is a fixed `SecurityCameras_<Name>_Mount` (wall plate and arm) and a `SecurityCameras_<Name>_Pan` head (off-white body `Decor_CameraBody`, sun hood, theme-trim band, dark lens) that pivots on a vertical axis at the arm's end and faces the room centre at rest, with a red `SecurityCameras_<Name>_Led` (`Decor_CameraLed`, glow strength 1.2 so it stays red) on top. The room shell's `CameraSweep` `AnimationPlayer` (`sweep`, 8 s loop, autoplay) turns every head ±25° with a 1 s pause at each end, each camera at a different point in the sweep, and blinks each light on for 0.4 s every second, out of step with the others. Change the timing there; re-exporting the cameras keeps the node names the tracks use |
+| `decor_security_site_plan` | `ControlRoom/SitePlan` | a cork pinboard (`Decor_Cork`) right of the video wall, where the back acoustic panel used to be, in a rounded aluminum frame (`Decor_TrayMetal`) with theme-trim corner caps. On it: a slightly tilted paper floor plan (`Decor_PlanPaper`) with a curled corner, dark wall lines and a red hatched restricted zone; green and red push pins; red string from the incident pins to a taped suspect photo and a yellow sticky note; and a clipboard checklist with three ticks. Above it, a rounded navy plaque with corner bolts whose `PlaqueText` Label3D reads AUTHORIZED PERSONNEL ONLY. The bevels stay live modifiers in Blender |
+| `decor_security_downlights`, `decor_security_cable_trays`, `decor_security_task_lights` | `ControlRoom/Downlights`, `ControlRoom/CableTrays`, `ControlRoom/TaskLights` | 20 downlights on the bulkhead face along the wall tops; cable trays with dark navy (`Decor_CableNavy`) and black cables at about 7.7 m; 5 flush wall lights at about 6.2 m (a 0.6 m dark housing on the side wall with a glow strip on its front-bottom edge and underside), kept about 0.3 m clear of corners, columns and windows |
+| `decor_security_board`, `decor_security_company_sign` | `Decor/FloorBoard`, `Decor/CompanySign` | a board frame with steel corner brackets, wall rails and soft cyan LED edges; a name sign with end mounts and a soft cyan LED underline. Glowing accents in the security room stay on these two and the video wall only, all in `Decor_SecurityLed`. B1 keeps its own `Decor_StatusLight`; both are now the same soft cyan, so change them separately |
+| `decor_security_slot_diffuser` | `ControlRoom/SlotDiffusers` | four slim slot diffusers in the bulkhead face (two on the back wall, one on each side) with pale two-segment ribbons |
+| `decor_b1_server_racks` | `DataCenter/ServerRacks` | 13 shallow server-rack fronts against the side walls (2.4 m tall, 0.4 m deep) with soft cyan status lights, 3 amber beacons, cable drops and 2 blank sign plates |
+| `decor_b1_cable_trays` | `DataCenter/CableTrays` | open cable trays with muted steel-blue cables (`Decor_CableBlue`, kept dark so they read as card, not neon) along the left, right and back wall tops (about 4.4 m) |
+| `decor_b1_duct`, `decor_b1_conduits`, `decor_b1_cable_ladders`, `decor_b1_bulkhead_lights` | `DataCenter/Duct`, `DataCenter/Conduits`, `DataCenter/CableLadders`, `DataCenter/BulkheadLights` | a galvanised supply duct with grilles along the back and right wall tops (8.3-8.8 m); three conduits (one in the theme trim color) with junction boxes and cyan lights; a cable ladder on the left wall; 7 caged bulkhead lamps on the columns and left wall |
+| `decor_b1_board`, `decor_b1_company_sign` | `Decor/FloorBoard`, `Decor/CompanySign` | a rack-style board bezel with vents, bolts, a cyan status strip and amber hazard corners; a name sign bezel with metal ears and status dots |
+| `decor_b1_duct_streamers` | `DataCenter/DuctStreamers` | pale ribbons on the duct's back and right supply grilles, each in three jointed segments |
+| `walls_arched`, `windows_arched` | `Walls`, `Windows` | classic walls with round-top arched windows: stone surrounds, a keystone in the theme trim color, fan muntins and stone sills. The side walls go narrow, wide, narrow; the back windows sit in the outer bays above the crown. A stone-banded cornice runs round at 7.45-7.75 m. |
+| `decor_arched_lights` | `Arched/Lights` | brass wall sconces with glowing shades on the pilasters (double ones either side of the board) and a brass picture light over the board |
+| `decor_arched_board`, `decor_arched_company_sign` | `Decor/FloorBoard`, `Decor/CompanySign` | a moulded wood board frame with brass trim and stone corner rosettes; a brass name plaque with round end caps |
+| `decor_arched_wainscot_panels`, `decor_arched_heater_covers`, `decor_arched_corbels`, `decor_arched_brass_bands` | `Arched/WainscotPanels`, `Arched/HeaterCovers`, `Arched/Corbels`, `Arched/BrassBands` | raised moulding panels on the wainscot; 5 wall-hung wood heater cabinets with brass grilles under the side windows (up to 0.9 m, 0.28 m deep); stone corbels under the cornice; brass bands on the pilasters |
+| `decor_arched_wall_vent`, `decor_arched_curtains` | `Arched/WallVent`, `Arched/Curtains` | two round-top brass wall vents high on the back wall (x ±2 m) with ribbons in the theme trim color; sheer curtains (three strips on a brass rod, `Decor_CurtainSheer`, cream at 45% opacity) beside the front side windows that open |
+| `walls_loft`, `windows_loft` | `Walls`, `Windows` | board-formed concrete walls made from geometry (board strips in the floor's wall color with dark edges in `Office_LoftTie`, a dark `*_BoardJoints` backing behind the joints, tie-hole dots), a concrete plinth, a steel I-beam ledger at 4.1-4.42 m, steel H-columns, concrete lifts above and a steel top band. Heavy steel factory windows with concrete sills and bolted lintels (a single row of large flat bolts); the glazing bars are 40 x 60 mm and the panes about 0.65 m, the same proportions as the arched windows, so they read as card rather than fine steel; top-pivot hopper panes that blow open in the wind (closed at rest). |
+| `decor_loft_lights` | `Loft/Lights` | six enamel dome pendants (shades in the theme trim color) hanging on 30 mm rods from chunky steel arms (36 mm flanges, matching the security task-light arms) that reach about 1.4 m out from the walls and columns, so from the game camera they sit against the walls. Each pendant's rod, shade and glow hang under a `LoftLights_<Pendant>_Swing` pivot at the arm tip (7.67 m) so they can swing |
+| `decor_loft_pipes`, `decor_loft_duct` | `Loft/Pipes`, `Loft/Duct` | a supply pipe in the theme trim color and a galvanised return along the back and right wall tops, with a drop pipe and valve wheel; a big round duct along the left wall top |
+| `decor_loft_duct_streamers` | `Loft/DuctStreamers` | short ribbons in the theme trim color on two diffusers of the left-wall duct, each in three jointed segments |
+| `decor_loft_board`, `decor_loft_company_sign` | `Decor/FloorBoard`, `Decor/CompanySign` | a steel board frame with corner gussets and bolts; a bolted name sign |
+| `walls_lounge`, `windows_lounge` | `Walls`, `Windows` | classic walls (wood wainscot, rail, crown, pilasters) and framed back and left windows (the left rear window moved forward to clear the living wall), and a big framed glass wall on the right: wood sill on the wainscot line, four large panes, a band of 12 small panes over a transom, a thick wood head beam and end pilasters |
+| `decor_lounge_planters` | `Lounge/Planters` | 18 loose plant groups in white, terracotta and dark pots of different sizes, in uneven clusters along the walls: a 3.3 m fiddle-leaf fig and a 2.6 m palm in corners, a bird-of-paradise, snake plants, bushes and trailing plants |
+| `decor_lounge_living_wall` | `Lounge/LivingWall` | one plant wall on the left wall's back corner with an uneven top edge, plants spilling over it and trailing below |
+| `decor_lounge_ring_lights` | `Lounge/RingLights` | brass sconces on the pilasters and a warm cove light under the glass wall's head beam (the module keeps its first name so the Godot link stays) |
+| `decor_lounge_wainscot_panels`, `decor_lounge_picture_rail`, `decor_lounge_beam_ends` | `Lounge/WainscotPanels`, `Lounge/PictureRail`, `Lounge/BeamEnds` | wainscot panels with a brass bead (not behind the living wall or glass wall); a wood-and-brass picture rail at about 3.75 m on the back and left walls; 10 timber beam ends with brass straps along the wall tops |
+| `decor_lounge_wall_vent`, `decor_lounge_curtains` | `Lounge/WallVent`, `Lounge/Curtains` | two louvred brass wall vents high on the back wall (x ±2 m) with ribbons in the theme trim color; a sheer curtain beside the left rear window, and a tall sheer drape on a brass ceiling track along the whole glass wall, stacked 0.7 m wide at the end with the opening top pane so the glass stays clear. The drape stops at the sill (2.25 m for the strip above the tall plant) so it clears the plants when it billows |
+
+| Detail | Rule |
+| --- | --- |
+| Video wall picture | `features/world/assets/environments/office/textures/office_security_screens.png`, a cardboard cut-out night city map. Its source is the `Source_SecurityScreenArt` collection in `office_modular_library.blend` (outside `OfficeModularLibrary`, so it is never exported; excluded from the view layer). To change it, edit that collection and re-render with an orthographic camera at (60, 0, 20) looking straight down, ortho scale 16, 1600 × 866, Standard view transform. |
+| B1 sign text | `DataCenter/SignLeft` ("COLD AISLE") and `DataCenter/SignRight` ("SERVERS") are `Label3D` nodes 1 cm in front of the blank sign plates |
+| Glow | emissive colors come from the Blender materials (`Decor_StatusLight` (B1 only, soft cyan at strength 1.6), `Decor_SecurityLed` (security), `Decor_CameraLed` (the blinking red camera lights, strength 1.2), `Decor_SecurityLightBar` (also the B1 bulkhead lamps), `Decor_SecurityScreen`, `Decor_LoungeRingGlow`, `Decor_ArchedSconceGlow`, `Decor_LoftBulbGlow`) |
+| Opening windows | `windows_arched` (side sashes on the right and left-front windows, a pair of leaves in the back-right window), `windows_loft` (top-pivot hoppers on the right and left-rear windows and one back pane, closed at rest) and `windows_lounge` (left rear window, one top pane of the glass wall) have `<Module>_<Window>_Hinge` pivots. The fixed frame stays behind, so an open sash shows the backdrop |
+| Distance Fade | not used: nothing crosses the room, so nothing blocks the view |
+| Moving decor | two looping `AnimationPlayer` nodes at each room shell's root (the security shell also has `CameraSweep`, see `decor_security_cameras`), with no scripts, that autoplay when the floor loads. `Wind` (24 s) has a calm stretch, then a gust from about 8 s that peaks near 9.5 s and settles by 17 s: windows swing inward on their `_Hinge` pivots (24-32° for the arched and lounge casements, 28-30° for the loft hoppers), curtain strips billow about 4° on their `_Billow` pivots (about 1.5° for the long glass-wall drape, so its hem moves under 0.2 m), vent streamers lift from about 20° to about 50-58° on their root `_Flutter` pivots, the loft pendants swing about 2° on their `_Swing` pivots and lean about 4° in the gust, and the lounge plants sway about their pot base (0.6° for snake plants, 1° for the tall fig, palm and bush, 1.6° for bushes, 2.2° for trailing plants) and lean further in the gust. `VentFlutter` (1.2 s) ripples the streamers' nested `Seg2_Flutter` and `Seg3_Flutter` pivots. Every period divides its loop, so the loops have no jump, and each piece has its own phase. The security windows stay closed, and B1 has none. If a pivot is renamed in Blender, update its track path |
+| Flickering lights | a floor's own `Flicker` `AnimationPlayer` (no scripts, autoplays `flicker`), so the shared room shells stay steady on every other floor. The keys switch instantly (discrete update), and each light's glow mesh goes dark together with the nearest lamp in the floor's lighting scene, so the room dims around it. Floor 2 (UI-01, "a lobby sign flickers"): the company sign's `Decor/CompanySign/Text` drops from amber to dull amber, 8 s loop. Floor 6 (ENV-04, "lights flicker by the board"): the arched picture light above the board (`Arched/Lights/ArchedLights_PictureLight_Glow`) and `Lamp00` (1.5 to 0.15), 7 s loop. Floors 16 and 23 light the failing loft pendants directly: each has two `FlickerLight_<Pendant>` `SpotLight3D` nodes hung just under the pendant shades (energy 3, the floor's lamp color, pointing down), so the light pool on the floor below goes out with the shade while the room lamps stay steady. The pattern is irregular, with partial dips (10-90%) and short dropouts, and the two pendants fail at different times. Floor 16 ("dock lights flicker"): the two dock-side pendants `RightPendant03` and `RightPendant02`, 9 s loop. Floor 23 ("lights flicker on the main aisle"): the two back pendants `BackPendant00` (the bad one) and `BackPendant01`, 7.5 s loop. Lamp energy keys match the floor's weather; if a floor changes weather, update its `Flicker` lamp values |
+| Collision | none needed for the security decor; the B1 racks take about 0.4 m off each side wall up to 2.4 m, and the B1 steel columns take 0.3 m (0.2 m at the back corners) between them; the arched heater cabinets take 0.28 m under the side windows |
+| B1 walls | `walls_b1` is concrete block in running bond (theme wall color, dark joints) on a concrete plinth, a steel mid band with a theme-trim stripe at 4.3-4.6 m, ribbed grey upper concrete with a girt, and 8 steel H-columns with amber and black hazard guards |
+| Security bulkhead | `walls_security` adds a bulkhead along the wall tops (8.75-9.72 m) with a theme-trim reveal, and bases and caps on the columns |
+| Lounge plants | plants stand along the walls and corners, so the props on floors 1, 2 and 29 should leave about 1 m free along the walls. Floors 28 and 30 use the loft instead, so their shelves and racks can stand against the walls |
+| Arched storage floors | floors 4 and 7 hide the heater cabinets (`Arched/HeaterCovers`, `visible = false` in the floor scene) so STO-01 and STO-02 can stand against the side walls. Keep anything under a side window below its sill, because the sashes swing up to about 0.4 m into the room in the gust, or put tall shelves on the back wall or between the windows |
+| Security walls | `walls_security`, `windows_security` are control-room walls: no wainscot, rail, crown or wood pilasters; smooth panels with a shallow panel-joint grid, a recessed baseboard, a reveal at 4.30-4.36 m in the theme trim color, slim dark full-height columns and slim dark window frames. Floors 9-13 use dark `walls` colors in their themes, which color the lower walls; the upper walls use the shared, unthemed dark `Office_UpperWalls`. Together the room reads as a control room. |
+| Loft back wall | the board-formed concrete stands about 2 cm proud of the wall line, so the loft shell's `Decor` node sits 2.5 cm forward (z +0.025) and its board hangs at height 2.8 m, under the steel ledger |
+| B1 rack puzzle | the wall racks are decor, not the STO-02 puzzle racks Floor 25's C1 asks players to count. Make the puzzle racks clearly different when they are built. |
+
+The video wall takes the back wall's centre below the crown, so the security shell moves the back-wall decor above it. The loft shell hangs its board a little lower. Positions are inside each shell's `Decor` node:
+
+| Piece | Standard, B1, arched and lounge shells | Loft shell | Security shell |
+| --- | --- | --- | --- |
+| `FloorBoard` | (0, 3, -5.07) | (0, 2.8, -5.07) | (0, 5.4, -5.07), scale 0.8 |
+| `CompanySign` | (0, 5, -5.07) | (0, 5, -5.07) | (4.92, 5, -5.07), scale 0.85, above the back-right panels |
+| `ChapterEmblem` (set by each floor) | (4.92, 3, -5.07) | (4.92, 3, -5.07) | (-4.8, 5.1, -5.07), scale 0.75, under the back-left windows |
+| `WallClock`, `DeptBanner` | x = -5, back-left bay | unchanged | unchanged |
+
+### Wall edges and depth
+
+Wall depth matches the demo on the arched, loft, lounge and B1 walls: pilasters, rails, crowns, top beams, window frames and the elevator frame keep their full depth. The security walls are a modern variant without that trim (see "Room styles and their decor"). These edge rules keep the walls free of bright seam lines:
+
+| Pieces | Edges | Why |
+| --- | --- | --- |
+| Plain wall panels (`WallLower`, `WallUpper`, `WindowBase*`, `WindowTopUpper`, `UpperWall`, `WallAboveDoor`), wainscots, rails, crowns | sharp edges, flat shading | they meet edge to edge; rounded edges there show up as thin bright lines |
+| Freestanding pieces (pilasters, window and elevator frames, signs) | keep their bevel modifier ("Soft structural edges" or "Soften") | — |
+| Front ledge (`Walls<Style>_FrontBase`, `Walls<Style>_FrontTrim`) | keep their "Soft structural edges" bevel | the base the room stands on, like a display model's, along the open front edge facing the camera: a 0.3 m deep block in `Office_Wainscot` from 0.29 m below the floor to 0.05 m above it, capped by a thin `Office_Trim` strip. Every wall style has one pair |
+| `WindowBaseRail` | carries the rail under windows that start above rail height (back and left walls) | the right-wall windows start below it, so their sill takes the rail's place |
+| `WindowBaseCrown`, `LeftElevatorBay_WallCrown` | carry the crown over the back-wall window sections and the elevator | the crown runs continuously along the top of the lower wall, stopping only where a tall window passes through |
+| Elevator indicator | no light; the `ElevatorFloorNumber` label sits 1 cm in front of the indicator panel | — |
+
+Every module in the library is used by the floors. Alternative floor patterns, floor markings, picture frames and wall sconces were tried and removed.
+
+### The demo look
+
+The demo look is baked into the library rather than scripted:
+
+| Part | How |
+| --- | --- |
+| Card-stock textures | `features/world/assets/environments/office/textures/` (corrugated walls, paper grain, beveled floor-tile atlas). Every large room surface carries one: corrugated on `Office_Walls`, `Office_Wainscot` and `Office_Pilaster`; paper grain on the trims, frames, loft concrete and `Office_UpperWalls` (the walls above the trim line, added in its `.tres` only). Only glass, glows, the elevator, the chalkboard and sign paint stay plain. Keep glows soft and cables dark so no floor reads as neon. |
+| Outlines | none. Inverted-hull outlines (a `Solidify` "Ink" modifier) were removed because they covered the walls, signs and text in the Godot editor. Edges come from bevels, trim colors and lighting. |
+| Window glass | clear (`Office_WindowGlass`, 12% opacity), with the cardboard window backdrop behind it, not a picture |
+| Lighting per weather | each `lighting_<weather>.tscn` sets the colors of the lamps, key/fill lights and environment; the light layout comes from `lighting.tscn` |
+| Window sunlight | on sunny floors the key light shines through the windows and draws the window bars on the floor. `lighting_afternoon.tscn` (floors 2, 3, 5, 11, 14, 21, 26) and `lighting_golden.tscn` (floors 1, 8, 15, 20, 23, 27) turn the `KeyLight` to come from the right (afternoon higher, golden lower for longer streaks) and set its `shadow_caster_mask` to skip render layer 2, so the window backdrop no longer blocks it. The backdrop keeps its own shadows from its spot lights. The other weathers keep the default angle and let the backdrop block the sun, so overcast, rain, snow and night floors get no window patches. The `KeyLight` uses 4 split shadow maps over 28 m (`directional_shadow_max_distance = 28` in `lighting.tscn`), with the splits pushed out to 0.7, 0.8 and 0.9 (19.6, 22.4 and 25.2 m) so they all fall on the room, which is 19 to 28 m from the preview camera. The project setting Rendering > Lights and Shadows > Directional Shadow > Soft Shadow Filter Quality is Ultra (5) to smooth the edges. Together they stop the low sun from drawing stepped teeth along the diagonal window-bar and wall shadows; one orthogonal map, or Godot's default splits, spreads the map over empty space near the camera. The light's `shadow_blur` has no effect in the Compatibility renderer. Keep the distance above about 27 m or the back of the room loses its shadows, and move the splits with it. The window glass never casts shadows: `mesh_instance/cast_shadow = Off` on every `*Glass` node in the four `windows_*.glb.import` files (keep this if you add a window, and add the new glass node there) |
+
+### Room materials and texture filtering
+
+The floor, wall and window modules (`floor` and every `walls_*` and `windows_*` module) use their materials from `features/world/resources/office/materials/`, not from inside the `.glb`. Their import setting is **Extract Materials: Extract Once**, so all these modules share one file per material name.
+
+| Topic | Rule |
+| --- | --- |
+| Which models | `floor`, `walls_*` and `windows_*` extract their materials here (`materials/extract=1` in each `.glb.import`). The elevator and every decor model keep their materials inside the `.glb`, so change those in Blender. Any material that ends up in a room model is extracted here too, even a decor-style one such as an LED; keep glowing details in decor models |
+| Source of truth | the `.tres` files. A re-export from Blender does not overwrite them, so change a material's texture, roughness or base color in its `.tres`. Floor themes still recolor them at runtime. |
+| What they add to the `.glb` | the Godot-only settings below; their colors, textures and roughness match the `.glb` |
+| Anisotropic filtering | `Office_FloorTileLight`, `Office_FloorTileDark`, `Office_Walls`, `Office_Wainscot` and `Office_Pilaster` use **Linear Mipmap Anisotropic**. It keeps the floor checker and paper grain sharp at the camera's steep angle. Everything else keeps the default **Linear Mipmaps**. |
+| Anisotropy level | the project default (4×). The 2D/UI default texture filter stays **Linear**. |
+| Glass | `Office_WindowGlass` uses **Transparency: Depth Pre-Pass** |
+| New materials | a new material added in Blender is extracted automatically the next time the module is imported. Point its texture at `textures/`. |
+| Textures | the textured `.tres` files use the three originals in `features/world/assets/environments/office/textures/` (`office_paper_grain.png`, `office_corrugated.png`, `office_floor_tile.png`). Edit a texture there and every floor updates. |
+| Texture copies | Godot also writes a copy of each texture into `modules/` on every import, named `<module>_office_*.png`. Leave those alone: Godot recreates them, and the elevator still uses its own copies. The window backdrop's copies sit next to it in `backgrounds/`. |
+
+### Floor themes
+
+| Topic | Rule |
+| --- | --- |
+| Where | each floor's `floor_XX_<slug>.tres` in `features/world/resources/office/themes/`; edit it in Godot to change the floor, wall, and trim colors |
+| Color values | display (sRGB) values, as picked in the color picker |
+| Tile colors | keep them muted, like the demo's card stock (`#7d6549`/`#6c563d`) |
+| How they apply | the room shell script applies the colors to cloned surface materials, so a theme never edits the imported GLB material or another floor's appearance |
+| Geometry | changes belong in the shared Blender collections; only the security and B1 shapes remain separate geometry variants |
+
+### Window backdrop
+
+| What | Where |
+| --- | --- |
+| Backdrop model and animation | `features/world/assets/environments/backgrounds/window_backdrop_model.glb` |
+| Scene | `features/world/scenes/office/window_backdrop.tscn` |
+| Scripts | `features/world/scripts/office/` (`window_backdrop.gd`, `backdrop_weather.gd`) |
+| Weathers | `features/world/resources/office/weather/` |
+| Blender source | the `Shared_WindowBackdrop` collection in `office_modular_library.blend` |
+
+`window_backdrop_model.glb` is three shallow cardboard boxes behind the back, left and right walls. Every piece is a cut-out with real thickness, a bevelled edge and a corrugated cut edge (`Backdrop_CardEdge`). From the window outward:
+
+| Layer | Pieces | Movement |
+| --- | --- | --- |
+| Front | bushes | none |
+| Weather | rain strips, snow flakes, lightning bolts | rain and snow fall and loop; bolts flash (see the lightning table below) |
+| Near clouds | clouds hanging on strings from the top | swing |
+| Near hill | hill with trees | trees sway |
+| Far hill | rolling hill | none |
+| Far sky | drifting clouds, sun, moon, stars | clouds drift, sun turns, moon bobs |
+| Back | three overlapping painted sky sheets, end caps, ground | none |
+
+| Detail | Rule |
+| --- | --- |
+| Outline cards | every cloud, hill, tree, bush, sun, moon and the two front sky sheets have a dark backing card (`<piece>_Outline`, material `Backdrop_Outline`) just behind the piece. It shows as a 3 cm border (2.5 cm on sky sheets), so pieces stay readable against layers of a similar color. |
+| Outline movement | outlines are children of their piece, so they move with it. The weather does not recolor them. |
+| Buildings | none |
+| Side boxes | start at the first window. Room walls are drawn from the inside only, so anything placed past the room's front edge shows beside the room. Toward the back they run past the last window, because the game camera looks down into the side windows and sees further back than the window itself: left rear to z -6.7, left front to z 1.2, right to z -5.8 (in Godot). That covers every side window in all four room styles from the preview camera. If a side window or the camera moves, check that the view through each window still ends on sky, hill or ground, not on an end cap |
+
+All movement is keyframed in Blender as one 10-second loop (frames 1-601 at 60 fps). 60 fps keeps the rain and snow's jump back to the top down to 1/60 s.
+
+| Animation rule | Why |
+| --- | --- |
+| Every movement ends exactly where it started | the loop has no visible seam |
+| Rain falls one pattern repeat (0.9 m) eight times per loop; snow falls 0.8 m twice, then each jumps back to the top | the jump only looks seamless because each rain and snow sheet is one band of drops stacked at exactly that repeat. If you redraw them, keep the repeat exact; even a few drops off the grid pop at every jump. |
+| Rain and snow are keyed once per frame, never as two close keys | Blender merges keys less than 0.01 frames apart, which once left the rain frozen for most of the loop |
+| `window_backdrop.gd` shortens each jump to 1 ms when the game starts | otherwise Godot slides the sheet back up over a whole frame, which shows as a flicker |
+| The exporter writes one animation for animated collections only, moved to start at 0 seconds (`export_anim_slide_to_zero`) | starting one frame late makes Godot pause for a frame each time the loop restarts |
+
+Lightning shows only on the rainy floors (6, 12, 16 and 24, the `dusk_rain` weather, `show_lightning = true`):
+
+| Lightning | Rule |
+| --- | --- |
+| Bolts | 8 flat cardboard zig-zags (`Backdrop_<Box>_Bolt<NN>_Lightning`, yellow `Backdrop_Lightning` with a soft 0.7 glow, card edge and a thick dark outline card) standing in front of the hills, behind the rain: 4 small ones on the back box (x -5.95, -4.55, 4.8, 5.75, 1 m tall, about 4.1-5.35 m up), 2 on the left (rear z -4.5, front z 2.42) and 2 on the right (z -1.0 and 0.12), 2.5-3 m tall from about 2.1 m up. These spots are where the game camera (`PreviewCamera`) looks through a window in the arched, security and loft rooms: it looks down steeply, so it sees only a low strip of the backdrop (about 4.4-5.3 m on the back wall, up to about 5 m on the sides). The security room has no back-right window, so `Back_Bolt01` and `Back_Bolt03` never show there. Check new bolts from the game camera, not a standing-height view |
+| Flash | the `Lightning` `AnimationPlayer` in `lighting_dusk_rain.tscn` holds 4 storms. Each strike shows one bolt and lifts the 9 backdrop lights (fills 0.342 → about 0.75, spots 0.76 → about 1.25, a little stronger or weaker per strike; brighter washes the yellow bolt out to white). It never touches the room lights, so the puzzle stays evenly lit. Every storm hides all 8 bolts between strikes, so a new storm must key every bolt |
+| Storms | `storm_a` 29 s (the default, floor 6), `storm_b` 31 s (floor 12, never the two back-right bolts), `storm_c` 37 s (floor 16), `storm_d` 41 s (floor 24). A floor picks its storm by overriding `autoplay` on `LightingDuskRain/Lightning`; a new rainy floor gets `storm_a` unless it sets one |
+| Timing | 6-9 strikes per loop at uneven gaps (mostly 3-9 s, sometimes a quick follow-up 1.3-2.2 s after). About a third are a double flicker (0.08 s, gap, 0.12 s), the rest a single 0.10-0.15 s flash. Never more than 2 flashes in a strike, under the 3-flashes-per-second photosensitivity limit |
+| No obvious repeat | in each storm: every wall gets struck, no bolt strikes twice in a row, no pair of bolts follows each other twice (counting across the loop), and no two gaps in a row are within 0.5 s of each other. The loop lengths are prime numbers of seconds, so they never line up with the 10 s backdrop loop or with each other |
+| Without the player | a weather with `show_lightning` and no `Lightning` player shows its bolts lit all the time, so add both together |
+
+`window_backdrop.gd` sits on the `WindowBackdrop` node, the root of `window_backdrop.tscn`; each `lighting_<weather>.tscn` sets its weather. It:
+
+| Does | How |
+| --- | --- |
+| Paints the backdrop | every `Backdrop_<Role>` material gets its color from a `BackdropWeather` file (`features/world/resources/office/weather/backdrop_<weather>.tres`) |
+| Shows only the weather's pieces | a mesh whose name contains `_Sun`, `_Moon`, `_Stars`, `_Rain`, `_Snow` or `_Lightning` follows `show_sun`, `show_moon`, `show_stars`, `show_rain`, `show_snow` or `show_lightning` (`WEATHER_PIECES`); everything else always shows |
+| Plays the animation | the Blender animation loops in the game (not in the editor) |
+
+| Backdrop lighting | Setting |
+| --- | --- |
+| Render layer | the backdrop model renders on layer 2 only |
+| Backdrop lights | three shadowless `Fill*` directional lights and six `Spot*` spotlights just outside the window walls, lighting only layer 2. The spotlights cast the cut-outs' shadows onto the layers behind. |
+| Room lights | the lamps and key/fill lights use cull mask `4294967293` (every layer except 2), so the two never mix |
+| Specular | off on the backdrop lights, because cardboard is matte |
+| No shadows | hanging clouds and their strings, rain, snow, lightning bolts and outline cards (`NO_SHADOW_PIECES` in `window_backdrop.gd`). The hanging clouds swing right next to the lights, so their shadows would be blown up and swim across the sky. |
+
+### Export commands
+
+Re-export all modules:
+
+```powershell
+blender --background "features/world/assets/environments/office/source/office_modular_library.blend" --python "tools/export_office_modular_library.py"
+```
+
+Export selected modules by passing their names after Blender's `--` separator:
+
+```powershell
+blender --background "features/world/assets/environments/office/source/office_modular_library.blend" --python "tools/export_office_modular_library.py" -- --modules floor walls_arched
+```
+
+### Summary
+
+| Rule | |
+| --- | --- |
+| Same shape | the same Blender model is reused on the listed floors |
+| Different look or state | Godot changes its material, label, placement, or puzzle state |
+| Different shape | only then make a Blender geometry variant |
