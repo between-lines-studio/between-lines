@@ -1,0 +1,1 @@
+Purpose: Store the shared office room modules exported from Blender, such as the floor, walls, windows and elevator.
