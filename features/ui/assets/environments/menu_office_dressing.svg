@@ -1,99 +1,188 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="920" height="720" viewBox="0 0 920 720">
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="720" viewBox="0 0 920 720" xmlns:c2pa="http://c2pa.org/manifest">
   <defs>
     <linearGradient id="wall" x2="0" y2="1">
-      <stop stop-color="#ead4ad"/>
-      <stop offset="1" stop-color="#c99862"/>
+      <stop stop-color="#f4e6c6"/>
+      <stop offset="1" stop-color="#e6cc9c"/>
     </linearGradient>
     <linearGradient id="sky" x2="0" y2="1">
       <stop stop-color="#e99b61"/>
       <stop offset=".55" stop-color="#f2c276"/>
       <stop offset="1" stop-color="#f7dfa1"/>
     </linearGradient>
-    <linearGradient id="floor" x2="0" y2="1">
-      <stop stop-color="#ad7546"/>
-      <stop offset="1" stop-color="#835436"/>
+    <linearGradient id="timber" x2="0" y2="1">
+      <stop stop-color="#b37d4b"/>
+      <stop offset="1" stop-color="#9a663c"/>
     </linearGradient>
-    <linearGradient id="wood" x2="0" y2="1">
-      <stop stop-color="#9a633a"/>
-      <stop offset="1" stop-color="#684127"/>
+    <linearGradient id="post" x2="1" y2="0">
+      <stop stop-color="#a87245"/>
+      <stop offset="1" stop-color="#8f5d36"/>
+    </linearGradient>
+    <linearGradient id="walnut" x2="0" y2="1">
+      <stop stop-color="#7a4d2d"/>
+      <stop offset="1" stop-color="#5a3820"/>
+    </linearGradient>
+    <linearGradient id="panel" x2="0" y2="1">
+      <stop stop-color="#a5714a"/>
+      <stop offset="1" stop-color="#93623c"/>
+    </linearGradient>
+    <radialGradient id="lampGlow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(116 450) scale(120 95)">
+      <stop stop-color="#ffd88a" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#ffd88a" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="floorLight" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(470 560) scale(430 150)">
+      <stop stop-color="#f3c77e" stop-opacity=".28"/>
+      <stop offset="1" stop-color="#f3c77e" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="floorDepth" x2="0" y2="1">
+      <stop stop-color="#5a3820" stop-opacity=".16"/>
+      <stop offset=".25" stop-color="#5a3820" stop-opacity="0"/>
+      <stop offset="1" stop-color="#5a3820" stop-opacity=".12"/>
     </linearGradient>
   </defs>
 
-  <!-- Warm ByteWorks office wall and floor. -->
-  <rect width="920" height="720" fill="url(#wall)"/>
-  <path d="M0 0H920V24H0Z" fill="#5a3a22"/>
-  <path d="M0 24H920V38H0Z" fill="#bd8a52"/>
-  <path d="M890 38H920V526H890Z" fill="#95603b" opacity=".65"/>
-  <path d="M0 530H920V720H0Z" fill="url(#floor)"/>
-  <path d="M0 543H920" stroke="#5a3a22" stroke-width="11"/>
-  <path d="M0 596H920M0 656H920" stroke="#c4935e" stroke-width="3" opacity=".38"/>
-  <path d="M120 544L72 720M300 544L270 720M505 544L510 720M705 544L748 720" stroke="#5a3a22" stroke-width="3" opacity=".28"/>
+  <!-- Cream wall, walnut ceiling beam and warm timber header. -->
+  <rect id="wall" width="920" height="720" fill="url(#wall)"/>
+  <path d="M0 0H920V22H0Z" fill="#4a2e1a"/>
+  <path d="M0 22H920V40H0Z" fill="url(#timber)"/>
+  <path d="M0 40H920" stroke="#5a3820" stroke-width="4"/>
+  <path d="M0 26H920" stroke="#d6a66a" stroke-width="2" opacity=".55"/>
 
-  <!-- Big afternoon window; sunset light echoes the warm office palette. -->
-  <rect x="204" y="76" width="544" height="335" rx="10" fill="#4a2a14" opacity=".18"/>
-  <rect x="188" y="60" width="548" height="340" rx="8" fill="url(#wood)" stroke="#4a2a14" stroke-width="5"/>
+  <!-- Terracotta and honey tile floor in perspective (generated). -->
+  <g id="floor">
+    <rect id="floor-base" x="0" y="545" width="920" height="175" fill="#d4a46c"/>
+    <path id="floor-terracotta" d="M-20 545L44 545L32.9 576.1L-32.8 576.1ZM108 545L172 545L164.3 576.1L98.6 576.1ZM236 545L300 545L295.7 576.1L230 576.1ZM364 545L428 545L427.1 576.1L361.4 576.1ZM492 545L556 545L558.6 576.1L492.9 576.1ZM620 545L684 545L690 576.1L624.3 576.1ZM748 545L812 545L821.4 576.1L755.7 576.1ZM876 545L940 545L952.8 576.1L887.1 576.1ZM32.9 576.1L98.6 576.1L88.7 608.9L21.2 608.9ZM164.3 576.1L230 576.1L223.7 608.9L156.2 608.9ZM295.7 576.1L361.4 576.1L358.7 608.9L291.2 608.9ZM427.1 576.1L492.9 576.1L493.8 608.9L426.2 608.9ZM558.6 576.1L624.3 576.1L628.8 608.9L561.3 608.9ZM690 576.1L755.7 576.1L763.8 608.9L696.3 608.9ZM821.4 576.1L887.1 576.1L898.8 608.9L831.3 608.9ZM-46.3 608.9L21.2 608.9L8.8 643.6L-60.6 643.6ZM88.7 608.9L156.2 608.9L147.6 643.6L78.2 643.6ZM223.7 608.9L291.2 608.9L286.5 643.6L217 643.6ZM358.7 608.9L426.2 608.9L425.3 643.6L355.9 643.6ZM493.8 608.9L561.3 608.9L564.1 643.6L494.7 643.6ZM628.8 608.9L696.3 608.9L703 643.6L633.5 643.6ZM763.8 608.9L831.3 608.9L841.8 643.6L772.4 643.6ZM898.8 608.9L966.3 608.9L980.6 643.6L911.2 643.6ZM8.8 643.6L78.2 643.6L67.1 680.2L-4.3 680.2ZM147.6 643.6L217 643.6L210 680.2L138.6 680.2ZM286.5 643.6L355.9 643.6L352.9 680.2L281.4 680.2ZM425.3 643.6L494.7 643.6L495.7 680.2L424.3 680.2ZM564.1 643.6L633.5 643.6L638.6 680.2L567.1 680.2ZM703 643.6L772.4 643.6L781.4 680.2L710 680.2ZM841.8 643.6L911.2 643.6L924.3 680.2L852.9 680.2ZM67.1 680.2L138.6 680.2L129 719.1L55.4 719.1ZM210 680.2L281.4 680.2L276.1 719.1L202.5 719.1ZM352.9 680.2L424.3 680.2L423.2 719.1L349.7 719.1ZM495.7 680.2L567.1 680.2L570.3 719.1L496.8 719.1ZM638.6 680.2L710 680.2L717.5 719.1L643.9 719.1ZM781.4 680.2L852.9 680.2L864.6 719.1L791 719.1ZM-18.2 719.1L55.4 719.1L42.9 760.3L-32.9 760.3ZM129 719.1L202.5 719.1L194.6 760.3L118.8 760.3ZM276.1 719.1L349.7 719.1L346.3 760.3L270.4 760.3ZM423.2 719.1L496.8 719.1L497.9 760.3L422.1 760.3ZM570.3 719.1L643.9 719.1L649.6 760.3L573.7 760.3ZM717.5 719.1L791 719.1L801.2 760.3L725.4 760.3ZM864.6 719.1L938.2 719.1L952.9 760.3L877.1 760.3Z" fill="#c78c61"/>
+    <path id="floor-seams" d="M0 576.1H920M0 608.9H920M0 643.6H920M0 680.2H920M0 719.1H920M44 545L-18.5 720M108 545L55.1 720M172 545L128.7 720M236 545L202.4 720M300 545L276 720M364 545L349.6 720M428 545L423.2 720M492 545L496.8 720M556 545L570.4 720M620 545L644 720M684 545L717.6 720M748 545L791.3 720M812 545L864.9 720M876 545L938.5 720" stroke="#9c6844" stroke-width="2.5" opacity=".42" fill="none"/>
+    <rect id="floor-light" x="0" y="545" width="920" height="175" fill="url(#floorLight)"/>
+    <rect id="floor-depth" x="0" y="545" width="920" height="175" fill="url(#floorDepth)"/>
+  </g>
+  <!-- Timber posts frame the room (left post kept plain beside the menu panel). -->
+  <path d="M0 42H24V530H0Z" fill="url(#post)"/>
+  <path d="M24 42V530" stroke="#5a3820" stroke-width="3"/>
+  <path d="M896 42H920V530H896Z" fill="url(#post)"/>
+  <path d="M896 42V530" stroke="#5a3820" stroke-width="3"/>
+  <path d="M757 42H773V448H757Z" fill="url(#post)" stroke="#5a3820" stroke-width="3"/>
+
+  <!-- Warm lamp pool on the wall behind the desk lamp. -->
+  <rect x="0" y="350" width="260" height="195" fill="url(#lampGlow)"/>
+
+  <!-- Dark walnut wainscot, chair rail and baseboard. -->
+  <path d="M24 452H896V530H24Z" fill="url(#walnut)"/>
+  <g fill="url(#panel)" stroke="#4a2e1a" stroke-width="2">
+    <rect x="37" y="466" width="108" height="52" rx="3"/>
+    <rect x="159" y="466" width="108" height="52" rx="3"/>
+    <rect x="281" y="466" width="108" height="52" rx="3"/>
+    <rect x="404" y="466" width="108" height="52" rx="3"/>
+    <rect x="526" y="466" width="108" height="52" rx="3"/>
+    <rect x="648" y="466" width="108" height="52" rx="3"/>
+    <rect x="771" y="466" width="112" height="52" rx="3"/>
+  </g>
+  <path d="M0 444H920V458H0Z" fill="#4a2e1a"/>
+  <path d="M0 446H920" stroke="#c08a55" stroke-width="3"/>
+  <path d="M0 528H920V545H0Z" fill="#4a2e1a"/>
+  <path d="M0 530H920" stroke="#8f5d36" stroke-width="3"/>
+
+  <!-- Big afternoon window in warm timber. -->
+  <rect x="200" y="72" width="548" height="335" rx="10" fill="#4a2a14" opacity=".14"/>
+  <rect x="188" y="60" width="548" height="340" rx="8" fill="url(#timber)" stroke="#4a2e1a" stroke-width="5"/>
   <rect x="204" y="76" width="516" height="308" rx="3" fill="url(#sky)" stroke="#e3c896" stroke-width="5"/>
   <circle cx="612" cy="181" r="49" fill="#ffe7a4" opacity=".86"/>
   <path d="M207 284L274 224L328 270L394 211L466 274L540 222L608 270L667 235L718 277V382H207Z" fill="#bd8051" opacity=".82"/>
   <path d="M207 311L279 270L333 303L395 254L471 311L535 273L596 306L659 270L718 309V382H207Z" fill="#79533a" opacity=".88"/>
   <path d="M228 299V267H251V299M298 303V280H315V303M366 292V257H389V292M445 306V274H462V306M514 293V249H539V293M582 301V274H599V301M650 294V253H672V294" fill="#f0c87d" opacity=".75"/>
-  <path d="M376 80V381M550 80V381M208 230H716" stroke="#684127" stroke-width="13"/>
-  <path d="M179 55H746V75H179Z" fill="#e3c896" stroke="#4a2a14" stroke-width="4"/>
-  <path d="M176 398H750L727 416H198Z" fill="#8a5a34" stroke="#4a2a14" stroke-width="4"/>
+  <path d="M376 80V381M550 80V381M208 230H716" stroke="#8f5d36" stroke-width="13"/>
+  <path d="M376 80V381M550 80V381M208 230H716" stroke="#b37d4b" stroke-width="5"/>
+  <path d="M179 53H746V73H179Z" fill="#4a2e1a"/>
+  <path d="M182 56H743V70H182Z" fill="#a87245"/>
+  <path d="M176 398H750L727 416H198Z" fill="#9a663c" stroke="#4a2e1a" stroke-width="4"/>
 
-  <!-- Small clock and the team's pinned-up shift notes. -->
-  <circle cx="123" cy="116" r="38" fill="#684127" opacity=".18"/>
-  <circle cx="120" cy="111" r="34" fill="#fbf3dc" stroke="#4a2a14" stroke-width="5"/>
-  <circle cx="120" cy="111" r="3" fill="#c0392b"/>
-  <path d="M120 111V88M120 111L138 119" stroke="#4a2a14" stroke-width="4" stroke-linecap="round"/>
-  <path d="M120 82V88M149 111H143M120 140V134M91 111H97" stroke="#8a5a34" stroke-width="3"/>
+  <!-- Wall clock with muted brass rim. -->
+  <circle cx="123" cy="114" r="38" fill="#684127" opacity=".16"/>
+  <circle cx="120" cy="111" r="35" fill="#b8924a" stroke="#4a2e1a" stroke-width="4"/>
+  <circle cx="120" cy="111" r="28" fill="#fbf3dc"/>
+  <path d="M120 111V91M120 111L136 118" stroke="#2b1d10" stroke-width="4" stroke-linecap="round"/>
+  <path d="M120 85V90M146 111H141M120 137V132M94 111H99" stroke="#8a5a34" stroke-width="3"/>
+  <circle cx="120" cy="111" r="3.5" fill="#2b1d10"/>
 
-  <rect x="42" y="190" width="126" height="161" rx="5" fill="#684127" stroke="#4a2a14" stroke-width="5"/>
-  <rect x="51" y="199" width="108" height="143" rx="2" fill="#315443" stroke="#e3c896" stroke-width="3"/>
-  <path d="M62 214H137" stroke="#f5c842" stroke-width="6"/>
-  <path d="M64 238L146 238L141 271L61 271Z" fill="#fbf3dc" stroke="#8a5a34" stroke-width="2"/>
-  <circle cx="72" cy="244" r="4" fill="#c0392b"/>
-  <path d="M82 249H132M82 258H126M82 265H119" stroke="#c9a86a" stroke-width="3"/>
-  <path d="M62 285L140 285L146 320L65 320Z" fill="#e3c896" stroke="#8a5a34" stroke-width="2"/>
-  <circle cx="73" cy="291" r="4" fill="#2f6f85"/>
-  <path d="M84 298H132M81 307H125" stroke="#b98a52" stroke-width="3"/>
-  <path d="M98 202L110 197L121 202L110 207Z" fill="#f5c842"/>
+  <!-- Cork pinboard with the team's cream shift notes. -->
+  <rect x="46" y="194" width="126" height="161" rx="5" fill="#4a2a14" opacity=".14"/>
+  <rect x="42" y="190" width="126" height="161" rx="5" fill="#7a4d2d" stroke="#4a2e1a" stroke-width="4"/>
+  <rect x="51" y="199" width="108" height="143" rx="2" fill="#c79a5f"/>
+  <rect x="80" y="205" width="52" height="20" rx="3" fill="#fbf3dc" stroke="#8a5a34" stroke-width="2"/>
+  <path d="M88 215H124" stroke="#8a5a34" stroke-width="4" stroke-linecap="round"/>
+  <path d="M63 236L147 234L143 272L61 273Z" fill="#fbf3dc" stroke="#8a5a34" stroke-width="2"/>
+  <circle cx="104" cy="240" r="4" fill="#b8924a" stroke="#4a2e1a" stroke-width="1.5"/>
+  <path d="M74 251H134M74 260H126M74 267H112" stroke="#c9a86a" stroke-width="3" stroke-linecap="round"/>
+  <path d="M64 285L140 287L145 322L66 320Z" fill="#e3c896" stroke="#8a5a34" stroke-width="2"/>
+  <circle cx="75" cy="293" r="4" fill="#b8924a" stroke="#4a2e1a" stroke-width="1.5"/>
+  <path d="M86 300H132M80 309H124" stroke="#a87b4a" stroke-width="3" stroke-linecap="round"/>
+  <path d="M120 279L144 284L142 292L118 287Z" fill="#f5c842" opacity=".9"/>
 
-  <!-- Low shelf, labeled folders, and a potted plant frame the character stage. -->
-  <path d="M778 225H887V437H778Z" fill="#684127" stroke="#4a2a14" stroke-width="5"/>
-  <path d="M787 236H878V298H787Z" fill="#c79a5f"/>
-  <path d="M794 246H815V291H794Z" fill="#c0392b" stroke="#4a2a14" stroke-width="2"/>
-  <path d="M820 241H840V291H820Z" fill="#3f6b58" stroke="#4a2a14" stroke-width="2"/>
-  <path d="M845 250H869V291H845Z" fill="#e3c896" stroke="#4a2a14" stroke-width="2"/>
-  <path d="M794 259H815M820 255H840M845 264H869" stroke="#f5c842" stroke-width="4"/>
-  <path d="M778 304H887V314H778Z" fill="#4a2a14"/>
-  <rect x="789" y="326" width="85" height="101" fill="#315443" stroke="#4a2a14" stroke-width="3"/>
-  <path d="M801 339H861M801 350H853M801 361H858" stroke="#fbf3dc" stroke-width="3" opacity=".9"/>
-  <path d="M801 385H862V415H801Z" fill="#f4ecd8" stroke="#c9a86a" stroke-width="2"/>
-  <path d="M810 393H851M810 402H842" stroke="#8a5a34" stroke-width="3"/>
-  <path d="M785 433H881V444H785Z" fill="#8a5a34"/>
+  <!-- ByteWorks plaque: cream paper sign in a walnut frame with brass screws. -->
+  <rect x="788" y="78" width="98" height="92" rx="6" fill="#4a2a14" opacity=".14"/>
+  <rect x="784" y="74" width="98" height="92" rx="6" fill="#7a4d2d" stroke="#4a2e1a" stroke-width="4"/>
+  <rect x="792" y="82" width="82" height="76" rx="3" fill="#fbf3dc" stroke="#c9a86a" stroke-width="2"/>
+  <path d="M818 98L806 110L818 122M848 98L860 110L848 122M838 94L828 126" fill="none" stroke="#2b1d10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M803 138H863M810 147H856" stroke="#8a5a34" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="791" cy="81" r="3" fill="#b8924a"/>
+  <circle cx="875" cy="81" r="3" fill="#b8924a"/>
+  <circle cx="791" cy="159" r="3" fill="#b8924a"/>
+  <circle cx="875" cy="159" r="3" fill="#b8924a"/>
 
-  <ellipse cx="841" cy="514" rx="53" ry="10" fill="#1a120b" opacity=".19"/>
-  <path d="M833 472C806 449 814 427 827 429C842 437 844 454 837 474ZM844 471C838 444 855 427 868 435C871 451 859 466 849 476ZM831 481C803 471 797 451 810 448C827 455 837 468 836 482ZM849 482C863 457 885 457 890 469C883 483 864 488 850 487Z" fill="#547d49" stroke="#4a2a14" stroke-width="4"/>
-  <path d="M839 481L824 447M844 481L862 447M838 484L811 463M848 484L879 471" stroke="#315a35" stroke-width="3" stroke-linecap="round"/>
-  <path d="M805 484H873L865 536Q860 546 840 547Q818 546 813 536Z" fill="#c66f46" stroke="#4a2a14" stroke-width="4"/>
-  <path d="M811 496H869L867 512H814Z" fill="#e38b5b"/>
+  <!-- Small succulent on top of the shelf. -->
+  <path d="M829 199C818 188 820 178 829 181C834 186 835 192 833 199ZM836 199C836 186 845 178 851 183C851 191 845 196 839 200Z" fill="#6b8f52" stroke="#4a2e1a" stroke-width="3"/>
+  <path d="M818 199H854L850 222H822Z" fill="#c66f46" stroke="#4a2e1a" stroke-width="3"/>
 
-  <!-- Desk-side lamp and office equipment add a second layer of workplace detail. -->
-  <path d="M24 471H166V494H24Z" fill="#684127" stroke="#4a2a14" stroke-width="4"/>
-  <path d="M39 494V542M151 494V542" stroke="#4a2a14" stroke-width="8"/>
-  <path d="M47 455L71 426L93 450L118 428" fill="none" stroke="#5a3a22" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M103 414Q127 413 141 429L111 443L91 430Z" fill="#f5c842" stroke="#4a2a14" stroke-width="4"/>
-  <rect x="54" y="442" width="43" height="27" rx="3" fill="#fbf3dc" stroke="#8a5a34" stroke-width="3"/>
-  <path d="M60 450H89M60 457H84" stroke="#c9a86a" stroke-width="2"/>
-  <path d="M326 465H415V478H326Z" fill="#684127" stroke="#4a2a14" stroke-width="3"/>
-  <path d="M335 478V538M406 478V538" stroke="#4a2a14" stroke-width="6"/>
+  <!-- Wall shelf: folders above, labelled supply doors below, brass brackets. -->
+  <path d="M782 229H891V441H782Z" fill="#4a2a14" opacity=".14"/>
+  <path d="M778 225H887V437H778Z" fill="#7a4d2d" stroke="#4a2e1a" stroke-width="4"/>
+  <path d="M787 235H878V298H787Z" fill="#c79a5f"/>
+  <path d="M794 246H813V292H794Z" fill="#e3c896" stroke="#4a2e1a" stroke-width="2"/>
+  <path d="M816 242H834V292H816Z" fill="#8a5a34" stroke="#4a2e1a" stroke-width="2"/>
+  <path d="M837 249H853V292H837Z" fill="#fbf3dc" stroke="#4a2e1a" stroke-width="2"/>
+  <path d="M856 256L870 252L878 290L864 293Z" fill="#a87245" stroke="#4a2e1a" stroke-width="2"/>
+  <path d="M799 258H808M821 256H829M841 262H849" stroke="#8a5a34" stroke-width="4"/>
+  <path d="M778 303H887V313H778Z" fill="#4a2e1a"/>
+  <rect x="788" y="320" width="42" height="108" rx="2" fill="#9a6840" stroke="#4a2e1a" stroke-width="3"/>
+  <rect x="835" y="320" width="42" height="108" rx="2" fill="#9a6840" stroke="#4a2e1a" stroke-width="3"/>
+  <rect x="795" y="334" width="28" height="18" rx="2" fill="#fbf3dc" stroke="#8a5a34" stroke-width="1.5"/>
+  <rect x="842" y="334" width="28" height="18" rx="2" fill="#fbf3dc" stroke="#8a5a34" stroke-width="1.5"/>
+  <path d="M800 343H818M847 343H865" stroke="#8a5a34" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="825" cy="384" r="3.5" fill="#b8924a" stroke="#4a2e1a" stroke-width="1.5"/>
+  <circle cx="840" cy="384" r="3.5" fill="#b8924a" stroke="#4a2e1a" stroke-width="1.5"/>
+  <path d="M790 437L790 449L802 437M875 437L875 449L863 437" fill="#b8924a" stroke="#4a2e1a" stroke-width="2" stroke-linejoin="round"/>
+
+  <!-- Potted plant standing at the right edge, against the wainscot. -->
+  <ellipse cx="841" cy="543" rx="42" ry="5" fill="#1a120b" opacity=".2"/>
+  <path d="M833 472C806 449 814 427 827 429C842 437 844 454 837 474ZM844 471C838 444 855 427 868 435C871 451 859 466 849 476ZM831 481C803 471 797 451 810 448C827 455 837 468 836 482ZM849 482C863 457 885 457 890 469C883 483 864 488 850 487Z" fill="#5f8a4e" stroke="#4a2e1a" stroke-width="4"/>
+  <path d="M839 481L824 447M844 481L862 447M838 484L811 463M848 484L879 471" stroke="#3e6a3c" stroke-width="3" stroke-linecap="round"/>
+  <path d="M805 484H873L865 536Q860 546 840 547Q818 546 813 536Z" fill="#c66f46" stroke="#4a2e1a" stroke-width="4"/>
+  <path d="M811 496H869L867 512H814Z" fill="#dc8a5c"/>
+
+  <!-- Desk with a muted-brass lamp casting a soft amber pool. -->
+  <ellipse cx="96" cy="544" rx="74" ry="4" fill="#1a120b" opacity=".2"/>
+  <path d="M28 471H166V492H28Z" fill="#c08a55" stroke="#4a2e1a" stroke-width="4"/>
+  <path d="M30 476H164" stroke="#d6a66a" stroke-width="2" opacity=".6"/>
+  <path d="M42 492V542M152 492V542" stroke="#2b1d10" stroke-width="9"/>
+  <path d="M42 494V540M152 494V540" stroke="#b37d4b" stroke-width="4"/>
+  <ellipse cx="112" cy="468" rx="44" ry="6" fill="#ffd88a" opacity=".55"/>
+  <path d="M38 470Q40 461 51 461H63Q72 461 72 470Z" fill="#b8924a" stroke="#4a2e1a" stroke-width="3"/>
+  <path d="M55 462L71 428L96 450L118 428" fill="none" stroke="#4a2e1a" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M55 462L71 428L96 450L118 428" fill="none" stroke="#b8924a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M103 414Q127 413 141 429L111 443L91 430Z" fill="#b8924a" stroke="#4a2e1a" stroke-width="4"/>
+  <path d="M95 433L111 441L137 430" fill="none" stroke="#ffe2a0" stroke-width="3" stroke-linecap="round"/>
+  <rect x="120" y="448" width="38" height="22" rx="3" fill="#fbf3dc" stroke="#8a5a34" stroke-width="2.5"/>
+  <path d="M126 455H151M126 462H145" stroke="#c9a86a" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- Side table and coffee mug (steam is animated in code at 356,434). -->
+  <ellipse cx="371" cy="543" rx="50" ry="4" fill="#1a120b" opacity=".2"/>
+  <path d="M326 465H415V478H326Z" fill="#c08a55" stroke="#4a2e1a" stroke-width="3"/>
+  <path d="M335 478V541M406 478V541" stroke="#2b1d10" stroke-width="8"/>
+  <path d="M335 480V539M406 480V539" stroke="#b37d4b" stroke-width="3.5"/>
+  <path d="M332 536H338M403 536H409" stroke="#b8924a" stroke-width="4"/>
   <ellipse cx="369" cy="462" rx="17" ry="5" fill="#1a120b" opacity=".15"/>
-  <path d="M356 439H381L378 459Q375 466 365 463Q359 461 358 456Z" fill="#fbf3dc" stroke="#4a2a14" stroke-width="3"/>
-  <ellipse cx="368" cy="439" rx="12" ry="4" fill="#684127" stroke="#4a2a14" stroke-width="2"/>
-  <path d="M380 444Q393 442 391 452Q389 458 378 456" fill="none" stroke="#4a2a14" stroke-width="3"/>
+  <path d="M356 439H381L378 459Q375 466 365 463Q359 461 358 456Z" fill="#fbf3dc" stroke="#4a2e1a" stroke-width="3"/>
+  <ellipse cx="368" cy="439" rx="12" ry="4" fill="#684127" stroke="#4a2e1a" stroke-width="2"/>
+  <path d="M380 444Q393 442 391 452Q389 458 378 456" fill="none" stroke="#4a2e1a" stroke-width="3"/>
 
-  <!-- Tile seams and a few warm highlights finish the hand-built office stage. -->
-  <path d="M31 569H149M183 611H279M640 579H741M774 680H894" stroke="#e3c896" stroke-width="3" opacity=".3"/>
-  <path d="M0 532H920" stroke="#4a2a14" stroke-width="4" opacity=".35"/>
-</svg>
+  <path id="floor-contact" d="M0 545H920" stroke="#2b1d10" stroke-width="3" opacity=".35"/>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTpkNmRlZTk5MS1mY2U1LTRiODQtYjU2OC0xYmYwM2NiODM5NGEAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaPfjTwHhcJS5H5nkOEmMoYgAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDozZjU3YmQzNi0xYTcxLTRkMTMtODg3NS02YzI2YjkwZjg1ZmNscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNo4KKI4eCzIXqURi69ZdojvgAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggzsroQ/b0atf1XIXVenQzE7ZBucQOcdciv9/T/NySg3+kZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaP3hAd1MAF2wZJ9X65/mmo8AAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIHibjrhLAwtNJkWTYH9XNRgg3Xdvp0LQ7H8AD7FboNsCZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GTq7Zmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmQ2ZGVlOTkxLWZjZTUtNGI4NC1iNTY4LTFiZjAzY2I4Mzk0YS9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjdjMWJjZmZmLWY2NmMtNDBjNC05MzM2LTdkNzlmNGRmMWRlM3JjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCDOyuhD9vRq1/VchdV6dDMTtkG5xA5x1yK/39P83JKDf6JjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggHxuNYvU5dElQ0S++xFmjBXG0R7HMKIQIMSi0bf+yjr+iY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFgg9lJsY4J5j8aPtP1z2KPq/zMkqvoWYjItguJ1yMBPVTR0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQEAibBo0Ktqi/e+0Gtci/SXzZvCUddTdXpAXOECe1fDBjEl5uXqVqBkMgjf1XGm4rBUByB9NWmmjRL7/u5BZZHg=</c2pa:manifest></metadata></svg>

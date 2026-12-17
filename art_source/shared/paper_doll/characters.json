@@ -1,0 +1,92 @@
+{
+  "operations_manager": {
+    "name": "Operations Manager",
+    "role": "player",
+    "source": "art_source/player/characters/operations_manager",
+    "glb": "features/player/assets/characters/player/operations_manager.glb"
+  },
+  "pip": {
+    "name": "Pip",
+    "role": "npc",
+    "source": "art_source/world/characters/pip",
+    "glb": "features/world/assets/characters/npcs/pip.glb"
+  },
+  "ana": {
+    "name": "Ana",
+    "role": "npc",
+    "source": "art_source/world/characters/ana",
+    "glb": "features/world/assets/characters/npcs/ana.glb"
+  },
+  "director": {
+    "name": "Director",
+    "role": "npc",
+    "source": "art_source/world/characters/director",
+    "glb": "features/world/assets/characters/npcs/director.glb"
+  },
+  "hana": {
+    "name": "Hana",
+    "role": "npc",
+    "source": "art_source/world/characters/hana",
+    "glb": "features/world/assets/characters/npcs/hana.glb"
+  },
+  "dot": {
+    "name": "Dot",
+    "role": "npc",
+    "source": "art_source/world/characters/dot",
+    "glb": "features/world/assets/characters/npcs/dot.glb"
+  },
+  "ben": {
+    "name": "Ben",
+    "role": "npc",
+    "source": "art_source/world/characters/ben",
+    "glb": "features/world/assets/characters/npcs/ben.glb"
+  },
+  "bea": {
+    "name": "Bea",
+    "role": "npc",
+    "source": "art_source/world/characters/bea",
+    "glb": "features/world/assets/characters/npcs/bea.glb"
+  },
+  "moe": {
+    "name": "Moe",
+    "role": "npc",
+    "source": "art_source/world/characters/moe",
+    "glb": "features/world/assets/characters/npcs/moe.glb"
+  },
+  "cy": {
+    "name": "Cy",
+    "role": "npc",
+    "source": "art_source/world/characters/cy",
+    "glb": "features/world/assets/characters/npcs/cy.glb"
+  },
+  "quinn": {
+    "name": "Quinn",
+    "role": "npc",
+    "source": "art_source/world/characters/quinn",
+    "glb": "features/world/assets/characters/npcs/quinn.glb"
+  },
+  "cole": {
+    "name": "Cole",
+    "role": "npc",
+    "source": "art_source/world/characters/cole",
+    "glb": "features/world/assets/characters/npcs/cole.glb"
+  },
+  "sol": {
+    "name": "Sol",
+    "role": "npc",
+    "source": "art_source/world/characters/sol",
+    "glb": "features/world/assets/characters/npcs/sol.glb"
+  },
+  "rae": {
+    "name": "Rae",
+    "role": "npc",
+    "source": "art_source/world/characters/rae",
+    "glb": "features/world/assets/characters/npcs/rae.glb"
+  },
+  "wes": {
+    "name": "Wes",
+    "role": "npc",
+    "source": "art_source/world/characters/wes",
+    "glb": "features/world/assets/characters/npcs/wes.glb"
+  }
+}

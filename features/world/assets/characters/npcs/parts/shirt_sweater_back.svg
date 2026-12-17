@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="256" viewBox="0 0 192 256">
+  <g id="backing" transform="translate(5 4)" stroke="#4A2A14" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="#B98A52">
+    <g id="body">
+      <path d="M65 112Q96 101 127 112L130 181Q96 193 70 181Z"/>
+    </g>
+    <g id="arm_r">
+      <path d="M128 117L139 124L146 146L133 153L116 137Z"/>
+    </g>
+    <g id="arm_l">
+      <path d="M64 117L53 124L47 147L60 154L76 137Z"/>
+    </g>
+  </g>
+  <g id="art" stroke="#4A2A14" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <g id="body">
+      <path d="M65 112Q96 101 127 112L130 181Q96 193 70 181Z" fill="#1F8C8A"/>
+      <path d="M67 138Q96 146 128 138L128.5 152Q96 160 68 152Z" fill="#4FB0AB" stroke-width="3"/>
+      <path d="M69.5 169Q96 180 129.5 169L130 181Q96 193 70 181Z" fill="#4FB0AB" stroke-width="3"/>
+      <path d="M78 175V181M87 177V184M96 178V185M105 177.5V184M114 176V182M122 174V180" fill="none" stroke="#17696A" stroke-width="2.5"/>
+      <path d="M73 109Q76 128 96 128Q116 128 119 109Z" fill="#4FB0AB" stroke-width="3"/>
+      <path d="M83 118L81 123M91 121L90 126M101 121L102 126M109 118L111 123" fill="none" stroke="#17696A" stroke-width="2.5"/>
+    </g>
+    <g id="arm_r">
+      <path d="M127 117L138 124L145 145L133 152L117 137Z" fill="#17696A"/>
+      <path d="M142 133L125 145L133 152L145 145Z" fill="#1F8C8A" stroke-width="3"/>
+      <path d="M139.5 137L141 142M135.5 140L137 145M131.5 143L133 147" fill="none" stroke="#17696A" stroke-width="2"/>
+    </g>
+    <g id="arm_l">
+      <path d="M65 117L54 124L48 146L60 153L75 137Z" fill="#17696A"/>
+      <path d="M51 134L67 146L60 153L48 146Z" fill="#1F8C8A" stroke-width="3"/>
+      <path d="M53.5 138L52 143M57.5 141L56 146M61.5 144L60 148" fill="none" stroke="#17696A" stroke-width="2"/>
+    </g>
+  </g>
+</svg>

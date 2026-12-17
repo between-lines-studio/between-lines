@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="256" viewBox="0 0 192 256">
+  <!-- BETWEEN LINES - Ana (coworker NPC), front view. Paper-doll piece format: see paper_doll_tool.py.
+       Based on reference_ana_menu.svg; arms lowered to the shared rig's neutral pose.
+       Canvas 192x256, feet on y=249, body axis x=96. No contact shadow (added in 3D). -->
+  <g id="backing" transform="translate(5 4)" stroke="#4A2A14" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="#B98A52">
+    <g id="leg_r">
+      <path d="M78 176L76 229L68 239Q67 245 74 246H96L99 237L99 180Z"/>
+      <path d="M68 238Q81 235 96 240L97 247H71Q65 245 68 238Z"/>
+    </g>
+    <g id="leg_l">
+      <path d="M104 178L107 229L103 239Q102 245 110 246H132L134 238L125 228L128 178Z"/>
+      <path d="M105 239Q117 235 133 238L140 246Q139 250 133 250H109Q102 248 105 239Z"/>
+    </g>
+    <g id="body">
+      <path d="M65 112Q96 101 127 112L130 181Q96 193 70 181Z"/>
+    </g>
+    <g id="arm_r">
+      <path d="M64 117L53 124L47 147L60 154L76 137Z"/>
+      <path d="M48 146L44 158Q45 166 53 167L61 156Z"/>
+    </g>
+    <g id="arm_l">
+      <path d="M128 117L139 124L146 146L133 153L116 137Z"/>
+      <path d="M145 145L151 156Q151 164 143 166L134 155Z"/>
+    </g>
+    <g id="head">
+      <ellipse cx="53" cy="81" rx="8" ry="12"/>
+      <ellipse cx="139" cy="81" rx="8" ry="12"/>
+      <ellipse cx="96" cy="78" rx="43" ry="42"/>
+      <path d="M55 70Q57 39 85 34Q116 28 137 53L140 83L130 112L115 105L68 111L54 93Z"/>
+      <circle cx="131" cy="36" r="18"/>
+    </g>
+  </g>
+  <g id="art" stroke="#4A2A14" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <g id="leg_r">
+      <path d="M78 176L76 228L68 238Q67 244 74 245H96L99 236L99 180Z" fill="#4A4A5A"/>
+      <path d="M68 237Q81 234 96 239L97 246H71Q65 244 68 237Z" fill="#3A2414"/>
+    </g>
+    <g id="leg_l">
+      <path d="M104 178L107 228L103 238Q102 244 110 245H132L134 237L125 227L128 178Z" fill="#4A4A5A"/>
+      <path d="M105 238Q117 234 133 237L140 245Q139 249 133 249H109Q102 247 105 238Z" fill="#3A2414"/>
+    </g>
+    <g id="body">
+      <path d="M65 112Q96 101 127 112L130 181Q96 193 70 181Z" fill="#D9A0C8"/>
+      <path d="M91 112L96 121L102 112L100 135H93Z" fill="#F3D8E8" stroke-width="2"/>
+      <circle cx="97" cy="148" r="2.5" fill="#8A5A34" stroke="none"/>
+      <circle cx="97" cy="162" r="2.5" fill="#8A5A34" stroke="none"/>
+    </g>
+    <g id="arm_r">
+      <path d="M65 117L54 124L48 146L60 153L75 137Z" fill="#C688B4"/>
+      <path d="M50 139L61 146" fill="none" stroke-width="3"/>
+      <path d="M49 145L45 157Q46 165 54 166L61 155Z" fill="#A86A45"/>
+    </g>
+    <g id="arm_l">
+      <path d="M127 117L138 124L145 145L133 152L117 137Z" fill="#C688B4"/>
+      <path d="M143 138L132 145" fill="none" stroke-width="3"/>
+      <path d="M144 144L150 155Q150 163 142 165L134 154Z" fill="#A86A45"/>
+    </g>
+    <g id="head">
+      <ellipse cx="53" cy="81" rx="8" ry="12" fill="#A86A45"/>
+      <ellipse cx="139" cy="81" rx="8" ry="12" fill="#A86A45"/>
+      <path d="M55 69Q57 39 85 34Q116 28 137 53L140 81L131 108L116 104L68 110L54 92Z" fill="#1D140E"/>
+      <circle cx="131" cy="36" r="18" fill="#1D140E"/>
+      <ellipse cx="96" cy="78" rx="42" ry="40" fill="#A86A45"/>
+      <path d="M56 71Q62 41 88 37Q115 33 134 55L131 68L120 61L108 67L97 59L82 66L70 59L62 68Z" fill="#1D140E"/>
+      <ellipse cx="81" cy="81" rx="9" ry="11" fill="#FFF8E8" stroke="none"/>
+      <ellipse cx="111" cy="81" rx="9" ry="11" fill="#FFF8E8" stroke="none"/>
+      <circle cx="84" cy="83" r="4.5" fill="#1D1410" stroke="none"/>
+      <circle cx="114" cy="83" r="4.5" fill="#1D1410" stroke="none"/>
+      <circle cx="85" cy="81" r="1.5" fill="#FFF8E8" stroke="none"/>
+      <circle cx="115" cy="81" r="1.5" fill="#FFF8E8" stroke="none"/>
+      <ellipse cx="67" cy="99" rx="6" ry="3.5" fill="#E98275" opacity=".5" stroke="none"/>
+      <ellipse cx="125" cy="99" rx="6" ry="3.5" fill="#E98275" opacity=".5" stroke="none"/>
+      <path d="M85 101Q96 111 108 101" fill="none" stroke-width="3.5"/>
+    </g>
+  </g>
+</svg>
