@@ -1,0 +1,139 @@
+[gd_scene format=3 uid="uid://dh6q34sdneu16"]
+
+[ext_resource type="PackedScene" uid="uid://dhuuqa02ghx" path="res://features/world/scenes/office/room_shell_loft.tscn" id="1_room_shell_loft"]
+[ext_resource type="Resource" uid="uid://bo2rsbeqfvdfg" path="res://features/world/resources/office/themes/floor_16_loading_dock.tres" id="2_floor_16_loading_dock"]
+[ext_resource type="PackedScene" uid="uid://bbqndag1x482" path="res://features/world/assets/environments/office/modules/decor/decor_emblem_mailroom.glb" id="3_decor_emblem_mailroom"]
+[ext_resource type="PackedScene" uid="uid://b6li2vtbywks2" path="res://features/world/scenes/office/lighting_dusk_rain.tscn" id="4_lighting_dusk_rain"]
+
+[sub_resource type="Animation" id="Animation_flicker"]
+resource_name = "flicker"
+length = 9.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("FlickerLight_RightPendant03:light_energy")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2.4, 2.46, 2.55, 2.62, 2.7, 2.98, 3.05, 3.1, 6.2, 6.26, 6.4, 6.75, 6.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [3.0, 0.75, 2.7, 0.3, 2.1, 0.0, 3.0, 1.5, 3.0, 0.9, 3.0, 0.0, 2.55, 3.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("RoomShellLoft/Loft/Lights/LoftLights_RightPendant03_Swing/LoftLights_RightPendant03_Glow:visible")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 2.4, 2.46, 2.55, 2.62, 2.7, 2.98, 3.05, 3.1, 6.2, 6.26, 6.4, 6.75, 6.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [true, false, true, false, true, false, true, true, true, false, true, false, true, true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("FlickerLight_RightPendant02:light_energy")
+tracks/2/interp = 0
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 4.1, 4.15, 7.6, 7.66, 7.72, 7.95),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [3.0, 1.2, 3.0, 0.45, 2.4, 0.0, 3.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("RoomShellLoft/Loft/Lights/LoftLights_RightPendant02_Swing/LoftLights_RightPendant02_Glow:visible")
+tracks/3/interp = 0
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 4.1, 4.15, 7.6, 7.66, 7.72, 7.95),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [true, true, true, false, true, false, true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_flicker"]
+_data = {
+&"flicker": SubResource("Animation_flicker")
+}
+
+[node name="Floor16LoadingDock" type="Node3D" unique_id=450568215]
+
+[node name="RoomShellLoft" parent="." unique_id=1020136540 instance=ExtResource("1_room_shell_loft")]
+room_theme = ExtResource("2_floor_16_loading_dock")
+
+[node name="Header" parent="RoomShellLoft/Decor/FloorBoard" parent_id_path=PackedInt32Array(1020136540, 1384187638) index="2" unique_id=547107837]
+text = "FLOOR 16  ·  LOADING DOCK"
+font_size = 40
+
+[node name="Concept" parent="RoomShellLoft/Decor/FloorBoard" parent_id_path=PackedInt32Array(1020136540, 1384187638) index="3" unique_id=552404742]
+text = "WHILE LOOPS"
+font_size = 87
+
+[node name="Text" parent="RoomShellLoft/Decor/DeptBanner" parent_id_path=PackedInt32Array(1020136540, 1169616932) index="1" unique_id=1896216984]
+text = "COPY & MAIL"
+
+[node name="ElevatorFloorNumber" parent="RoomShellLoft/Decor" parent_id_path=PackedInt32Array(1020136540, 1442581095) index="4" unique_id=532896083]
+text = "16"
+
+[node name="ChapterEmblem" parent="RoomShellLoft/Decor" parent_id_path=PackedInt32Array(1020136540, 1442581095) index="5" unique_id=783555742 instance=ExtResource("3_decor_emblem_mailroom")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.92, 3, -5.07)
+
+[node name="LightingDuskRain" parent="." unique_id=1949210798 instance=ExtResource("4_lighting_dusk_rain")]
+
+[node name="Lamp00" parent="LightingDuskRain/Lamps" parent_id_path=PackedInt32Array(1949210798, 2115773929) index="0" unique_id=856639675]
+light_color = Color(1, 0.941, 0.753, 1)
+
+[node name="Lamp01" parent="LightingDuskRain/Lamps" parent_id_path=PackedInt32Array(1949210798, 2115773929) index="1" unique_id=1746301818]
+light_color = Color(1, 0.941, 0.753, 1)
+
+[node name="Lamp02" parent="LightingDuskRain/Lamps" parent_id_path=PackedInt32Array(1949210798, 2115773929) index="2" unique_id=1335870924]
+light_color = Color(1, 0.941, 0.753, 1)
+
+[node name="Lamp03" parent="LightingDuskRain/Lamps" parent_id_path=PackedInt32Array(1949210798, 2115773929) index="3" unique_id=1122494463]
+light_color = Color(1, 0.941, 0.753, 1)
+
+[node name="Lamp04" parent="LightingDuskRain/Lamps" parent_id_path=PackedInt32Array(1949210798, 2115773929) index="4" unique_id=411653355]
+light_color = Color(1, 0.941, 0.753, 1)
+
+[node name="Lightning" parent="LightingDuskRain" index="5" unique_id=258449977]
+autoplay = &"storm_c"
+
+[node name="PreviewCamera" type="Camera3D" parent="." unique_id=1649858222]
+transform = Transform3D(1, 0, 0, 0, 0.49999997, 0.86602545, 0, -0.86602545, 0.49999997, 0, 18.99, 9.9)
+current = true
+fov = 40.0
+
+[node name="FlickerLight_RightPendant03" type="SpotLight3D" parent="." unique_id=1290476632]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 5.78, 5.3, 1.1)
+light_color = Color(1, 0.941, 0.753, 1)
+light_energy = 3.0
+light_cull_mask = 4294967293
+spot_range = 7.5
+spot_attenuation = 0.8
+spot_angle = 48.0
+spot_angle_attenuation = 1.6
+
+[node name="FlickerLight_RightPendant02" type="SpotLight3D" parent="." unique_id=1290476633]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 5.47, 4.85, -1.65)
+light_color = Color(1, 0.941, 0.753, 1)
+light_energy = 3.0
+light_cull_mask = 4294967293
+spot_range = 7.5
+spot_attenuation = 0.8
+spot_angle = 48.0
+spot_angle_attenuation = 1.6
+
+[node name="Flicker" type="AnimationPlayer" parent="." unique_id=1290476631]
+libraries/ = SubResource("AnimationLibrary_flicker")
+autoplay = &"flicker"
+
+[editable path="RoomShellLoft"]
+[editable path="LightingDuskRain"]
+[editable path="LightingDuskRain/WindowBackdrop"]

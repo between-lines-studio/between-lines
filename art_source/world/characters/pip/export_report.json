@@ -1,0 +1,79 @@
+{
+ "character": "pip",
+ "glb": "features/world/assets/characters/npcs/pip.glb",
+ "bytes": 322176,
+ "nodes": [
+  "pip_contact_shadow",
+  "arm_l",
+  "arm_r",
+  "head",
+  "body",
+  "leg_l",
+  "leg_r",
+  "root",
+  "pip_cutout",
+  "pip"
+ ],
+ "joints": [
+  "root",
+  "body",
+  "arm_l",
+  "arm_r",
+  "head",
+  "leg_l",
+  "leg_r"
+ ],
+ "animations": [
+  {
+   "name": "walk",
+   "channels": 21,
+   "interpolation": [
+    "STEP"
+   ],
+   "start_s": 0,
+   "length_s": 1,
+   "pose_changes_at_frame": [
+    3,
+    6,
+    9,
+    12,
+    15,
+    18,
+    21,
+    24
+   ]
+  },
+  {
+   "name": "idle",
+   "channels": 21,
+   "interpolation": [
+    "STEP"
+   ],
+   "start_s": 0,
+   "length_s": 2,
+   "pose_changes_at_frame": [
+    24,
+    48
+   ]
+  }
+ ],
+ "materials": 26,
+ "textured_materials": 26,
+ "alpha_modes": [
+  "BLEND",
+  "MASK"
+ ],
+ "images": 26,
+ "cameras": 0,
+ "lights": false,
+ "bounds_min_yup": [
+  -0.327,
+  -0.036,
+  -0.15
+ ],
+ "bounds_max_yup": [
+  0.327,
+  1.191,
+  0.15
+ ]
+}
