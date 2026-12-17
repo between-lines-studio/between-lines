@@ -5,6 +5,11 @@ description: "Create, prepare, import, organize, and review visual assets for BE
 
 # BETWEEN LINES — Asset Pipeline
 
+## Workflow references
+
+- [Asset production](references/asset-production.md) covers the request brief, creation method, export preparation, ownership, variations, and completion checks.
+- [Godot integration](references/godot-integration.md) covers Godot 4.7 imports, node selection, SpriteFrames, reusable scenes, materials, and preview validation.
+
 Use this self-contained skill whenever producing, converting, importing, replacing, or validating visual assets for BETWEEN LINES. Its style requirements capture the look shown in the ZIP supplied for this skill's creation: warm storybook office scenes, paper-doll characters, tactile office props, and dark, cream, and gold interface surfaces.
 
 ## Before production
@@ -41,4 +46,4 @@ Check shader compilation/import and inspect the rendered result in context. Revi
 
 ## Scope boundaries
 
-This skill covers media and import organization, not gameplay or application behavior. Do not create GDScript, autoloads, or new runtime dependencies for an asset task. If a scene change is necessary to preview or position an asset, keep it minimal and within the owning feature; describe it separately. Do not overwrite user-edited files or replace a referenced asset without checking its existing role.
+This skill covers media production and Godot asset integration, not gameplay or application behavior. Do not create autoloads or new runtime dependencies for an asset task. A scene or script change is allowed when the user requests integration, but keep it feature-owned and minimal. Do not overwrite user-edited files or replace a referenced asset without checking its existing role.

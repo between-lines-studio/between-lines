@@ -1,0 +1,56 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://features/world/scripts/characters/coworker_rig.gd" id="1_72mp5"]
+[ext_resource type="AnimationLibrary" path="res://features/world/resources/characters/coworker_animations.tres" id="2_a0jkd"]
+
+[sub_resource type="Gradient" id="Gradient_bl7fx"]
+offsets = PackedFloat32Array(0, 0.0625, 0.125, 0.1875, 0.25, 0.3125, 0.375, 0.4375, 0.5, 0.5625, 0.625, 0.6875, 0.75, 0.8125, 0.875, 0.9375, 1)
+colors = PackedColorArray(0.101960786, 0.07058824, 0.043137256, 0.5411765, 0.101960786, 0.07058824, 0.043137256, 0.49019608, 0.101960786, 0.07058824, 0.043137256, 0.4392157, 0.101960786, 0.07058824, 0.043137256, 0.3882353, 0.101960786, 0.07058824, 0.043137256, 0.34117648, 0.101960786, 0.07058824, 0.043137256, 0.29803923, 0.101960786, 0.07058824, 0.043137256, 0.25490198, 0.101960786, 0.07058824, 0.043137256, 0.21568628, 0.101960786, 0.07058824, 0.043137256, 0.1764706, 0.101960786, 0.07058824, 0.043137256, 0.14117648, 0.101960786, 0.07058824, 0.043137256, 0.10980392, 0.101960786, 0.07058824, 0.043137256, 0.08235294, 0.101960786, 0.07058824, 0.043137256, 0.05490196, 0.101960786, 0.07058824, 0.043137256, 0.03529412, 0.101960786, 0.07058824, 0.043137256, 0.015686275, 0.101960786, 0.07058824, 0.043137256, 0.003921569, 0.101960786, 0.07058824, 0.043137256, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_ylp0t"]
+gradient = SubResource("Gradient_bl7fx")
+width = 256
+height = 128
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_auilk"]
+transparency = 4
+cull_mode = 2
+albedo_texture = SubResource("GradientTexture2D_ylp0t")
+texture_repeat = false
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_0qo1s"]
+material = SubResource("StandardMaterial3D_auilk")
+size = Vector2(0.62, 0.3)
+
+[node name="CoworkerRig" type="Node3D" unique_id=993491385]
+script = ExtResource("1_72mp5")
+
+[node name="ContactShadow" type="MeshInstance3D" parent="." unique_id=1443124963]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.004, 0)
+mesh = SubResource("PlaneMesh_0qo1s")
+
+[node name="Root" type="Node3D" parent="." unique_id=162251440]
+
+[node name="Body" type="Node3D" parent="Root" unique_id=1491951356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.366094, 0)
+
+[node name="Head" type="Node3D" parent="Root/Body" unique_id=2011937173]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.33, 0)
+
+[node name="ArmR" type="Node3D" parent="Root/Body" unique_id=2045429783]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.154687, 0.299062, 0)
+
+[node name="ArmL" type="Node3D" parent="Root/Body" unique_id=1280210769]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.154687, 0.299062, 0)
+
+[node name="LegR" type="Node3D" parent="Root" unique_id=1542900746]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.036094, 0.355781, 0)
+
+[node name="LegL" type="Node3D" parent="Root" unique_id=359970518]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.103125, 0.355781, 0)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=617079147]
+libraries/ = ExtResource("2_a0jkd")

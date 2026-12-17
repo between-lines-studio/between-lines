@@ -57,7 +57,7 @@ Known failing pairs: cream on `#4F9A59` (3.11), `#4A90A4` (3.26), `#A8875A` (3.0
 
 ## Typography
 
-Use bundled Fredoka for display, Nunito for body, and JetBrains Mono for code when available; retain `Mk.font()` as the single access point and preserve its SystemFont fallback. Minimums at 1280×720: titles 20 px, request titles 18 px, body 14 px, caps 12 px, code 14 px. Never use text below 12 px. Caps use +0.04 em tracking. Use no more than two weights per surface. Keep tuned 3D label sizes in the existing card/rail implementation.
+Use bundled Fredoka for display, Nunito for body, and JetBrains Mono for code when available. Reuse an existing project font helper only if it exists in the current checkout; otherwise preload or assign the bundled font from the owning UI scene and preserve a system fallback. Minimums at 1280×720: titles 20 px, request titles 18 px, body 14 px, caps 12 px, code 14 px. Never use text below 12 px. Caps use +0.04 em tracking. Use no more than two weights per surface. Keep tuned 3D label sizes in the existing card/rail implementation.
 
 ## Material and layout rules
 
