@@ -214,7 +214,7 @@ func _on_registry_focus_changed(
 		return
 	if _zoom_mode != CameraZoomSnapshot.ZoomMode.INSPECT_OBJECT:
 		return
-	if current_snapshot == null or current_snapshot.object_id != _focus_object_id:
+	if current_snapshot == null:
 		exit_inspect_mode()
 
 

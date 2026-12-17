@@ -171,6 +171,17 @@ func _test_registry_binding_exits_inspect_on_focus_clear_or_unregister() -> void
 		"controller must be in INSPECT_OBJECT before focus clear"
 	)
 
+	# Focusing another object must not abruptly cancel active inspect zoom.
+	registry.focus_object(&"queue_rail")
+	_expect(
+		controller.get_zoom_snapshot().zoom_mode == ZOOM_MODE.INSPECT_OBJECT,
+		"focusing another object must keep INSPECT_OBJECT active"
+	)
+	_expect(
+		controller.get_zoom_snapshot().focus_object_id == &"run_console",
+		"focusing another object must keep current inspected object_id"
+	)
+
 	registry.clear_focus()
 	_expect(
 		controller.get_zoom_snapshot().zoom_mode == ZOOM_MODE.FOLLOW,
