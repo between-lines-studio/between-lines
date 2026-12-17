@@ -1,0 +1,88 @@
+[gd_scene format=3 uid="uid://dphtk6gmog6fu"]
+
+[ext_resource type="PackedScene" uid="uid://bo40h3n171jcr" path="res://features/world/scenes/office/lighting.tscn" id="1_lighting"]
+[ext_resource type="PackedScene" uid="uid://di2pawd1m76j5" path="res://features/world/scenes/office/window_backdrop.tscn" id="2_window_backdrop"]
+[ext_resource type="Resource" uid="uid://bts0nwoicapgb" path="res://features/world/resources/office/weather/backdrop_snowfall.tres" id="3_backdrop_snowfall"]
+
+[sub_resource type="Environment" id="Environment_room"]
+background_mode = 1
+background_color = Color(0.0706, 0.0392, 0.0784, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.753, 0.784, 0.831, 1)
+ambient_light_energy = 0.46
+tonemap_mode = 2
+tonemap_exposure = 0.95
+
+[node name="LightingSnowfall" unique_id=1450962496 instance=ExtResource("1_lighting")]
+
+[node name="Lamp00" parent="Lamps" parent_id_path=PackedInt32Array(2115773929) index="0" unique_id=856639675]
+light_color = Color(1, 0.878, 0.659, 1)
+light_energy = 1.5
+
+[node name="Lamp01" parent="Lamps" parent_id_path=PackedInt32Array(2115773929) index="1" unique_id=1746301818]
+light_color = Color(1, 0.878, 0.659, 1)
+light_energy = 1.5
+
+[node name="Lamp02" parent="Lamps" parent_id_path=PackedInt32Array(2115773929) index="2" unique_id=1335870924]
+light_color = Color(1, 0.878, 0.659, 1)
+light_energy = 1.5
+
+[node name="Lamp03" parent="Lamps" parent_id_path=PackedInt32Array(2115773929) index="3" unique_id=1122494463]
+light_color = Color(1, 0.878, 0.659, 1)
+light_energy = 1.5
+
+[node name="Lamp04" parent="Lamps" parent_id_path=PackedInt32Array(2115773929) index="4" unique_id=411653355]
+light_color = Color(1, 0.878, 0.659, 1)
+light_energy = 1.5
+
+[node name="KeyLight" parent="." index="1" unique_id=66208185]
+light_color = Color(0.847, 0.878, 0.918, 1)
+light_energy = 0.7
+
+[node name="FillLight" parent="." index="2" unique_id=931145985]
+light_color = Color(0.565, 0.627, 0.753, 1)
+light_energy = 0.32
+
+[node name="WorldEnvironment" parent="." index="3" unique_id=177956261]
+environment = SubResource("Environment_room")
+
+[node name="WindowBackdrop" parent="." index="4" unique_id=947431997 instance=ExtResource("2_window_backdrop")]
+weather = ExtResource("3_backdrop_snowfall")
+
+[node name="FillBack" parent="WindowBackdrop" index="1" unique_id=1311976213]
+light_color = Color(0.894, 0.925, 0.973, 1)
+light_energy = 0.306
+
+[node name="FillLeft" parent="WindowBackdrop" index="2" unique_id=1573476915]
+light_color = Color(0.894, 0.925, 0.973, 1)
+light_energy = 0.306
+
+[node name="FillRight" parent="WindowBackdrop" index="3" unique_id=920226121]
+light_color = Color(0.894, 0.925, 0.973, 1)
+light_energy = 0.306
+
+[node name="SpotBackLeft" parent="WindowBackdrop" index="4" unique_id=471116591]
+light_color = Color(0.894, 0.925, 0.973, 1)
+light_energy = 0.68
+
+[node name="SpotBackRight" parent="WindowBackdrop" index="5" unique_id=540713621]
+light_color = Color(0.894, 0.925, 0.973, 1)
+light_energy = 0.68
+
+[node name="SpotLeftRear" parent="WindowBackdrop" index="6" unique_id=673075277]
+light_color = Color(0.894, 0.925, 0.973, 1)
+light_energy = 0.68
+
+[node name="SpotLeftFront" parent="WindowBackdrop" index="7" unique_id=1169536714]
+light_color = Color(0.894, 0.925, 0.973, 1)
+light_energy = 0.68
+
+[node name="SpotRightRear" parent="WindowBackdrop" index="8" unique_id=1271337910]
+light_color = Color(0.894, 0.925, 0.973, 1)
+light_energy = 0.68
+
+[node name="SpotRightFront" parent="WindowBackdrop" index="9" unique_id=490969618]
+light_color = Color(0.894, 0.925, 0.973, 1)
+light_energy = 0.68
+
+[editable path="WindowBackdrop"]

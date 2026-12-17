@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="OfficeRoomTheme" format=3 uid="uid://dsydfqaot6qd7"]
+
+[ext_resource type="Script" uid="uid://bjptrxurww884" path="res://features/world/scripts/office/office_room_theme.gd" id="1_script"]
+
+[resource]
+resource_name = "Floor 23 Records Sweep"
+script = ExtResource("1_script")
+floor_grout = Color(0.261, 0.248, 0.2286, 1)
+floor_tile_dark = Color(0.4081, 0.3878, 0.3575, 1)
+floor_tile_light = Color(0.4745, 0.451, 0.4157, 1)
+theme_trim = Color(0.7686, 0.6078, 0.3451, 1)
+walls = Color(0.8235, 0.8157, 0.7765, 1)

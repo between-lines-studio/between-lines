@@ -1,0 +1,1 @@
+Purpose: Store the wall decor models exported from Blender: the shared company sign, floor board, banner, clock and chapter emblems, plus the arched, loft, lounge, security control-room and B1 data-center decor (and the arched, loft, security and B1 boards and company signs, the vent streamers and the curtains) used by their room shells.
