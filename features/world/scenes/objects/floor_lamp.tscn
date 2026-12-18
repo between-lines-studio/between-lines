@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://ddsdwt0x6i3kl"]
+
+[ext_resource type="PackedScene" uid="uid://bxi0rcdfkn75a" path="res://features/world/assets/objects/floor_lamp.glb" id="1_fl9p4"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_fl9p4"]
+size = Vector3(0.38, 1.41, 0.38)
+
+[node name="FloorLamp" type="Node3D" unique_id=1147038503]
+
+[node name="Model" parent="." unique_id=337144057 instance=ExtResource("1_fl9p4")]
+
+[node name="Body" type="StaticBody3D" parent="." unique_id=1445976114]
+
+[node name="Collision" type="CollisionShape3D" parent="Body" unique_id=1056641260]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+shape = SubResource("BoxShape3D_fl9p4")

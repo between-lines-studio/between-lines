@@ -1,0 +1,1 @@
+Purpose: Room layout specs, one per floor (floor_NN_<slug>.md), written by the interior-designer and built by the set-dresser.
