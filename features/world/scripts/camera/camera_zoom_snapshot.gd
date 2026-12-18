@@ -43,3 +43,11 @@ func _init(
 func get_zoom_ratio() -> float:
 	var span := maxf(distance_max - distance_min, 0.0001)
 	return clampf((distance_current - distance_min) / span, 0.0, 1.0)
+
+
+func is_at_min_zoom() -> bool:
+	return distance_target <= distance_min + 0.01
+
+
+func is_at_max_zoom() -> bool:
+	return distance_target >= distance_max - 0.01

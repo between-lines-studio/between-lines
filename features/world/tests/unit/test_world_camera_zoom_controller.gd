@@ -54,11 +54,28 @@ func _test_initial_state_and_clamping() -> void:
 		is_equal_approx(zoomed_in.distance_target, 5.5),
 		"zooming in past min must clamp to distance_min"
 	)
+	_expect(zoomed_in.is_at_min_zoom(), "snapshot must report is_at_min_zoom at min limit")
+	_expect(not zoomed_in.is_at_max_zoom(), "snapshot must not report max zoom at min limit")
 
 	var zoomed_out := controller.zoom_by_steps(50.0)
 	_expect(
 		is_equal_approx(zoomed_out.distance_target, 23.5),
 		"zooming out past max must clamp to distance_max"
+	)
+	_expect(zoomed_out.is_at_max_zoom(), "snapshot must report is_at_max_zoom at max limit")
+	_expect(
+		zoomed_out.zoom_mode == ZOOM_MODE.OVERVIEW,
+		"zooming out to max limit must auto-switch to OVERVIEW mode"
+	)
+
+	var toggled_back := controller.toggle_overview_mode()
+	_expect(
+		toggled_back.zoom_mode == ZOOM_MODE.FOLLOW,
+		"toggling overview after max zoom-out must return to FOLLOW"
+	)
+	_expect(
+		toggled_back.distance_target < 23.5,
+		"toggling overview after max zoom-out must zoom back in from overview distance"
 	)
 
 	var ratio_check := controller.set_follow_distance(5.5)

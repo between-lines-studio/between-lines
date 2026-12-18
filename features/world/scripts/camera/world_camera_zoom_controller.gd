@@ -24,6 +24,7 @@ const SNAP_EPSILON := 0.005
 
 var _distance_min: float = DEFAULT_DISTANCE_MIN
 var _distance_max: float = DEFAULT_DISTANCE_OVERVIEW
+var _distance_follow_default: float = DEFAULT_DISTANCE_FOLLOW
 var _distance_follow: float = DEFAULT_DISTANCE_FOLLOW
 var _distance_inspect_default: float = DEFAULT_DISTANCE_INSPECT
 var _distance_overview: float = DEFAULT_DISTANCE_OVERVIEW
@@ -52,7 +53,8 @@ func _init(
 	_distance_min = maxf(p_distance_min, 0.5)
 	_distance_max = maxf(p_distance_max, _distance_min + 0.5)
 	_distance_overview = _distance_max
-	_distance_follow = clampf(p_distance_follow, _distance_min, _distance_max)
+	_distance_follow_default = clampf(p_distance_follow, _distance_min, _distance_max)
+	_distance_follow = _distance_follow_default
 	_distance_inspect_default = clampf(p_distance_inspect, _distance_min, _distance_max)
 	_zoom_step = maxf(p_zoom_step, 0.1)
 	_smooth_speed = maxf(p_smooth_speed, 0.1)
@@ -80,18 +82,37 @@ func zoom_by_steps(step_delta: float) -> CameraZoomSnapshot:
 	var base_distance := (
 		_distance_follow if _zoom_mode == CameraZoomSnapshot.ZoomMode.FOLLOW else _distance_target
 	)
-	_distance_follow = clampf(base_distance + step_delta * _zoom_step, _distance_min, _distance_max)
-	_zoom_mode = CameraZoomSnapshot.ZoomMode.FOLLOW
+	var next_distance := clampf(
+		base_distance + step_delta * _zoom_step, _distance_min, _distance_max
+	)
 	_focus_object_id = &""
 	_focus_target_position = Vector3.ZERO
-	_distance_target = _distance_follow
 
+	# Reaching max zoom-out automatically enters OVERVIEW while keeping a usable
+	# follow distance so pressing C zooms back into FOLLOW.
+	if next_distance >= _distance_overview - SNAP_EPSILON:
+		if _distance_follow >= _distance_overview - _zoom_step:
+			_distance_follow = _distance_follow_default
+		_zoom_mode = CameraZoomSnapshot.ZoomMode.OVERVIEW
+		_distance_target = _distance_overview
+		return _publish_snapshot(previous_mode)
+
+	_distance_follow = next_distance
+	_zoom_mode = CameraZoomSnapshot.ZoomMode.FOLLOW
+	_distance_target = _distance_follow
 	return _publish_snapshot(previous_mode)
 
 
 func set_follow_distance(distance: float) -> CameraZoomSnapshot:
 	var previous_mode := _zoom_mode
-	_distance_follow = clampf(distance, _distance_min, _distance_max)
+	var clamped := clampf(distance, _distance_min, _distance_max)
+	if clamped >= _distance_overview - SNAP_EPSILON:
+		if _distance_follow >= _distance_overview - _zoom_step:
+			_distance_follow = _distance_follow_default
+		_zoom_mode = CameraZoomSnapshot.ZoomMode.OVERVIEW
+		_distance_target = _distance_overview
+		return _publish_snapshot(previous_mode)
+	_distance_follow = clamped
 	if _zoom_mode == CameraZoomSnapshot.ZoomMode.FOLLOW:
 		_distance_target = _distance_follow
 	return _publish_snapshot(previous_mode)
@@ -114,6 +135,8 @@ func set_overview_mode(enabled: bool) -> CameraZoomSnapshot:
 	if _zoom_mode != CameraZoomSnapshot.ZoomMode.OVERVIEW:
 		return get_zoom_snapshot()
 
+	if _distance_follow >= _distance_overview - SNAP_EPSILON:
+		_distance_follow = _distance_follow_default
 	_zoom_mode = CameraZoomSnapshot.ZoomMode.FOLLOW
 	_distance_target = _distance_follow
 	return _publish_snapshot(previous_mode)
