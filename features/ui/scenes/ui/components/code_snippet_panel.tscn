@@ -1,0 +1,39 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://features/ui/scripts/ui/components/code_snippet_panel.gd" id="1"]
+
+[node name="CodeSnippetPanel" type="PanelContainer"]
+script = ExtResource("1")
+
+[node name="Content" type="VBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Tabs" type="HBoxContainer" parent="Content"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Code" type="Label" parent="Content/Tabs"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6863, 0.8, 0.7373, 1)
+text = "CODE "
+
+[node name="Python" type="Button" parent="Content/Tabs"]
+layout_mode = 2
+text = "Python"
+toggle_mode = true
+
+[node name="JS" type="Button" parent="Content/Tabs"]
+layout_mode = 2
+text = "JS"
+tooltip_text = "JavaScript / TypeScript"
+toggle_mode = true
+
+[node name="Scroll" type="ScrollContainer" parent="Content"]
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="Lines" type="VBoxContainer" parent="Content/Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 0
