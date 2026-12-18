@@ -145,13 +145,62 @@ A floor scene keeps only what is its own:
 | `Lighting<Weather>` | lamp colors, only where the floor differs from its weather's usual tint; on rainy floors 12, 16 and 24, the storm its `Lightning` player autoplays (`storm_b`, `storm_c`, `storm_d`; floor 6 keeps the default `storm_a`) |
 | `PreviewCamera` | the floor's camera |
 | `Flicker` | only on floors 2, 6, 16 and 23: an `AnimationPlayer` that flickers a sign or light (see "Flickering lights"); floors 16 and 23 also add their `FlickerLight_<Pendant>` spot lights |
+| `Props` | the floor's placed object scenes (see "Object scenes"), grouped by role: so far only floor 1 |
 
 | Editable Children is on for | Floors | Why |
 | --- | --- | --- |
 | `RoomShell<Variant>` | all 30 | each floor sets its own text |
 | `Lighting<Weather>` | the 13 that change lamp colors, plus floor 24 | they change the lamps inside it; floor 24 only sets its storm |
+| a placed `DisplayBoard` | 1 | the floor sets the board's `Text` |
 
 Turning Editable Children off reverts that node's children to the shared scene, so leave it on where it is.
+
+### Object scenes
+
+Each `.glb` in `features/world/assets/objects/` that a floor places gets one reusable scene in `features/world/scenes/objects/`, named after the GLB. Floors place these scenes, never the GLB directly.
+
+| Child | What it is |
+| --- | --- |
+| `Model` | the GLB instance |
+| `Body/Collision` | a `StaticBody3D` with one `BoxShape3D` around the mesh; small props that sit on furniture (`numeric_counter`, `number_token`, `guest_token`, `badge_token`, `visitor_token`, `paper_stack`, `paper_tray`) and flat decor (`rug`) have none |
+| `Text` | a `Label3D` on the board face, counter screen or token label anchor, in Fredoka with no outline. The shared scene shows a placeholder ("BOARD", "0", or empty); the floor sets the value |
+
+| Scene | Asset ID | Faces |
+| --- | --- | --- |
+| `office_desk.tscn` | FUR-01 | the raised counter is on +Z (the visitor side); the drawers are on -Z (the staff side). `office_desk_counter_anchor` (0, 0.8825, 0.25) holds a counter display |
+| `visitor_chair.tscn`, `office_chair.tscn` | FUR-02 | +Z (backrest on -Z) |
+| `display_board.tscn` | UI-01 | +Z |
+| `numeric_counter.tscn` | UI-02 | +Z |
+| `number_token.tscn` | PRP-01 | +Z |
+| `office_trolley.tscn` | OBS-02 | handle on -Z |
+| `cardboard_box.tscn` | OBS-01 shape, used as decor | label on +Z |
+| `rug.tscn`, `low_table.tscn`, `side_table.tscn`, `floor_lamp.tscn` | decor | long side along X; the low table's `low_table_top_anchor` is at y 0.30, the side table's `side_table_top_anchor` at y 0.40 |
+| `paper_stack.tscn`, `paper_tray.tscn` | decor | +Z; the tray's `paper_tray_contents_anchor` is at y 0.02 |
+| `guest_token.tscn`, `badge_token.tscn`, `visitor_token.tscn` | PRP-01 | guest: a standing figure whose coat leans back 30° toward +Z and up; badge (clip on -Z) and visitor sticker (band on -Z): flat, face up. No collision; an empty `Text` lies on the coat, card or sticker at the label anchor. `visitor_token.tscn` also prints a fixed flat `Hello` `Label3D` reading "HELLO" on its gold band (Fredoka, ink, `pixel_size` 0.00039, at (0, 0.0085, -0.038), -90° about X), separate from `Text` |
+
+The props already use the warm wood, kraft and brass materials, so floor 1 needs no material override. A floor that needs a different finish sets a material override on its own instance, not in the shared scene.
+
+Each floor's full layout, with its measurements, routes and open questions, is a spec in `docs/design/rooms/floor_NN_<slug>.md`. Run `/team-room <floor>` to design and build one: the `interior-designer` writes the spec following `docs/design/interior-style-guide.md`, the `set-dresser` builds it after approval, and the `room-critic` scores it. Both use the tools in `tools/world/` (`measure_room.gd`, `measure_objects.gd`, `render_floor.gd`).
+
+Floor 1 (`Props` in `floor_01_guest_area.tscn`, spec `docs/design/rooms/floor_01_guest_area.md`):
+
+Every group is scaled 1.5; positions are the group origins in world space.
+
+| Group | Contents | Position |
+| --- | --- | --- |
+| `Reception` | `OfficeDesk` on the centre line under the floor board, `OfficeChair` behind it, `NumericCounter` on the counter anchor, flanked on the ledge by the empty drop trays `BadgeTray` (C2, left) and `VisitorTray` (C4, right), each with a floor-owned `Label` (`Label3D`) lying flat on the tray floor reading "B" and "V" | centre, (0, 0, -2.0) |
+| `Register` | `DisplayBoard` reading "VISITOR REGISTER" (Editable Children), sage `SideTable` on its left holding the empty drop tray `GuestTray` (C1), whose floor-owned `Label` (`Label3D`) reads "G" | left, (-3.8, 0, -2.0) |
+| `Seating` | sage `Rug` turned 90° at y 0 (its top, 0.037, is above the lounge shell's floor tiles at y 0.008); `VisitorChair1`-`4` in one row 0.9 m apart facing -X for C3, `LowTable` with `LeafletStack1`-`2` in front of them, `FloorLamp` at the front end | right, (4.25, 0, 0) |
+| `Obstacle` | `OfficeTrolley` turned 90° (handle toward the lift) across the front half of the elevator (main entrance, left wall, z 0.1-1.7), leaving 0.93 m clear at z 0.1-1.03; `DeliveryBox` with `DeliveryNote` at the trolley's room end, world (-4.7, 0, 1.45), clear of the palm | (-5.9, 0, 1.45) |
+| `TokenSupply` | `TokenTable` (a `low_table`, named apart from the waiting zone's `LowTable`) in front of the counter, with nine tokens, each its own model and unturned: `GuestToken1`-`3` (`guest_token`, standing paper-doll figures) in a column on the left, `BadgeToken1`-`3` (`badge_token`, flat ID cards) in a row in the middle, `VisitorToken1`-`3` (`visitor_token`, flat "hello" stickers) in a column on the right. Their `Text` labels stay empty, so no Editable Children. Every token starts here and every drop tray starts empty | centre front, (0, 0, 0) |
+
+The lounge shell has no side door yet, so the guide's "enters through the marked side door" is not built. `features/world/tests/unit/objects/test_floor_01_props.gd` checks the visitor chair count and facing, the nine supply tokens' scenes (`guest_token`, `badge_token`, `visitor_token`, no `number_token`), spots and orientation, that the three drop trays are at their spots, are the only paper trays and start empty, the counter display on the desk's counter anchor, the register board's spot and text, the trolley's spot and the 0.93 m elevator gap, and that no collision box leaves the usable area or overlaps another. It is a headless `SceneTree` script, not a GUT test, so CI does not run it: run it by hand after changing floor 1's `Props` or the object scenes it uses:
+
+```powershell
+& $godot --headless --path . -s res://features/world/tests/unit/objects/test_floor_01_props.gd
+```
+
+It prints `PASS` and exits 0, or lists each failure and exits 1.
 
 ### Blender source and export
 

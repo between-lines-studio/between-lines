@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://bylc0xestn5vd"]
+
+[ext_resource type="PackedScene" uid="uid://bv2kao1dxbi1b" path="res://features/world/assets/objects/number_token.glb" id="1_mgyn3"]
+[ext_resource type="FontFile" uid="uid://dp60b7s3umfia" path="res://features/ui/assets/fonts/fredoka.ttf" id="2_6bcop"]
+
+[node name="NumberToken" type="Node3D" unique_id=971049857]
+
+[node name="Model" parent="." unique_id=977935128 instance=ExtResource("1_mgyn3")]
+
+[node name="Text" type="Label3D" parent="." unique_id=1987491949]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 0.02)
+pixel_size = 0.0015
+modulate = Color(0.353, 0.196, 0.09, 1)
+font = ExtResource("2_6bcop")
+font_size = 64
+outline_size = 0

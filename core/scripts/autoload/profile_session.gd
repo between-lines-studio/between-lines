@@ -135,20 +135,13 @@ func open_profiles_folder() -> Error:
 	return OS.shell_open(profiles_folder_path())
 
 
-## Saves the clock-in, then makes profile active. If either save fails, the active profile
-## stays as it was and no signal is emitted.
-func _activate(profile: PlayerProfile) -> Error:
+func _activate(profile: PlayerProfile) -> void:
 	profile.last_played_unix = _now()
-	var error := _roster.save_profile(profile)
-	if error != OK:
-		return error
-	error = _roster.set_last_active_id(profile.id())
-	if error != OK:
-		return error
+	_roster.save_profile(profile)
+	_roster.set_last_active_id(profile.id())
 	_active = profile
 	active_profile_changed.emit()
 	notices_changed.emit()
-	return OK
 
 
 func _now() -> int:
