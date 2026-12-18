@@ -1,0 +1,218 @@
+{
+ "dot_leg_r_backing_front": {
+  "x": 68.5,
+  "y": 176.5,
+  "w": 40.0,
+  "h": 78.0,
+  "part": "leg_r",
+  "layer": "backing",
+  "side": "front"
+ },
+ "dot_leg_l_backing_front": {
+  "x": 104.25,
+  "y": 178.5,
+  "w": 43.25,
+  "h": 77.5,
+  "part": "leg_l",
+  "layer": "backing",
+  "side": "front"
+ },
+ "dot_body_backing_front": {
+  "x": 66.5,
+  "y": 107.0,
+  "w": 72.0,
+  "h": 87.5,
+  "part": "body",
+  "layer": "backing",
+  "side": "front"
+ },
+ "dot_arm_r_backing_front": {
+  "x": 45.5,
+  "y": 117.5,
+  "w": 39.0,
+  "h": 57.0,
+  "part": "arm_r",
+  "layer": "backing",
+  "side": "front"
+ },
+ "dot_arm_l_backing_front": {
+  "x": 117.5,
+  "y": 117.5,
+  "w": 42.0,
+  "h": 56.0,
+  "part": "arm_l",
+  "layer": "backing",
+  "side": "front"
+ },
+ "dot_head_backing_front": {
+  "x": 42.5,
+  "y": 20.5,
+  "w": 117.0,
+  "h": 106.0,
+  "part": "head",
+  "layer": "backing",
+  "side": "front"
+ },
+ "dot_leg_r_art_front": {
+  "x": 64.0,
+  "y": 173.0,
+  "w": 38.0,
+  "h": 76.0,
+  "part": "leg_r",
+  "layer": "art",
+  "side": "front"
+ },
+ "dot_leg_l_art_front": {
+  "x": 99.75,
+  "y": 175.0,
+  "w": 42.25,
+  "h": 77.0,
+  "part": "leg_l",
+  "layer": "art",
+  "side": "front"
+ },
+ "dot_body_art_front": {
+  "x": 62.0,
+  "y": 103.5,
+  "w": 71.0,
+  "h": 86.5,
+  "part": "body",
+  "layer": "art",
+  "side": "front"
+ },
+ "dot_arm_r_art_front": {
+  "x": 42.0,
+  "y": 114.0,
+  "w": 36.25,
+  "h": 55.0,
+  "part": "arm_r",
+  "layer": "art",
+  "side": "front"
+ },
+ "dot_arm_l_art_front": {
+  "x": 113.75,
+  "y": 114.0,
+  "w": 39.25,
+  "h": 54.0,
+  "part": "arm_l",
+  "layer": "art",
+  "side": "front"
+ },
+ "dot_head_art_front": {
+  "x": 37.75,
+  "y": 17.0,
+  "w": 116.5,
+  "h": 104.0,
+  "part": "head",
+  "layer": "art",
+  "side": "front"
+ },
+ "dot_leg_r_backing_back": {
+  "x": 104.25,
+  "y": 178.5,
+  "w": 43.25,
+  "h": 77.5,
+  "part": "leg_r",
+  "layer": "backing",
+  "side": "back"
+ },
+ "dot_leg_l_backing_back": {
+  "x": 68.5,
+  "y": 176.5,
+  "w": 40.0,
+  "h": 78.0,
+  "part": "leg_l",
+  "layer": "backing",
+  "side": "back"
+ },
+ "dot_body_backing_back": {
+  "x": 66.5,
+  "y": 107.0,
+  "w": 72.0,
+  "h": 87.5,
+  "part": "body",
+  "layer": "backing",
+  "side": "back"
+ },
+ "dot_arm_r_backing_back": {
+  "x": 117.5,
+  "y": 117.5,
+  "w": 42.0,
+  "h": 56.0,
+  "part": "arm_r",
+  "layer": "backing",
+  "side": "back"
+ },
+ "dot_arm_l_backing_back": {
+  "x": 45.5,
+  "y": 117.5,
+  "w": 39.0,
+  "h": 57.0,
+  "part": "arm_l",
+  "layer": "backing",
+  "side": "back"
+ },
+ "dot_head_backing_back": {
+  "x": 42.25,
+  "y": 20.5,
+  "w": 117.25,
+  "h": 104.5,
+  "part": "head",
+  "layer": "backing",
+  "side": "back"
+ },
+ "dot_leg_r_art_back": {
+  "x": 99.75,
+  "y": 175.0,
+  "w": 42.25,
+  "h": 77.0,
+  "part": "leg_r",
+  "layer": "art",
+  "side": "back"
+ },
+ "dot_leg_l_art_back": {
+  "x": 64.0,
+  "y": 173.0,
+  "w": 38.0,
+  "h": 76.0,
+  "part": "leg_l",
+  "layer": "art",
+  "side": "back"
+ },
+ "dot_body_art_back": {
+  "x": 62.0,
+  "y": 103.5,
+  "w": 71.0,
+  "h": 86.5,
+  "part": "body",
+  "layer": "art",
+  "side": "back"
+ },
+ "dot_arm_r_art_back": {
+  "x": 113.75,
+  "y": 114.0,
+  "w": 39.25,
+  "h": 54.0,
+  "part": "arm_r",
+  "layer": "art",
+  "side": "back"
+ },
+ "dot_arm_l_art_back": {
+  "x": 42.0,
+  "y": 114.0,
+  "w": 36.25,
+  "h": 55.0,
+  "part": "arm_l",
+  "layer": "art",
+  "side": "back"
+ },
+ "dot_head_art_back": {
+  "x": 37.75,
+  "y": 17.0,
+  "w": 116.25,
+  "h": 103.5,
+  "part": "head",
+  "layer": "art",
+  "side": "back"
+ }
+}

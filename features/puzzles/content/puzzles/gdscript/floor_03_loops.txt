@@ -1,0 +1,8 @@
+# Floor 3: loops repeat work and can stop early.
+var score: int = 0
+for step in range(5):
+    score += 1
+    if score == 3:
+        break
+while score < 5:
+    score += 1

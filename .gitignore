@@ -50,3 +50,9 @@ Thumbs.db
 graphify-out/
 .agents/skills/graphify/
 .codex/hooks.json
+
+# Local editor tooling (godot-ai MCP plugin)
+addons/godot_ai/
+
+# Blender backup files written on every save
+*.blend[0-9]*

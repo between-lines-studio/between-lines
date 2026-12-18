@@ -1,0 +1,8 @@
+# Floor 5: arrays hold many values; nested logic checks each one.
+var scores: Array[int] = [4, 9, 2, 7]
+var passed: int = 0
+for score in scores:
+    if score >= 5:
+        passed += 1
+    else:
+        passed -= 1
