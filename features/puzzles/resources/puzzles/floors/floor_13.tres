@@ -1,0 +1,40 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://features/puzzles/scripts/puzzles/floor_data.gd" id="1_floor"]
+[ext_resource type="Script" path="res://features/puzzles/scripts/puzzles/challenge_data.gd" id="2_challenge"]
+[ext_resource type="Resource" path="res://features/puzzles/content/puzzles/python/conditionals/floor_13.tres" id="python"]
+[ext_resource type="Resource" path="res://features/puzzles/content/puzzles/javascript_typescript/conditionals/floor_13.tres" id="javascript_typescript"]
+
+[sub_resource type="Resource" id="Challenge_1"]
+script = ExtResource("2_challenge")
+mode = "Guided"
+instruction = "The guide points to the two possible access checks. Pass the badge check, Run, and Check."
+expected = {"admitted":1}
+
+[sub_resource type="Resource" id="Challenge_2"]
+script = ExtResource("2_challenge")
+mode = "Act"
+instruction = "Fail the badge check, pass the escort check, Run, and Check."
+expected = {"admitted":1}
+
+[sub_resource type="Resource" id="Challenge_3"]
+script = ExtResource("2_challenge")
+mode = "Act"
+instruction = "Pass both checks, Run, and Check."
+expected = {"admitted":1}
+
+[sub_resource type="Resource" id="Challenge_4"]
+script = ExtResource("2_challenge")
+mode = "Explain"
+instruction = "Fail both checks, Run, and Check. Explain why neither access route passes."
+expected = {"admitted":0}
+
+[resource]
+script = ExtResource("1_floor")
+floor_id = 13
+room_name = "Night Access"
+objective = "Permit access when a badge or escort is present."
+concept = "Logical or."
+challenges = Array[ExtResource("2_challenge")]([SubResource("Challenge_1"), SubResource("Challenge_2"), SubResource("Challenge_3"), SubResource("Challenge_4")])
+python = ExtResource("python")
+javascript_typescript = ExtResource("javascript_typescript")

@@ -1,0 +1,40 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://features/puzzles/scripts/puzzles/floor_data.gd" id="1_floor"]
+[ext_resource type="Script" path="res://features/puzzles/scripts/puzzles/challenge_data.gd" id="2_challenge"]
+[ext_resource type="Resource" path="res://features/puzzles/content/puzzles/python/dictionaries/floor_28.tres" id="python"]
+[ext_resource type="Resource" path="res://features/puzzles/content/puzzles/javascript_typescript/dictionaries/floor_28.tres" id="javascript_typescript"]
+
+[sub_resource type="Resource" id="Challenge_1"]
+script = ExtResource("2_challenge")
+mode = "Guided"
+instruction = "The guide points to the \"forms\" key. Find its paired value, Run, and Check."
+expected = {"forms":4}
+
+[sub_resource type="Resource" id="Challenge_2"]
+script = ExtResource("2_challenge")
+mode = "Act"
+instruction = "Find the \"forms\" record, update its value, and verify that the unrelated badge record stays the same."
+expected = {"forms":6,"stock":{"forms":6,"badges":2}}
+
+[sub_resource type="Resource" id="Challenge_3"]
+script = ExtResource("2_challenge")
+mode = "Act"
+instruction = "Add the \"folders\" key-value pair, retrieve both values, Run, and Check."
+expected = {"total":7}
+
+[sub_resource type="Resource" id="Challenge_4"]
+script = ExtResource("2_challenge")
+mode = "Explain"
+instruction = "Retrieve the record by its key, Run, and Check. Explain how a dictionary key differs from a list index."
+expected = {"folders":3}
+
+[resource]
+script = ExtResource("1_floor")
+floor_id = 28
+room_name = "Directory Archive"
+objective = "Find and update records by their named keys."
+concept = "Dictionaries and key-value pairs."
+challenges = Array[ExtResource("2_challenge")]([SubResource("Challenge_1"), SubResource("Challenge_2"), SubResource("Challenge_3"), SubResource("Challenge_4")])
+python = ExtResource("python")
+javascript_typescript = ExtResource("javascript_typescript")

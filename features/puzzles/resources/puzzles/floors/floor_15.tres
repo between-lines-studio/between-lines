@@ -1,0 +1,40 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://features/puzzles/scripts/puzzles/floor_data.gd" id="1_floor"]
+[ext_resource type="Script" path="res://features/puzzles/scripts/puzzles/challenge_data.gd" id="2_challenge"]
+[ext_resource type="Resource" path="res://features/puzzles/content/puzzles/python/loops/floor_15.tres" id="python"]
+[ext_resource type="Resource" path="res://features/puzzles/content/puzzles/javascript_typescript/loops/floor_15.tres" id="javascript_typescript"]
+
+[sub_resource type="Resource" id="Challenge_1"]
+script = ExtResource("2_challenge")
+mode = "Guided"
+instruction = "The guide points to the total board. Add two on each of three passes, Run, and Check."
+expected = {"total":6}
+
+[sub_resource type="Resource" id="Challenge_2"]
+script = ExtResource("2_challenge")
+mode = "Act"
+instruction = "Add one per pass across four passes. Run and Check."
+expected = {"total":4}
+
+[sub_resource type="Resource" id="Challenge_3"]
+script = ExtResource("2_challenge")
+mode = "Act"
+instruction = "Add three per pass across three passes. Run and Check."
+expected = {"total":9}
+
+[sub_resource type="Resource" id="Challenge_4"]
+script = ExtResource("2_challenge")
+mode = "Explain"
+instruction = "Add five on each pass, Run, and Check. Explain how each pass changes the running total."
+expected = {"total":10}
+
+[resource]
+script = ExtResource("1_floor")
+floor_id = 15
+room_name = "Mail Sorting"
+objective = "Track a running total across repeated batches."
+concept = "Accumulator pattern. Reuses loops and addition."
+challenges = Array[ExtResource("2_challenge")]([SubResource("Challenge_1"), SubResource("Challenge_2"), SubResource("Challenge_3"), SubResource("Challenge_4")])
+python = ExtResource("python")
+javascript_typescript = ExtResource("javascript_typescript")

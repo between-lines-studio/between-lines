@@ -1,0 +1,40 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://features/puzzles/scripts/puzzles/floor_data.gd" id="1_floor"]
+[ext_resource type="Script" path="res://features/puzzles/scripts/puzzles/challenge_data.gd" id="2_challenge"]
+[ext_resource type="Resource" path="res://features/puzzles/content/puzzles/python/loops/floor_14.tres" id="python"]
+[ext_resource type="Resource" path="res://features/puzzles/content/puzzles/javascript_typescript/loops/floor_14.tres" id="javascript_typescript"]
+
+[sub_resource type="Resource" id="Challenge_1"]
+script = ExtResource("2_challenge")
+mode = "Guided"
+instruction = "The guide points to the copier counter. Act out one increment per pass, Run, and Check."
+expected = {"copies":3}
+
+[sub_resource type="Resource" id="Challenge_2"]
+script = ExtResource("2_challenge")
+mode = "Act"
+instruction = "Act through all four passes. Run and compare the final counter."
+expected = {"copies":4}
+
+[sub_resource type="Resource" id="Challenge_3"]
+script = ExtResource("2_challenge")
+mode = "Act"
+instruction = "Act through both passes. Run and Check."
+expected = {"copies":2}
+
+[sub_resource type="Resource" id="Challenge_4"]
+script = ExtResource("2_challenge")
+mode = "Explain"
+instruction = "Track each pass, Run, and Check. Explain what determines the number of passes."
+expected = {"copies":5}
+
+[resource]
+script = ExtResource("1_floor")
+floor_id = 14
+room_name = "Copy Room"
+objective = "Process print jobs with a known number of repetitions."
+concept = "Counted for loop."
+challenges = Array[ExtResource("2_challenge")]([SubResource("Challenge_1"), SubResource("Challenge_2"), SubResource("Challenge_3"), SubResource("Challenge_4")])
+python = ExtResource("python")
+javascript_typescript = ExtResource("javascript_typescript")

@@ -1,0 +1,40 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://features/puzzles/scripts/puzzles/floor_data.gd" id="1_floor"]
+[ext_resource type="Script" path="res://features/puzzles/scripts/puzzles/challenge_data.gd" id="2_challenge"]
+[ext_resource type="Resource" path="res://features/puzzles/content/puzzles/python/variables/floor_01.tres" id="python"]
+[ext_resource type="Resource" path="res://features/puzzles/content/puzzles/javascript_typescript/variables/floor_01.tres" id="javascript_typescript"]
+
+[sub_resource type="Resource" id="Challenge_1"]
+script = ExtResource("2_challenge")
+mode = "Guided"
+instruction = "Read the request. The guide points to the register board. Place zero guest tokens there. Run the code and check the counter."
+expected = {"guests":0}
+
+[sub_resource type="Resource" id="Challenge_2"]
+script = ExtResource("2_challenge")
+mode = "Act"
+instruction = "Read the badge request. Place two badge tokens by the counter. Run and check."
+expected = {"badges":2}
+
+[sub_resource type="Resource" id="Challenge_3"]
+script = ExtResource("2_challenge")
+mode = "Act"
+instruction = "Count four visitor chairs. Run and compare the displayed count."
+expected = {"chairs":4}
+
+[sub_resource type="Resource" id="Challenge_4"]
+script = ExtResource("2_challenge")
+mode = "Explain"
+instruction = "Place one visitor token. Run and check. Explain what the assignment stores and where."
+expected = {"visitors":1}
+
+[resource]
+script = ExtResource("1_floor")
+floor_id = 1
+room_name = "Guest Area"
+objective = "Open the visitor register and welcome the first guests."
+concept = "Variables and assignment."
+challenges = Array[ExtResource("2_challenge")]([SubResource("Challenge_1"), SubResource("Challenge_2"), SubResource("Challenge_3"), SubResource("Challenge_4")])
+python = ExtResource("python")
+javascript_typescript = ExtResource("javascript_typescript")

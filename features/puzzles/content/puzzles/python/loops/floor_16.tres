@@ -1,0 +1,10 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://features/puzzles/scripts/puzzles/floor_snippets.gd" id="1_source"]
+
+[resource]
+script = ExtResource("1_source")
+snippets = PackedStringArray("remaining = 2\npasses = 0\n\nwhile remaining > 0:\n    remaining = remaining - 1\n    passes = passes + 1",
+"remaining = 3\npasses = 0\n\nwhile remaining > 0:\n    remaining = remaining - 1\n    passes = passes + 1",
+"remaining = 4\npasses = 0\n\nwhile remaining > 0:\n    remaining = remaining - 1\n    passes = passes + 1",
+"remaining = 6\npasses = 0\n\nwhile remaining > 0:\n    remaining = remaining - 2\n    passes = passes + 1")

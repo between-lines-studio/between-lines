@@ -1,0 +1,40 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://features/puzzles/scripts/puzzles/floor_data.gd" id="1_floor"]
+[ext_resource type="Script" path="res://features/puzzles/scripts/puzzles/challenge_data.gd" id="2_challenge"]
+[ext_resource type="Resource" path="res://features/puzzles/content/puzzles/python/loops/floor_24.tres" id="python"]
+[ext_resource type="Resource" path="res://features/puzzles/content/puzzles/javascript_typescript/loops/floor_24.tres" id="javascript_typescript"]
+
+[sub_resource type="Resource" id="Challenge_1"]
+script = ExtResource("2_challenge")
+mode = "Act"
+instruction = "Inspect each queue entry. Add one to the ready counter only when the entry is positive. Run and Check."
+expected = {"ready":2}
+
+[sub_resource type="Resource" id="Challenge_2"]
+script = ExtResource("2_challenge")
+mode = "Act"
+instruction = "Check each entry. Only the final entry qualifies. Run and Check."
+expected = {"ready":1}
+
+[sub_resource type="Resource" id="Challenge_3"]
+script = ExtResource("2_challenge")
+mode = "Act"
+instruction = "Check each entry and count each positive value. Run and Check."
+expected = {"ready":3}
+
+[sub_resource type="Resource" id="Challenge_4"]
+script = ExtResource("2_challenge")
+mode = "Main request and Explain"
+instruction = "Read the full dispatch request. Trace the queue one item at a time. Act out the ready count. Run and Check. Explain why the zero entry is skipped."
+expected = {"ready":3}
+
+[resource]
+script = ExtResource("1_floor")
+floor_id = 24
+room_name = "Dispatch Control"
+objective = "Count queued jobs with positive quantities and prepare the report."
+concept = "Integration. No new concept."
+challenges = Array[ExtResource("2_challenge")]([SubResource("Challenge_1"), SubResource("Challenge_2"), SubResource("Challenge_3"), SubResource("Challenge_4")])
+python = ExtResource("python")
+javascript_typescript = ExtResource("javascript_typescript")

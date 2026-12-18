@@ -1,0 +1,42 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://features/puzzles/scripts/puzzles/floor_data.gd" id="1_floor"]
+[ext_resource type="Script" path="res://features/puzzles/scripts/puzzles/challenge_data.gd" id="2_challenge"]
+[ext_resource type="Resource" path="res://features/puzzles/content/puzzles/python/arithmetic/floor_08.tres" id="python"]
+[ext_resource type="Resource" path="res://features/puzzles/content/puzzles/javascript_typescript/arithmetic/floor_08.tres" id="javascript_typescript"]
+
+[sub_resource type="Resource" id="Challenge_1"]
+script = ExtResource("2_challenge")
+mode = "Act"
+instruction = "Set three copies and two pages per copy. Run and check the expected total."
+expected = {"pages":6}
+
+[sub_resource type="Resource" id="Challenge_2"]
+script = ExtResource("2_challenge")
+mode = "Act"
+instruction = "Act out the fee calculation and addition. Run and check."
+expected = {"total":16}
+
+[sub_resource type="Resource" id="Challenge_3"]
+script = ExtResource("2_challenge")
+mode = "Act"
+instruction = "Count the items represented by the boxes. Run and compare."
+expected = {"total":12}
+
+[sub_resource type="Resource" id="Challenge_4"]
+script = ExtResource("2_challenge")
+mode = "Debug"
+instruction = "Read the work order. Run or observe the faulty result. Find the incorrect copy count and match it to the work order. Act out the corrected job, Run again, Check, and explain the mismatch."
+expected = {"pages":6}
+before_fix = {"pages":8}
+correction = "Change copies to 3."
+
+[resource]
+script = ExtResource("1_floor")
+floor_id = 8
+room_name = "Accounts Checkpoint"
+objective = "Find why an invoice requests too many pages. The work order requests three copies."
+concept = "Debugging a faulty numeric value."
+challenges = Array[ExtResource("2_challenge")]([SubResource("Challenge_1"), SubResource("Challenge_2"), SubResource("Challenge_3"), SubResource("Challenge_4")])
+python = ExtResource("python")
+javascript_typescript = ExtResource("javascript_typescript")

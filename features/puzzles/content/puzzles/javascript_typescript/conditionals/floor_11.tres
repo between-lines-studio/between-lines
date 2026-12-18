@@ -1,0 +1,10 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://features/puzzles/scripts/puzzles/floor_snippets.gd" id="1_source"]
+
+[resource]
+script = ExtResource("1_source")
+snippets = PackedStringArray("let priority = 1;\nlet lane = 0;\n\nif (priority === 1) {\n    lane = 1;\n} else if (priority === 2) {\n    lane = 2;\n} else {\n    lane = 3;\n}",
+"let priority = 2;\nlet lane = 0;\n\nif (priority === 1) {\n    lane = 1;\n} else if (priority === 2) {\n    lane = 2;\n} else {\n    lane = 3;\n}",
+"let priority = 4;\nlet lane = 0;\n\nif (priority === 1) {\n    lane = 1;\n} else if (priority === 2) {\n    lane = 2;\n} else {\n    lane = 3;\n}",
+"let priority = 2;\nlet lane = 0;\n\nif (priority === 1) {\n    lane = 1;\n} else if (priority === 2) {\n    lane = 2;\n} else {\n    lane = 3;\n}")

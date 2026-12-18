@@ -1,0 +1,40 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://features/puzzles/scripts/puzzles/floor_data.gd" id="1_floor"]
+[ext_resource type="Script" path="res://features/puzzles/scripts/puzzles/challenge_data.gd" id="2_challenge"]
+[ext_resource type="Resource" path="res://features/puzzles/content/puzzles/python/functions/floor_27.tres" id="python"]
+[ext_resource type="Resource" path="res://features/puzzles/content/puzzles/javascript_typescript/functions/floor_27.tres" id="javascript_typescript"]
+
+[sub_resource type="Resource" id="Challenge_1"]
+script = ExtResource("2_challenge")
+mode = "Guided"
+instruction = "The guide identifies the two parameter slots. Match each argument to its parameter, Run, and Check the result."
+expected = {"total":12}
+
+[sub_resource type="Resource" id="Challenge_2"]
+script = ExtResource("2_challenge")
+mode = "Act"
+instruction = "Place the copy count and pages-per-copy value in the correct argument positions. Run and Check."
+expected = {"pages":6}
+
+[sub_resource type="Resource" id="Challenge_3"]
+script = ExtResource("2_challenge")
+mode = "Act"
+instruction = "Match each value to its named parameter, follow the return calculation, Run, and Check."
+expected = {"total":7}
+
+[sub_resource type="Resource" id="Challenge_4"]
+script = ExtResource("2_challenge")
+mode = "Explain"
+instruction = "Trace each argument into its parameter, calculate the returned value, Run, and Check. Explain why the arguments must be in the correct order."
+expected = {"total":16}
+
+[resource]
+script = ExtResource("1_floor")
+floor_id = 27
+room_name = "Parameter Desk"
+objective = "Reuse one procedure with different job details."
+concept = "Function parameters, arguments, and returned values."
+challenges = Array[ExtResource("2_challenge")]([SubResource("Challenge_1"), SubResource("Challenge_2"), SubResource("Challenge_3"), SubResource("Challenge_4")])
+python = ExtResource("python")
+javascript_typescript = ExtResource("javascript_typescript")

@@ -1,0 +1,10 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://features/puzzles/scripts/puzzles/floor_snippets.gd" id="1_source"]
+
+[resource]
+script = ExtResource("1_source")
+snippets = PackedStringArray("stock = [2, 4]\ncount = len(stock)",
+"stock = [2, 4, 1]\ncount = len(stock)",
+"stock = [5, 1, 3, 2]\ncount = len(stock)",
+"stock = [7]\ncount = len(stock)")

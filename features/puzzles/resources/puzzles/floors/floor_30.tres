@@ -1,0 +1,42 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://features/puzzles/scripts/puzzles/floor_data.gd" id="1_floor"]
+[ext_resource type="Script" path="res://features/puzzles/scripts/puzzles/challenge_data.gd" id="2_challenge"]
+[ext_resource type="Resource" path="res://features/puzzles/content/puzzles/python/recursion/floor_30.tres" id="python"]
+[ext_resource type="Resource" path="res://features/puzzles/content/puzzles/javascript_typescript/recursion/floor_30.tres" id="javascript_typescript"]
+
+[sub_resource type="Resource" id="Challenge_1"]
+script = ExtResource("2_challenge")
+mode = "Guided"
+instruction = "The guide points to the base case and the recursive call. Trace each call until remaining reaches zero, then follow the returned values back. Run and Check."
+expected = {"count":2}
+
+[sub_resource type="Resource" id="Challenge_2"]
+script = ExtResource("2_challenge")
+mode = "Act"
+instruction = "Add one call-stack card per recursive call. Stop at the base case, trace the returns, Run, and Check."
+expected = {"count":4}
+
+[sub_resource type="Resource" id="Challenge_3"]
+script = ExtResource("2_challenge")
+mode = "Act"
+instruction = "Follow the index through each load. Stop when the index reaches the list length, then add the returned values while unwinding the calls."
+expected = {"total":7}
+
+[sub_resource type="Resource" id="Challenge_4"]
+script = ExtResource("2_challenge")
+mode = "Debug, Main request, and Explain"
+instruction = "Read the full archive request. Trace the calls and notice that the final item is not counted. Fix the base-case result, trace the returns again, Run, and Check. Explain why every recursive path needs a correct base case."
+expected = {"count":3}
+before_fix = {"count":2}
+correction = "Change the base-case return value to 1."
+
+[resource]
+script = ExtResource("1_floor")
+floor_id = 30
+room_name = "Recursive Records Vault"
+objective = "Trace a routine that repeats by calling itself until it reaches a stopping condition."
+concept = "Recursion, base cases, recursive calls, and call-stack tracing."
+challenges = Array[ExtResource("2_challenge")]([SubResource("Challenge_1"), SubResource("Challenge_2"), SubResource("Challenge_3"), SubResource("Challenge_4")])
+python = ExtResource("python")
+javascript_typescript = ExtResource("javascript_typescript")

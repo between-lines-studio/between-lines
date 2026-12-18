@@ -1,0 +1,40 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://features/puzzles/scripts/puzzles/floor_data.gd" id="1_floor"]
+[ext_resource type="Script" path="res://features/puzzles/scripts/puzzles/challenge_data.gd" id="2_challenge"]
+[ext_resource type="Resource" path="res://features/puzzles/content/puzzles/python/objects_classes/floor_29.tres" id="python"]
+[ext_resource type="Resource" path="res://features/puzzles/content/puzzles/javascript_typescript/objects_classes/floor_29.tres" id="javascript_typescript"]
+
+[sub_resource type="Resource" id="Challenge_1"]
+script = ExtResource("2_challenge")
+mode = "Guided"
+instruction = "The guide identifies the class blueprint and the new object. Follow the value into its attribute, Run, and Check."
+expected = {"count":4}
+
+[sub_resource type="Resource" id="Challenge_2"]
+script = ExtResource("2_challenge")
+mode = "Act"
+instruction = "Create two separate objects. Read each object’s own items attribute, Run, and Check."
+expected = {"total":6}
+
+[sub_resource type="Resource" id="Challenge_3"]
+script = ExtResource("2_challenge")
+mode = "Act"
+instruction = "Create the bin, call its method with two additional items, then inspect the updated attribute. Run and Check."
+expected = {"count":5}
+
+[sub_resource type="Resource" id="Challenge_4"]
+script = ExtResource("2_challenge")
+mode = "Explain"
+instruction = "Update the forms object without changing the badge object, Run, and Check. Explain the difference between a class and an object."
+expected = {"total":6}
+
+[resource]
+script = ExtResource("1_floor")
+floor_id = 29
+room_name = "Prototype Workshop"
+objective = "Create reusable supply-bin objects that keep their own values."
+concept = "Classes, objects, attributes, and methods."
+challenges = Array[ExtResource("2_challenge")]([SubResource("Challenge_1"), SubResource("Challenge_2"), SubResource("Challenge_3"), SubResource("Challenge_4")])
+python = ExtResource("python")
+javascript_typescript = ExtResource("javascript_typescript")

@@ -1,0 +1,42 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://features/puzzles/scripts/puzzles/floor_data.gd" id="1_floor"]
+[ext_resource type="Script" path="res://features/puzzles/scripts/puzzles/challenge_data.gd" id="2_challenge"]
+[ext_resource type="Resource" path="res://features/puzzles/content/puzzles/python/loops/floor_17.tres" id="python"]
+[ext_resource type="Resource" path="res://features/puzzles/content/puzzles/javascript_typescript/loops/floor_17.tres" id="javascript_typescript"]
+
+[sub_resource type="Resource" id="Challenge_1"]
+script = ExtResource("2_challenge")
+mode = "Act"
+instruction = "Practise a known loop count. Act each pass, Run, and Check."
+expected = {"copies":2}
+
+[sub_resource type="Resource" id="Challenge_2"]
+script = ExtResource("2_challenge")
+mode = "Act"
+instruction = "Act out three passes, Run, and Check."
+expected = {"copies":3}
+
+[sub_resource type="Resource" id="Challenge_3"]
+script = ExtResource("2_challenge")
+mode = "Act"
+instruction = "Act out five passes, Run, and Check."
+expected = {"copies":5}
+
+[sub_resource type="Resource" id="Challenge_4"]
+script = ExtResource("2_challenge")
+mode = "Debug"
+instruction = "Read the print request for three copies. Observe the four-copy result. Find the faulty value, fix it, Act out the corrected count, Run again, Check, and explain why the extra pass happened."
+expected = {"printed":3}
+before_fix = {"printed":4}
+correction = "Change copies to 3."
+
+[resource]
+script = ExtResource("1_floor")
+floor_id = 17
+room_name = "Printer Station"
+objective = "Fix a print run that repeats once too many."
+concept = "Debug a faulty loop value."
+challenges = Array[ExtResource("2_challenge")]([SubResource("Challenge_1"), SubResource("Challenge_2"), SubResource("Challenge_3"), SubResource("Challenge_4")])
+python = ExtResource("python")
+javascript_typescript = ExtResource("javascript_typescript")
