@@ -1,0 +1,134 @@
+class_name InteractionIndicatorVisual
+extends Node3D
+
+## Visual indicator listener that attaches to an InteractableObjectSlot and
+## renders a pulsing silhouette outline around `visual_root` plus a floating
+## prompt label for any swappable 3D asset.
+
+const INDICATOR_STATE := InteractionIndicatorSnapshot.IndicatorState
+
+const STATE_COLORS := {
+	INDICATOR_STATE.IDLE: Color(0.85, 0.80, 0.72, 0.0),
+	INDICATOR_STATE.FOCUSED: Color(1.0, 0.85, 0.28, 0.95),
+	INDICATOR_STATE.SELECTED: Color(0.20, 0.82, 0.72, 0.95),
+	INDICATOR_STATE.IN_USE: Color(0.32, 0.62, 0.96, 0.95),
+	INDICATOR_STATE.COMPLETE: Color(0.34, 0.80, 0.42, 0.95),
+	INDICATOR_STATE.LOCKED: Color(0.55, 0.57, 0.62, 0.80),
+	INDICATOR_STATE.ERROR: Color(0.95, 0.30, 0.28, 0.95),
+}
+
+@export var object_slot: InteractableObjectSlot
+@export var outline_thickness: float = 0.045
+@export var outline_alpha_min: float = 0.22
+@export var outline_alpha_max: float = 0.95
+@export var outline_fade_speed: float = 3.2
+@export var prompt_height: float = 2.2
+@export var show_prompt_when_idle: bool = false
+
+var _outline_material: StandardMaterial3D = null
+var _outline_base_color: Color = STATE_COLORS[INDICATOR_STATE.FOCUSED]
+var _prompt_label: Label3D = null
+var _fade_time: float = 0.0
+var _is_fading: bool = false
+
+
+func _ready() -> void:
+	_build_indicator_nodes()
+	var slot_resolved := _resolve_slot()
+	if slot_resolved == null:
+		return
+	if not slot_resolved.indicator_visual_updated.is_connected(_on_indicator_visual_updated):
+		slot_resolved.indicator_visual_updated.connect(_on_indicator_visual_updated)
+	var latest := slot_resolved.get_last_indicator_snapshot()
+	if latest != null:
+		_on_indicator_visual_updated(latest)
+
+
+func _process(delta: float) -> void:
+	if not _is_fading or _outline_material == null:
+		return
+	_fade_time += delta * outline_fade_speed
+	var wave := 0.5 + 0.5 * sin(_fade_time)
+	var alpha := lerpf(outline_alpha_min, outline_alpha_max, wave)
+	_outline_material.albedo_color = Color(
+		_outline_base_color.r, _outline_base_color.g, _outline_base_color.b, alpha
+	)
+
+
+func _resolve_slot() -> InteractableObjectSlot:
+	if object_slot != null:
+		return object_slot
+	if get_parent() is InteractableObjectSlot:
+		object_slot = get_parent() as InteractableObjectSlot
+	return object_slot
+
+
+func _build_indicator_nodes() -> void:
+	_outline_material = StandardMaterial3D.new()
+	_outline_material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	_outline_material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	_outline_material.cull_mode = BaseMaterial3D.CULL_FRONT
+	_outline_material.grow = true
+	_outline_material.grow_amount = outline_thickness
+	_outline_material.albedo_color = STATE_COLORS[INDICATOR_STATE.FOCUSED]
+
+	_prompt_label = Label3D.new()
+	_prompt_label.name = "IndicatorPromptLabel"
+	_prompt_label.position = Vector3(0.0, prompt_height, 0.0)
+	_prompt_label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	_prompt_label.font_size = 44
+	_prompt_label.outline_size = 10
+	_prompt_label.outline_modulate = Color(0.12, 0.10, 0.09, 0.95)
+	_prompt_label.no_depth_test = true
+	_prompt_label.visible = show_prompt_when_idle
+	add_child(_prompt_label)
+
+
+func _on_indicator_visual_updated(snapshot: InteractionIndicatorSnapshot) -> void:
+	if snapshot == null:
+		return
+
+	var color: Color = STATE_COLORS.get(snapshot.indicator_state, Color.WHITE)
+	var is_idle := snapshot.indicator_state == INDICATOR_STATE.IDLE
+
+	_outline_base_color = color
+	_is_fading = snapshot.indicator_state == INDICATOR_STATE.FOCUSED
+	_fade_time = 0.0
+
+	if _prompt_label != null:
+		_prompt_label.text = _format_world_prompt(snapshot)
+		_prompt_label.modulate = Color(1.0, 0.97, 0.90) if is_idle else color
+		_prompt_label.visible = show_prompt_when_idle or not is_idle
+
+	_apply_visual_root_outline(color, not is_idle)
+
+
+func _format_world_prompt(snapshot: InteractionIndicatorSnapshot) -> String:
+	var label_display := (
+		snapshot.object_label
+		if not snapshot.object_label.is_empty()
+		else String(snapshot.object_id)
+	)
+	if snapshot.prompt_input_hint.is_empty():
+		return label_display
+	return "[%s] %s" % [snapshot.prompt_input_hint, label_display]
+
+
+func _apply_visual_root_outline(tint: Color, enabled: bool) -> void:
+	var slot_resolved := _resolve_slot()
+	if slot_resolved == null or slot_resolved.visual_root == null:
+		return
+
+	if _outline_material != null:
+		_outline_material.grow_amount = outline_thickness
+		_outline_material.albedo_color = Color(tint.r, tint.g, tint.b, outline_alpha_max)
+
+	var overlay: Material = _outline_material if enabled else null
+	_set_overlay_recursive(slot_resolved.visual_root, overlay)
+
+
+func _set_overlay_recursive(node: Node, overlay: Material) -> void:
+	if node is GeometryInstance3D:
+		(node as GeometryInstance3D).material_overlay = overlay
+	for child in node.get_children():
+		_set_overlay_recursive(child, overlay)

@@ -18,7 +18,9 @@ const AXIS_THRESHOLD := 0.5
 const PANEL_GAP := 6.0
 const PANEL_RAIL_CLEARANCE := 16.0
 const CONTINUE_ACTION := OfficeMenuRail.CONTINUE_ACTION
+const PLAY_ACTION := &"play"
 const EXIT_ACTION := &"exit"
+const MAIN_GAMEPLAY_SCENE_PATH := "res://features/gameplay/scenes/main/main_gameplay.tscn"
 const MENU_MESSAGES: Dictionary[StringName, String] = {
 	CONTINUE_ACTION: "Your record is saved. Resuming a floor comes later.",
 	&"play": "The first request is still in the works.",
@@ -53,6 +55,7 @@ var _can_continue := false
 
 
 func _ready() -> void:
+	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 	resized.connect(_layout_stage)
 	resized.connect(_anchor_panels)
 	_play_menu_music()
@@ -190,6 +193,8 @@ func return_from_settings() -> void:
 
 func _activate_menu_action(action: StringName) -> void:
 	match action:
+		PLAY_ACTION:
+			get_tree().change_scene_to_file(MAIN_GAMEPLAY_SCENE_PATH)
 		EXIT_ACTION:
 			_open_exit_memo()
 		CONTINUE_ACTION:
