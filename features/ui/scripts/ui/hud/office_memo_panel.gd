@@ -18,7 +18,9 @@ var language_id := Languages.PYTHON
 var phase := "READ"
 var _slide: Tween
 var _speed := 1
-var _example: Dictionary = {}
+var _objective := ""
+var _instruction := ""
+var _open_note: StringName = &""
 
 
 func _draw() -> void:
@@ -54,19 +56,12 @@ func _ready() -> void:
 
 
 func load_challenge(room: int, challenge: int, language: String = language_id) -> bool:
-	_example = {}
 	var data := Loader.load_challenge(room, challenge, language)
 	if data.is_empty():
 		clear_challenge()
 		return false
 	_display(data, language)
 	return true
-
-
-## Allows an introductory example without adding it to campaign progression.
-func show_example(example: Dictionary) -> void:
-	_example = example
-	_display(example, language_id)
 
 
 func _display(data: Dictionary, language: String) -> void:
@@ -76,11 +71,11 @@ func _display(data: Dictionary, language: String) -> void:
 	%Challenge.text = "%d · %s" % [data.level_id, data.mode]
 	%Room.text = data.room_name
 	%Concept.text = data.concept.trim_suffix(".")
-	%Memo.hide()
 	set_steps([])
-	%Objective.text = data.objective
-	%Instruction.text = data.instruction
-	%Snippet.show_code(data.code if _example.is_empty() else data[language], language)
+	_objective = data.objective
+	_instruction = data.instruction
+	_show_note(&"Intro")
+	%Snippet.show_code(data.code, language)
 	set_phase("READ")
 	$Margin/Scroll.scroll_vertical = 0
 	show()
@@ -89,11 +84,7 @@ func _display(data: Dictionary, language: String) -> void:
 func set_language(language: String) -> void:
 	if language == language_id:
 		return
-	var source: String
-	if _example.is_empty():
-		source = Loader.load_challenge(floor_id, challenge_id, language).get("code", "")
-	else:
-		source = _example.get(language, "")
+	var source: String = Loader.load_challenge(floor_id, challenge_id, language).get("code", "")
 	if source.is_empty():
 		return
 	language_id = language
@@ -137,7 +128,9 @@ func _update_action() -> void:
 
 
 func clear_challenge() -> void:
-	_example = {}
+	_objective = ""
+	_instruction = ""
+	_open_note = &""
 	%Memo.hide()
 	set_steps([])
 	floor_id = 0
@@ -194,9 +187,32 @@ func _setup_controls() -> void:
 
 
 func _request(action: StringName) -> void:
-	if action == &"Intro":
-		%Memo.visible = not %Memo.visible
+	if action in [&"Intro", &"Help", &"Lesson", &"Notebook", &"Hint"]:
+		if _open_note == action:
+			%Memo.hide()
+			_open_note = &""
+		else:
+			_show_note(action)
 	action_requested.emit(action)
+
+
+func _show_note(action: StringName) -> void:
+	_open_note = action
+	%Objective.text = _objective
+	%Instruction.text = _instruction
+	match action:
+		&"Help":
+			%Objective.text = "Sidebar controls"
+			%Instruction.text = "Intro shows your task. Switch tabs to compare code. H opens a hint."
+		&"Lesson":
+			%Objective.text = %Concept.text
+		&"Notebook":
+			%Objective.text = "Your steps"
+			%Instruction.text = %Steps.text
+		&"Hint":
+			%Objective.text = %Concept.text
+			%Instruction.text = _objective
+	%Memo.show()
 
 
 func _unhandled_key_input(event: InputEvent) -> void:
@@ -215,6 +231,8 @@ func _cycle_speed() -> void:
 ## Player actions come from the office controller, never from the answer key.
 func set_steps(steps: PackedStringArray) -> void:
 	%Steps.text = "No steps yet" if steps.is_empty() else "\n".join(steps)
+	if _open_note == &"Notebook":
+		%Instruction.text = %Steps.text
 	for button in [%Undo, %Reset, %Run]:
 		button.disabled = steps.is_empty()
 

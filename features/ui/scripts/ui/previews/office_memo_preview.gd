@@ -1,20 +1,8 @@
 extends Control
-## Run with F6. F2 toggles the preview selectors without changing player progress.
+## Run with F6. F2 toggles the debug selectors without changing player progress.
 
 const Loader = preload("res://features/puzzles/scripts/puzzles/challenge_loader.gd")
 const TaskSkin = preload("res://features/ui/scripts/ui/learning_task_skin.gd")
-const SAMPLE := {
-	"floor_id": 0,
-	"challenge_id": 0,
-	"level_id": 1,
-	"mode": "Clock In",
-	"room_name": "Break Room",
-	"concept": "Variables",
-	"objective": "Label the coffee jar.",
-	"instruction": "Write coffee's value on the coffee jar.",
-	"python": "coffee = 2",
-	"javascript_typescript": "let coffee = 2;",
-}
 
 @onready var _hud := $HUD
 @onready var _selectors := $Dock/Panel/Controls/Selectors
@@ -38,8 +26,6 @@ func _ready() -> void:
 	_line.item_selected.connect(func(i): _hud.highlight_line(i + 1))
 	_hud.language_changed.connect(_refresh_lines)
 	_hud.get_node("%Handle").pressed.connect($Dock.hide)
-	_floor.add_item("Sample")
-	_floor.select(Loader.FLOOR_COUNT)
 	_refresh(0)
 
 
@@ -68,14 +54,9 @@ func _picker(title: String, count: int) -> OptionButton:
 func _refresh(_index: int) -> void:
 	var room: int = _floor.selected + 1
 	var challenge: int = _challenge.selected + 1
-	_challenge.disabled = room > Loader.FLOOR_COUNT
-	if _challenge.disabled:
-		_challenge.select(0)
-		_hud.show_example(SAMPLE)
-		_status.text = "SAMPLE    /    F2 to hide"
-	elif _hud.load_challenge(room, challenge):
+	if _hud.load_challenge(room, challenge):
 		var level := (room - 1) * Loader.CHALLENGES_PER_FLOOR + challenge
-		_status.text = "LEVEL %d OF %d    /    F2 to hide" % [level, Loader.LEVEL_COUNT]
+		_status.text = "Level %d of %d    ·    F2 to hide" % [level, Loader.LEVEL_COUNT]
 	else:
 		_status.text = "Challenge unavailable"
 		return

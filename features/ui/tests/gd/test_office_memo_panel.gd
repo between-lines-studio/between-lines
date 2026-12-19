@@ -23,8 +23,17 @@ func _run() -> void:
 	var snippet := hud.get_node("%Snippet")
 	var selectors := preview.get_node("Dock/Panel/Controls/Selectors")
 	await _settle()
-	_check(hud.floor_id == 0 and not preview.get_node("Dock").visible, "Sample start")
-	_check(hud.get_node("%Room").text == "Break Room", "Reference sample")
+	_check(hud.floor_id == 1 and hud.challenge_id == 1, "Campaign start")
+	_check(hud.get_node("%Room").text == "Guest Area", "First room")
+	_check(hud.get_node("%Memo").visible, "Show the assignment on entry")
+	_check(not preview.get_node("Dock").visible, "Debug selectors hidden")
+	_check(selectors.get_child(0).item_count == 30, "Only campaign floors")
+	_check(selectors.get_child(1).item_count == 4, "Four challenges per floor")
+	_check(snippet.line_count() == 1, "Single assignment")
+	_check(_source(snippet) == "guests = 0", "First Python snippet")
+	_check(hud.get_global_rect().encloses(snippet.get_global_rect()), "First snippet fits")
+	var memo_rect: Rect2 = hud.get_node("%Memo").get_global_rect()
+	_check(memo_rect.end.y <= snippet.global_position.y, "Memo above code")
 	_check(hud.get_node("%Run").disabled and hud.get_node("%Undo").disabled, "No steps")
 	await _capture("sidebar")
 	hud.get_node("%Handle").pressed.emit()
@@ -34,19 +43,30 @@ func _run() -> void:
 	await create_timer(0.3).timeout
 	_check(not hud.collapsed and absf(hud.position.x) < 1, "Reopen sidebar")
 	hud.get_node("%Intro").pressed.emit()
+	_check(not hud.get_node("%Memo").visible, "Dismiss memo")
+	hud.get_node("%Intro").pressed.emit()
 	_check(hud.get_node("%Memo").visible, "Intro opens the memo")
 	hud.set_steps(PackedStringArray(["Write a value"]))
 	_check(not hud.get_node("%Run").disabled, "Enable Run with steps")
-	hud.get_node("%Menu").pressed.emit()
-	_check(not preview.get_node("Dock").visible, "Menu stays separate from preview controls")
+	_check_notes(hud)
+	var requests: Array[StringName] = []
+	hud.action_requested.connect(func(action): requests.append(action))
+	_click(hud.get_node("%Menu"))
+	_check(requests == [&"Menu"], "Menu request reaches the host")
+	_check(not preview.get_node("Dock").visible, "Menu cannot open debug controls")
 	_toggle_preview()
 	_check(preview.get_node("Dock").visible, "F2 opens selectors")
-	_select(selectors.get_child(0), 0)
+	await _settle()
+	var dock := preview.get_node("Dock/Panel") as Control
+	_check(not dock.get_global_rect().intersects(hud.get_global_rect()), "No HUD overlap")
+	_select(selectors.get_child(1), 1)
+	_check(hud.challenge_id == 2 and _source(snippet) == "badges = 2", "Second task")
+	_select(selectors.get_child(1), 0)
 	_toggle_preview()
 	_check(not preview.get_node("Dock").visible, "F2 hides selectors")
 	await _settle()
 	_check(hud.floor_id == 1 and hud.challenge_id == 1, "Campaign start")
-	_check(not hud.get_node("%Memo").visible and hud.get_node("%Run").disabled, "Reset HUD")
+	_check(hud.get_node("%Memo").visible and hud.get_node("%Run").disabled, "Reset HUD")
 	_check(snippet.active_line == 1, "Initial highlight")
 	_check(hud.get_node("%Action").text == "Act out line 1", "Initial instruction")
 	_check(snippet.size.y > 60, "Code card height")
@@ -75,11 +95,12 @@ func _run() -> void:
 			var data := Loader.load_level(level, language)
 			_check(hud.load_challenge(data.floor_id, data.challenge_id, language), "Load level")
 			_check(hud.phase == "READ" and snippet.active_line == 1, "Reset on change")
+			_check(hud.get_node("%Memo").is_visible_in_tree(), "Memo on entry")
+			_check(hud.get_node("%Objective").text == data.objective, "Task objective")
 			_check(hud.get_node("%Instruction").text == data.instruction, "Memo text")
-			var displayed := PackedStringArray()
-			for row in snippet.get_node("Content/Scroll/Lines").get_children():
-				displayed.append(row.get_child(0).get_child(1).get_parsed_text())
-			_check("\n".join(displayed) == data.code, "Source at level %d %s" % [level, language])
+			_check(_source(snippet) == data.code, "Source at level %d %s" % [level, language])
+			if level <= 4:
+				_check(snippet.line_count() == 1, "One line per beginner task")
 		await process_frame
 	_check(not hud.load_challenge(31, 1), "Reject missing floor")
 	_check(not hud.visible and snippet.line_count() == 0, "Clear outdated content")
@@ -88,6 +109,43 @@ func _run() -> void:
 	if not _failed:
 		print("Office memo: PASS (240 listings, preview controls, state changes)")
 	quit(1 if _failed else 0)
+
+
+func _source(snippet: Node) -> String:
+	var displayed := PackedStringArray()
+	for row in snippet.get_node("Content/Scroll/Lines").get_children():
+		displayed.append(row.get_child(0).get_child(1).get_parsed_text())
+	return "\n".join(displayed)
+
+
+func _click(button: Button) -> void:
+	var event := InputEventMouseButton.new()
+	event.position = button.get_global_rect().get_center()
+	event.button_index = MOUSE_BUTTON_LEFT
+	event.pressed = true
+	root.push_input(event, true)
+	event.pressed = false
+	root.push_input(event, true)
+
+
+func _check_notes(hud: Node) -> void:
+	var memo := hud.get_node("%Memo")
+	var title := hud.get_node("%Objective")
+	var body := hud.get_node("%Instruction")
+	var objective: String = title.text
+	var instruction: String = body.text
+	hud.get_node("%Help").pressed.emit()
+	_check(memo.visible and title.text == "Sidebar controls", "Help")
+	hud.get_node("%Lesson").pressed.emit()
+	_check(title.text == "Variables and assignment" and body.text == instruction, "Lesson")
+	hud.get_node("%Notebook").pressed.emit()
+	_check(body.text == "Write a value", "Notebook")
+	hud.get_node("%Hint").pressed.emit()
+	_check(body.text == objective, "Hint")
+	hud.get_node("%Intro").pressed.emit()
+	_check(memo.visible and body.text == instruction, "Restore intro")
+	hud.get_node("%Intro").pressed.emit()
+	_check(not memo.visible, "Close intro")
 
 
 func _toggle_preview() -> void:
