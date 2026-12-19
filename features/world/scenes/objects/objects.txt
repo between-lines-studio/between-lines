@@ -1,3 +1,3 @@
 Purpose: Organize reusable scenes for interactive and decorative world objects.
 <asset>.tscn: one reusable scene per GLB in features/world/assets/objects/ that a floor places (Model, Body/Collision, optional Text label). Floors place these, never the GLB.
-Current scenes: office_desk, office_chair, visitor_chair, display_board, numeric_counter, number_token, office_trolley, cardboard_box, rug, low_table, side_table, floor_lamp, paper_stack, paper_tray, guest_token, badge_token, visitor_token (floor 1 uses all but number_token, which stays in the kit).
+Current scenes: office_desk, office_chair, visitor_chair, display_board, numeric_counter, number_token, office_trolley, cardboard_box, rug, low_table, side_table, floor_lamp, paper_stack, paper_tray, guest_token, badge_token, visitor_token, badge_reader, floor_arrow (floor 1 uses all but number_token, badge_reader and floor_arrow; number_token stays in the kit, and floor 2 adds badge_reader and floor_arrow).

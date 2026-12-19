@@ -7,20 +7,12 @@
 
 [node name="Model" parent="." unique_id=1842210473 instance=ExtResource("1_vst3m")]
 
-[node name="Text" type="Label3D" parent="." unique_id=959317205]
-transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0.0133, 0.025)
-pixel_size = 0.0015
-modulate = Color(0.353, 0.196, 0.09, 1)
-font = ExtResource("2_fredo")
-font_size = 64
-outline_size = 0
-
 [node name="Hello" type="Label3D" parent="." unique_id=1468203917]
-transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0.0085, -0.038)
-pixel_size = 0.00039
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0.008, 0.0025)
+pixel_size = 0.00165
 double_sided = false
 modulate = Color(0.353, 0.196, 0.09, 1)
-text = "HELLO"
+text = "HI"
 font = ExtResource("2_fredo")
 font_size = 64
 outline_size = 0

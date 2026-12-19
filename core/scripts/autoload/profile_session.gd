@@ -135,13 +135,18 @@ func open_profiles_folder() -> Error:
 	return OS.shell_open(profiles_folder_path())
 
 
-func _activate(profile: PlayerProfile) -> void:
+func _activate(profile: PlayerProfile) -> Error:
 	profile.last_played_unix = _now()
-	_roster.save_profile(profile)
-	_roster.set_last_active_id(profile.id())
+	var error := _roster.save_profile(profile)
+	if error != OK:
+		return error
+	error = _roster.set_last_active_id(profile.id())
+	if error != OK:
+		return error
 	_active = profile
 	active_profile_changed.emit()
 	notices_changed.emit()
+	return OK
 
 
 func _now() -> int:

@@ -178,13 +178,13 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15, 0.3, 0)
 
 [node name="VisitorToken1" parent="Props/TokenSupply" unique_id=1310150141 instance=ExtResource("22_visitor_token")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.35, 0.3, -0.16)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.355, 0.3, -0.16)
 
 [node name="VisitorToken2" parent="Props/TokenSupply" unique_id=1310150142 instance=ExtResource("22_visitor_token")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.35, 0.3, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.355, 0.3, 0)
 
 [node name="VisitorToken3" parent="Props/TokenSupply" unique_id=1310150143 instance=ExtResource("22_visitor_token")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.35, 0.3, 0.16)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.355, 0.3, 0.16)
 
 [editable path="RoomShellLounge"]
 [editable path="Props/Register/DisplayBoard"]
