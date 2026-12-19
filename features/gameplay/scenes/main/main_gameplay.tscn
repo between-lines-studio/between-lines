@@ -12,7 +12,6 @@ script = ExtResource("1_main_gameplay")
 [node name="OperationsManager" parent="." instance=ExtResource("2_player")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 3.6)
 walk_speed = 2.6
-collide_with_world_obstacles = true
 
 [node name="WorldCameraZoomRig" type="Node3D" parent="." node_paths=PackedStringArray("camera", "follow_anchor")]
 script = ExtResource("3_zoom_rig")

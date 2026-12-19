@@ -19,11 +19,6 @@ const IDLE_ANIMATION := &"idle"
 @export_range(0.0, 1.0, 0.01) var personal_space := 0.4
 ## Turn back toward the camera when standing still.
 @export var face_camera_when_idle := false
-## When true, walking checks 3D physics bodies (StaticBody3D furniture/props) and slides along them.
-@export var collide_with_world_obstacles := false
-@export_range(0.1, 1.0, 0.02) var collision_radius := 0.32
-@export_range(0.5, 2.5, 0.05) var collision_height := 1.1
-@export_range(0.05, 0.5, 0.01) var collision_floor_clearance := 0.15
 
 var _far_z := -INF
 var _near_z := INF
@@ -35,7 +30,6 @@ var _reduced_motion := false
 var _holding_rest_pose := false
 ## False until _ready finds the walk and idle clips.
 var _animated := false
-var _obstacle_shape: CylinderShape3D = null
 
 @onready var _visual: Node3D = $Visual
 @onready var _animation_player: AnimationPlayer = $Visual/AnimationPlayer
@@ -108,8 +102,6 @@ func walk(direction: Vector2, delta: float) -> void:
 	# Only the character that is walking steps around others; standing ones hold their ground.
 	if not step.is_zero_approx():
 		var candidate := _clamp_to_walk_area(_keep_clear(position + Vector3(step.x, 0.0, step.y)))
-		if collide_with_world_obstacles:
-			candidate = _resolve_world_collision(position, candidate)
 		# Clamping to the floor edge can undo the side-step, so check the final spot again.
 		if not _crowds_someone(candidate):
 			position = candidate
@@ -188,42 +180,3 @@ func _clamp_to_walk_area(target: Vector3) -> Vector3:
 	var half_width := remap(target.z, _far_z, _near_z, _far_half_width, _near_half_width)
 	target.x = clampf(target.x, -half_width, half_width)
 	return target
-
-
-func _resolve_world_collision(current_pos: Vector3, desired_pos: Vector3) -> Vector3:
-	if not _hits_world_obstacle(desired_pos):
-		return desired_pos
-
-	var slide_x := Vector3(desired_pos.x, current_pos.y, current_pos.z)
-	if not is_equal_approx(slide_x.x, current_pos.x) and not _hits_world_obstacle(slide_x):
-		return slide_x
-
-	var slide_z := Vector3(current_pos.x, current_pos.y, desired_pos.z)
-	if not is_equal_approx(slide_z.z, current_pos.z) and not _hits_world_obstacle(slide_z):
-		return slide_z
-
-	return current_pos
-
-
-func _hits_world_obstacle(local_pos: Vector3) -> bool:
-	var world_3d := get_world_3d()
-	if world_3d == null:
-		return false
-	if _obstacle_shape == null:
-		_obstacle_shape = CylinderShape3D.new()
-	_obstacle_shape.radius = collision_radius
-	_obstacle_shape.height = collision_height
-
-	var world_pos := local_pos
-	var parent_node := get_parent()
-	if parent_node is Node3D:
-		world_pos = (parent_node as Node3D).to_global(local_pos)
-
-	var center_y := collision_floor_clearance + collision_height * 0.5
-	var query := PhysicsShapeQueryParameters3D.new()
-	query.shape = _obstacle_shape
-	query.transform = Transform3D(Basis.IDENTITY, world_pos + Vector3(0.0, center_y, 0.0))
-	query.collide_with_bodies = true
-	query.collide_with_areas = false
-
-	return not world_3d.direct_space_state.intersect_shape(query, 1).is_empty()
