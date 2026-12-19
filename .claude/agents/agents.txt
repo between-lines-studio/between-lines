@@ -1,1 +1,2 @@
 Contains specialized Claude agent role definitions for project work.
+world/: interior-designer (room design specs in docs/design/rooms/), set-dresser (object scenes and floor Props) and room-critic (scores rooms against docs/design/interior-style-guide.md).

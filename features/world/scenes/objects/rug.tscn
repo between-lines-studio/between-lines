@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://cmj5bpkmcme8s"]
+
+[ext_resource type="PackedScene" uid="uid://7xj0gikahmfr" path="res://features/world/assets/objects/rug.glb" id="1_rug4k"]
+
+[node name="Rug" type="Node3D" unique_id=1038093794]
+
+[node name="Model" parent="." unique_id=426682380 instance=ExtResource("1_rug4k")]

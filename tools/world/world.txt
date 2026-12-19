@@ -1,0 +1,4 @@
+Purpose: Godot tools for placing world props.
+measure_room.gd: bounds of a floor scene's walls, openings, decor and placed props.
+measure_objects.gd: size, anchors, facing and materials of prop GLBs.
+render_floor.gd: PNG of a floor from its preview camera, or a top-down plan with --top (run without --headless).

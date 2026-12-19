@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://v3aqs3w7xlur"]
+
+[ext_resource type="PackedScene" uid="uid://botw6f2b0vqvr" path="res://features/world/assets/objects/floor_arrow.glb" id="1_flarw"]
+
+[node name="FloorArrow" type="Node3D" unique_id=1604387215]
+
+[node name="Model" parent="." unique_id=902716453 instance=ExtResource("1_flarw")]
