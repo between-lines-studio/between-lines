@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://dxnrcd6ydkspt"]
 
+[ext_resource type="PackedScene" path="res://features/player/scenes/player/operations_manager.tscn" id="1_7dghx"]
 [ext_resource type="PackedScene" uid="uid://vm0wmggmfen0" path="res://features/world/scenes/office/room_shell_lounge.tscn" id="1_room_shell_lounge"]
 [ext_resource type="Resource" uid="uid://dcjyu224n62h4" path="res://features/world/resources/office/themes/floor_01_guest_area.tres" id="2_floor_01_guest_area"]
 [ext_resource type="PackedScene" uid="uid://c1o8wq31tkjh3" path="res://features/world/assets/environments/office/modules/decor/decor_emblem_lobby.glb" id="3_decor_emblem_lobby"]
@@ -23,6 +24,12 @@
 [ext_resource type="PackedScene" uid="uid://b5pgsn8den3j8" path="res://features/world/scenes/objects/visitor_token.tscn" id="22_visitor_token"]
 
 [node name="Floor01GuestArea" type="Node3D" unique_id=7898580]
+
+[node name="OperationsManager" parent="." unique_id=1296682564 instance=ExtResource("1_7dghx")]
+transform = Transform3D(1.34, 0, 0, 0, 1.34, 0, 0, 0, 1.34, -6.2, 0, 0.5)
+walk_speed = 1.55
+walk_animation_speed = 1.6
+collide_with_world = true
 
 [node name="RoomShellLounge" parent="." unique_id=2127243072 instance=ExtResource("1_room_shell_lounge")]
 room_theme = ExtResource("2_floor_01_guest_area")
