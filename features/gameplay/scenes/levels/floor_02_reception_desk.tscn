@@ -3,7 +3,9 @@
 [ext_resource type="PackedScene" uid="uid://vm0wmggmfen0" path="res://features/world/scenes/office/room_shell_lounge.tscn" id="1_room_shell_lounge"]
 [ext_resource type="Resource" uid="uid://bdejgnivjfug2" path="res://features/world/resources/office/themes/floor_02_reception_desk.tres" id="2_floor_02_reception_desk"]
 [ext_resource type="PackedScene" uid="uid://c1o8wq31tkjh3" path="res://features/world/assets/environments/office/modules/decor/decor_emblem_lobby.glb" id="3_decor_emblem_lobby"]
+[ext_resource type="PackedScene" path="res://features/world/scenes/office/wall_collision.tscn" id="3_xccwe"]
 [ext_resource type="PackedScene" uid="uid://dw5rlw5ojohwk" path="res://features/world/scenes/office/lighting_afternoon.tscn" id="4_lighting_afternoon"]
+[ext_resource type="PackedScene" path="res://features/player/scenes/player/operations_manager.tscn" id="4_w1coh"]
 [ext_resource type="PackedScene" uid="uid://cytvqjodu0dij" path="res://features/world/scenes/objects/office_desk.tscn" id="5_office_desk"]
 [ext_resource type="PackedScene" uid="uid://bhesktxnd3r2h" path="res://features/world/scenes/objects/numeric_counter.tscn" id="6_numeric_counter"]
 [ext_resource type="FontFile" uid="uid://dp60b7s3umfia" path="res://features/ui/assets/fonts/fredoka.ttf" id="7_fredoka"]
@@ -52,6 +54,14 @@ roughness = 0.9
 
 [node name="RoomShellLounge" parent="." unique_id=356300786 instance=ExtResource("1_room_shell_lounge")]
 room_theme = ExtResource("2_floor_02_reception_desk")
+
+[node name="WallCollision2" parent="RoomShellLounge" unique_id=1819451321 instance=ExtResource("3_xccwe")]
+
+[node name="OperationsManager" parent="RoomShellLounge/WallCollision2" unique_id=1693823154 instance=ExtResource("4_w1coh")]
+transform = Transform3D(1.34, 0, 0, 0, 1.34, 0, 0, 0, 1.34, -6.2, 0, 0.5)
+walk_speed = 1.55
+walk_animation_speed = 1.6
+collide_with_world = true
 
 [node name="Header" parent="RoomShellLounge/Decor/FloorBoard" parent_id_path=PackedInt32Array(356300786, 1384187638) index="3" unique_id=547107837]
 text = "FLOOR 2  ·  RECEPTION DESK"

@@ -19,15 +19,27 @@ const PANEL_GAP := 6.0
 const PANEL_RAIL_CLEARANCE := 16.0
 const CONTINUE_ACTION := OfficeMenuRail.CONTINUE_ACTION
 const EXIT_ACTION := &"exit"
+const NEW_GAME_ACTION := OfficeMenuRail.NEW_GAME_ACTION
+const LEVEL_MAP_SCENE := "res://features/ui/scenes/ui/menus/level_map.tscn"
 const MENU_MESSAGES: Dictionary[StringName, String] = {
-	CONTINUE_ACTION: "Your record is saved. Resuming a floor comes later.",
-	&"play": "The first request is still in the works.",
 	&"how_to_play": "Read the evidence, rebuild the Work Queue, and watch Pip run it.",
 }
 const SWITCH_FAILED_TEXT := "That profile file couldn't be opened."
 ## Shown when CONTINUE is pressed with no unfinished floor to resume.
 const NOTHING_TO_CONTINUE_TEXT := "Nothing to resume yet. Choose NEW GAME to start a floor."
+## Shown when LevelProgress refuses CONTINUE's floor, or its scene can't load.
+const CONTINUE_LOCKED_TEXT := "That floor is locked. Choose NEW GAME to pick a floor."
+const FLOOR_LOAD_FAILED_TEXT := "That floor's files are missing. Choose NEW GAME to pick another."
 
+## Set by a screen that returns here (the floor directory sets NEW GAME): the rail action to
+## focus when the menu opens. Cleared once used.
+static var focus_on_open: StringName = &""
+
+## True after NEW GAME opened the personnel file because nobody was clocked in: a successful
+## clock-in continues to the floor directory.
+var _map_after_clock_in := false
+## True once a scene change has been requested, so a second press does nothing.
+var _leaving := false
 ## The rail button that last had focus; Left and Down from the top bar lead back to it.
 var _last_rail_action: StringName = &""
 ## The control that had focus when the exit memo opened; focus returns there.
@@ -86,6 +98,9 @@ func _ready() -> void:
 	_layout_stage()
 	_link_focus()
 	_menu_rail.focus_first_action()
+	if not focus_on_open.is_empty():
+		_menu_rail.focus_action(focus_on_open)
+		focus_on_open = &""
 
 
 func _input(event: InputEvent) -> void:
@@ -192,13 +207,54 @@ func _activate_menu_action(action: StringName) -> void:
 	match action:
 		EXIT_ACTION:
 			_open_exit_memo()
+		NEW_GAME_ACTION:
+			_open_floor_directory()
 		CONTINUE_ACTION:
-			_show_status(
-				MENU_MESSAGES[CONTINUE_ACTION] if _can_continue else NOTHING_TO_CONTINUE_TEXT
-			)
+			_continue_floor()
 		_:
 			if MENU_MESSAGES.has(action):
 				_show_status(MENU_MESSAGES[action])
+
+
+## NEW GAME opens the floor directory. With nobody clocked in it opens the personnel file
+## first, and a successful clock-in continues to the directory (level_map.md, Purpose).
+func _open_floor_directory() -> void:
+	if _profile_session != null and _profile_session.active_profile() == null:
+		_map_after_clock_in = true
+		_open_profile_file()
+		return
+	_change_scene(LEVEL_MAP_SCENE)
+
+
+## CONTINUE goes straight into the next-up floor through LevelProgress (via FloorEntry). With
+## every floor approved there is nothing next, so it opens the floor directory instead.
+func _continue_floor() -> void:
+	var profile: PlayerProfile = null
+	if _profile_session != null:
+		profile = _profile_session.active_profile()
+	if profile == null:
+		_show_status(NOTHING_TO_CONTINUE_TEXT)
+		return
+	var next_floor := LevelProgress.next_floor(profile)
+	if next_floor == 0:
+		_change_scene(LEVEL_MAP_SCENE)
+		return
+	if _leaving:
+		return
+	var result := FloorEntry.enter(get_tree(), profile, next_floor)
+	if result == OK:
+		_leaving = true
+	elif result == ERR_UNAUTHORIZED:
+		_show_status(CONTINUE_LOCKED_TEXT)
+	else:
+		_show_status(FLOOR_LOAD_FAILED_TEXT)
+
+
+func _change_scene(scene_path: String) -> void:
+	if _leaving:
+		return
+	_status_note.hide_note()
+	_leaving = get_tree().change_scene_to_file(scene_path) == OK
 
 
 ## Shows message on the status note beside the control that has focus after the action, or
@@ -356,6 +412,11 @@ func _open_new_profile() -> void:
 
 
 func _on_profile_file_closed() -> void:
+	if _map_after_clock_in:
+		_map_after_clock_in = false
+		if _profile_session.active_profile() != null:
+			# Clocked in from NEW GAME: carry on to the floor directory once the file is shut.
+			_change_scene.call_deferred(LEVEL_MAP_SCENE)
 	_set_menu_interactive(true)
 	if not _top_bar.focus_item(OfficeMenuTopBar.PROFILE_ITEM):
 		_menu_rail.focus_first_action()
