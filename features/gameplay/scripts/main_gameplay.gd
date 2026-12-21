@@ -12,6 +12,8 @@ const ZOOM_MODE := CameraZoomSnapshot.ZoomMode
 const MAIN_MENU_SCENE_PATH := "res://features/ui/scenes/ui/menus/main_menu.tscn"
 const INTERACTION_RANGE_METERS := 0.5
 const FALLBACK_OBJECT_RADIUS := 0.55
+const FORWARD_RAY_LENGTH := 1.6
+const FRONT_PRIORITY_BIAS := 0.45
 const DEFAULT_SPAWN_POSITION := Vector3(0.0, 0.0, 3.6)
 
 const PLAYABLE_FLOOR_SCENES: Array[String] = [
@@ -28,6 +30,7 @@ var _active_floor_index: int = 0
 var _slots_bound: Array[InteractableObjectSlot] = []
 var _slots_by_id: Dictionary = {}
 var _last_player_position: Vector3 = Vector3.INF
+var _player_facing_direction: Vector2 = Vector2(0.0, -1.0)
 var _proximity_focused_id: StringName = &""
 var _sidebar_open: bool = false
 
@@ -63,7 +66,10 @@ func _exit_tree() -> void:
 func _process(_delta: float) -> void:
 	if _player == null:
 		return
-	if _player.global_position.distance_squared_to(_last_player_position) > 0.0001:
+	var moved_delta := _player.global_position - _last_player_position
+	var horizontal_move := Vector2(moved_delta.x, moved_delta.z)
+	if horizontal_move.length_squared() > 0.0001:
+		_player_facing_direction = horizontal_move.normalized()
 		_last_player_position = _player.global_position
 		_update_proximity_focus()
 		if _zoom_rig != null:
@@ -264,16 +270,66 @@ func _update_proximity_focus() -> void:
 
 
 func _find_nearest_slot_id(origin: Vector3) -> StringName:
+	var front_ray_id := _raycast_front_slot_id(origin)
+	if front_ray_id != &"":
+		return front_ray_id
+
 	var best_id: StringName = &""
-	var best_clearance := INTERACTION_RANGE_METERS
+	var best_score := INF
 	for slot in _slots_bound:
 		if not is_instance_valid(slot):
 			continue
 		var clearance := _measure_horizontal_clearance(slot, origin)
-		if clearance <= best_clearance:
-			best_clearance = clearance
+		if clearance > INTERACTION_RANGE_METERS:
+			continue
+		var to_slot := Vector2(slot.global_position.x - origin.x, slot.global_position.z - origin.z)
+		var facing_dot := (
+			to_slot.normalized().dot(_player_facing_direction)
+			if to_slot.length_squared() > 0.0001
+			else 1.0
+		)
+		var score := clearance - facing_dot * FRONT_PRIORITY_BIAS
+		if score < best_score:
+			best_score = score
 			best_id = slot.object_id
 	return best_id
+
+
+func _raycast_front_slot_id(origin: Vector3) -> StringName:
+	var world_3d := get_world_3d()
+	if world_3d == null:
+		return &""
+	var forward_3d := Vector3(_player_facing_direction.x, 0.0, _player_facing_direction.y)
+	if forward_3d.length_squared() <= 0.0001:
+		return &""
+	var space_state := world_3d.direct_space_state
+	for ray_height in [0.75, 0.35]:
+		var ray_from := origin + Vector3(0.0, ray_height, 0.0)
+		var ray_to := ray_from + forward_3d * FORWARD_RAY_LENGTH
+		var query := PhysicsRayQueryParameters3D.create(ray_from, ray_to)
+		query.collide_with_bodies = true
+		query.collide_with_areas = true
+		var hit := space_state.intersect_ray(query)
+		if hit.is_empty():
+			continue
+		var collider := hit.get("collider") as Node
+		var slot := _find_bound_slot_for_node(collider)
+		if (
+			slot != null
+			and _measure_horizontal_clearance(slot, origin) <= INTERACTION_RANGE_METERS + 0.35
+		):
+			return slot.object_id
+	return &""
+
+
+func _find_bound_slot_for_node(node: Node) -> InteractableObjectSlot:
+	var current := node
+	while current != null:
+		for slot in _slots_bound:
+			if is_instance_valid(slot) and (slot == current or slot.visual_root == current):
+				return slot
+		current = current.get_parent()
+	return null
 
 
 func _measure_horizontal_clearance(slot: InteractableObjectSlot, origin: Vector3) -> float:

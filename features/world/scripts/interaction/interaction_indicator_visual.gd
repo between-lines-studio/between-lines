@@ -76,8 +76,8 @@ func _build_indicator_nodes() -> void:
 	_prompt_label.name = "IndicatorPromptLabel"
 	_prompt_label.position = Vector3(0.0, prompt_height, 0.0)
 	_prompt_label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
-	_prompt_label.font_size = 44
-	_prompt_label.outline_size = 10
+	_prompt_label.font_size = 22
+	_prompt_label.outline_size = 5
 	_prompt_label.outline_modulate = Color(0.12, 0.10, 0.09, 0.95)
 	_prompt_label.no_depth_test = true
 	_prompt_label.visible = show_prompt_when_idle
