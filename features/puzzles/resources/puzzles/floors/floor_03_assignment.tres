@@ -1,0 +1,73 @@
+[gd_resource type="Resource" script_class="FloorConfig" format=3]
+
+[ext_resource type="Resource" path="res://features/puzzles/resources/puzzles/concepts/assignment.tres" id="1_n3tka"]
+[ext_resource type="Script" path="res://features/puzzles/scripts/components/control_flow_node.gd" id="2_rs371"]
+[ext_resource type="Script" path="res://features/puzzles/scripts/components/code_variable.gd" id="3_n2dy2"]
+[ext_resource type="Script" path="res://features/puzzles/scripts/floors/floor_config.gd" id="4_k1m3o"]
+
+[sub_resource type="Resource" id="Resource_p5lcl"]
+script = ExtResource("3_n2dy2")
+name = "signed"
+initial_value = "4"
+line = 6
+description = "C1 live count."
+
+[sub_resource type="Resource" id="Resource_wtbmf"]
+script = ExtResource("3_n2dy2")
+name = "copy"
+initial_value = "signed"
+line = 7
+description = "C1 copy of the live count."
+
+[sub_resource type="Resource" id="Resource_4jcq8"]
+script = ExtResource("3_n2dy2")
+name = "stock"
+initial_value = "3"
+line = 12
+description = "C2 live count."
+
+[sub_resource type="Resource" id="Resource_5h3h0"]
+script = ExtResource("3_n2dy2")
+name = "saved"
+initial_value = "stock"
+line = 13
+description = "C2 copy of the stock."
+
+[sub_resource type="Resource" id="Resource_s7iqv"]
+script = ExtResource("3_n2dy2")
+name = "queue"
+initial_value = "2"
+line = 18
+description = "C3 live count."
+
+[sub_resource type="Resource" id="Resource_4lvwl"]
+script = ExtResource("3_n2dy2")
+name = "snapshot"
+initial_value = "queue"
+line = 19
+description = "C3 copy of the queue."
+
+[sub_resource type="Resource" id="Resource_1ea2r"]
+script = ExtResource("3_n2dy2")
+name = "visitors"
+initial_value = "7"
+line = 25
+description = "C4 live visitor count."
+
+[sub_resource type="Resource" id="Resource_qssr1"]
+script = ExtResource("3_n2dy2")
+name = "intake"
+initial_value = "visitors"
+line = 26
+description = "C4 intake copy of the visitors."
+
+[resource]
+resource_name = "Floor 3 - Visitor Log Nook"
+script = ExtResource("4_k1m3o")
+floor_number = 3
+concept = ExtResource("1_n3tka")
+learning_objective = "Save an intake snapshot while the live visitor count changes."
+title = "Floor 3 - Visitor Log Nook"
+language = "Python"
+code_path = "res://features/puzzles/content/puzzles/python/floor_03_assignment.txt"
+initial_variables = Array[ExtResource("3_n2dy2")]([SubResource("Resource_p5lcl"), SubResource("Resource_wtbmf"), SubResource("Resource_4jcq8"), SubResource("Resource_5h3h0"), SubResource("Resource_s7iqv"), SubResource("Resource_4lvwl"), SubResource("Resource_1ea2r"), SubResource("Resource_qssr1")])

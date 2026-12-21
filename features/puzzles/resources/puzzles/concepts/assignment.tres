@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="FloorConcept" format=3]
+
+[ext_resource type="Script" path="res://features/puzzles/scripts/floors/floor_concept.gd" id="1_1edev"]
+
+[resource]
+resource_name = "Concept - Assignment"
+script = ExtResource("1_1edev")
+id = &"assignment"
+title = "Assignment"
+description = "Assigning a value from another variable."
+target_structures = Array[String](["="])
+difficulty = 3

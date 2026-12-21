@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://ccqkktaei7gh6"]
+
+[ext_resource type="PackedScene" uid="uid://8x756b1fwixc" path="res://features/world/assets/objects/wet_floor_sign.glb" id="1_wfs3k"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wfs3k"]
+size = Vector3(0.3, 0.55, 0.3)
+
+[node name="WetFloorSign" type="Node3D" unique_id=1403917262]
+
+[node name="Model" parent="." unique_id=871530244 instance=ExtResource("1_wfs3k")]
+
+[node name="Body" type="StaticBody3D" parent="." unique_id=1590482713]
+
+[node name="Collision" type="CollisionShape3D" parent="Body" unique_id=640218935]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.275, 0)
+shape = SubResource("BoxShape3D_wfs3k")

@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="FloorCatalog" load_steps=38 format=3]
+[gd_resource type="Resource" script_class="FloorCatalog" load_steps=41 format=3]
 
 [ext_resource type="Script" path="res://features/puzzles/scripts/floors/floor_config.gd" id="1_e6yr8"]
 [ext_resource type="Resource" path="res://features/puzzles/resources/puzzles/concepts/variables.tres" id="2_ye5y1"]
@@ -6,7 +6,7 @@
 [ext_resource type="Script" path="res://features/puzzles/scripts/components/code_variable.gd" id="4_5wd1a"]
 [ext_resource type="Resource" path="res://features/puzzles/resources/puzzles/concepts/conditionals.tres" id="5_13syt"]
 [ext_resource type="Script" path="res://features/puzzles/scripts/floors/floor_catalog.gd" id="5_m4mhq"]
-[ext_resource type="Resource" path="res://features/puzzles/resources/puzzles/concepts/loops.tres" id="6_eyem7"]
+[ext_resource type="Resource" path="res://features/puzzles/resources/puzzles/concepts/assignment.tres" id="6_12dum"]
 [ext_resource type="Resource" path="res://features/puzzles/resources/puzzles/concepts/functions.tres" id="7_1r0xx"]
 [ext_resource type="Resource" path="res://features/puzzles/resources/puzzles/concepts/arrays_nested.tres" id="8_ls2xn"]
 
@@ -98,57 +98,72 @@ code_path = "res://features/puzzles/content/puzzles/gdscript/floor_02_conditiona
 initial_variables = Array[ExtResource("4_5wd1a")]([SubResource("Resource_82mc4")])
 control_flow = Array[ExtResource("3_b83nv")]([SubResource("Resource_webf8"), SubResource("Resource_fd34a"), SubResource("Resource_r8nb5")])
 
-[sub_resource type="Resource" id="Resource_l85j7"]
-script = ExtResource("3_b83nv")
-kind = "for"
-condition = "step in range(5)"
-line = 3
-depth = 0
-description = "Repeats five times."
-
-[sub_resource type="Resource" id="Resource_ihtoj"]
-script = ExtResource("3_b83nv")
-kind = "if"
-condition = "score == 3"
-line = 5
-depth = 1
-description = "Checks when to stop early."
-
-[sub_resource type="Resource" id="Resource_5konv"]
-script = ExtResource("3_b83nv")
-kind = "break"
-condition = ""
-line = 6
-depth = 2
-description = "Leaves the for loop."
-
-[sub_resource type="Resource" id="Resource_x57hl"]
-script = ExtResource("3_b83nv")
-kind = "while"
-condition = "score < 5"
-line = 7
-depth = 0
-description = "Repeats until score reaches five."
-
-[sub_resource type="Resource" id="Resource_vd84g"]
+[sub_resource type="Resource" id="Resource_p5lcl"]
 script = ExtResource("4_5wd1a")
-name = "score"
-type_hint = "int"
-initial_value = "0"
-line = 2
-description = "Changes on each repeat."
+name = "signed"
+initial_value = "4"
+line = 6
+description = "C1 live count."
+
+[sub_resource type="Resource" id="Resource_wtbmf"]
+script = ExtResource("4_5wd1a")
+name = "copy"
+initial_value = "signed"
+line = 7
+description = "C1 copy of the live count."
+
+[sub_resource type="Resource" id="Resource_4jcq8"]
+script = ExtResource("4_5wd1a")
+name = "stock"
+initial_value = "3"
+line = 12
+description = "C2 live count."
+
+[sub_resource type="Resource" id="Resource_5h3h0"]
+script = ExtResource("4_5wd1a")
+name = "saved"
+initial_value = "stock"
+line = 13
+description = "C2 copy of the stock."
+
+[sub_resource type="Resource" id="Resource_s7iqv"]
+script = ExtResource("4_5wd1a")
+name = "queue"
+initial_value = "2"
+line = 18
+description = "C3 live count."
+
+[sub_resource type="Resource" id="Resource_4lvwl"]
+script = ExtResource("4_5wd1a")
+name = "snapshot"
+initial_value = "queue"
+line = 19
+description = "C3 copy of the queue."
+
+[sub_resource type="Resource" id="Resource_1ea2r"]
+script = ExtResource("4_5wd1a")
+name = "visitors"
+initial_value = "7"
+line = 25
+description = "C4 live visitor count."
+
+[sub_resource type="Resource" id="Resource_qssr1"]
+script = ExtResource("4_5wd1a")
+name = "intake"
+initial_value = "visitors"
+line = 26
+description = "C4 intake copy of the visitors."
 
 [sub_resource type="Resource" id="Resource_o0w74"]
-resource_name = "Floor 3 - Loops"
+resource_name = "Floor 3 - Visitor Log Nook"
 script = ExtResource("1_e6yr8")
 floor_number = 3
-concept = ExtResource("6_eyem7")
-learning_objective = "Trace the repeated work and the early stop."
-title = "Floor 3 - Loops"
-language = "GDScript"
-code_path = "res://features/puzzles/content/puzzles/gdscript/floor_03_loops.txt"
-initial_variables = Array[ExtResource("4_5wd1a")]([SubResource("Resource_vd84g")])
-control_flow = Array[ExtResource("3_b83nv")]([SubResource("Resource_l85j7"), SubResource("Resource_ihtoj"), SubResource("Resource_5konv"), SubResource("Resource_x57hl")])
+concept = ExtResource("6_12dum")
+learning_objective = "Save an intake snapshot while the live visitor count changes."
+title = "Floor 3 - Visitor Log Nook"
+language = "Python"
+code_path = "res://features/puzzles/content/puzzles/python/floor_03_assignment.txt"
+initial_variables = Array[ExtResource("4_5wd1a")]([SubResource("Resource_p5lcl"), SubResource("Resource_wtbmf"), SubResource("Resource_4jcq8"), SubResource("Resource_5h3h0"), SubResource("Resource_s7iqv"), SubResource("Resource_4lvwl"), SubResource("Resource_1ea2r"), SubResource("Resource_qssr1")])
 
 [sub_resource type="Resource" id="Resource_ei02x"]
 script = ExtResource("3_b83nv")
