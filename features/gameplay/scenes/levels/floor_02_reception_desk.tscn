@@ -16,6 +16,7 @@
 [ext_resource type="PackedScene" uid="uid://dsa4ragpwpae1" path="res://features/world/scenes/objects/visitor_chair.tscn" id="14_visitor_chair"]
 [ext_resource type="PackedScene" uid="uid://ddsdwt0x6i3kl" path="res://features/world/scenes/objects/floor_lamp.tscn" id="15_floor_lamp"]
 [ext_resource type="PackedScene" uid="uid://v3aqs3w7xlur" path="res://features/world/scenes/objects/floor_arrow.tscn" id="16_floor_arrow"]
+[ext_resource type="Script" path="res://features/gameplay/scripts/floor_object_config.gd" id="17_floor_object_config"]
 
 [sub_resource type="Animation" id="Animation_flicker"]
 resource_name = "flicker"
@@ -64,6 +65,8 @@ albedo_color = Color(0.957, 0.925, 0.847, 1)
 roughness = 0.9
 
 [node name="Floor02ReceptionDesk" type="Node3D" unique_id=332998274]
+script = ExtResource("17_floor_object_config")
+interactive_objects = Array[NodePath]([NodePath("Props/Reception/GuestCounter"), NodePath("Props/Reception/FormCounter"), NodePath("Props/Reception/BadgeReader"), NodePath("Props/CheckIn/BadgeToken1"), NodePath("Props/CheckIn/BadgeToken2"), NodePath("Props/CheckIn/BadgeToken3"), NodePath("Props/CheckIn/BadgeToken4"), NodePath("Props/CheckIn/BadgeToken5")])
 
 [node name="RoomShellLounge" parent="." unique_id=356300786 instance=ExtResource("1_room_shell_lounge")]
 room_theme = ExtResource("2_floor_02_reception_desk")

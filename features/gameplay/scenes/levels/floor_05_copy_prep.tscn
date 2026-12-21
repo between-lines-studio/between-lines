@@ -4,8 +4,11 @@
 [ext_resource type="Resource" uid="uid://cf5a1jxumi5l0" path="res://features/world/resources/office/themes/floor_05_copy_prep.tres" id="2_floor_05_copy_prep"]
 [ext_resource type="PackedScene" uid="uid://c1o8wq31tkjh3" path="res://features/world/assets/environments/office/modules/decor/decor_emblem_lobby.glb" id="3_decor_emblem_lobby"]
 [ext_resource type="PackedScene" uid="uid://dw5rlw5ojohwk" path="res://features/world/scenes/office/lighting_afternoon.tscn" id="4_lighting_afternoon"]
+[ext_resource type="Script" path="res://features/gameplay/scripts/floor_object_config.gd" id="5_floor_object_config"]
 
 [node name="Floor05CopyPrep" type="Node3D" unique_id=1178740407]
+script = ExtResource("5_floor_object_config")
+interactive_objects = Array[NodePath]([])
 
 [node name="RoomShellArched" parent="." unique_id=637421330 instance=ExtResource("1_room_shell_arched")]
 room_theme = ExtResource("2_floor_05_copy_prep")

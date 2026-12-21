@@ -20,6 +20,7 @@
 [ext_resource type="PackedScene" uid="uid://dj6arldcnl6gp" path="res://features/world/scenes/objects/filing_cabinet.tscn" id="18_filing_cabinet"]
 [ext_resource type="PackedScene" uid="uid://bgbilmmxmvbjq" path="res://features/world/scenes/objects/cardboard_box.tscn" id="19_cardboard_box"]
 [ext_resource type="PackedScene" uid="uid://boknxfo653ymx" path="res://features/world/scenes/objects/side_table.tscn" id="20_side_table"]
+[ext_resource type="Script" path="res://features/gameplay/scripts/floor_object_config.gd" id="21_floor_object_config"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cloth_cream_linen"]
 resource_name = "cloth_cream_linen"
@@ -27,6 +28,8 @@ albedo_color = Color(0.9019608, 0.85882354, 0.7529412, 1)
 roughness = 0.9
 
 [node name="Floor03VisitorLogNook" type="Node3D" unique_id=367534013]
+script = ExtResource("21_floor_object_config")
+interactive_objects = Array[NodePath]([NodePath("Props/LogDesk/LiveCounter"), NodePath("Props/LogDesk/IntakeCounter"), NodePath("Props/SignIn/SignInCard1"), NodePath("Props/SignIn/SignInCard2"), NodePath("Props/SignIn/SignInCard3")])
 
 [node name="RoomShellArched" parent="." unique_id=2074677981 instance=ExtResource("1_room_shell_arched")]
 room_theme = ExtResource("2_floor_03_visitor_log_nook")

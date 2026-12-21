@@ -4,8 +4,11 @@
 [ext_resource type="Resource" uid="uid://cwgq4pexxhhdb" path="res://features/world/resources/office/themes/floor_04_supply_counter.tres" id="2_floor_04_supply_counter"]
 [ext_resource type="PackedScene" uid="uid://c1o8wq31tkjh3" path="res://features/world/assets/environments/office/modules/decor/decor_emblem_lobby.glb" id="3_decor_emblem_lobby"]
 [ext_resource type="PackedScene" uid="uid://c8sd7dur14pao" path="res://features/world/scenes/office/lighting_cloudy.tscn" id="4_lighting_cloudy"]
+[ext_resource type="Script" path="res://features/gameplay/scripts/floor_object_config.gd" id="5_floor_object_config"]
 
 [node name="Floor04SupplyCounter" type="Node3D" unique_id=1566728370]
+script = ExtResource("5_floor_object_config")
+interactive_objects = Array[NodePath]([])
 
 [node name="RoomShellArched" parent="." unique_id=1063910327 instance=ExtResource("1_room_shell_arched")]
 room_theme = ExtResource("2_floor_04_supply_counter")
