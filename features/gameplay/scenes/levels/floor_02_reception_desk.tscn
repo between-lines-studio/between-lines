@@ -1,4 +1,5 @@
 [gd_scene format=3 uid="uid://b3r6g7cq8w744"]
+[ext_resource type="Script" path="res://features/gameplay/scripts/floor_object_config.gd" id="23_floor_object_config"]
 
 [ext_resource type="PackedScene" uid="uid://vm0wmggmfen0" path="res://features/world/scenes/office/room_shell_lounge.tscn" id="1_room_shell_lounge"]
 [ext_resource type="Resource" uid="uid://bdejgnivjfug2" path="res://features/world/resources/office/themes/floor_02_reception_desk.tres" id="2_floor_02_reception_desk"]
@@ -64,6 +65,8 @@ albedo_color = Color(0.957, 0.925, 0.847, 1)
 roughness = 0.9
 
 [node name="Floor02ReceptionDesk" type="Node3D" unique_id=332998274]
+script = ExtResource("23_floor_object_config")
+interactive_objects = Array[NodePath]([NodePath("Props/Reception/GuestCounter"), NodePath("Props/Reception/FormCounter"), NodePath("Props/Reception/BadgeReader"), NodePath("Props/CheckIn/BadgeToken1"), NodePath("Props/CheckIn/BadgeToken2"), NodePath("Props/CheckIn/BadgeToken3"), NodePath("Props/CheckIn/BadgeToken4"), NodePath("Props/CheckIn/BadgeToken5")])
 
 [node name="RoomShellLounge" parent="." unique_id=356300786 instance=ExtResource("1_room_shell_lounge")]
 room_theme = ExtResource("2_floor_02_reception_desk")
