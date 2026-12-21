@@ -4,8 +4,32 @@
 [ext_resource type="Resource" uid="uid://mihdoomxu2ox" path="res://features/world/resources/office/themes/floor_03_visitor_log_nook.tres" id="2_floor_03_visitor_log_nook"]
 [ext_resource type="PackedScene" uid="uid://c1o8wq31tkjh3" path="res://features/world/assets/environments/office/modules/decor/decor_emblem_lobby.glb" id="3_decor_emblem_lobby"]
 [ext_resource type="PackedScene" uid="uid://dw5rlw5ojohwk" path="res://features/world/scenes/office/lighting_afternoon.tscn" id="4_lighting_afternoon"]
+[ext_resource type="PackedScene" uid="uid://cytvqjodu0dij" path="res://features/world/scenes/objects/office_desk.tscn" id="5_office_desk"]
+[ext_resource type="PackedScene" uid="uid://db1opy57oufaf" path="res://features/world/scenes/objects/office_chair.tscn" id="6_office_chair"]
+[ext_resource type="PackedScene" uid="uid://bhesktxnd3r2h" path="res://features/world/scenes/objects/numeric_counter.tscn" id="7_numeric_counter"]
+[ext_resource type="FontFile" uid="uid://dp60b7s3umfia" path="res://features/ui/assets/fonts/fredoka.ttf" id="8_fredoka"]
+[ext_resource type="PackedScene" uid="uid://c1hguomcdq8cm" path="res://features/world/scenes/objects/paper_stack.tscn" id="9_paper_stack"]
+[ext_resource type="PackedScene" uid="uid://crco8xmgwtkel" path="res://features/world/scenes/objects/file_folder.tscn" id="10_file_folder"]
+[ext_resource type="PackedScene" uid="uid://dthtvacvvp1lw" path="res://features/world/scenes/objects/floor_spill.tscn" id="11_floor_spill"]
+[ext_resource type="PackedScene" uid="uid://ccqkktaei7gh6" path="res://features/world/scenes/objects/wet_floor_sign.tscn" id="12_wet_floor_sign"]
+[ext_resource type="PackedScene" uid="uid://cmj5bpkmcme8s" path="res://features/world/scenes/objects/rug.tscn" id="13_rug"]
+[ext_resource type="PackedScene" uid="uid://b8ob658txrpiq" path="res://features/world/scenes/objects/low_table.tscn" id="14_low_table"]
+[ext_resource type="PackedScene" uid="uid://jou8v0pgobl1" path="res://features/world/scenes/objects/record_card.tscn" id="15_record_card"]
+[ext_resource type="PackedScene" uid="uid://dsa4ragpwpae1" path="res://features/world/scenes/objects/visitor_chair.tscn" id="16_visitor_chair"]
+[ext_resource type="PackedScene" uid="uid://ddsdwt0x6i3kl" path="res://features/world/scenes/objects/floor_lamp.tscn" id="17_floor_lamp"]
+[ext_resource type="PackedScene" uid="uid://dj6arldcnl6gp" path="res://features/world/scenes/objects/filing_cabinet.tscn" id="18_filing_cabinet"]
+[ext_resource type="PackedScene" uid="uid://bgbilmmxmvbjq" path="res://features/world/scenes/objects/cardboard_box.tscn" id="19_cardboard_box"]
+[ext_resource type="PackedScene" uid="uid://boknxfo653ymx" path="res://features/world/scenes/objects/side_table.tscn" id="20_side_table"]
+[ext_resource type="Script" path="res://features/gameplay/scripts/floor_object_config.gd" id="21_floor_object_config"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cloth_cream_linen"]
+resource_name = "cloth_cream_linen"
+albedo_color = Color(0.9019608, 0.85882354, 0.7529412, 1)
+roughness = 0.9
 
 [node name="Floor03VisitorLogNook" type="Node3D" unique_id=367534013]
+script = ExtResource("21_floor_object_config")
+interactive_objects = Array[NodePath]([NodePath("Props/LogDesk/LiveCounter"), NodePath("Props/LogDesk/IntakeCounter"), NodePath("Props/SignIn/SignInCard1"), NodePath("Props/SignIn/SignInCard2"), NodePath("Props/SignIn/SignInCard3")])
 
 [node name="RoomShellArched" parent="." unique_id=2074677981 instance=ExtResource("1_room_shell_arched")]
 room_theme = ExtResource("2_floor_03_visitor_log_nook")

@@ -21,8 +21,11 @@
 [ext_resource type="PackedScene" uid="uid://c4y3vuyew030b" path="res://features/world/scenes/objects/guest_token.tscn" id="20_guest_token"]
 [ext_resource type="PackedScene" uid="uid://btq63h8f77rie" path="res://features/world/scenes/objects/badge_token.tscn" id="21_badge_token"]
 [ext_resource type="PackedScene" uid="uid://b5pgsn8den3j8" path="res://features/world/scenes/objects/visitor_token.tscn" id="22_visitor_token"]
+[ext_resource type="Script" path="res://features/gameplay/scripts/floor_object_config.gd" id="23_floor_object_config"]
 
 [node name="Floor01GuestArea" type="Node3D" unique_id=7898580]
+script = ExtResource("23_floor_object_config")
+interactive_objects = Array[NodePath]([NodePath("Props/Register/DisplayBoard"), NodePath("Props/Register/GuestTray"), NodePath("Props/Reception/NumericCounter"), NodePath("Props/Reception/BadgeTray"), NodePath("Props/Reception/VisitorTray"), NodePath("Props/TokenSupply/GuestToken1"), NodePath("Props/TokenSupply/GuestToken2"), NodePath("Props/TokenSupply/GuestToken3"), NodePath("Props/TokenSupply/BadgeToken1"), NodePath("Props/TokenSupply/BadgeToken2"), NodePath("Props/TokenSupply/BadgeToken3"), NodePath("Props/TokenSupply/VisitorToken1"), NodePath("Props/TokenSupply/VisitorToken2"), NodePath("Props/TokenSupply/VisitorToken3"), NodePath("Props/Seating/VisitorChair1"), NodePath("Props/Seating/VisitorChair2"), NodePath("Props/Seating/VisitorChair3"), NodePath("Props/Seating/VisitorChair4")])
 
 [node name="RoomShellLounge" parent="." unique_id=2127243072 instance=ExtResource("1_room_shell_lounge")]
 room_theme = ExtResource("2_floor_01_guest_area")
