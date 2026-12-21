@@ -4,19 +4,17 @@ extends RefCounted
 ## Dynamically discovers interactable props in any loaded floor scene and binds
 ## them to WorldInteractionRegistry with InteractableObjectSlot + fading outline
 ## visuals, avoiding per-level hardcoding.
+##
+## All world object scenes under `features/world/scenes/objects/` (except flat
+## floor decals like rugs and arrows) are bound so wrong-object picks can trigger
+## negative reinforcement in gameplay.
 
 const INTERACTABLE_GROUP := &"interactable"
+const OBJECT_SCENES_PREFIX := "res://features/world/scenes/objects/"
 
-const INTERACTABLE_SCENE_FILENAMES: Array[String] = [
-	"display_board.tscn",
-	"numeric_counter.tscn",
-	"badge_reader.tscn",
-	"paper_tray.tscn",
-	"office_trolley.tscn",
-	"guest_token.tscn",
-	"badge_token.tscn",
-	"visitor_token.tscn",
-	"number_token.tscn",
+const EXCLUDED_FLOOR_DECAL_FILENAMES: Array[String] = [
+	"rug.tscn",
+	"floor_arrow.tscn",
 ]
 
 const DEFAULT_OUTLINE_THICKNESS := 0.035
@@ -81,9 +79,9 @@ func _is_discoverable_interactable(node: Node) -> bool:
 	if node.is_in_group(INTERACTABLE_GROUP):
 		return true
 	var scene_path := node.scene_file_path
-	if scene_path.is_empty():
+	if not scene_path.begins_with(OBJECT_SCENES_PREFIX):
 		return false
-	return INTERACTABLE_SCENE_FILENAMES.has(scene_path.get_file())
+	return not EXCLUDED_FLOOR_DECAL_FILENAMES.has(scene_path.get_file())
 
 
 func _attach_runtime_slot(

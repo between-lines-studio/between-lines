@@ -109,6 +109,11 @@ func _format_world_prompt(snapshot: InteractionIndicatorSnapshot) -> String:
 		if not snapshot.object_label.is_empty()
 		else String(snapshot.object_id)
 	)
+	if snapshot.indicator_state == INDICATOR_STATE.LOCKED:
+		var reason := snapshot.lock_reason if not snapshot.lock_reason.is_empty() else "Unavailable"
+		return "Locked - %s" % reason
+	if snapshot.indicator_state == INDICATOR_STATE.IN_USE:
+		return "In use - %s" % label_display
 	if snapshot.prompt_input_hint.is_empty():
 		return label_display
 	return "[%s] %s" % [snapshot.prompt_input_hint, label_display]

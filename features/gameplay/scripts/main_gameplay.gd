@@ -5,10 +5,13 @@ extends Node3D
 ## (Object Interaction Indicators) and BLS-72 (Camera Zoom & Focus Inspect)
 ## uniformly across all levels without per-level hardcoding.
 
+signal sidebar_visibility_changed(is_open: bool)
+
 const ZOOM_MODE := CameraZoomSnapshot.ZoomMode
 
 const MAIN_MENU_SCENE_PATH := "res://features/ui/scenes/ui/menus/main_menu.tscn"
-const PROXIMITY_FOCUS_RADIUS := 2.6
+const INTERACTION_RANGE_METERS := 0.5
+const FALLBACK_OBJECT_RADIUS := 0.55
 const DEFAULT_SPAWN_POSITION := Vector3(0.0, 0.0, 3.6)
 
 const PLAYABLE_FLOOR_SCENES: Array[String] = [
@@ -26,6 +29,7 @@ var _slots_bound: Array[InteractableObjectSlot] = []
 var _slots_by_id: Dictionary = {}
 var _last_player_position: Vector3 = Vector3.INF
 var _proximity_focused_id: StringName = &""
+var _sidebar_open: bool = false
 
 @onready var _floor_container: Node3D = $FloorContainer
 @onready var _player: OperationsManager = $OperationsManager
@@ -34,10 +38,15 @@ var _proximity_focused_id: StringName = &""
 @onready var _floor_label: Label = $GameplayHud/Panel/Margin/VBox/FloorLabel
 @onready var _status_label: Label = $GameplayHud/Panel/Margin/VBox/StatusLabel
 @onready var _event_label: Label = $GameplayHud/Panel/Margin/VBox/EventLabel
+@onready var _sidebar_overlay: CanvasLayer = $SidebarOverlay
+@onready var _backdrop_catcher: Control = $SidebarOverlay/BackdropCatcher
+@onready var _sidebar_slot: Control = $SidebarOverlay/SidebarSlot
 
 
 func _ready() -> void:
-	Input.set_mouse_mode(Input.MOUSE_MODE_HIDDEN)
+	if _backdrop_catcher != null:
+		_backdrop_catcher.gui_input.connect(_on_backdrop_gui_input)
+	set_sidebar_open(false)
 	_zoom_controller.zoom_snapshot_changed.connect(_on_zoom_snapshot_changed)
 	if _zoom_camera != null:
 		_zoom_camera.make_current()
@@ -62,22 +71,70 @@ func _process(_delta: float) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventKey:
+		_handle_key_event(event as InputEventKey)
+		return
+	if not _sidebar_open and event is InputEventMouseButton:
+		_handle_mouse_button_event(event as InputEventMouseButton)
+
+
+func _handle_key_event(key_event: InputEventKey) -> void:
+	if not key_event.pressed or key_event.echo:
+		return
+	if key_event.keycode == KEY_TAB:
+		toggle_sidebar()
+		return
+	if _sidebar_open:
+		if key_event.keycode == KEY_ESCAPE:
+			set_sidebar_open(false)
+		return
+	_handle_key_input(key_event.keycode)
+
+
+func _handle_mouse_button_event(mouse_event: InputEventMouseButton) -> void:
+	if not mouse_event.pressed:
+		return
+	if mouse_event.button_index == MOUSE_BUTTON_WHEEL_UP:
+		_zoom_controller.zoom_by_steps(-1.0)
+	elif mouse_event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
+		_zoom_controller.zoom_by_steps(1.0)
+
+
+## Plug-in seam for the floating sidebar scene (mounts on top of BackdropCatcher).
+func mount_sidebar(sidebar_control: Control) -> void:
+	if _sidebar_slot == null or sidebar_control == null:
+		return
+	for child in _sidebar_slot.get_children():
+		child.queue_free()
+	sidebar_control.mouse_filter = Control.MOUSE_FILTER_STOP
+	_sidebar_slot.add_child(sidebar_control)
+
+
+func set_sidebar_open(is_open: bool) -> void:
+	_sidebar_open = is_open
+	if _sidebar_overlay != null:
+		_sidebar_overlay.visible = is_open
+	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE if is_open else Input.MOUSE_MODE_HIDDEN)
+	if _player != null:
+		_player.set_input_enabled(not is_open)
+	sidebar_visibility_changed.emit(is_open)
+
+
+func toggle_sidebar() -> void:
+	set_sidebar_open(not _sidebar_open)
+
+
+func is_sidebar_open() -> bool:
+	return _sidebar_open
+
+
+func _on_backdrop_gui_input(event: InputEvent) -> void:
+	if not _sidebar_open:
+		return
 	if event is InputEventMouseButton:
 		var mouse_event := event as InputEventMouseButton
-		if mouse_event.pressed:
-			if mouse_event.button_index == MOUSE_BUTTON_WHEEL_UP:
-				_zoom_controller.zoom_by_steps(-1.0)
-				return
-			if mouse_event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
-				_zoom_controller.zoom_by_steps(1.0)
-				return
-		return
-
-	if event is InputEventKey:
-		var key_event := event as InputEventKey
-		if not key_event.pressed or key_event.echo:
-			return
-		_handle_key_input(key_event.keycode)
+		if mouse_event.pressed and mouse_event.button_index == MOUSE_BUTTON_LEFT:
+			set_sidebar_open(false)
 
 
 func load_floor_index(index: int) -> bool:
@@ -208,16 +265,45 @@ func _update_proximity_focus() -> void:
 
 func _find_nearest_slot_id(origin: Vector3) -> StringName:
 	var best_id: StringName = &""
-	var best_dist_sq := PROXIMITY_FOCUS_RADIUS * PROXIMITY_FOCUS_RADIUS
+	var best_clearance := INTERACTION_RANGE_METERS
 	for slot in _slots_bound:
 		if not is_instance_valid(slot):
 			continue
-		var offset := slot.global_position - origin
-		var dist_sq := offset.x * offset.x + offset.z * offset.z
-		if dist_sq <= best_dist_sq:
-			best_dist_sq = dist_sq
+		var clearance := _measure_horizontal_clearance(slot, origin)
+		if clearance <= best_clearance:
+			best_clearance = clearance
 			best_id = slot.object_id
 	return best_id
+
+
+func _measure_horizontal_clearance(slot: InteractableObjectSlot, origin: Vector3) -> float:
+	var bounds := _compute_visual_bounds(slot.visual_root)
+	if bounds.size == Vector3.ZERO:
+		var center_offset := Vector2(
+			slot.global_position.x - origin.x, slot.global_position.z - origin.z
+		)
+		return maxf(center_offset.length() - FALLBACK_OBJECT_RADIUS, 0.0)
+	var clamped_x := clampf(origin.x, bounds.position.x, bounds.end.x)
+	var clamped_z := clampf(origin.z, bounds.position.z, bounds.end.z)
+	return Vector2(origin.x - clamped_x, origin.z - clamped_z).length()
+
+
+func _compute_visual_bounds(root: Node3D) -> AABB:
+	if root == null or not is_instance_valid(root):
+		return AABB()
+	var merged := AABB()
+	var has_bounds := false
+	var stack: Array[Node] = [root]
+	while not stack.is_empty():
+		var current: Node = stack.pop_back()
+		if current is VisualInstance3D:
+			var visual := current as VisualInstance3D
+			var world_aabb := visual.global_transform * visual.get_aabb()
+			merged = world_aabb if not has_bounds else merged.merge(world_aabb)
+			has_bounds = true
+		for child in current.get_children():
+			stack.append(child)
+	return merged if has_bounds else AABB()
 
 
 func _on_focus_changed(
