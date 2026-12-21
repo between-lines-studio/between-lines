@@ -10,7 +10,8 @@ extends SceneTree
 const CONCEPT_DIR := "res://features/puzzles/resources/puzzles/concepts"
 const FLOOR_DIR := "res://features/puzzles/resources/puzzles/floors"
 const CATALOG_PATH := "res://features/puzzles/resources/puzzles/floors/floor_catalog.tres"
-const SNIPPET_DIR := "res://features/puzzles/content/puzzles/gdscript"
+## Snippet files live in one folder per language, e.g. content/puzzles/python/.
+const SNIPPET_ROOT := "res://features/puzzles/content/puzzles"
 
 var _ran := false
 
@@ -26,7 +27,6 @@ func _process(_delta: float) -> bool:
 func _run() -> void:
 	DirAccess.make_dir_recursive_absolute(CONCEPT_DIR)
 	DirAccess.make_dir_recursive_absolute(FLOOR_DIR)
-	DirAccess.make_dir_recursive_absolute(SNIPPET_DIR)
 
 	var variables := _save_concept(
 		CONCEPT_DIR + "/variables.tres",
@@ -44,12 +44,22 @@ func _run() -> void:
 		["if", "elif", "else"],
 		2
 	)
-	var loops := _save_concept(
+	# No floor in this catalog uses loops yet. It stays so that later floors can use it.
+	_save_concept(
 		CONCEPT_DIR + "/loops.tres",
 		&"loops",
 		"Loops",
 		"Loops repeat work and can stop early.",
 		["for", "while", "break"],
+		3
+	)
+	# "=" is the assignment operator. Python has no declaration keyword.
+	var assignment := _save_concept(
+		CONCEPT_DIR + "/assignment.tres",
+		&"assignment",
+		"Assignment",
+		"Assigning a value from another variable.",
+		["="],
 		3
 	)
 	var functions := _save_concept(
@@ -125,35 +135,57 @@ func _run() -> void:
 		f2_flow
 	)
 
-	# Floor 3 - loops.
+	# Floor 3 - Visitor Log Nook (assignment). The code lines are copied from
+	# docs/design/floor-challenge-guide.md, Floor 3. Players see this snippet, so
+	# it leaves out the guide's expected results and explain question (no
+	# answer-giving hints). test_floor_component.gd checks those results.
+	# Python has no type hints here, so type_hint stays empty.
 	var f3_vars: Array[CodeVariable] = [
-		_variable("score", "int", "0", 2, "Changes on each repeat."),
+		_variable("signed", "", "4", 5, "C1 live count."),
+		_variable("copy", "", "signed", 6, "C1 copy of the live count."),
+		_variable("stock", "", "3", 10, "C2 live count."),
+		_variable("saved", "", "stock", 11, "C2 copy of the stock."),
+		_variable("queue", "", "2", 15, "C3 live count."),
+		_variable("snapshot", "", "queue", 16, "C3 copy of the queue."),
+		_variable("visitors", "", "7", 20, "C4 live visitor count."),
+		_variable("intake", "", "visitors", 21, "C4 intake copy of the visitors."),
 	]
-	var f3_flow: Array[ControlFlowNode] = [
-		_flow("for", "step in range(5)", 3, 0, "Repeats five times."),
-		_flow("if", "score == 3", 5, 1, "Checks when to stop early."),
-		_flow("break", "", 6, 2, "Leaves the for loop."),
-		_flow("while", "score < 5", 7, 0, "Repeats until score reaches five."),
-	]
+	var f3_flow: Array[ControlFlowNode] = []
 	var floor_3 := _make_floor(
 		3,
-		loops,
-		"Floor 3 - Loops",
-		"Trace the repeated work and the early stop.",
+		assignment,
+		"Floor 3 - Visitor Log Nook",
+		"Save an intake snapshot while the live visitor count changes.",
 		_join(
 			[
-				"# Floor 3: loops repeat work and can stop early.",
-				"var score: int = 0",
-				"for step in range(5):",
-				"    score += 1",
-				"    if score == 3:",
-				"        break",
-				"while score < 5:",
-				"    score += 1",
+				"# Floor 3: Visitor Log Nook - assigning a value from another variable.",
+				"# Objective: Save an intake snapshot while the live visitor count changes.",
+				"",
+				"# C1: Act",
+				"signed = 4",
+				"copy = signed",
+				"signed = 6",
+				"",
+				"# C2: Act",
+				"stock = 3",
+				"saved = stock",
+				"stock = 5",
+				"",
+				"# C3: Act",
+				"queue = 2",
+				"snapshot = queue",
+				"queue = 1",
+				"",
+				"# C4: Explain",
+				"visitors = 7",
+				"intake = visitors",
+				"visitors = 9",
+				"",
 			]
 		),
 		f3_vars,
-		f3_flow
+		f3_flow,
+		"Python"
 	)
 
 	# Floor 4 - functions.
@@ -228,7 +260,7 @@ func _run() -> void:
 	if not _save_floor(FLOOR_DIR + "/floor_02_conditionals.tres", floor_2):
 		return
 	floors.append(floor_2)
-	if not _save_floor(FLOOR_DIR + "/floor_03_loops.tres", floor_3):
+	if not _save_floor(FLOOR_DIR + "/floor_03_assignment.tres", floor_3):
 		return
 	floors.append(floor_3)
 	if not _save_floor(FLOOR_DIR + "/floor_04_functions.tres", floor_4):
@@ -277,7 +309,8 @@ static func _make_floor(
 	objective: String,
 	code: String,
 	variables: Array[CodeVariable],
-	flow: Array[ControlFlowNode]
+	flow: Array[ControlFlowNode],
+	language: String = "GDScript"
 ) -> FloorConfig:
 	var floor := FloorConfig.new()
 	floor.resource_name = title
@@ -285,7 +318,7 @@ static func _make_floor(
 	floor.concept = concept
 	floor.learning_objective = objective
 	floor.title = title
-	floor.language = "GDScript"
+	floor.language = language
 	floor.code = code
 	floor.initial_variables = variables
 	floor.control_flow = flow
@@ -293,8 +326,10 @@ static func _make_floor(
 
 
 static func _save_floor(path: String, floor: FloorConfig) -> bool:
+	var snippet_dir := "%s/%s" % [SNIPPET_ROOT, floor.language.to_lower()]
+	DirAccess.make_dir_recursive_absolute(snippet_dir)
 	var snippet_path := (
-		"%s/floor_%02d_%s.txt" % [SNIPPET_DIR, floor.floor_number, str(floor.concept.id)]
+		"%s/floor_%02d_%s.txt" % [snippet_dir, floor.floor_number, str(floor.concept.id)]
 	)
 	if not FileAccess.file_exists(snippet_path):
 		var snippet_file := FileAccess.open(snippet_path, FileAccess.WRITE)

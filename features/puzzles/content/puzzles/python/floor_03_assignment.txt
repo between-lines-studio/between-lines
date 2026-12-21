@@ -1,0 +1,27 @@
+# Floor 3: Visitor Log Nook - assigning a value from another variable.
+# Objective: Save an intake snapshot while the live visitor count changes.
+
+# C1: Act
+# Expected: copy is 4 and signed is 6.
+signed = 4
+copy = signed
+signed = 6
+
+# C2: Act
+# Expected: saved is 3 and stock is 5.
+stock = 3
+saved = stock
+stock = 5
+
+# C3: Act
+# Expected: snapshot is 2 and queue is 1.
+queue = 2
+snapshot = queue
+queue = 1
+
+# C4: Explain
+# Expected: intake is 7 and visitors is 9.
+# Question: Explain why the intake value stayed at seven.
+visitors = 7
+intake = visitors
+visitors = 9

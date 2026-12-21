@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://jou8v0pgobl1"]
+
+[ext_resource type="PackedScene" uid="uid://c548xgxehx6a" path="res://features/world/assets/objects/record_card.glb" id="1_rc7d2"]
+[ext_resource type="FontFile" uid="uid://dp60b7s3umfia" path="res://features/ui/assets/fonts/fredoka.ttf" id="2_fredo"]
+
+[node name="RecordCard" type="Node3D" unique_id=1219646087]
+
+[node name="Model" parent="." unique_id=358912470 instance=ExtResource("1_rc7d2")]
+
+[node name="Text" type="Label3D" parent="." unique_id=1764205391]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.125, 0.013)
+pixel_size = 0.0015
+modulate = Color(0.353, 0.196, 0.09, 1)
+font = ExtResource("2_fredo")
+font_size = 64
+outline_size = 0

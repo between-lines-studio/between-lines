@@ -7,6 +7,12 @@ extends SceneTree
 ##   3. a new floor added at runtime also works (unlimited floor scalability)
 
 const CATALOG_PATH := "res://features/puzzles/resources/puzzles/floors/floor_catalog.tres"
+const CONTENT_ROOT := "res://features/puzzles/content/puzzles/"
+## Targets met by declared variables rather than by a control-flow node.
+## "=" is plain assignment (Python has no declaration keyword).
+const VARIABLE_TARGETS := ["var", "const", "="]
+## A lone "=" that is not part of ==, !=, <=, >=, +=, -=, *=, /= or %=.
+const ASSIGNMENT_PATTERN := "(?<![=!<>+\\-*/%])=(?!=)"
 
 var _ran := false
 
@@ -53,7 +59,7 @@ func _run_test() -> void:
 	var expected_concepts := {
 		1: &"variables",
 		2: &"conditionals",
-		3: &"loops",
+		3: &"assignment",
 		4: &"functions",
 		5: &"arrays_nested",
 	}
@@ -94,10 +100,14 @@ func _run_test() -> void:
 			)
 
 		var code_display := _get_code_display(viewer)
-		if not floor_config.code_path.begins_with(
-			"res://features/puzzles/content/puzzles/gdscript/"
-		):
-			failures.append("floor %d snippet is not stored in content" % floor_config.floor_number)
+		var language_dir := CONTENT_ROOT + floor_config.language.to_lower() + "/"
+		if floor_config.language.is_empty() or not floor_config.code_path.begins_with(language_dir):
+			failures.append(
+				(
+					"floor %d snippet is not stored in its language content folder"
+					% floor_config.floor_number
+				)
+			)
 
 		var floor_code := floor_config.get_code()
 		if floor_code.is_empty():
@@ -174,7 +184,7 @@ func _check_concept_structures(failures: Array[String], floor_config: FloorConfi
 				"floor %d code does not contain %s" % [floor_config.floor_number, keyword]
 			)
 
-		if keyword == "var" or keyword == "const":
+		if keyword in VARIABLE_TARGETS:
 			if floor_config.initial_variables.is_empty():
 				failures.append("floor %d has no initial variables" % floor_config.floor_number)
 		elif not _has_kind(floor_config.control_flow, keyword):
@@ -195,6 +205,120 @@ func _check_concept_structures(failures: Array[String], floor_config: FloorConfi
 		if for_depth < 0 or if_depth <= for_depth:
 			failures.append("floor 5 does not contain an if nested inside its loop")
 
+	if floor_config.concept.id == &"assignment":
+		_check_assignment_floor(failures, floor_config)
+
+
+## Each declared variable must match "name = value" on its stated line, and
+## every challenge snippet from docs/design/floor-challenge-guide.md must appear
+## exactly as written.
+func _check_assignment_floor(failures: Array[String], floor_config: FloorConfig) -> void:
+	var code := floor_config.get_code()
+	var lines := code.split("\n")
+	for variable in floor_config.initial_variables:
+		if variable == null:
+			continue
+		var expected_line := "%s = %s" % [variable.name, variable.initial_value]
+		var index := variable.line - 1
+		if index < 0 or index >= lines.size() or lines[index].strip_edges() != expected_line:
+			failures.append(
+				(
+					"floor %d line %d is not '%s'"
+					% [floor_config.floor_number, variable.line, expected_line]
+				)
+			)
+
+	if floor_config.floor_number != 3:
+		return
+	var guide_snippets := [
+		"# C1: Act\n# Expected: copy is 4 and signed is 6.\nsigned = 4\ncopy = signed\nsigned = 6",
+		"# C2: Act\n# Expected: saved is 3 and stock is 5.\nstock = 3\nsaved = stock\nstock = 5",
+		(
+			"# C3: Act\n# Expected: snapshot is 2 and queue is 1.\n"
+			+ "queue = 2\nsnapshot = queue\nqueue = 1"
+		),
+		(
+			"# C4: Explain\n# Expected: intake is 7 and visitors is 9.\n"
+			+ "# Question: Explain why the intake value stayed at seven.\n"
+			+ "visitors = 7\nintake = visitors\nvisitors = 9"
+		),
+	]
+	var previous_end := 0
+	for i in range(guide_snippets.size()):
+		var snippet := str(guide_snippets[i])
+		var found := code.find(snippet, previous_end)
+		if found < 0:
+			failures.append("floor 3 is missing challenge C%d, or it is out of order" % (i + 1))
+			continue
+		previous_end = found + snippet.length()
+	_check_challenge_results(failures, code)
+	if floor_config.language != "Python":
+		failures.append("floor 3 language is %s, expected Python" % floor_config.language)
+
+
+## Runs each challenge's lines with a tiny test-only evaluator that accepts
+## only "name = integer" and "name = other_name", then compares the final
+## values with the challenge's "# Expected:" line. This only checks the content
+## data. It is not the game interpreter.
+func _check_challenge_results(failures: Array[String], code: String) -> void:
+	var header := RegEx.new()
+	header.compile("^# (C\\d+): ")
+	var expected_pair := RegEx.new()
+	expected_pair.compile("(\\w+) is (-?\\d+)")
+	var assign := RegEx.new()
+	assign.compile("^(\\w+) = (-?\\d+|\\w+)$")
+	var checked := 0
+	var label := ""
+	var expected: Dictionary = {}
+	var values: Dictionary = {}
+	for raw_line in (code + "\n# C0: end").split("\n"):
+		var line := raw_line.strip_edges()
+		var header_match := header.search(line)
+		if header_match != null:
+			if not label.is_empty():
+				checked += 1
+				_compare_challenge(failures, label, expected, values)
+			label = header_match.get_string(1)
+			expected = {}
+			values = {}
+			continue
+		if label.is_empty() or line.is_empty():
+			continue
+		if line.begins_with("# Expected:"):
+			for pair in expected_pair.search_all(line):
+				expected[pair.get_string(1)] = int(pair.get_string(2))
+			continue
+		if line.begins_with("#"):
+			continue
+		var statement := assign.search(line)
+		if statement == null:
+			failures.append("floor 3 %s has an unsupported line: %s" % [label, line])
+			continue
+		var source := statement.get_string(2)
+		if source.is_valid_int():
+			values[statement.get_string(1)] = int(source)
+		elif values.has(source):
+			values[statement.get_string(1)] = int(values[source])
+		else:
+			failures.append("floor 3 %s reads %s before it is set" % [label, source])
+	if checked != 4:
+		failures.append("floor 3 has %d challenges, expected 4" % checked)
+
+
+func _compare_challenge(
+	failures: Array[String], label: String, expected: Dictionary, values: Dictionary
+) -> void:
+	if expected.is_empty():
+		failures.append("floor 3 %s has no expected result" % label)
+	for name in expected:
+		var want: int = int(expected[name])
+		if not values.has(name):
+			failures.append("floor 3 %s never sets %s" % [label, name])
+		elif int(values[name]) != want:
+			failures.append(
+				"floor 3 %s ends with %s = %d, expected %d" % [label, name, int(values[name]), want]
+			)
+
 
 func _check_outline(
 	failures: Array[String], viewer: CodeSnippetViewer, floor_config: FloorConfig
@@ -205,7 +329,7 @@ func _check_outline(
 		return
 	for target in floor_config.concept.target_structures:
 		var keyword := str(target)
-		if keyword == "var" or keyword == "const":
+		if keyword in VARIABLE_TARGETS:
 			continue
 		if not _outline_has(flow_list, keyword):
 			failures.append("floor %d outline is missing %s" % [floor_config.floor_number, keyword])
@@ -238,6 +362,13 @@ func _outline_has(list: Node, token: String) -> bool:
 
 func _code_has_word(code: String, word: String) -> bool:
 	var regex := RegEx.new()
+	if word == "=":
+		# Look for a real assignment statement, not an "=" inside a comment.
+		regex.compile(ASSIGNMENT_PATTERN)
+		for line in code.split("\n"):
+			if not line.strip_edges().begins_with("#") and regex.search(line) != null:
+				return true
+		return false
 	regex.compile("\\b" + word + "\\b")
 	return regex.search(code) != null
 
