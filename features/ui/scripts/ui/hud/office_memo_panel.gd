@@ -215,6 +215,19 @@ func _show_note(action: StringName) -> void:
 	%Memo.show()
 
 
+func _input(event: InputEvent) -> void:
+	if not collapsed or not is_visible_in_tree() or not event is InputEventKey:
+		return
+	if (
+		event.keycode == KEY_TAB
+		and event.pressed
+		and not event.echo
+		and not event.get_modifiers_mask()
+	):
+		get_viewport().set_input_as_handled()
+		toggle_panel()
+
+
 func _unhandled_key_input(event: InputEvent) -> void:
 	if visible and not collapsed and event is InputEventKey and event.pressed and not event.echo:
 		if event.keycode == KEY_H and not event.get_modifiers_mask():

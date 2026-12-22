@@ -42,6 +42,13 @@ func _run() -> void:
 	hud.get_node("%Handle").pressed.emit()
 	await create_timer(0.3).timeout
 	_check(not hud.collapsed and absf(hud.position.x) < 1, "Reopen sidebar")
+	hud.get_node("%Handle").pressed.emit()
+	await create_timer(0.3).timeout
+	_press_key(KEY_TAB)
+	await create_timer(0.3).timeout
+	_check(not hud.collapsed and absf(hud.position.x) < 1, "Tab reopens the sidebar")
+	_press_key(KEY_TAB)
+	_check(not hud.collapsed, "Tab leaves the open sidebar visible")
 	hud.get_node("%Intro").pressed.emit()
 	_check(not hud.get_node("%Memo").visible, "Dismiss memo")
 	hud.get_node("%Intro").pressed.emit()
@@ -54,7 +61,7 @@ func _run() -> void:
 	_click(hud.get_node("%Menu"))
 	_check(requests == [&"Menu"], "Menu request reaches the host")
 	_check(not preview.get_node("Dock").visible, "Menu cannot open debug controls")
-	_toggle_preview()
+	_press_key(KEY_F2)
 	_check(preview.get_node("Dock").visible, "F2 opens selectors")
 	await _settle()
 	var dock := preview.get_node("Dock/Panel") as Control
@@ -62,7 +69,7 @@ func _run() -> void:
 	_select(selectors.get_child(1), 1)
 	_check(hud.challenge_id == 2 and _source(snippet) == "badges = 2", "Second task")
 	_select(selectors.get_child(1), 0)
-	_toggle_preview()
+	_press_key(KEY_F2)
 	_check(not preview.get_node("Dock").visible, "F2 hides selectors")
 	await _settle()
 	_check(hud.floor_id == 1 and hud.challenge_id == 1, "Campaign start")
@@ -148,9 +155,9 @@ func _check_notes(hud: Node) -> void:
 	_check(not memo.visible, "Close intro")
 
 
-func _toggle_preview() -> void:
+func _press_key(keycode: Key) -> void:
 	var key := InputEventKey.new()
-	key.keycode = KEY_F2
+	key.keycode = keycode
 	key.pressed = true
 	root.push_input(key)
 	key.pressed = false
