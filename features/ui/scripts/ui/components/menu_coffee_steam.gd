@@ -10,6 +10,12 @@ extends Node2D
 var _elapsed := 0.0
 
 
+## With reduced motion the steam is hidden and the mug is still.
+func set_reduced_motion(enabled: bool) -> void:
+	visible = not enabled
+	set_process(not enabled)
+
+
 func _process(delta: float) -> void:
 	_elapsed += delta
 	queue_redraw()

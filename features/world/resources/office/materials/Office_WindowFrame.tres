@@ -1,0 +1,11 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://krlydhys707k"]
+
+[ext_resource type="Texture2D" uid="uid://6mrnhwn70nr5" path="res://features/world/assets/environments/office/textures/office_paper_grain.png" id="1_ljtr4"]
+
+[resource]
+resource_name = "Office_WindowFrame"
+cull_mode = 2
+albedo_color = Color(0.18039218, 0.14901963, 0.1254902, 1)
+albedo_texture = ExtResource("1_ljtr4")
+roughness = 0.95
+metadata/_gltf_primary_texture_coord = 0

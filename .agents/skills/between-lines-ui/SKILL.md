@@ -5,6 +5,8 @@ description: "Design and implement the original cardboard-office UI for BETWEEN 
 
 # BETWEEN LINES — UI Skill Router
 
+For UI asset export, import settings, `TextureRect`, `NinePatchRect`, sprite sheets, and scene preview, read `between-lines-asset-pipeline/references/asset-production.md` and `between-lines-asset-pipeline/references/godot-integration.md`.
+
 Use this skill for visual interface work in BETWEEN LINES: HUDs, sidebars, cards, speech bubbles, stamps, menus, feedback presentation, and accessibility. Read the focused guide that matches the change; consult `between-lines-game-demo` for gameplay rules and feature ownership. For broader visual consistency, read `between-lines-art-direction`; for new or revised UI media, also use `between-lines-asset-pipeline`.
 
 ## UI guides

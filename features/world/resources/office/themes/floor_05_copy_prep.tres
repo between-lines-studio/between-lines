@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="OfficeRoomTheme" format=3 uid="uid://cf5a1jxumi5l0"]
+
+[ext_resource type="Script" uid="uid://bjptrxurww884" path="res://features/world/scripts/office/office_room_theme.gd" id="1_script"]
+
+[resource]
+resource_name = "Floor 05 Copy Prep"
+script = ExtResource("1_script")
+floor_grout = Color(0.3025, 0.2602, 0.1981, 1)
+floor_tile_dark = Color(0.473, 0.4068, 0.3098, 1)
+floor_tile_light = Color(0.55, 0.473, 0.3603, 1)
+theme_trim = Color(0.8353, 0.7176, 0.3725, 1)
+walls = Color(0.9255, 0.902, 0.8471, 1)

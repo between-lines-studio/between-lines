@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://bw3v385lwm6tg"]
+
+[resource]
+resource_name = "Office_WindowGlass"
+transparency = 4
+cull_mode = 2
+albedo_color = Color(0.8962439, 0.9452769, 0.97769153, 0.12)
+roughness = 0.08

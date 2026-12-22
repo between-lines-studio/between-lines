@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="256" viewBox="0 0 192 256">
+  <!-- BETWEEN LINES - Sol (coworker NPC), front view. Paper-doll piece format.
+       High ponytail on her own right (image left); pencil behind her own left ear (image right). Both belong to the head group.
+       Canvas 192x256, feet on y=249, body axis x=96. No contact shadow (added in 3D). -->
+  <g id="backing" transform="translate(5 4)" stroke="#4A2A14" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="#B98A52">
+    <g id="leg_r">
+      <path d="M78 176L75 229L68 240Q67 245 74 246H96L100 237L99 180Z"/>
+      <path d="M68 238Q80 235 96 240L97 247H71Q65 245 68 238Z"/>
+    </g>
+    <g id="leg_l">
+      <path d="M104 178L107 229L103 239Q102 245 110 246H132L133 238L125 228L128 178Z"/>
+      <path d="M105 239Q116 235 132 238L139 246Q139 250 133 250H109Q102 248 105 239Z"/>
+    </g>
+    <g id="body">
+      <path d="M65 112Q96 101 127 112L130 181Q96 193 70 181Z"/>
+    </g>
+    <g id="arm_r">
+      <path d="M64 117L53 124L47 147L60 154L76 137Z"/>
+      <path d="M48 146L44 158Q45 166 53 167L61 156Z"/>
+    </g>
+    <g id="arm_l">
+      <path d="M128 117L139 124L146 146L133 153L116 137Z"/>
+      <path d="M145 145L151 156Q151 164 143 166L134 155Z"/>
+    </g>
+    <g id="head">
+      <path d="M76 25C62 5 30 6 21 33C15 53 20 78 31 95C36 82 31 58 42 46C50 39 60 36 72 35Z"/>
+      <ellipse cx="53" cy="81" rx="8" ry="12"/>
+      <ellipse cx="139" cy="81" rx="8" ry="12"/>
+      <ellipse cx="96" cy="78" rx="43" ry="41"/>
+      <path d="M52 76Q47 42 74 31Q97 19 124 28Q146 39 141 76Z"/>
+      <path d="M127 61L135.9 59.8L160.3 68.2L157.7 75.8L133.3 67.4Z"/>
+    </g>
+  </g>
+  <g id="art" stroke="#4A2A14" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <g id="leg_r">
+      <path d="M78 176L75 228L68 239Q67 244 74 245H96L99 236L98 180Z" fill="#2F3E62"/>
+      <path d="M90 186L90 226" fill="none" stroke="#1F2A45" stroke-width="2"/>
+      <path d="M68 237Q80 234 96 239L97 246H71Q65 244 68 237Z" fill="#3A2414"/>
+    </g>
+    <g id="leg_l">
+      <path d="M104 178L107 228L103 238Q102 244 110 245H132L133 237L125 227L128 178Z" fill="#2F3E62"/>
+      <path d="M115 186L116 226" fill="none" stroke="#1F2A45" stroke-width="2"/>
+      <path d="M105 238Q116 234 132 237L139 245Q139 249 133 249H109Q102 247 105 238Z" fill="#3A2414"/>
+    </g>
+    <g id="body">
+      <path d="M65 112Q96 101 127 112L130 181Q96 193 70 181Z" fill="#86C1E8"/>
+      <path d="M84 168Q87 162 86 156M110 168Q107 162 108 156" fill="none" stroke="#5E9CC8" stroke-width="2"/>
+      <path d="M70 172Q96 181 130 172L130 181Q96 193 70 181Z" fill="#2F3E62" stroke-width="3"/>
+      <path d="M86 109Q96 106 106 109L96 128Z" fill="#DDB48A" stroke-width="3"/>
+      <path d="M76 108Q85 105 91 110L96 128Q83 124 76 108Z" fill="#BFE0F6" stroke-width="3"/>
+      <path d="M116 108Q107 105 101 110L96 128Q109 124 116 108Z" fill="#BFE0F6" stroke-width="3"/>
+    </g>
+    <g id="arm_r">
+      <path d="M65 117L54 124L48 146L60 153L75 137Z" fill="#DDB48A"/>
+      <path d="M65 117L54 124L51.3 134L70.5 141.8L75 137Z" fill="#76B3DD"/>
+      <path d="M51.9 131.6L72.8 139.4L67.5 145L50.4 137.2Z" fill="#BFE0F6" stroke-width="3"/>
+      <path d="M51.2 134.4L70.2 142.2" fill="none" stroke="#5E9CC8" stroke-width="2"/>
+      <path d="M49 145L45 157Q46 165 54 166L61 155Z" fill="#DDB48A"/>
+    </g>
+    <g id="arm_l">
+      <path d="M127 117L138 124L145 145L133 152L117 137Z" fill="#DDB48A"/>
+      <path d="M127 117L138 124L141.2 133.5L121.8 141.5L117 137Z" fill="#76B3DD"/>
+      <path d="M140.5 131.4L119.4 139.3L125 144.5L142.2 136.6Z" fill="#BFE0F6" stroke-width="3"/>
+      <path d="M141.3 134L122.2 141.9" fill="none" stroke="#5E9CC8" stroke-width="2"/>
+      <path d="M144 144L150 155Q150 163 142 165L134 154Z" fill="#DDB48A"/>
+    </g>
+    <g id="head">
+      <path d="M76 25C62 5 30 6 21 33C15 53 20 78 31 95C36 82 31 58 42 46C50 39 60 36 72 35Z" fill="#B07A48"/>
+      <path d="M62 20Q38 16 28 40M44 32Q30 48 28 70M44 44Q34 58 33 74" fill="none" stroke="#8A5A34" stroke-width="3"/>
+      <ellipse cx="53" cy="81" rx="8" ry="12" fill="#DDB48A"/>
+      <ellipse cx="139" cy="81" rx="8" ry="12" fill="#DDB48A"/>
+      <ellipse cx="96" cy="78" rx="42" ry="40" fill="#DDB48A"/>
+      <path d="M53 77Q48 43 74 32Q97 20 123 29Q145 39 140 77L136 67Q133 54 120 49Q106 45 92 50Q78 47 66 54Q57 62 56 72Z" fill="#B07A48"/>
+      <path d="M92 50Q92 39 99 31" fill="none" stroke-width="3"/>
+      <path d="M104 36Q122 37 133 53M70 46Q78 38 88 36" fill="none" stroke="#D6A46C" stroke-width="3"/>
+      <path d="M64 27L74 20L79 28L69 35Z" fill="#2F3E62" stroke-width="3"/>
+      <path d="M135.9 59.8L152.7 65.6L150.1 73.2L133.3 67.4Z" fill="#F2C230" stroke-width="3"/>
+      <path d="M134.6 63.6L151.4 69.4" fill="none" stroke="#C99A12" stroke-width="2"/>
+      <path d="M127 61L135.9 59.8L133.3 67.4Z" fill="#F1D3A0" stroke-width="3"/>
+      <path d="M127 61L130.4 60.5L129.3 63.5Z" fill="#3A2A20" stroke="none"/>
+      <path d="M152.7 65.6L156 66.8L153.4 74.3L150.1 73.2Z" fill="#C3C8CF" stroke-width="3"/>
+      <path d="M156 66.8L160.3 68.2L157.7 75.8L153.4 74.3Z" fill="#E98A8A" stroke-width="3"/>
+      <path d="M73 67Q80 63 88 66M104 66Q112 63 119 67" fill="none" stroke-width="3.5"/>
+      <ellipse cx="81" cy="81" rx="9" ry="11" fill="#FFF8E8" stroke="none"/>
+      <ellipse cx="111" cy="81" rx="9" ry="11" fill="#FFF8E8" stroke="none"/>
+      <circle cx="84" cy="83" r="4.5" fill="#1D1410" stroke="none"/>
+      <circle cx="114" cy="83" r="4.5" fill="#1D1410" stroke="none"/>
+      <circle cx="85" cy="81" r="1.5" fill="#FFF8E8" stroke="none"/>
+      <circle cx="115" cy="81" r="1.5" fill="#FFF8E8" stroke="none"/>
+      <ellipse cx="67" cy="99" rx="6" ry="3.5" fill="#E98275" opacity=".5" stroke="none"/>
+      <ellipse cx="125" cy="99" rx="6" ry="3.5" fill="#E98275" opacity=".5" stroke="none"/>
+      <path d="M85 101Q96 111 108 101" fill="none" stroke-width="3.5"/>
+    </g>
+  </g>
+</svg>

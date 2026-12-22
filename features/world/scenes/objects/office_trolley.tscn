@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://b2s0v16j5x0iu"]
+
+[ext_resource type="PackedScene" uid="uid://bmc04dfnx0qku" path="res://features/world/assets/objects/office_trolley.glb" id="1_43tl7"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_e2at2"]
+size = Vector3(0.56, 0.94, 1)
+
+[node name="OfficeTrolley" type="Node3D" unique_id=79024577]
+
+[node name="Model" parent="." unique_id=540960174 instance=ExtResource("1_43tl7")]
+
+[node name="Body" type="StaticBody3D" parent="." unique_id=571838798]
+
+[node name="Collision" type="CollisionShape3D" parent="Body" unique_id=2144734930]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.47, -0.02)
+shape = SubResource("BoxShape3D_e2at2")
