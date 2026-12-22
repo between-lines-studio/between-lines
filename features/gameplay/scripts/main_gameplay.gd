@@ -15,6 +15,7 @@ const FALLBACK_OBJECT_RADIUS := 0.55
 const FORWARD_RAY_LENGTH := 1.6
 const FRONT_PRIORITY_BIAS := 0.45
 const DEFAULT_SPAWN_POSITION := Vector3(0.0, 0.0, 3.6)
+const DEFAULT_PIP_HOME_POSITION := Vector3(-2.4, 0.0, 3.2)
 
 const PLAYABLE_FLOOR_SCENES: Array[String] = [
 	"res://features/gameplay/scenes/levels/floor_01_guest_area.tscn",
@@ -22,13 +23,18 @@ const PLAYABLE_FLOOR_SCENES: Array[String] = [
 ]
 
 var _binder: WorldFloorInteractableBinder = WorldFloorInteractableBinder.new()
+var _state_binder: WorldFloorStateBinder = WorldFloorStateBinder.new()
 var _registry: WorldInteractionRegistry = WorldInteractionRegistry.new()
+var _state_visualizer: ObjectStateVisualizer = ObjectStateVisualizer.new()
+var _trace_runner: TraceExecutionRunner = TraceExecutionRunner.new()
 var _zoom_controller: WorldCameraZoomController = WorldCameraZoomController.new()
 
 var _active_floor_node: Node = null
 var _active_floor_index: int = 0
 var _slots_bound: Array[InteractableObjectSlot] = []
 var _slots_by_id: Dictionary = {}
+var _state_slots_by_id: Dictionary = {}
+var _active_snippet_viewer: CodeSnippetViewer = null
 var _last_player_position: Vector3 = Vector3.INF
 var _player_facing_direction: Vector2 = Vector2(0.0, -1.0)
 var _proximity_focused_id: StringName = &""
@@ -36,6 +42,7 @@ var _sidebar_open: bool = false
 
 @onready var _floor_container: Node3D = $FloorContainer
 @onready var _player: OperationsManager = $OperationsManager
+@onready var _pip_actor: PipExecutionActor = $PipExecutionActor
 @onready var _zoom_rig: WorldCameraZoomRig = $WorldCameraZoomRig
 @onready var _zoom_camera: Camera3D = $WorldCameraZoomRig/ZoomCamera
 @onready var _floor_label: Label = $GameplayHud/Panel/Margin/VBox/FloorLabel
@@ -55,6 +62,8 @@ func _ready() -> void:
 		_zoom_camera.make_current()
 	if _zoom_rig != null:
 		_zoom_rig.bind_to_controller(_zoom_controller)
+	if _pip_actor != null:
+		_pip_actor.step_animation_completed.connect(_on_pip_step_animation_completed)
 	load_floor_index(0)
 
 
@@ -171,12 +180,24 @@ func load_floor_scene(scene_path: String) -> bool:
 	for slot in _slots_bound:
 		_slots_by_id[slot.object_id] = slot
 
+	_state_slots_by_id.clear()
+	var state_slots := _state_binder.bind_floor_from_interactables(_slots_bound, _state_visualizer)
+	for state_slot in state_slots:
+		_state_slots_by_id[state_slot.object_id] = state_slot
+
 	if _player != null:
 		_player.position = DEFAULT_SPAWN_POSITION
 		_player.set_walk_area(-3.6, 4.4, 5.2, 5.8)
 		_last_player_position = _player.global_position
 		_proximity_focused_id = &""
 		_update_proximity_focus()
+
+	if _pip_actor != null:
+		_pip_actor.set_walk_area(-3.6, 4.4, 5.2, 5.8)
+		_pip_actor.set_home_position(DEFAULT_PIP_HOME_POSITION)
+		if _player != null:
+			_pip_actor.set_other_characters([_player])
+			_player.set_other_characters([_pip_actor])
 
 	_zoom_controller.exit_inspect_mode()
 	_zoom_controller.set_overview_mode(false)
@@ -204,6 +225,8 @@ func _handle_key_input(keycode: Key) -> void:
 	match keycode:
 		KEY_E:
 			_registry.select_focused_object()
+		KEY_R:
+			run_sample_floor_trace()
 		KEY_C:
 			_zoom_controller.toggle_overview_mode()
 		KEY_F:
@@ -225,6 +248,7 @@ func _clear_active_floor() -> void:
 	_active_floor_node = null
 	_slots_bound.clear()
 	_slots_by_id.clear()
+	_state_slots_by_id.clear()
 
 
 func _reset_registry() -> void:
@@ -234,6 +258,62 @@ func _reset_registry() -> void:
 	_registry.interaction_triggered.connect(_on_interaction_triggered)
 	_registry.interaction_blocked.connect(_on_interaction_blocked)
 	_zoom_controller.bind_interaction_registry(_registry, true)
+
+	_state_visualizer = ObjectStateVisualizer.new()
+	_trace_runner = TraceExecutionRunner.new(_state_visualizer)
+	_trace_runner.active_line_changed.connect(_on_trace_active_line_changed)
+	_trace_runner.pip_action_requested.connect(_on_trace_pip_action_requested)
+	_trace_runner.execution_finished.connect(_on_trace_execution_finished)
+
+
+## Runs a step-by-step trace visualization with Pip animating across floor objects.
+func run_trace_visualization(
+	steps: Array[TraceExecutionStep],
+	player_actions: Dictionary = {},
+	snippet_viewer: CodeSnippetViewer = null
+) -> bool:
+	if steps.is_empty():
+		return false
+	_active_snippet_viewer = snippet_viewer
+	_trace_runner.configure_trace(steps, player_actions)
+	if not _trace_runner.start_run():
+		return false
+	_registry.set_execution_lock(true, "Pip is tracing code")
+	_trace_runner.advance_step()
+	return true
+
+
+## Runs a live preview trace over bound variable/storage objects on the active floor.
+func run_sample_floor_trace() -> bool:
+	if _trace_runner.is_running() or _state_slots_by_id.is_empty():
+		return false
+	var target_ids := _pick_sample_trace_targets()
+	if target_ids.is_empty():
+		return false
+	var steps: Array[TraceExecutionStep] = []
+	for idx in target_ids.size():
+		var obj_id := target_ids[idx]
+		var step_value := idx + 1
+		steps.append(
+			TraceExecutionStep.new(
+				idx,
+				idx + 1,
+				obj_id,
+				step_value,
+				"%s = %d" % [String(obj_id), step_value],
+				ObjectStateSnapshot.VisualState.CHANGED,
+				"Update %s" % String(obj_id)
+			)
+		)
+	return run_trace_visualization(steps)
+
+
+func get_state_visualizer() -> ObjectStateVisualizer:
+	return _state_visualizer
+
+
+func get_trace_runner() -> TraceExecutionRunner:
+	return _trace_runner
 
 
 func _disable_floor_preview_cameras(node: Node) -> void:
@@ -382,6 +462,58 @@ func _on_interaction_blocked(snapshot: InteractionIndicatorSnapshot, reason: Str
 
 func _on_zoom_snapshot_changed(_snapshot: CameraZoomSnapshot) -> void:
 	_update_status_hud()
+
+
+func _on_trace_active_line_changed(line_number: int, _step_index: int) -> void:
+	if _active_snippet_viewer != null and is_instance_valid(_active_snippet_viewer):
+		_active_snippet_viewer.highlight_active_line(line_number)
+	if _event_label != null and line_number > 0:
+		_event_label.text = "Pip running line %d..." % line_number
+
+
+func _on_trace_pip_action_requested(step: TraceExecutionStep, is_match: bool) -> void:
+	if _pip_actor == null:
+		return
+	var target_pos := DEFAULT_PIP_HOME_POSITION
+	if _state_slots_by_id.has(step.object_id):
+		var state_slot := _state_slots_by_id[step.object_id] as ObjectStateVisualSlot
+		if is_instance_valid(state_slot):
+			target_pos = state_slot.global_position
+	_pip_actor.begin_step_action(target_pos, step, is_match)
+
+
+func _on_pip_step_animation_completed(_step_index: int) -> void:
+	if _trace_runner.is_running():
+		_trace_runner.advance_step()
+
+
+func _on_trace_execution_finished(all_matched: bool, first_mismatch_step: int) -> void:
+	_registry.set_execution_lock(false)
+	if _pip_actor != null:
+		var summary := "Trace OK!" if all_matched else "Mismatch @ step %d" % first_mismatch_step
+		_pip_actor.return_home(summary, all_matched)
+	if _event_label != null:
+		_event_label.text = (
+			"Trace complete: all object states matched!"
+			if all_matched
+			else "Trace mismatch at step %d" % first_mismatch_step
+		)
+
+
+func _pick_sample_trace_targets() -> Array[StringName]:
+	var targets: Array[StringName] = []
+	for obj_id: StringName in _state_slots_by_id.keys():
+		var snap := _state_visualizer.get_state_snapshot(obj_id)
+		if snap != null and (snap.concept_key == &"variable" or snap.concept_key == &"storage"):
+			targets.append(obj_id)
+		if targets.size() >= 3:
+			return targets
+	for obj_id: StringName in _state_slots_by_id.keys():
+		if not targets.has(obj_id):
+			targets.append(obj_id)
+		if targets.size() >= 3:
+			break
+	return targets
 
 
 func _update_status_hud() -> void:
