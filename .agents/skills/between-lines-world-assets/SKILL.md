@@ -5,6 +5,8 @@ description: "Create or adapt BETWEEN LINES office environments, characters, fur
 
 # BETWEEN LINES — World Assets
 
+For production, export, and Godot integration, also read `between-lines-asset-pipeline/references/asset-production.md` and `between-lines-asset-pipeline/references/godot-integration.md`.
+
 Use this self-contained skill for office environment art, environmental set dressing, characters, furniture, readable props, and visual variations of existing world assets. Its visual specifics were derived from the gameplay screenshots and overview images in the ZIP supplied for this skill's creation. This skill covers visual production and placement only.
 
 ## Reference and ownership
@@ -44,6 +46,7 @@ For environmental variants, change only the relevant story cue (lighting, a smal
 3. Review the asset in the follow camera and overview at gameplay scale. Ensure paths, doorways, card stations, characters, and task objects remain visible and reachable.
 4. Inspect warm and dim lighting states if the asset appears in both; maintain readable silhouettes and avoid blown highlights.
 5. Confirm the result matches the established palette, geometry, texture density, and light direction. Capture/inspect rendered screenshots when the project workflow permits.
-6. Report file paths, important placement/material choices, and any checks actually performed.
+6. Export and integrate the asset using the owning scene's established mesh, material, texture, or 2D cutout workflow.
+7. Report file paths, important placement/material choices, the scene changes, and any checks actually performed.
 
 Do not create GDScript, alter navigation/gameplay logic, or change global rendering settings for a world-art task unless the user explicitly requests that separate implementation work.

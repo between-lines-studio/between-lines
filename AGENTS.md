@@ -7,7 +7,7 @@ Between Lines is a Godot game development project.
 - Godot 4.x
 - GDScript
 - GUT for automated testing
-- Python for development and validation tools
+- GDScript or shell for development tools; no Python files in this repository
 - Git and GitHub
 - GitHub Actions for CI/CD
 

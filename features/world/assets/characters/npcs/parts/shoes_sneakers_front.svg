@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="256" viewBox="0 0 192 256">
+  <g id="backing" transform="translate(5 4)" stroke="#4A2A14" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="#B98A52">
+    <g id="leg_r">
+      <path d="M68 238Q80 235 96 240L97 247H71Q65 245 68 238Z"/>
+    </g>
+    <g id="leg_l">
+      <path d="M105 239Q116 235 132 238L139 246Q139 250 133 250H109Q102 248 105 239Z"/>
+    </g>
+  </g>
+  <g id="art" stroke="#4A2A14" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <g id="leg_r">
+      <path d="M73 233Q85 229 97 233L97 246H71Q65 244 68 237Q70 234 73 233Z" fill="#4A3A32"/>
+      <path d="M81 235.5H91M82 239H92" fill="none" stroke="#FBF0D6" stroke-width="2"/>
+      <path d="M68 241.5H97V246H71Q67 245 68 241.5Z" fill="#FBF0D6" stroke-width="2.5"/>
+    </g>
+    <g id="leg_l">
+      <path d="M106.5 233Q116 229 128.5 233L132 237L139 245Q139 249 133 249H109Q102 247 105 238Z" fill="#4A3A32"/>
+      <path d="M111 235.5H121M112 239.5H122" fill="none" stroke="#FBF0D6" stroke-width="2"/>
+      <path d="M104 243.5H138Q140 249 133 249H109Q103 247 104 243.5Z" fill="#FBF0D6" stroke-width="2.5"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,282 @@
+[gd_resource type="Resource" script_class="CoworkerCatalogue" format=3]
+
+[ext_resource type="Script" path="res://features/world/scripts/characters/coworker_avoided_look.gd" id="1_hlffk"]
+[ext_resource type="Script" path="res://features/world/scripts/characters/coworker_catalogue.gd" id="2_tw7tv"]
+[ext_resource type="Script" path="res://features/world/scripts/characters/coworker_style.gd" id="3_kkfyh"]
+
+[sub_resource type="Resource" id="Resource_xsyu3"]
+resource_name = "Red tie on a brick shirt"
+script = ExtResource("1_hlffk")
+reason = "Red tie on a brick shirt"
+traits = Dictionary[String, PackedStringArray]({
+"accent_colour": PackedStringArray("Red"),
+"accessory": PackedStringArray("tie"),
+"shirt_colour": PackedStringArray("Brick")
+})
+
+[sub_resource type="Resource" id="Resource_o60eo"]
+resource_name = "Lashes tangle with glasses"
+script = ExtResource("1_hlffk")
+reason = "Lashes tangle with glasses"
+traits = Dictionary[String, PackedStringArray]({
+"accessory": PackedStringArray("glasses"),
+"face": PackedStringArray("lashes")
+})
+
+[sub_resource type="Resource" id="Resource_xatax"]
+resource_name = "Chestnut hair blends into the darkest skin"
+script = ExtResource("1_hlffk")
+reason = "Chestnut hair blends into the darkest skin"
+traits = Dictionary[String, PackedStringArray]({
+"hair_colour": PackedStringArray("Chestnut"),
+"skin_colour": PackedStringArray("Deep")
+})
+
+[sub_resource type="Resource" id="Resource_dd785"]
+resource_name = "Resembles the Manager"
+script = ExtResource("1_hlffk")
+reason = "Resembles the Manager"
+traits = Dictionary[String, PackedStringArray]({
+"accent_colour": PackedStringArray("Mustard"),
+"accessory": PackedStringArray("tie"),
+"hair": PackedStringArray("short"),
+"hair_colour": PackedStringArray("Dark Brown", "Chestnut"),
+"shirt": PackedStringArray("button_up"),
+"shirt_colour": PackedStringArray("Sage")
+})
+
+[sub_resource type="Resource" id="Resource_m1r54"]
+resource_name = "Resembles Ben"
+script = ExtResource("1_hlffk")
+reason = "Resembles Ben"
+traits = Dictionary[String, PackedStringArray]({
+"hair": PackedStringArray("curls"),
+"hair_colour": PackedStringArray("Black", "Dark Brown"),
+"shirt_colour": PackedStringArray("Teal"),
+"trousers_colour": PackedStringArray("Khaki")
+})
+
+[sub_resource type="Resource" id="Resource_vmmk8"]
+resource_name = "Resembles Moe"
+script = ExtResource("1_hlffk")
+reason = "Resembles Moe"
+traits = Dictionary[String, PackedStringArray]({
+"face": PackedStringArray("beard"),
+"hair": PackedStringArray("cropped"),
+"hair_colour": PackedStringArray("Black", "Dark Brown"),
+"shirt_colour": PackedStringArray("Brick")
+})
+
+[sub_resource type="Resource" id="Resource_3ecao"]
+resource_name = "Resembles Hana"
+script = ExtResource("1_hlffk")
+reason = "Resembles Hana"
+traits = Dictionary[String, PackedStringArray]({
+"accessory": PackedStringArray("glasses"),
+"hair": PackedStringArray("bun"),
+"hair_colour": PackedStringArray("Black", "Dark Brown"),
+"shirt_colour": PackedStringArray("Plum")
+})
+
+[sub_resource type="Resource" id="Resource_t055a"]
+resource_name = "base_body"
+script = ExtResource("3_kkfyh")
+slot = "base"
+id = "body"
+only_with = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_h5ng4"]
+resource_name = "face_plain"
+script = ExtResource("3_kkfyh")
+slot = "face"
+id = "plain"
+only_with = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_b0v23"]
+resource_name = "face_lashes"
+script = ExtResource("3_kkfyh")
+slot = "face"
+id = "lashes"
+for_men = false
+only_with = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_4tfgd"]
+resource_name = "face_beard"
+script = ExtResource("3_kkfyh")
+slot = "face"
+id = "beard"
+for_women = false
+weight = 0.5
+only_with = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_m7nyt"]
+resource_name = "hair_bob"
+script = ExtResource("3_kkfyh")
+id = "bob"
+for_men = false
+only_with = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_jqv70"]
+resource_name = "hair_bun"
+script = ExtResource("3_kkfyh")
+id = "bun"
+for_men = false
+only_with = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_f3bpj"]
+resource_name = "hair_short"
+script = ExtResource("3_kkfyh")
+id = "short"
+for_women = false
+only_with = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_3hl0r"]
+resource_name = "hair_cropped"
+script = ExtResource("3_kkfyh")
+id = "cropped"
+for_women = false
+only_with = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_rjyus"]
+resource_name = "hair_curls"
+script = ExtResource("3_kkfyh")
+id = "curls"
+only_with = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_2d2n8"]
+resource_name = "hair_long"
+script = ExtResource("3_kkfyh")
+id = "long"
+only_with = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_lgkxv"]
+resource_name = "shirt_polo"
+script = ExtResource("3_kkfyh")
+slot = "shirt"
+id = "polo"
+only_with = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_06hiy"]
+resource_name = "shirt_button_up"
+script = ExtResource("3_kkfyh")
+slot = "shirt"
+id = "button_up"
+only_with = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_cu5x0"]
+resource_name = "shirt_sweater"
+script = ExtResource("3_kkfyh")
+slot = "shirt"
+id = "sweater"
+only_with = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_llvqa"]
+resource_name = "trousers_plain"
+script = ExtResource("3_kkfyh")
+slot = "trousers"
+id = "plain"
+only_with = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_0pomt"]
+resource_name = "trousers_cuffed"
+script = ExtResource("3_kkfyh")
+slot = "trousers"
+id = "cuffed"
+only_with = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_utwht"]
+resource_name = "shoes_office"
+script = ExtResource("3_kkfyh")
+slot = "shoes"
+id = "office"
+only_with = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_td8ta"]
+resource_name = "shoes_sneakers"
+script = ExtResource("3_kkfyh")
+slot = "shoes"
+id = "sneakers"
+only_with = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_aw1f5"]
+resource_name = "accessory_tie"
+script = ExtResource("3_kkfyh")
+slot = "accessory"
+id = "tie"
+weight = 1.5
+only_with = PackedStringArray("shirt_button_up")
+
+[sub_resource type="Resource" id="Resource_xkw2h"]
+resource_name = "accessory_badge"
+script = ExtResource("3_kkfyh")
+slot = "accessory"
+id = "badge"
+only_with = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_gc7qh"]
+resource_name = "accessory_glasses"
+script = ExtResource("3_kkfyh")
+slot = "accessory"
+id = "glasses"
+weight = 0.8
+only_with = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_p0lyg"]
+resource_name = "accessory_cap"
+script = ExtResource("3_kkfyh")
+slot = "accessory"
+id = "cap"
+only_with = PackedStringArray("hair_bob", "hair_short", "hair_cropped", "hair_long")
+
+[resource]
+script = ExtResource("2_tw7tv")
+parts_folder = "res://features/world/assets/characters/npcs/parts"
+styles = Array[ExtResource("3_kkfyh")]([SubResource("Resource_t055a"), SubResource("Resource_h5ng4"), SubResource("Resource_b0v23"), SubResource("Resource_4tfgd"), SubResource("Resource_m7nyt"), SubResource("Resource_jqv70"), SubResource("Resource_f3bpj"), SubResource("Resource_3hl0r"), SubResource("Resource_rjyus"), SubResource("Resource_2d2n8"), SubResource("Resource_lgkxv"), SubResource("Resource_06hiy"), SubResource("Resource_cu5x0"), SubResource("Resource_llvqa"), SubResource("Resource_0pomt"), SubResource("Resource_utwht"), SubResource("Resource_td8ta"), SubResource("Resource_aw1f5"), SubResource("Resource_xkw2h"), SubResource("Resource_gc7qh"), SubResource("Resource_p0lyg")])
+avoided_looks = Array[ExtResource("1_hlffk")]([SubResource("Resource_xsyu3"), SubResource("Resource_o60eo"), SubResource("Resource_xatax"), SubResource("Resource_dd785"), SubResource("Resource_m1r54"), SubResource("Resource_vmmk8"), SubResource("Resource_3ecao")])
+accessory_1_chance = 0.52
+accessory_2_chance = 0.32
+skin_colours = Dictionary[String, Color]({
+"Brown": Color(0.65882355, 0.41568628, 0.27058825, 1),
+"Deep": Color(0.47843137, 0.2901961, 0.18039216, 1),
+"Fair": Color(0.9647059, 0.8039216, 0.6901961, 1),
+"Light": Color(0.9098039, 0.7058824, 0.5568628, 1),
+"Tan": Color(0.7882353, 0.5529412, 0.38431373, 1)
+})
+hair_colours = Dictionary[String, Color]({
+"Black": Color(0.16470589, 0.1254902, 0.13333334, 1),
+"Blond": Color(0.8235294, 0.63529414, 0.33333334, 1),
+"Chestnut": Color(0.47843137, 0.27058825, 0.14901961, 1),
+"Dark Brown": Color(0.2901961, 0.18039216, 0.11764706, 1),
+"Grey": Color(0.6627451, 0.67058825, 0.6901961, 1)
+})
+eye_colours = Dictionary[String, Color]({
+"Blue": Color(0.24705882, 0.49803922, 0.70980394, 1),
+"Brown": Color(0.47843137, 0.2901961, 0.13333334, 1),
+"Green": Color(0.30588236, 0.5411765, 0.2901961, 1),
+"Hazel": Color(0.5411765, 0.47843137, 0.22745098, 1)
+})
+shirt_colours = Dictionary[String, Color]({
+"Brick": Color(0.65882355, 0.26666668, 0.22745098, 1),
+"Cream": Color(0.9372549, 0.8901961, 0.78431374, 1),
+"Denim": Color(0.30980393, 0.4862745, 0.65882355, 1),
+"Plum": Color(0.54901963, 0.3529412, 0.5254902, 1),
+"Sage": Color(0.49803922, 0.6392157, 0.47843137, 1),
+"Teal": Color(0.18431373, 0.56078434, 0.54509807, 1)
+})
+trousers_colours = Dictionary[String, Color]({
+"Brown": Color(0.47843137, 0.3254902, 0.20392157, 1),
+"Charcoal": Color(0.2901961, 0.28235295, 0.3137255, 1),
+"Khaki": Color(0.7019608, 0.6039216, 0.41960785, 1),
+"Slate": Color(0.3529412, 0.39215687, 0.47058824, 1)
+})
+shoes_colours = Dictionary[String, Color]({
+"Black": Color(0.16862746, 0.16470589, 0.18039216, 1),
+"Dark Brown": Color(0.24705882, 0.16470589, 0.11764706, 1),
+"Tan": Color(0.5882353, 0.39215687, 0.22745098, 1)
+})
+accent_colours = Dictionary[String, Color]({
+"Green": Color(0.24705882, 0.47843137, 0.30588236, 1),
+"Mustard": Color(0.8509804, 0.63529414, 0.105882354, 1),
+"Navy": Color(0.20784314, 0.3137255, 0.49803922, 1),
+"Red": Color(0.78431374, 0.27450982, 0.23529412, 1)
+})

@@ -3,16 +3,57 @@
 [ext_resource type="Script" path="res://features/ui/scripts/ui/components/office_menu_rail.gd" id="1"]
 [ext_resource type="PackedScene" path="res://features/ui/scenes/ui/components/office_menu_branding.tscn" id="2"]
 [ext_resource type="PackedScene" path="res://features/ui/scenes/ui/components/office_menu_action_list.tscn" id="3"]
-[ext_resource type="PackedScene" path="res://features/ui/scenes/ui/components/office_menu_status_footer.tscn" id="4"]
+[ext_resource type="Script" path="res://features/ui/scripts/ui/components/office_control_hints.gd" id="4"]
 
 [node name="MenuRail" type="Panel"]
-layout_mode = 0
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_right = 380.0
+grow_vertical = 2
+mouse_filter = 1
 script = ExtResource("1")
 
-[node name="Branding" parent="." instance=ExtResource("2")]
+[node name="Margin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 27
+theme_override_constants/margin_bottom = 20
+
+[node name="Column" type="VBoxContainer" parent="Margin"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="Branding" parent="Margin/Column" instance=ExtResource("2")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="SectionGapTop" type="Control" parent="Margin/Column"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
 mouse_filter = 2
 
-[node name="Actions" parent="." instance=ExtResource("3")]
+[node name="Actions" parent="Margin/Column" instance=ExtResource("3")]
+unique_name_in_owner = true
+layout_mode = 2
 
-[node name="StatusFooter" parent="." instance=ExtResource("4")]
+[node name="SectionGapBottom" type="Control" parent="Margin/Column"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
 mouse_filter = 2
+
+[node name="ControlHints" type="GridContainer" parent="Margin/Column"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+columns = 2
+script = ExtResource("4")

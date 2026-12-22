@@ -1,0 +1,5 @@
+# Floor 1: variables store values we can trace.
+var starting_score: int = 0
+var bonus_points: int = 5
+const TARGET_SCORE: int = 10
+var total_score: int = starting_score + bonus_points

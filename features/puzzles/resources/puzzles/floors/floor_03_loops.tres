@@ -1,0 +1,58 @@
+[gd_resource type="Resource" script_class="FloorConfig" load_steps=10 format=3]
+
+[ext_resource type="Resource" path="res://features/puzzles/resources/puzzles/concepts/loops.tres" id="1_vy5s5"]
+[ext_resource type="Script" path="res://features/puzzles/scripts/components/control_flow_node.gd" id="2_6de7x"]
+[ext_resource type="Script" path="res://features/puzzles/scripts/components/code_variable.gd" id="3_07pr2"]
+[ext_resource type="Script" path="res://features/puzzles/scripts/floors/floor_config.gd" id="4_bw45n"]
+
+[sub_resource type="Resource" id="Resource_l85j7"]
+script = ExtResource("2_6de7x")
+kind = "for"
+condition = "step in range(5)"
+line = 3
+depth = 0
+description = "Repeats five times."
+
+[sub_resource type="Resource" id="Resource_ihtoj"]
+script = ExtResource("2_6de7x")
+kind = "if"
+condition = "score == 3"
+line = 5
+depth = 1
+description = "Checks when to stop early."
+
+[sub_resource type="Resource" id="Resource_5konv"]
+script = ExtResource("2_6de7x")
+kind = "break"
+condition = ""
+line = 6
+depth = 2
+description = "Leaves the for loop."
+
+[sub_resource type="Resource" id="Resource_x57hl"]
+script = ExtResource("2_6de7x")
+kind = "while"
+condition = "score < 5"
+line = 7
+depth = 0
+description = "Repeats until score reaches five."
+
+[sub_resource type="Resource" id="Resource_vd84g"]
+script = ExtResource("3_07pr2")
+name = "score"
+type_hint = "int"
+initial_value = "0"
+line = 2
+description = "Changes on each repeat."
+
+[resource]
+resource_name = "Floor 3 - Loops"
+script = ExtResource("4_bw45n")
+floor_number = 3
+concept = ExtResource("1_vy5s5")
+learning_objective = "Trace the repeated work and the early stop."
+title = "Floor 3 - Loops"
+language = "GDScript"
+code_path = "res://features/puzzles/content/puzzles/gdscript/floor_03_loops.txt"
+initial_variables = Array[ExtResource("3_07pr2")]([SubResource("Resource_vd84g")])
+control_flow = Array[ExtResource("2_6de7x")]([SubResource("Resource_l85j7"), SubResource("Resource_ihtoj"), SubResource("Resource_5konv"), SubResource("Resource_x57hl")])

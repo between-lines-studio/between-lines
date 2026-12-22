@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="BackdropWeather" format=3 uid="uid://cdbo0a6f1o6gq"]
+
+[ext_resource type="Script" uid="uid://bcv5s3ijotbd8" path="res://features/world/scripts/office/backdrop_weather.gd" id="1_weather"]
+
+[resource]
+resource_name = "Backdrop_night"
+script = ExtResource("1_weather")
+sky_high = Color(0.118, 0.141, 0.282, 1)
+sky_mid = Color(0.165, 0.2, 0.376, 1)
+sky_low = Color(0.227, 0.275, 0.459, 1)
+sun = Color(0.961, 0.784, 0.259, 1)
+moon = Color(0.941, 0.902, 0.753, 1)
+star = Color(0.961, 0.902, 0.659, 1)
+cloud = Color(0.29, 0.329, 0.471, 1)
+hill_far = Color(0.18, 0.227, 0.306, 1)
+hill_near = Color(0.141, 0.188, 0.267, 1)
+ground = Color(0.118, 0.157, 0.22, 1)
+tree = Color(0.11, 0.165, 0.188, 1)
+trunk = Color(0.165, 0.141, 0.125, 1)
+bush = Color(0.133, 0.188, 0.227, 1)
+rain = Color(0.659, 0.753, 0.847, 1)
+snow = Color(0.98, 0.988, 1, 1)
+show_sun = false
+show_moon = true
+show_stars = true
