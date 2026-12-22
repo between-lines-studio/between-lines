@@ -107,3 +107,44 @@ func test_camera_rests_pitched_up_and_reduce_motion_never_tilts() -> void:
 	_ride.play(4, true)
 	await wait_for_signal(_ride.ride_finished, 2.0)
 	assert_almost_eq(_ride.camera_pitch(), LiftRide.REST_PITCH_DEGREES, 0.01, "no tilt")
+
+
+func test_outside_view_rises_for_floors_and_sinks_for_the_basement() -> void:
+	assert_eq(LiftRide.outside_height_for(1), LiftRide.FLOOR_HEIGHT)
+	assert_true(LiftRide.outside_height_for(24) > LiftRide.outside_height_for(1))
+	assert_true(LiftRide.outside_height_for(25) < 0.0, "B1 is below the street")
+
+
+func test_window_replaces_the_car_side_wall() -> void:
+	for wall_name: StringName in LiftRide.WALLS_REPLACED_BY_WINDOW:
+		var wall := _ride.find_child(String(wall_name), true, false) as Node3D
+		assert_not_null(wall)
+		assert_false(wall.visible, "%s hidden behind the window" % wall_name)
+	assert_not_null(_ride.find_child("Window_Glass", true, false))
+
+
+func test_outside_view_ends_at_the_target_floor() -> void:
+	_ride.play(12, false)
+	assert_almost_eq(_ride.outside_height(), 0.0, 0.01, "starts at the street")
+	await wait_for_signal(_ride.ride_finished, 5.0)
+	assert_almost_eq(_ride.outside_height(), LiftRide.outside_height_for(12), 0.01)
+	_ride.play(25, true)
+	assert_almost_eq(_ride.outside_height(), LiftRide.outside_height_for(25), 0.01, "no slide")
+
+
+func test_panel_has_a_numbered_button_for_every_floor() -> void:
+	assert_eq(_ride.button_count(), FloorDirectory.count() + 1, "floors 1-30 with B1, plus G")
+	for text: String in ["G", "B1", "1", "24", "26", "30"]:
+		var label := _ride.find_child("ButtonText" + text, true, false) as Label3D
+		assert_not_null(label, "button %s" % text)
+		assert_eq(label.text, text)
+
+
+func test_target_button_lights_until_arrival() -> void:
+	assert_eq(_ride.lit_button(), "")
+	_ride.play(12, false)
+	assert_eq(_ride.lit_button(), "12")
+	await wait_for_signal(_ride.ride_finished, 5.0)
+	assert_eq(_ride.lit_button(), "", "goes out on arrival")
+	_ride.play(25, false)
+	assert_eq(_ride.lit_button(), "B1")

@@ -535,13 +535,25 @@ it shows mostly empty shaft and the player never sees the car they will step out
 - **Camera** (checked in renders from `lift_ride.tscn` at 1280×720): x -8.15 (0.08 m from the back
   wall), height **1.40 m**, z 0.9, facing the doors, pitched **up 7°**, vertical FOV **84**. During
   beats 0-3 this frames the header, indicator, both arrows, the doorway and the **whole** button
-  panel (all 14 buttons, G and B1 included; the old 1.45 m / +10° / FOV 70 cut it to six rows).
+  panel (all 31 floor buttons, G and B1 included; the old 1.45 m / +10° / FOV 70 cut it to six rows).
   In beat 4 the camera **tilts down to −12°** over the 0.40 s door opening (ease-out), so the
   arrival frame shows the corridor floor tiles and threshold, not only the lit back wall. It never
   travels or shakes. With `reduce_motion` the doors stay closed and the tilt does not happen.
 - **Travel cue:** the car doors in `elevator.glb` are opaque from inside, so nothing is seen
   passing. Travel is shown by the indicator stepping and the lit arrow (`Header_ArrowUp`, or
-  `Header_ArrowDown` for Floor 25, G → B1), plus the motor sound once it exists.
+  `Header_ArrowDown` for Floor 25, G → B1), plus the motor sound once it exists. The target floor's
+  button on the panel lights from the cut-in and goes out on arrival.
+- **Side window:** the car's left wall has a glass window (`lift_car_interior.glb`'s `Window_*`
+  pieces), which replaces `elevator.glb`'s `Elevator_CarSide01`; `lift_ride.gd` hides that
+  wall, so `elevator.glb` itself is unchanged. Just behind the glass, the `OutsideView` quad draws a flat city with `lift_outside_view.gdshader`: sky, far and near
+  blocks with lit windows, the street and the ground under it. Its `height` parameter (metres
+  above the street, `LiftRide.outside_height_for`: floor × 3 m, B1 at −24 m) slides from 0 to the
+  target over the travel beat (sine ease), so going up the city drops past the window into sky
+  and going down to B1 the street rises out of view into ground. With `reduce_motion` it jumps
+  straight to the target.
+  The quad sits right behind the glass rather than far out: the open left door leaf slides past
+  the car wall, and a far quad would show it through the window. The camera never moves, so the
+  city still reads as distant.
 - **Arrival view:** `lift_shaft_landing.glb` sits outside the doors and is seen only when they
   open in beat 4. Its `Landing_DoorBackLeft` / `Landing_DoorBackRight` slide open together with the
   car leaves. `Landing_NumberPlate` shows the target number as a `Label3D`.
@@ -721,7 +733,7 @@ freestanding pieces and the same line and flat-fill style.
 
 | Asset ID | Export path | Parts | Size (m) | Animates in Godot |
 | --- | --- | --- | --- | --- |
-| `lift_car_interior` | `features/world/assets/environments/office/modules/lift_car_interior.glb` | `Header`, `Header_IndicatorWindow`, `Header_ArrowPlate`, `Header_ArrowUp`, `Header_ArrowDown`, `ButtonPanel`, `ButtonPanel_Button00`-`11`, `ButtonPanel_ButtonG`, `ButtonPanel_ButtonB1` | header 0.06 × 0.30 × 1.60; panel 0.04 × 0.60 × 0.24 | `Header_ArrowUp` / `Header_ArrowDown` swap their material on and off; the floor number is a `Label3D` 1 cm in front of `Header_IndicatorWindow` (x ≈ -7.272) |
+| `lift_car_interior` | `features/world/assets/environments/office/modules/lift_car_interior.glb` | `Header`, `Header_IndicatorWindow`, `Header_ArrowPlate`, `Header_ArrowUp`, `Header_ArrowDown`, `ButtonPanel`, `ButtonPanel_Button01`-`30` (no `25`), `ButtonPanel_ButtonG`, `ButtonPanel_ButtonB1` (numbered by `Label3D`s, target lit during the ride), plus static decor (handrails, wall panels, kick plates, upper and lower control plates with alarm, key switch and door open/close buttons, capacity plate, ceiling camera, left-wall window; see `floor-asset-guide.md`) | header 0.06 × 0.30 × 1.60; panel 0.04 × 0.60 × 0.24 | `Header_ArrowUp` / `Header_ArrowDown` swap their material on and off; the floor number is a `Label3D` 1 cm in front of `Header_IndicatorWindow` (x ≈ -7.272) |
 | `lift_shaft_landing` | `features/world/assets/environments/office/modules/lift_shaft_landing.glb` | `Landing_Wall`, `Landing_SlabEdge`, `Landing_Sill`, `Landing_DoorBackLeft`, `Landing_DoorBackRight`, `Landing_DoorTrack`, `Landing_NumberPlate` (number as a `Label3D`) | 2.10 wide × 3.0 tall × 0.10 deep | `Landing_DoorBackLeft/Right` slide open with the car leaves in beat 4; seen only on arrival |
 
 Both are placed **with no offset** in `elevator.glb`'s coordinates. No pocket covers: the open

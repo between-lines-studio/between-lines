@@ -39,6 +39,14 @@ const ARRIVAL_PITCH_DEGREES := -12.0
 const DOORWAY_Z := 0.9
 ## Indicator values shown, G and the target included.
 const MAX_INDICATOR_VALUES := 8
+## The window in the car's left wall (lift_car_interior.glb's Window_* pieces) replaces this
+## elevator.glb wall, which is hidden in the ride so elevator.glb itself stays unchanged.
+const WALLS_REPLACED_BY_WINDOW: Array[StringName] = [&"Elevator_CarSide01"]
+## Metres between floors, and how far the view sinks for the basement: deep enough that the
+## window shows only ground.
+const FLOOR_HEIGHT := 3.0
+const BASEMENT_DEPTH := 24.0
+const OUTSIDE_HEIGHT_PARAM := &"height"
 const GROUND_TEXT := "G"
 const BASEMENT_TEXT := "B1"
 const BASEMENT_FLOOR := 25
@@ -53,6 +61,15 @@ const ARROW_OFF := Color("#3a2a1a")
 ## A lit arrow glows the amber of the indicator digits, so it stands apart from the brass plate.
 const ARROW_LIT := Color(1.0, 0.706, 0.227)
 const ARROW_LIT_ENERGY := 1.4
+## Floor buttons in lift_car_interior.glb are named by what they say: ButtonPanel_Button01-30
+## (no 25, which is B1), ButtonPanel_ButtonG and ButtonPanel_ButtonB1. Each gets its number as a
+## Label3D; the target floor's button lights like the arrows from the cut-in until arrival.
+const BUTTON_PREFIX := "ButtonPanel_Button"
+const BUTTON_FONT := preload("res://features/ui/assets/fonts/fredoka.ttf")
+const BUTTON_TEXT := Color("#f5e9cc")
+const BUTTON_TEXT_DARK := Color("#2a1c0e")
+## From a button's centre to just in front of its face, towards the car.
+const BUTTON_LABEL_OFFSET := Vector3(0.0, 0.0, -0.0075)
 
 var target_floor := 0
 var reduce_motion := false
@@ -60,16 +77,22 @@ var reduce_motion := false
 var _beat := Beat.IDLE
 var _tween: Tween
 var _tilt_tween: Tween
+var _view_tween: Tween
 var _motor_tween: Tween
 ## Each door piece and its closed position.
 var _doors: Dictionary[Node3D, Vector3] = {}
 var _arrow_off_material: StandardMaterial3D
 var _arrow_lit_material: StandardMaterial3D
 var _players: Dictionary[String, AudioStreamPlayer] = {}
+## Each floor button and its number label, keyed by the text on it ("1", "G", "B1").
+var _buttons: Dictionary[String, MeshInstance3D] = {}
+var _button_labels: Dictionary[String, Label3D] = {}
+var _lit_button := ""
 
 @onready var _indicator: Label3D = %IndicatorNumber
 @onready var _landing_number: Label3D = %LandingNumber
 @onready var _camera: Camera3D = %RideCamera
+@onready var _outside_view: MeshInstance3D = %OutsideView
 @onready var _arrow_up: MeshInstance3D = _find_mesh(&"Header_ArrowUp")
 @onready var _arrow_down: MeshInstance3D = _find_mesh(&"Header_ArrowDown")
 
@@ -84,11 +107,18 @@ func _ready() -> void:
 	_arrow_lit_material.emission = ARROW_LIT
 	_arrow_lit_material.emission_energy_multiplier = ARROW_LIT_ENERGY
 	_collect_doors()
+	_collect_buttons()
 	for path: String in [DOOR_CLOSE_SOUND, MOTOR_SOUND, DING_SOUND, DOOR_OPEN_SOUND]:
 		_players[path] = _make_player(path)
 	_set_arrows(0)
+	_set_lit_button("")
 	_indicator.text = GROUND_TEXT
 	_landing_number.text = GROUND_TEXT
+	for wall_name: StringName in WALLS_REPLACED_BY_WINDOW:
+		var wall := _find_mesh(wall_name)
+		if wall != null:
+			wall.visible = false
+	set_outside_height(0.0)
 	set_doors_open(0.0)
 
 
@@ -117,6 +147,13 @@ static func goes_down(floor_number: int) -> bool:
 	return floor_number == BASEMENT_FLOOR
 
 
+## How high above the street the car is at a floor, in metres; below 0 for the basement.
+static func outside_height_for(floor_number: int) -> float:
+	if floor_number == BASEMENT_FLOOR:
+		return -BASEMENT_DEPTH
+	return floor_number * FLOOR_HEIGHT
+
+
 ## "Lift ride to Floor 12, Records Update."
 static func accessible_name_for(floor_number: int) -> String:
 	return "Lift ride to Floor %d, %s." % [floor_number, FloorDirectory.title_for(floor_number)]
@@ -135,14 +172,18 @@ func play(floor_number: int, motion_reduced: bool) -> void:
 		set_doors_open(0.0)
 		_indicator.text = floor_text(floor_number)
 		_landing_number.text = floor_text(floor_number)
+		set_outside_height(outside_height_for(floor_number))
 		_set_arrows(0)
+		_set_lit_button("")
 		_play_sound(DING_SOUND)
 		_tween = create_tween()
 		_tween.tween_interval(REDUCED_HOLD_TIME)
 		_tween.tween_callback(_finish)
 		return
 	_enter_beat(Beat.CUT_IN)
+	_set_lit_button(floor_text(floor_number))
 	set_doors_open(1.0)
+	set_outside_height(0.0)
 	_indicator.text = GROUND_TEXT
 	_landing_number.text = GROUND_TEXT
 	_set_arrows(0)
@@ -230,6 +271,8 @@ func _on_travel() -> void:
 	_enter_beat(Beat.TRAVEL)
 	_set_arrows(-1 if goes_down(target_floor) else 1)
 	_start_motor()
+	_view_tween = create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	_view_tween.tween_method(set_outside_height, 0.0, outside_height_for(target_floor), TRAVEL_TIME)
 
 
 func _on_arrive() -> void:
@@ -237,6 +280,7 @@ func _on_arrive() -> void:
 	_indicator.text = floor_text(target_floor)
 	_landing_number.text = floor_text(target_floor)
 	_set_arrows(0)
+	_set_lit_button("")
 	_stop_motor()
 	_play_sound(DING_SOUND)
 
@@ -262,6 +306,19 @@ func camera_pitch() -> float:
 	return rad_to_deg(_camera.rotation.x)
 
 
+## Slides the view outside the window to the car's height above the street, in metres.
+func set_outside_height(metres: float) -> void:
+	_outside_material().set_shader_parameter(OUTSIDE_HEIGHT_PARAM, metres)
+
+
+func outside_height() -> float:
+	return _outside_material().get_shader_parameter(OUTSIDE_HEIGHT_PARAM)
+
+
+func _outside_material() -> ShaderMaterial:
+	return _outside_view.mesh.surface_get_material(0) as ShaderMaterial
+
+
 func _finish() -> void:
 	_tween = null
 	_beat = Beat.DONE
@@ -277,6 +334,24 @@ func _enter_beat(next: Beat) -> void:
 	beat_started.emit(next)
 
 
+## The text on the lit floor button, or "" when none is lit.
+func lit_button() -> String:
+	return _lit_button
+
+
+func button_count() -> int:
+	return _buttons.size()
+
+
+func _set_lit_button(text: String) -> void:
+	_lit_button = text
+	for key: String in _buttons:
+		var lit := key == text
+		_buttons[key].material_override = _arrow_lit_material if lit else null
+		var on_amber := lit or key == GROUND_TEXT or key == BASEMENT_TEXT
+		_button_labels[key].modulate = BUTTON_TEXT_DARK if on_amber else BUTTON_TEXT
+
+
 func _set_arrows(direction: int) -> void:
 	_arrow_up.material_override = _arrow_lit_material if direction > 0 else _arrow_off_material
 	_arrow_down.material_override = (_arrow_lit_material if direction < 0 else _arrow_off_material)
@@ -289,6 +364,9 @@ func _stop_tweens() -> void:
 	if _tilt_tween != null:
 		_tilt_tween.kill()
 		_tilt_tween = null
+	if _view_tween != null:
+		_view_tween.kill()
+		_view_tween = null
 
 
 func _collect_doors() -> void:
@@ -298,6 +376,30 @@ func _collect_doors() -> void:
 		var mesh_name := String(mesh.name)
 		if mesh_name.begins_with(CAR_DOOR_PREFIX) or LANDING_DOORS.has(mesh.name):
 			_doors[mesh] = mesh.position
+
+
+func _collect_buttons() -> void:
+	for node: Node in find_children(BUTTON_PREFIX + "*", "MeshInstance3D", true, false):
+		var mesh := node as MeshInstance3D
+		var suffix := String(mesh.name).trim_prefix(BUTTON_PREFIX)
+		var text := str(suffix.to_int()) if suffix.is_valid_int() else suffix
+		if not (suffix.is_valid_int() or text == GROUND_TEXT or text == BASEMENT_TEXT):
+			continue
+		var label := Label3D.new()
+		label.name = "ButtonText" + text
+		label.text = text
+		label.font = BUTTON_FONT
+		label.font_size = 40
+		label.outline_size = 0
+		label.pixel_size = 0.0004
+		label.shaded = false
+		label.double_sided = false
+		add_child(label)
+		# Turned to face into the car, like CapacityText on the same wall.
+		label.rotation.y = PI
+		label.position = to_local(mesh.global_position) + BUTTON_LABEL_OFFSET
+		_buttons[text] = mesh
+		_button_labels[text] = label
 
 
 func _find_mesh(mesh_name: StringName) -> MeshInstance3D:

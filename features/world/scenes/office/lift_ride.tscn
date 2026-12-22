@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://c5stdp1ouo7y" path="res://features/world/assets/environments/office/modules/lift_car_interior.glb" id="3_interior"]
 [ext_resource type="PackedScene" uid="uid://b3gp5mfgxkyju" path="res://features/world/assets/environments/office/modules/lift_shaft_landing.glb" id="4_landing"]
 [ext_resource type="FontFile" uid="uid://dp60b7s3umfia" path="res://features/ui/assets/fonts/fredoka.ttf" id="5_fredoka"]
+[ext_resource type="Shader" path="res://features/world/resources/office/lift_outside_view.gdshader" id="6_outside"]
 
 [sub_resource type="Environment" id="Environment_ride"]
 background_mode = 1
@@ -14,6 +15,13 @@ ambient_light_color = Color(0.984314, 0.913725, 0.784314, 1)
 ambient_light_energy = 0.55
 tonemap_mode = 2
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_outside"]
+shader = ExtResource("6_outside")
+
+[sub_resource type="QuadMesh" id="QuadMesh_outside"]
+material = SubResource("ShaderMaterial_outside")
+size = Vector2(1.04, 1.2)
+
 [node name="LiftRide" type="Node3D"]
 script = ExtResource("1_ride")
 
@@ -22,6 +30,12 @@ script = ExtResource("1_ride")
 [node name="LiftCarInterior" parent="." instance=ExtResource("3_interior")]
 
 [node name="LiftShaftLanding" parent="." instance=ExtResource("4_landing")]
+
+[node name="OutsideView" type="MeshInstance3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.69, 1.6, 0.09)
+cast_shadow = 0
+mesh = SubResource("QuadMesh_outside")
 
 [node name="IndicatorNumber" type="Label3D" parent="."]
 unique_name_in_owner = true
@@ -45,6 +59,18 @@ double_sided = false
 text = "G"
 font = ExtResource("5_fredoka")
 font_size = 64
+outline_size = 0
+
+[node name="CapacityText" type="Label3D" parent="."]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -7.58, 1.62, 1.638)
+pixel_size = 0.001
+modulate = Color(1, 0.706, 0.227, 1)
+shaded = false
+double_sided = false
+text = "8 PERSONS
+630 KG"
+font = ExtResource("5_fredoka")
+font_size = 20
 outline_size = 0
 
 [node name="RideCamera" type="Camera3D" parent="."]

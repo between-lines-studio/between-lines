@@ -1,4 +1,4 @@
-## Variant key
+not part of the model; the quad sits just behind the glass so the open left leaf, which slides past the car wall, never shows through it |## Variant key
 
 | Variant | Meaning |
 | --- | --- |
@@ -280,8 +280,16 @@ The level map's lift ride (`docs/ux/level_map.md`, "Lift ride") instances `eleva
 | `Header_ArrowPlate` | 0.012 × 0.20 × 0.14 at (-7.256, 2.22, 0.59) | static dark backing (`Office_ElevatorIndicator`), so the lit amber arrows stand out |
 | `Header_ArrowUp`, `Header_ArrowDown` | 0.08 wide × 0.06 tall triangles at y 2.265 and 2.175 | material swaps on and off (`Office_ElevatorAmber` when lit) |
 | `ButtonPanel` | 0.24 × 0.60 × 0.04 at (-7.32, 1.20, 1.64) | static; on the right-hand side wall next to the doors |
-| `ButtonPanel_Button00`-`11` | radius 0.022, 2 columns × 6 rows | static, `Office_ElevatorIndicator` |
-| `ButtonPanel_ButtonG`, `ButtonPanel_ButtonB1` | radius 0.026, bottom row | static, `Office_ElevatorAmber`; their letters are `Label3D`s |
+| `ButtonPanel_Button01`-`30` (no `25`), `ButtonPanel_ButtonG`, `ButtonPanel_ButtonB1` | radius 0.018, 3 columns × 11 rows, 0.07 × 0.05 apart, bottom-up and left to right as seen from inside: B1, G, 1-24, 26-30 (Floor 25 is B1) | floors `Office_ElevatorIndicator`, G and B1 `Office_ElevatorAmber`. Named by their text: `lift_ride.gd` adds each number as a `Label3D` (`ButtonText<text>`, cream on dark, ink on amber) and lights the target floor's button with the lit-arrow material from the cut-in until arrival |
+| `ButtonPanel_Upper` | 0.24 × 0.22 × 0.03 at (-7.32, 1.64, 1.645), above the floor buttons | static brass plate with `ButtonPanel_SpeakerSlot00`-`03` (grille), `ButtonPanel_ButtonAlarm` (amber) and `ButtonPanel_KeySwitch` with `ButtonPanel_KeySlot` |
+| `ButtonPanel_Lower` | 0.24 × 0.20 × 0.03 at (-7.32, 0.77, 1.645), below the floor buttons | static brass plate with `ButtonPanel_ButtonDoorOpen` / `ButtonPanel_ButtonDoorClose` and their amber `ButtonPanel_Glyph*` triangles (◀▶, ▶◀) |
+| `Handrail_Left`, `Handrail_Right` | radius 0.019 brass bars at y 0.95, 5.5 cm off each side wall, on `Handrail_*Bracket00`-`01` | static; same height as the elevator's back `Elevator_CarRail`; the right one stops before the button panel |
+| `Wall_PanelLeftLower`, `Wall_PanelRight*` | 1 cm raised panels (`Office_ElevatorDoor`), upper y 1.10-2.22 (right wall only) and lower y 0.26-0.82 | static |
+| `Window_WallBelow`, `Window_WallAbove`, `Window_WallBack`, `Window_WallFront` | the left car wall rebuilt around a 0.85 × 1.02 opening (x -8.10 to -7.25, y 1.08-2.10), `Office_ElevatorCar` | static; replace `elevator.glb`'s `Elevator_CarSide01`, which `lift_ride.gd` hides |
+| `Window_FrameTop`, `Window_FrameBack`, `Window_FrameFront`, `Window_Mullion`, `Window_Sill`, `Window_Glass` | 4 cm dark frame, centre mullion, brass sill, `Office_ElevatorGlass` pane | static; the city behind is the `OutsideView` quad and `lift_outside_view.gdshader`, not part of the model |
+| `Wall_KickPlateLeft`, `Wall_KickPlateRight` | 1.11 × 0.15 brass plates at the foot of each side wall | static |
+| `Wall_CapacityPlate`, `Wall_CapacityPlateInset` | 0.16 × 0.10 brass plate on the right wall at (-7.58, 1.62) | static; its "8 PERSONS / 630 KG" text is the `CapacityText` `Label3D` in `lift_ride.tscn` |
+| `Ceiling_CameraBase`, `Ceiling_CameraDome` | radius 0.05 base and 0.04 dome in the front-left ceiling corner | static |
 
 There are no `PocketCover` meshes: from the ride camera, fully open leaves end up entirely behind the jambs and car walls.
 
