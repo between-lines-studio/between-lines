@@ -15,20 +15,20 @@ expected = {"total":7}
 [sub_resource type="Resource" id="Challenge_2"]
 script = ExtResource("2_challenge")
 mode = "Act"
-instruction = "Process both entries once. Run and Check."
-expected = {"total":6}
+instruction = "At each stock card, add its value to the total and one to the count on the running-total board. Run and Check."
+expected = {"total":8,"count":3}
 
 [sub_resource type="Resource" id="Challenge_3"]
 script = ExtResource("2_challenge")
 mode = "Act"
-instruction = "Follow the list order and update the total at each entry. Run and Check."
-expected = {"total":8}
+instruction = "Visit every stock card in order, but add it to the running total only if it holds more than one. Run and Check."
+expected = {"total":11}
 
 [sub_resource type="Resource" id="Challenge_4"]
 script = ExtResource("2_challenge")
 mode = "Explain"
-instruction = "Visit all four entries, Run, and Check. Explain how many times the loop body runs and why."
-expected = {"total":4}
+instruction = "Keep the biggest value seen so far on the running-total board. At each card, replace it only if the card holds more. Run and Check. Explain why biggest stays at 6 after the 3 and the 5."
+expected = {"biggest":6}
 
 [resource]
 script = ExtResource("1_floor")

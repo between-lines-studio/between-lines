@@ -9,26 +9,26 @@
 [sub_resource type="Resource" id="Challenge_1"]
 script = ExtResource("2_challenge")
 mode = "Guided"
-instruction = "The guide points to the copier counter. Act out one increment per pass, Run, and Check."
+instruction = "The guide points to the job card, which sets how many passes the copier makes. Act out one increment on the output counter per pass, Run, and Check."
 expected = {"copies":3}
 
 [sub_resource type="Resource" id="Challenge_2"]
 script = ExtResource("2_challenge")
 mode = "Act"
-instruction = "Act through all four passes. Run and compare the final counter."
-expected = {"copies":4}
+instruction = "Keep copies on the output counter and sheets on a job card. On every pass, update both before starting the next pass. Run and Check."
+expected = {"copies":4,"sheets":8}
 
 [sub_resource type="Resource" id="Challenge_3"]
 script = ExtResource("2_challenge")
 mode = "Act"
-instruction = "Act through both passes. Run and Check."
-expected = {"copies":2}
+instruction = "Work out the job count before the copier starts. Act out every pass, then check whether more than four copies came out; if so, pull one for a jam check. Run and Check."
+expected = {"jobs":5,"copies":4}
 
 [sub_resource type="Resource" id="Challenge_4"]
 script = ExtResource("2_challenge")
 mode = "Explain"
-instruction = "Track each pass, Run, and Check. Explain what determines the number of passes."
-expected = {"copies":5}
+instruction = "Run the first job to the end before starting the second. Track the output counter through every pass, Run, and Check. Explain how many passes happened in total and how much each loop added."
+expected = {"copies":8}
 
 [resource]
 script = ExtResource("1_floor")

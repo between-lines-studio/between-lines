@@ -9,26 +9,26 @@
 [sub_resource type="Resource" id="Challenge_1"]
 script = ExtResource("2_challenge")
 mode = "Guided"
-instruction = "The guide points to the total board. Add two on each of three passes, Run, and Check."
+instruction = "The guide points to the batch card and the total board. Add the batch to the running total on each of three passes, Run, and Check."
 expected = {"total":6}
 
 [sub_resource type="Resource" id="Challenge_2"]
 script = ExtResource("2_challenge")
 mode = "Act"
-instruction = "Add one per pass across four passes. Run and Check."
-expected = {"total":4}
+instruction = "On each pass, add the current batch to the total board, then raise the batch card by one. Run and Check."
+expected = {"total":6,"batch":4}
 
 [sub_resource type="Resource" id="Challenge_3"]
 script = ExtResource("2_challenge")
 mode = "Act"
-instruction = "Add three per pass across three passes. Run and Check."
-expected = {"total":9}
+instruction = "On each pass, lower the batch card first, then add the new batch to the total board. Run and Check."
+expected = {"total":3,"batch":1}
 
 [sub_resource type="Resource" id="Challenge_4"]
 script = ExtResource("2_challenge")
 mode = "Explain"
-instruction = "Add five on each pass, Run, and Check. Explain how each pass changes the running total."
-expected = {"total":10}
+instruction = "On each pass, add the batch to the total board only if it is above two, then lower the batch card. Run and Check. Explain why the last batch was not added, and why the batch card still changed on that pass."
+expected = {"total":7,"batch":1}
 
 [resource]
 script = ExtResource("1_floor")

@@ -5,6 +5,6 @@
 [resource]
 script = ExtResource("1_source")
 snippets = PackedStringArray("def forms_for(boxes, forms_per_box):\n    return boxes * forms_per_box\n\ntotal = forms_for(3, 4)",
-"def pages_for(copies, pages_per_copy):\n    return copies * pages_per_copy\n\npages = pages_for(3, 2)",
-"def total_stock(forms, badges):\n    return forms + badges\n\ntotal = total_stock(4, 3)",
-"def invoice_total(base, fee, count):\n    return base + fee * count\n\ntotal = invoice_total(10, 2, 3)")
+"def pages_for(copies, pages_per_copy):\n    return copies * pages_per_copy\n\nfirst = pages_for(3, 2)\nsecond = pages_for(2, 4)\npages = first + second",
+"def total_stock(forms, badges):\n    if badges < 2:\n        badges = 2\n    return forms + badges\n\nstock = 4\ntotal = total_stock(stock, 1)",
+"def invoice_total(base, fee, count):\n    return base + fee * count\n\nfirst = invoice_total(10, 2, 3)\nswapped = invoice_total(3, 2, 10)\ndifference = swapped - first")

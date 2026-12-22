@@ -5,6 +5,6 @@
 [resource]
 script = ExtResource("1_source")
 snippets = PackedStringArray("remaining = 2\npasses = 0\n\nwhile remaining > 0:\n    remaining = remaining - 1\n    passes = passes + 1",
-"remaining = 3\npasses = 0\n\nwhile remaining > 0:\n    remaining = remaining - 1\n    passes = passes + 1",
-"remaining = 4\npasses = 0\n\nwhile remaining > 0:\n    remaining = remaining - 1\n    passes = passes + 1",
-"remaining = 6\npasses = 0\n\nwhile remaining > 0:\n    remaining = remaining - 2\n    passes = passes + 1")
+"remaining = 5\npasses = 0\n\nwhile remaining > 1:\n    remaining = remaining - 2\n    passes = passes + 1",
+"remaining = 4\npasses = 0\n\nwhile remaining > 0:\n    if remaining > 2:\n        remaining = remaining - 2\n    else:\n        remaining = remaining - 1\n    passes = passes + 1",
+"remaining = 0\npasses = 0\n\nwhile remaining > 0:\n    remaining = remaining - 1\n    passes = passes + 1\n\nif passes == 0:\n    remaining = 3")

@@ -27,8 +27,8 @@ expected = {"lane":3}
 [sub_resource type="Resource" id="Challenge_4"]
 script = ExtResource("2_challenge")
 mode = "Explain"
-instruction = "Follow the second branch, Run, and Check. Explain why the fallback branch does not run."
-expected = {"lane":2}
+instruction = "Work out the ticket's priority first. Test each condition from the top and stop at the first one that passes. Run and Check. Explain why lane 1 is not chosen even though priority > 0 is also true."
+expected = {"lane":3}
 
 [resource]
 script = ExtResource("1_floor")

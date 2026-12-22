@@ -15,20 +15,20 @@ expected = {"ready":2}
 [sub_resource type="Resource" id="Challenge_2"]
 script = ExtResource("2_challenge")
 mode = "Act"
-instruction = "Check each entry. Only the final entry qualifies. Run and Check."
-expected = {"ready":1}
+instruction = "For each positive queue tray, add one to the ready-count display and its quantity to the load on the dispatch board. Run and Check."
+expected = {"ready":2,"load":6}
 
 [sub_resource type="Resource" id="Challenge_3"]
 script = ExtResource("2_challenge")
 mode = "Act"
-instruction = "Check each entry and count each positive value. Run and Check."
-expected = {"ready":3}
+instruction = "Compare each queue tray with the limit. Count it as ready if it is above the limit, otherwise as waiting on the dispatch board. Run and Check."
+expected = {"ready":2,"waiting":2}
 
 [sub_resource type="Resource" id="Challenge_4"]
 script = ExtResource("2_challenge")
 mode = "Main request and Explain"
-instruction = "Read the full dispatch request. Trace the queue one item at a time. Act out the ready count. Run and Check. Explain why the zero entry is skipped."
-expected = {"ready":3}
+instruction = "Read the full dispatch request. Trace the queue one item at a time and act out the ready count, then work out the waiting count for the dispatch board. Run and Check. Explain why the zero entry is skipped and how waiting is found without a second loop."
+expected = {"ready":3,"waiting":1}
 
 [resource]
 script = ExtResource("1_floor")

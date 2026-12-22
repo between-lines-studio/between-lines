@@ -21,13 +21,13 @@ expected = {"total":8}
 [sub_resource type="Resource" id="Challenge_3"]
 script = ExtResource("2_challenge")
 mode = "Act"
-instruction = "Find the function definition, call it, and place the returned value on the page counter. Run and Check."
-expected = {"pages":6}
+instruction = "Call the procedure and place its result on the result display. Decide whether the check passes; if it does, call the procedure again and add the result. Remove two form bundles, Run, and Check."
+expected = {"pages":10}
 
 [sub_resource type="Resource" id="Challenge_4"]
 script = ExtResource("2_challenge")
 mode = "Explain"
-instruction = "Act out both calls, Run, and Check. Explain the difference between defining a function and calling it."
+instruction = "Call the procedure on every pass and add each returned batch to the result display. Then check the total and, if it is too high, call the procedure once more and remove that batch. Run and Check. Explain how many times the procedure was called, and the difference between defining a function and calling it."
 expected = {"total":4}
 
 [resource]

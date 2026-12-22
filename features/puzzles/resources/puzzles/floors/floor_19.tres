@@ -15,20 +15,20 @@ expected = {"picked":2}
 [sub_resource type="Resource" id="Challenge_2"]
 script = ExtResource("2_challenge")
 mode = "Act"
-instruction = "Retrieve the value at index one. Run and Check."
-expected = {"picked":4}
+instruction = "Work out which drawer slot to open before you touch the cabinet. Retrieve that drawer into the retrieval tray, Run, and Check."
+expected = {"picked":1}
 
 [sub_resource type="Resource" id="Challenge_3"]
 script = ExtResource("2_challenge")
 mode = "Act"
-instruction = "Retrieve the value at index two. Run and Check."
-expected = {"picked":1}
+instruction = "Read the first drawer on the stock card and decide which slot to open. Retrieve that drawer into the retrieval tray, Run, and Check."
+expected = {"picked":4}
 
 [sub_resource type="Resource" id="Challenge_4"]
 script = ExtResource("2_challenge")
 mode = "Explain"
-instruction = "Retrieve the first folder value, Run, and Check. Explain why the first position is index zero."
-expected = {"picked":3}
+instruction = "Start with the first drawer in the retrieval tray. On each pass, open the drawer whose index matches i and swap it in if it holds more. Run and Check. Explain why the passes use indexes 0, 1, and 2, and why the first position is index zero."
+expected = {"picked":7}
 
 [resource]
 script = ExtResource("1_floor")

@@ -15,20 +15,20 @@ expected = {"passes":2,"remaining":0}
 [sub_resource type="Resource" id="Challenge_2"]
 script = ExtResource("2_challenge")
 mode = "Act"
-instruction = "Act out three countdown passes. Run and Check."
-expected = {"passes":3,"remaining":0}
+instruction = "Remove two parcels per pass, but check the remaining-count display against one before every pass. Run and Check why one parcel is left on the dock."
+expected = {"passes":2,"remaining":1}
 
 [sub_resource type="Resource" id="Challenge_3"]
 script = ExtResource("2_challenge")
 mode = "Act"
-instruction = "Act out each countdown pass. Run and Check."
-expected = {"passes":4,"remaining":0}
+instruction = "On each pass, decide whether to move two parcels or one from the remaining count, then mark the pass. Run and Check."
+expected = {"passes":3,"remaining":0}
 
 [sub_resource type="Resource" id="Challenge_4"]
 script = ExtResource("2_challenge")
 mode = "Explain"
-instruction = "Remove two parcels per pass. Run and Check. Explain what makes the condition become false."
-expected = {"passes":3,"remaining":0}
+instruction = "Check the condition before the first pass. If no pass happens, a new delivery of three parcels arrives. Run and Check. Explain why the loop body never ran."
+expected = {"passes":0,"remaining":3}
 
 [resource]
 script = ExtResource("1_floor")

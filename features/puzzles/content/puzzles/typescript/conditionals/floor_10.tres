@@ -7,4 +7,4 @@ script = ExtResource("1_source")
 snippets = PackedStringArray("let badge: number = 1;\nlet gate: number = 0;\n\nif (badge === 1) {\n    gate = 1;\n} else {\n    gate = 2;\n}",
 "let badge: number = 0;\nlet gate: number = 0;\n\nif (badge === 1) {\n    gate = 1;\n} else {\n    gate = 2;\n}",
 "let badge: number = 2;\nlet gate: number = 0;\n\nif (badge === 1) {\n    gate = 1;\n} else {\n    gate = 2;\n}",
-"let badge: number = 1;\nlet gate: number = 0;\n\nif (badge === 1) {\n    gate = 1;\n} else {\n    gate = 2;\n}")
+"let badge: number = 3;\nbadge = badge - 2;\nlet gate: number = 0;\n\nif (badge > 1) {\n    gate = 1;\n} else {\n    gate = 2;\n}")

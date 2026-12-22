@@ -5,6 +5,6 @@
 [resource]
 script = ExtResource("1_source")
 snippets = PackedStringArray("stock = [2, 4, 1]\ntotal = 0\n\nfor amount in stock:\n    total = total + amount",
-"stock = [3, 3]\ntotal = 0\n\nfor amount in stock:\n    total = total + amount",
-"stock = [5, 1, 2]\ntotal = 0\n\nfor amount in stock:\n    total = total + amount",
-"stock = [1, 1, 1, 1]\ntotal = 0\n\nfor amount in stock:\n    total = total + amount")
+"stock = [3, 3, 2]\ntotal = 0\ncount = 0\n\nfor amount in stock:\n    total = total + amount\n    count = count + 1",
+"stock = [5, 1, 2, 4]\ntotal = 0\n\nfor amount in stock:\n    if amount > 1:\n        total = total + amount",
+"stock = [2, 6, 3, 5]\nbiggest = 0\n\nfor amount in stock:\n    if amount > biggest:\n        biggest = amount")

@@ -5,6 +5,6 @@
 [resource]
 script = ExtResource("1_source")
 snippets = PackedStringArray("let stock: Record<string, number> = {\"forms\": 4, \"badges\": 2};\nlet forms: number = stock[\"forms\"];",
-"let stock: Record<string, number> = {\"forms\": 4, \"badges\": 2};\nstock[\"forms\"] = 6;\nlet forms: number = stock[\"forms\"];",
-"let stock: Record<string, number> = {\"forms\": 4};\nstock[\"folders\"] = 3;\nlet total: number = stock[\"forms\"] + stock[\"folders\"];",
-"let stock: Record<string, number> = {\"forms\": 4, \"folders\": 3};\nlet folders: number = stock[\"folders\"];")
+"let stock: Record<string, number> = {\"forms\": 4, \"badges\": 2};\nstock[\"forms\"] = stock[\"forms\"] + 2;\n\nif (stock[\"badges\"] < 3) {\n    stock[\"badges\"] = 5;\n}\n\nlet forms: number = stock[\"forms\"];",
+"let stock: Record<string, number> = {\"forms\": 4, \"folders\": 3};\nstock[\"badges\"] = 2;\nlet total: number = 0;\n\nfor (const name of [\"forms\", \"folders\", \"badges\"]) {\n    total = total + stock[name];\n}",
+"let stock: Record<string, number> = {\"forms\": 4, \"folders\": 3};\nlet key: string = \"folders\";\nlet found: number = stock[key];\n\nstock[\"badges\"] = 5;\nfound = stock[key];")

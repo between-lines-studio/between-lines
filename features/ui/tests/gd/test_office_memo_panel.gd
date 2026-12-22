@@ -17,6 +17,9 @@ func _check(condition: bool, context: String) -> void:
 
 
 func _run() -> void:
+	# Use the project's viewport dimensions instead of the square headless window.
+	if DisplayServer.get_name() == "headless":
+		root.size = root.content_scale_size
 	var preview := Preview.instantiate()
 	root.add_child(preview)
 	var hud := preview.get_node("HUD")
@@ -36,6 +39,7 @@ func _run() -> void:
 	_check(memo_rect.end.y <= snippet.global_position.y, "Memo above code")
 	_check(hud.get_node("%Run").disabled and hud.get_node("%Undo").disabled, "No steps")
 	await _capture("sidebar")
+	_check_tabs(hud, snippet)
 	hud.get_node("%Handle").pressed.emit()
 	await create_timer(0.3).timeout
 	_check(hud.collapsed and absf(hud.position.x + hud.size.x) < 1, "Fold sidebar")
@@ -83,7 +87,7 @@ func _run() -> void:
 	_select(selectors.get_child(1), 2)
 	_select(selectors.get_child(2), 1)
 	snippet.get_node("Content/Tabs/JS").pressed.emit()
-	_check(hud.language_id == "javascript_typescript", "JS tab")
+	_check(hud.language_id == "javascript", "JS tab")
 	_check(hud.floor_id == 30 and hud.challenge_id == 3 and hud.phase == "ACT", "Tab state")
 	await _settle()
 	_select(selectors.get_child(3), snippet.line_count() - 1)
@@ -91,14 +95,60 @@ func _run() -> void:
 	_check(snippet.active_line == snippet.line_count(), "Line navigation")
 	_check(selectors.get_child(3).item_count == snippet.line_count(), "Line selector")
 	await _capture("recursive-records")
+	snippet.get_node("Content/Tabs/TS").pressed.emit()
+	_check(hud.language_id == "typescript" and snippet.active_line == 1, "TS tab")
+	_check(hud.floor_id == 30 and hud.challenge_id == 3 and hud.phase == "ACT", "TS state")
+	_check(_source(snippet) == Loader.load_challenge(30, 3, "typescript").code, "TS source")
+	_check(selectors.get_child(3).item_count == snippet.line_count(), "TS line selector")
 	snippet.get_node("Content/Tabs/Python").pressed.emit()
 	_check(hud.language_id == "python" and snippet.active_line == 1, "Reset after switch")
 	hud.highlight_line(999)
 	_check(snippet.active_line == 0, "Invalid highlight")
 	hud.set_phase("check")
 	_check(hud.get_node("%Action").text == "Check your result", "Check phase")
+	await _check_listings(hud, snippet)
+	_check(not hud.load_challenge(31, 1), "Reject missing floor")
+	_check(not hud.visible and snippet.line_count() == 0, "Clear outdated content")
+	preview.queue_free()
+	await process_frame
+	if not _failed:
+		print("Office memo: PASS (360 listings, language tabs, preview controls, state changes)")
+	quit(1 if _failed else 0)
+
+
+func _check_tabs(hud: Node, snippet: Node) -> void:
+	var tabs := snippet.get_node("Content/Tabs")
+	_check(tabs.get_node("Code").text == "CODE", "Code heading")
+	_check(hud.language_id == "python" and tabs.get_node("Python").button_pressed, "Default")
+	var languages := {"JS": "javascript", "TS": "typescript", "Python": "python"}
+	for label in languages:
+		var button := tabs.get_node(label) as Button
+		_check(button.text == label, "Tab label " + label)
+		_check(snippet.get_global_rect().encloses(button.get_global_rect()), "Tab fits " + label)
+		_click(button)
+		_check(hud.language_id == languages[label], "Selected " + label)
+		_check(_source(snippet) == Loader.load_level(1, languages[label]).code, "Listing " + label)
+		for other in languages:
+			_check(tabs.get_node(other).button_pressed == (other == label), "Active " + label)
+
+
+func _check_listings(hud: Node, snippet: Node) -> void:
+	_check(hud.load_challenge(1, 1, "javascript_typescript"), "Legacy picker ID")
+	_check(snippet.get_node("Content/Tabs/JS").button_pressed, "Legacy picker selects JS")
+	_check(_source(snippet) == "let guests = 0;", "Legacy picker shows JavaScript")
+	_check(hud.load_challenge(26, 4, "typescript"), "Long memo and typed listing")
+	await _settle()
+	var scroll := snippet.get_node("Content/Scroll") as ScrollContainer
+	_check(snippet.size.x <= hud.size.x, "Long listing fits sidebar width")
+	hud.highlight_line(snippet.line_count())
+	await _settle()
+	var lines := scroll.get_node("Lines") as Control
+	var last := lines.get_child(-1) as Control
+	if lines.size.y > scroll.size.y:
+		_check(scroll.scroll_vertical > 0, "Scroll to the final line")
+	_check(last.get_global_rect().end.y <= scroll.get_global_rect().end.y + 1, "Last line fits")
 	for level in range(1, Loader.LEVEL_COUNT + 1):
-		for language in ["python", "javascript_typescript"]:
+		for language in ["python", "javascript", "typescript"]:
 			var data := Loader.load_level(level, language)
 			_check(hud.load_challenge(data.floor_id, data.challenge_id, language), "Load level")
 			_check(hud.phase == "READ" and snippet.active_line == 1, "Reset on change")
@@ -109,13 +159,6 @@ func _run() -> void:
 			if level <= 4:
 				_check(snippet.line_count() == 1, "One line per beginner task")
 		await process_frame
-	_check(not hud.load_challenge(31, 1), "Reject missing floor")
-	_check(not hud.visible and snippet.line_count() == 0, "Clear outdated content")
-	preview.queue_free()
-	await process_frame
-	if not _failed:
-		print("Office memo: PASS (240 listings, preview controls, state changes)")
-	quit(1 if _failed else 0)
 
 
 func _source(snippet: Node) -> String:

@@ -15,19 +15,19 @@ expected = {"count":2}
 [sub_resource type="Resource" id="Challenge_2"]
 script = ExtResource("2_challenge")
 mode = "Act"
-instruction = "Count the entries, not their values. Run and Check."
-expected = {"count":3}
+instruction = "Add the new entry marker to the rack first, then count the entries, not their values. Run and Check."
+expected = {"count":4}
 
 [sub_resource type="Resource" id="Challenge_3"]
 script = ExtResource("2_challenge")
 mode = "Act"
-instruction = "Count the four positions, Run, and Check."
+instruction = "Count the entries on the rack and decide whether a fourth entry marker is needed. Add it if so, count again, Run, and Check."
 expected = {"count":4}
 
 [sub_resource type="Resource" id="Challenge_4"]
 script = ExtResource("2_challenge")
 mode = "Explain"
-instruction = "Count the entries, Run, and Check. Explain why the result is not seven."
+instruction = "Count up one entry on each pass until every entry is counted. Run and Check. Explain why the result is not seven."
 expected = {"count":1}
 
 [resource]

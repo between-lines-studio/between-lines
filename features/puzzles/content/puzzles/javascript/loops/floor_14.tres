@@ -4,7 +4,7 @@
 
 [resource]
 script = ExtResource("1_source")
-snippets = PackedStringArray("let copies = 0;\n\nfor (let i = 0; i < 3; i++) {\n    copies = copies + 1;\n}",
-"let copies = 0;\n\nfor (let i = 0; i < 4; i++) {\n    copies = copies + 1;\n}",
-"let copies = 0;\n\nfor (let i = 0; i < 2; i++) {\n    copies = copies + 1;\n}",
-"let copies = 0;\n\nfor (let i = 0; i < 5; i++) {\n    copies = copies + 1;\n}")
+snippets = PackedStringArray("let copies = 0;\nlet jobs = 3;\n\nfor (let i = 0; i < jobs; i++) {\n    copies = copies + 1;\n}",
+"let copies = 0;\nlet sheets = 0;\n\nfor (let i = 0; i < 4; i++) {\n    copies = copies + 1;\n    sheets = sheets + 2;\n}",
+"let copies = 0;\nlet jobs = 2;\njobs = jobs + 3;\n\nfor (let i = 0; i < jobs; i++) {\n    copies = copies + 1;\n}\n\nif (copies > 4) {\n    copies = copies - 1;\n}",
+"let copies = 0;\n\nfor (let i = 0; i < 3; i++) {\n    copies = copies + 2;\n}\n\nfor (let i = 0; i < 2; i++) {\n    copies = copies + 1;\n}")

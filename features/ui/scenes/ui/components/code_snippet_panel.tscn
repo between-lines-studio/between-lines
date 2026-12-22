@@ -16,7 +16,7 @@ theme_override_constants/separation = 6
 [node name="Code" type="Label" parent="Content/Tabs"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.6863, 0.8, 0.7373, 1)
-text = "CODE "
+text = "CODE"
 
 [node name="Python" type="Button" parent="Content/Tabs"]
 layout_mode = 2
@@ -26,7 +26,13 @@ toggle_mode = true
 [node name="JS" type="Button" parent="Content/Tabs"]
 layout_mode = 2
 text = "JS"
-tooltip_text = "JavaScript / TypeScript"
+tooltip_text = "JavaScript"
+toggle_mode = true
+
+[node name="TS" type="Button" parent="Content/Tabs"]
+layout_mode = 2
+text = "TS"
+tooltip_text = "TypeScript"
 toggle_mode = true
 
 [node name="Scroll" type="ScrollContainer" parent="Content"]

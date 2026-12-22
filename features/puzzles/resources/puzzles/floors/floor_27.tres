@@ -15,20 +15,20 @@ expected = {"total":12}
 [sub_resource type="Resource" id="Challenge_2"]
 script = ExtResource("2_challenge")
 mode = "Act"
-instruction = "Place the copy count and pages-per-copy value in the correct argument positions. Run and Check."
-expected = {"pages":6}
+instruction = "Fill the parameter cards for the first job ticket and record its result, then refill them for the second ticket. Add both results on the result display. Run and Check."
+expected = {"first":6,"second":8,"pages":14}
 
 [sub_resource type="Resource" id="Challenge_3"]
 script = ExtResource("2_challenge")
 mode = "Act"
-instruction = "Match each value to its named parameter, follow the return calculation, Run, and Check."
-expected = {"total":7}
+instruction = "Copy the value of stock onto the first parameter card and 1 onto the second. Inside the function, check the badge card and raise it if it is too low, then return the total. Run and Check."
+expected = {"total":6}
 
 [sub_resource type="Resource" id="Challenge_4"]
 script = ExtResource("2_challenge")
 mode = "Explain"
-instruction = "Trace each argument into its parameter, calculate the returned value, Run, and Check. Explain why the arguments must be in the correct order."
-expected = {"total":16}
+instruction = "Trace each argument into its parameter card for both calls, calculate each returned value, then the difference. Run and Check. Explain why the same three numbers give different totals, and why the arguments must be in the correct order."
+expected = {"first":16,"swapped":23,"difference":7}
 
 [resource]
 script = ExtResource("1_floor")

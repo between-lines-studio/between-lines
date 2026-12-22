@@ -15,20 +15,20 @@ expected = {"stock":[2,5,1]}
 [sub_resource type="Resource" id="Challenge_2"]
 script = ExtResource("2_challenge")
 mode = "Act"
-instruction = "Replace the first entry. Run and check that the other two remain unchanged."
-expected = {"stock":[3,4,1]}
+instruction = "Read the first entry, add three to it, and put the result back in the same slot. Run and check that the other two remain unchanged."
+expected = {"stock":[5,4,1]}
 
 [sub_resource type="Resource" id="Challenge_3"]
 script = ExtResource("2_challenge")
 mode = "Act"
-instruction = "Replace the last entry. Run and Check."
-expected = {"stock":[2,4,6]}
+instruction = "Check whether the last entry is low and replace it if so. Then double the middle entry. Run and Check."
+expected = {"stock":[2,8,6]}
 
 [sub_resource type="Resource" id="Challenge_4"]
 script = ExtResource("2_challenge")
 mode = "Explain"
-instruction = "Update the middle entry, retrieve it, Run, and Check. Explain which entry changed."
-expected = {"picked":5,"stock":[2,5,1]}
+instruction = "On each pass, add one to the slot whose index matches i, then retrieve the middle entry. Run and Check. Explain which entry each pass changed and why none was changed twice."
+expected = {"stock":[3,5,2],"picked":5}
 
 [resource]
 script = ExtResource("1_floor")

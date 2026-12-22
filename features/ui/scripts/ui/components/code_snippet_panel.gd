@@ -36,8 +36,11 @@ var _text_size := 15
 
 @onready var _scroll: ScrollContainer = $Content/Scroll
 @onready var _lines: VBoxContainer = $Content/Scroll/Lines
-@onready var _python: Button = $Content/Tabs/Python
-@onready var _js: Button = $Content/Tabs/JS
+@onready var _tabs: Dictionary[String, Button] = {
+	Languages.PYTHON: $Content/Tabs/Python,
+	"javascript": $Content/Tabs/JS,
+	"typescript": $Content/Tabs/TS,
+}
 
 
 func _ready() -> void:
@@ -60,7 +63,8 @@ func _ready() -> void:
 	_quiet.bg_color = Color.TRANSPARENT
 	_quiet.set_content_margin_all(4)
 	var group := ButtonGroup.new()
-	for tab in [_python, _js]:
+	for language_id in _tabs:
+		var tab := _tabs[language_id]
 		tab.button_group = group
 		TaskSkin.apply_button(tab, &"language")
 		var idle := TaskSkin.panel_style(&"language")
@@ -69,16 +73,17 @@ func _ready() -> void:
 		tab.add_theme_font_size_override("font_size", 12)
 		tab.add_theme_stylebox_override("normal", idle)
 		tab.add_theme_stylebox_override("pressed", TaskSkin.panel_style(&"language"))
-		tab.custom_minimum_size = Vector2(28 if tab == _js else 58, 25)
-	_python.pressed.connect(language_requested.emit.bind(Languages.PYTHON))
-	_js.pressed.connect(language_requested.emit.bind(Languages.JAVASCRIPT_TYPESCRIPT))
+		tab.custom_minimum_size = Vector2(58 if language_id == Languages.PYTHON else 28, 25)
+		tab.pressed.connect(language_requested.emit.bind(language_id))
 	_lines.resized.connect(_fit_listing)
 	get_viewport().size_changed.connect(_fit_listing)
 
 
 func show_code(code: String, language_id: String) -> void:
-	_python.button_pressed = language_id == Languages.PYTHON
-	_js.button_pressed = language_id == Languages.JAVASCRIPT_TYPESCRIPT
+	if language_id == Languages.JAVASCRIPT_TYPESCRIPT:
+		language_id = "javascript"
+	for id in _tabs:
+		_tabs[id].button_pressed = id == language_id
 	for row in _lines.get_children():
 		_lines.remove_child(row)
 		row.queue_free()

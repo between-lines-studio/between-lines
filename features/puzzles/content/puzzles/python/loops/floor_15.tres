@@ -4,7 +4,7 @@
 
 [resource]
 script = ExtResource("1_source")
-snippets = PackedStringArray("total = 0\n\nfor i in range(3):\n    total = total + 2",
-"total = 0\n\nfor i in range(4):\n    total = total + 1",
-"total = 0\n\nfor i in range(3):\n    total = total + 3",
-"total = 0\n\nfor i in range(2):\n    total = total + 5")
+snippets = PackedStringArray("total = 0\nbatch = 2\n\nfor i in range(3):\n    total = total + batch",
+"total = 0\nbatch = 1\n\nfor i in range(3):\n    total = total + batch\n    batch = batch + 1",
+"total = 0\nbatch = 3\n\nfor i in range(2):\n    batch = batch - 1\n    total = total + batch",
+"total = 0\nbatch = 4\n\nfor i in range(3):\n    if batch > 2:\n        total = total + batch\n    batch = batch - 1")

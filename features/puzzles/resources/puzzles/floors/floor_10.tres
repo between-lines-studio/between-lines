@@ -27,8 +27,8 @@ expected = {"gate":2}
 [sub_resource type="Resource" id="Challenge_4"]
 script = ExtResource("2_challenge")
 mode = "Explain"
-instruction = "Act out the true branch, Run, and Check. Explain when the else block would run."
-expected = {"gate":1}
+instruction = "Work out the badge value before you reach the reader. Compare it with one, pick the lane, Run, and Check. Explain why a badge that started at three still goes to lane two."
+expected = {"gate":2}
 
 [resource]
 script = ExtResource("1_floor")

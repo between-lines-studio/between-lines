@@ -15,20 +15,20 @@ expected = {"forms":4}
 [sub_resource type="Resource" id="Challenge_2"]
 script = ExtResource("2_challenge")
 mode = "Act"
-instruction = "Find the \"forms\" record, update its value, and verify that the unrelated badge record stays the same."
-expected = {"forms":6,"stock":{"forms":6,"badges":2}}
+instruction = "Find the \"forms\" record and add two to it. Then check the badge record and restock it if it is low. Run and Check."
+expected = {"forms":6,"stock":{"forms":6,"badges":5}}
 
 [sub_resource type="Resource" id="Challenge_3"]
 script = ExtResource("2_challenge")
 mode = "Act"
-instruction = "Add the \"folders\" key-value pair, retrieve both values, Run, and Check."
-expected = {"total":7}
+instruction = "Add the \"badges\" key-value pair, then visit each named folder in the list order and add its value to the running total. Run and Check."
+expected = {"stock":{"forms":4,"folders":3,"badges":2},"total":9}
 
 [sub_resource type="Resource" id="Challenge_4"]
 script = ExtResource("2_challenge")
 mode = "Explain"
-instruction = "Retrieve the record by its key, Run, and Check. Explain how a dictionary key differs from a list index."
-expected = {"folders":3}
+instruction = "Retrieve the \"folders\" record into the retrieval tray. Add the new \"badges\" folder, then retrieve by the same key again. Run and Check. Explain how a dictionary key differs from a list index, and why adding a record did not change what the key finds."
+expected = {"found":3,"stock":{"forms":4,"folders":3,"badges":5}}
 
 [resource]
 script = ExtResource("1_floor")

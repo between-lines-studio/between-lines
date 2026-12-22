@@ -15,20 +15,20 @@ expected = {"stock":[2,4,1]}
 [sub_resource type="Resource" id="Challenge_2"]
 script = ExtResource("2_challenge")
 mode = "Act"
-instruction = "Add the incoming item after the existing item. Run and Check."
-expected = {"stock":[3,5]}
+instruction = "Add one item token to the end of the stock slots on every pass. Run and check how many items arrived."
+expected = {"stock":[3,2,2]}
 
 [sub_resource type="Resource" id="Challenge_3"]
 script = ExtResource("2_challenge")
 mode = "Act"
-instruction = "Place the new item at the end. Run and Check."
-expected = {"stock":[1,2,3]}
+instruction = "Decide which branch the incoming box takes before you touch the slots. Add it to the end or replace the first slot, Run, and Check."
+expected = {"stock":[3,1,5]}
 
 [sub_resource type="Resource" id="Challenge_4"]
 script = ExtResource("2_challenge")
 mode = "Explain"
-instruction = "Add the final item, Run, and Check. Explain where the new item appears."
-expected = {"stock":[4,1,2]}
+instruction = "Track amount on each pass and add its new value to the end. Run and Check. Explain where each new item goes and why the 4 stays first."
+expected = {"stock":[4,2,3]}
 
 [resource]
 script = ExtResource("1_floor")

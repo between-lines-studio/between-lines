@@ -5,6 +5,6 @@
 [resource]
 script = ExtResource("1_source")
 snippets = PackedStringArray("stock = {\"forms\": 4, \"badges\": 2}\nforms = stock[\"forms\"]",
-"stock = {\"forms\": 4, \"badges\": 2}\nstock[\"forms\"] = 6\nforms = stock[\"forms\"]",
-"stock = {\"forms\": 4}\nstock[\"folders\"] = 3\ntotal = stock[\"forms\"] + stock[\"folders\"]",
-"stock = {\"forms\": 4, \"folders\": 3}\nfolders = stock[\"folders\"]")
+"stock = {\"forms\": 4, \"badges\": 2}\nstock[\"forms\"] = stock[\"forms\"] + 2\n\nif stock[\"badges\"] < 3:\n    stock[\"badges\"] = 5\n\nforms = stock[\"forms\"]",
+"stock = {\"forms\": 4, \"folders\": 3}\nstock[\"badges\"] = 2\ntotal = 0\n\nfor name in [\"forms\", \"folders\", \"badges\"]:\n    total = total + stock[name]",
+"stock = {\"forms\": 4, \"folders\": 3}\nkey = \"folders\"\nfound = stock[key]\n\nstock[\"badges\"] = 5\nfound = stock[key]")

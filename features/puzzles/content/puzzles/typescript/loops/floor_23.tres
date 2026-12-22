@@ -5,6 +5,6 @@
 [resource]
 script = ExtResource("1_source")
 snippets = PackedStringArray("let stock: number[] = [2, 4, 1];\nlet total: number = 0;\n\nfor (const amount of stock) {\n    total = total + amount;\n}",
-"let stock: number[] = [3, 3];\nlet total: number = 0;\n\nfor (const amount of stock) {\n    total = total + amount;\n}",
-"let stock: number[] = [5, 1, 2];\nlet total: number = 0;\n\nfor (const amount of stock) {\n    total = total + amount;\n}",
-"let stock: number[] = [1, 1, 1, 1];\nlet total: number = 0;\n\nfor (const amount of stock) {\n    total = total + amount;\n}")
+"let stock: number[] = [3, 3, 2];\nlet total: number = 0;\nlet count: number = 0;\n\nfor (const amount of stock) {\n    total = total + amount;\n    count = count + 1;\n}",
+"let stock: number[] = [5, 1, 2, 4];\nlet total: number = 0;\n\nfor (const amount of stock) {\n    if (amount > 1) {\n        total = total + amount;\n    }\n}",
+"let stock: number[] = [2, 6, 3, 5];\nlet biggest: number = 0;\n\nfor (const amount of stock) {\n    if (amount > biggest) {\n        biggest = amount;\n    }\n}")

@@ -5,6 +5,6 @@
 [resource]
 script = ExtResource("1_source")
 snippets = PackedStringArray("let stock: number[] = [2, 4];\nstock.push(1);",
-"let stock: number[] = [3];\nstock.push(5);",
-"let stock: number[] = [1, 2];\nstock.push(3);",
-"let stock: number[] = [4, 1];\nstock.push(2);")
+"let stock: number[] = [3];\n\nfor (let i: number = 0; i < 2; i++) {\n    stock.push(2);\n}",
+"let stock: number[] = [3, 1];\nlet new_box: number = 5;\n\nif (new_box > 4) {\n    stock.push(new_box);\n} else {\n    stock[0] = new_box;\n}",
+"let stock: number[] = [4];\nlet amount: number = 1;\n\nfor (let i: number = 0; i < 2; i++) {\n    amount = amount + 1;\n    stock.push(amount);\n}")

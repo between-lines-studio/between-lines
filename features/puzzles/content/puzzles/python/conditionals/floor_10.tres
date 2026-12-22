@@ -7,4 +7,4 @@ script = ExtResource("1_source")
 snippets = PackedStringArray("badge = 1\ngate = 0\n\nif badge == 1:\n    gate = 1\nelse:\n    gate = 2",
 "badge = 0\ngate = 0\n\nif badge == 1:\n    gate = 1\nelse:\n    gate = 2",
 "badge = 2\ngate = 0\n\nif badge == 1:\n    gate = 1\nelse:\n    gate = 2",
-"badge = 1\ngate = 0\n\nif badge == 1:\n    gate = 1\nelse:\n    gate = 2")
+"badge = 3\nbadge = badge - 2\ngate = 0\n\nif badge > 1:\n    gate = 1\nelse:\n    gate = 2")

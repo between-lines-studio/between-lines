@@ -5,6 +5,6 @@
 [resource]
 script = ExtResource("1_source")
 snippets = PackedStringArray("stock = [2, 4, 1]",
-"folders = [3, 1]",
-"deliveries = [5, 2, 2]",
-"tickets = [1, 4, 3]")
+"boxes = 3\nspare = 1\nfolders = [boxes, spare]",
+"first = 2\nsecond = first + 3\ndeliveries = [first, second, 2]",
+"tickets = [1, 4, 3]\nurgent = 4\n\nif urgent > 3:\n    tickets = [urgent, 1, 3]")

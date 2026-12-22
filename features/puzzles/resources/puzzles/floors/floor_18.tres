@@ -15,20 +15,20 @@ expected = {"stock":[2,4,1]}
 [sub_resource type="Resource" id="Challenge_2"]
 script = ExtResource("2_challenge")
 mode = "Act"
-instruction = "Place the two folder values in order. Run and Check."
+instruction = "Read the two values off the stock card first. Place them in the bins in the order the list names them, Run, and Check."
 expected = {"folders":[3,1]}
 
 [sub_resource type="Resource" id="Challenge_3"]
 script = ExtResource("2_challenge")
 mode = "Act"
-instruction = "Arrange the delivery values in order, Run, and Check."
-expected = {"deliveries":[5,2,2]}
+instruction = "Work out second before you fill any bin. Arrange the three delivery values in order, Run, and Check."
+expected = {"deliveries":[2,5,2]}
 
 [sub_resource type="Resource" id="Challenge_4"]
 script = ExtResource("2_challenge")
 mode = "Explain"
-instruction = "Arrange and verify the ticket values. Explain what information their order preserves."
-expected = {"tickets":[1,4,3]}
+instruction = "Arrange the first list, decide whether the check passes, and rearrange the bins if it does. Run and Check. Explain what information the new order preserves that the old one did not."
+expected = {"tickets":[4,1,3]}
 
 [resource]
 script = ExtResource("1_floor")

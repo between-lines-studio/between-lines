@@ -9,28 +9,28 @@
 [sub_resource type="Resource" id="Challenge_1"]
 script = ExtResource("2_challenge")
 mode = "Act"
-instruction = "Practise a known loop count. Act each pass, Run, and Check."
-expected = {"copies":2}
+instruction = "Read the copy count from the print request and set the copy-count display. Act out one print on the output counter per pass, Run, and Check."
+expected = {"printed":2}
 
 [sub_resource type="Resource" id="Challenge_2"]
 script = ExtResource("2_challenge")
 mode = "Act"
-instruction = "Act out three passes, Run, and Check."
-expected = {"copies":3}
+instruction = "Compare the output counter with the copy-count display before every pass. Keep printing while it is lower, Run, and Check."
+expected = {"printed":3}
 
 [sub_resource type="Resource" id="Challenge_3"]
 script = ExtResource("2_challenge")
 mode = "Act"
-instruction = "Act out five passes, Run, and Check."
-expected = {"copies":5}
+instruction = "Each print request needs two copies. Work out the copy-count display from the requests, then act out every pass. Run and Check."
+expected = {"copies":4,"printed":4}
 
 [sub_resource type="Resource" id="Challenge_4"]
 script = ExtResource("2_challenge")
 mode = "Debug"
-instruction = "Read the print request for three copies. Observe the four-copy result. Find the faulty value, fix it, Act out the corrected count, Run again, Check, and explain why the extra pass happened."
+instruction = "Read the print request for three copies. Observe the four-copy result. Trace where the copy count comes from, fix the calculation, Act out the corrected run, Run again, Check, and explain why the extra pass happened."
 expected = {"printed":3}
 before_fix = {"printed":4}
-correction = "Change copies to 3."
+correction = "Change copies = requests + 1 to copies = requests."
 
 [resource]
 script = ExtResource("1_floor")
