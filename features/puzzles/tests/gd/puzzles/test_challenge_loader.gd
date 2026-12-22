@@ -13,7 +13,7 @@ func _initialize() -> void:
 	_check_boundaries()
 	_check_examples()
 	if _failures == 0:
-		print("Puzzle campaign: PASS (120 levels, both languages)")
+		print("Puzzle campaign: PASS (120 levels, Python, JavaScript, TypeScript and picker alias)")
 	quit(1 if _failures else 0)
 
 
@@ -26,7 +26,7 @@ func _check(condition: bool, message: String) -> void:
 func _check_level(level: int) -> void:
 	var floor_id := ceili(level / 4.0)
 	var challenge_id := (level - 1) % 4 + 1
-	for language in ["python", "javascript_typescript"]:
+	for language in ["python", "javascript", "typescript"]:
 		var data := Loader.load_level(level, language)
 		var context := "Level %d (%s): " % [level, language]
 		_check(not data.is_empty(), context + "missing challenge")
@@ -36,6 +36,9 @@ func _check_level(level: int) -> void:
 		_check(data.level_id == level and data.floor_id == floor_id, context + "wrong level")
 		_check(data.challenge_id == challenge_id, context + "wrong challenge")
 		_check(data.language_id == language, context + "wrong language")
+		if language == "javascript":
+			var combined := Loader.load_level(level, "javascript_typescript")
+			_check(combined.get("code") == data.code, context + "picker compatibility")
 		for key in ["room_name", "objective", "concept", "instruction", "mode", "code"]:
 			_check(not data[key].strip_edges().is_empty(), context + key)
 		_check(not data.expected.is_empty(), context + "missing answer")
@@ -57,6 +60,8 @@ func _check_boundaries() -> void:
 
 
 func _check_examples() -> void:
+	var ts := Loader.load_level(1, "typescript")
+	_check(ts.get("code") == "let guests: number = 0;", "Guest Area TypeScript")
 	var first := Loader.load_level(1, "python")
 	_check(first.get("code") == "guests = 0", "Guest Area Python")
 	var js := Loader.load_level(1, "javascript_typescript")

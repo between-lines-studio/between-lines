@@ -1,6 +1,6 @@
 extends RefCounted
 ## Read-only campaign lookup. Floor, challenge and level IDs are one-based.
-## Language IDs match the learning picker. Snippets are display data only.
+## The combined picker ID keeps the existing JS tab working.
 
 const FloorData = preload("res://features/puzzles/scripts/puzzles/floor_data.gd")
 const FLOOR_PATH := "res://features/puzzles/resources/puzzles/floors/floor_%02d.tres"
@@ -32,8 +32,10 @@ static func load_challenge(floor_id: int, challenge_id: int, language_id: String
 	match language_id:
 		"python":
 			source = floor_data.python
-		"javascript_typescript":
-			source = floor_data.javascript_typescript
+		"javascript", "javascript_typescript":
+			source = floor_data.javascript
+		"typescript":
+			source = floor_data.typescript
 		_:
 			return {}
 	if not source or source.snippets.size() != CHALLENGES_PER_FLOOR:

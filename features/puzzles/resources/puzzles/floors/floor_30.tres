@@ -3,7 +3,8 @@
 [ext_resource type="Script" path="res://features/puzzles/scripts/puzzles/floor_data.gd" id="1_floor"]
 [ext_resource type="Script" path="res://features/puzzles/scripts/puzzles/challenge_data.gd" id="2_challenge"]
 [ext_resource type="Resource" path="res://features/puzzles/content/puzzles/python/recursion/floor_30.tres" id="python"]
-[ext_resource type="Resource" path="res://features/puzzles/content/puzzles/javascript_typescript/recursion/floor_30.tres" id="javascript_typescript"]
+[ext_resource type="Resource" path="res://features/puzzles/content/puzzles/javascript/recursion/floor_30.tres" id="javascript"]
+[ext_resource type="Resource" path="res://features/puzzles/content/puzzles/typescript/recursion/floor_30.tres" id="typescript"]
 
 [sub_resource type="Resource" id="Challenge_1"]
 script = ExtResource("2_challenge")
@@ -39,4 +40,5 @@ objective = "Trace a routine that repeats by calling itself until it reaches a s
 concept = "Recursion, base cases, recursive calls, and call-stack tracing."
 challenges = Array[ExtResource("2_challenge")]([SubResource("Challenge_1"), SubResource("Challenge_2"), SubResource("Challenge_3"), SubResource("Challenge_4")])
 python = ExtResource("python")
-javascript_typescript = ExtResource("javascript_typescript")
+javascript = ExtResource("javascript")
+typescript = ExtResource("typescript")

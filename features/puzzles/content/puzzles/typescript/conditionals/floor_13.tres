@@ -1,0 +1,10 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://features/puzzles/scripts/puzzles/floor_snippets.gd" id="1_source"]
+
+[resource]
+script = ExtResource("1_source")
+snippets = PackedStringArray("let badge: number = 1;\nlet escort: number = 0;\nlet admitted: number = 0;\n\nif (badge === 1 || escort === 1) {\n    admitted = 1;\n}",
+"let badge: number = 0;\nlet escort: number = 1;\nlet admitted: number = 0;\n\nif (badge === 1 || escort === 1) {\n    admitted = 1;\n}",
+"let badge: number = 1;\nlet escort: number = 1;\nlet admitted: number = 0;\n\nif (badge === 1 || escort === 1) {\n    admitted = 1;\n}",
+"let badge: number = 0;\nlet escort: number = 0;\nlet admitted: number = 0;\n\nif (badge === 1 || escort === 1) {\n    admitted = 1;\n}")

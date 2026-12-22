@@ -3,7 +3,8 @@
 [ext_resource type="Script" path="res://features/puzzles/scripts/puzzles/floor_data.gd" id="1_floor"]
 [ext_resource type="Script" path="res://features/puzzles/scripts/puzzles/challenge_data.gd" id="2_challenge"]
 [ext_resource type="Resource" path="res://features/puzzles/content/puzzles/python/conditionals/floor_12.tres" id="python"]
-[ext_resource type="Resource" path="res://features/puzzles/content/puzzles/javascript_typescript/conditionals/floor_12.tres" id="javascript_typescript"]
+[ext_resource type="Resource" path="res://features/puzzles/content/puzzles/javascript/conditionals/floor_12.tres" id="javascript"]
+[ext_resource type="Resource" path="res://features/puzzles/content/puzzles/typescript/conditionals/floor_12.tres" id="typescript"]
 
 [sub_resource type="Resource" id="Challenge_1"]
 script = ExtResource("2_challenge")
@@ -37,4 +38,5 @@ objective = "Admit a visitor only when both checks pass."
 concept = "Logical and."
 challenges = Array[ExtResource("2_challenge")]([SubResource("Challenge_1"), SubResource("Challenge_2"), SubResource("Challenge_3"), SubResource("Challenge_4")])
 python = ExtResource("python")
-javascript_typescript = ExtResource("javascript_typescript")
+javascript = ExtResource("javascript")
+typescript = ExtResource("typescript")

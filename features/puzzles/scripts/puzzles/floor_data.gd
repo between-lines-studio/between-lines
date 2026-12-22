@@ -10,4 +10,5 @@ const FloorSnippets = preload("res://features/puzzles/scripts/puzzles/floor_snip
 @export var concept: String
 @export var challenges: Array[ChallengeData] = []
 @export var python: FloorSnippets
-@export var javascript_typescript: FloorSnippets
+@export var javascript: FloorSnippets
+@export var typescript: FloorSnippets
