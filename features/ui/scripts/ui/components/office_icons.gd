@@ -32,6 +32,8 @@ const DPAD := &"dpad"
 const BOX_EMPTY := &"box_empty"
 const BOX_CHECKED := &"box_checked"
 const LOCK := &"lock"
+## A small sign hanging from a nail on two strings, struck through: a floor not ready yet.
+const OUT_OF_ORDER := &"out_of_order"
 const ARC_POINTS := 24
 
 
@@ -209,6 +211,17 @@ static func draw(
 			)
 			_dot(canvas, box, 0.5, 0.64, color, width)
 			_line(canvas, box, [0.5, 0.64, 0.5, 0.75], color, width)
+		OUT_OF_ORDER:
+			_dot(canvas, box, 0.5, 0.14, color, width)
+			_line(canvas, box, [0.2, 0.44, 0.5, 0.14, 0.8, 0.44], color, width)
+			_line(
+				canvas,
+				box,
+				[0.12, 0.44, 0.88, 0.44, 0.88, 0.84, 0.12, 0.84, 0.12, 0.44],
+				color,
+				width
+			)
+			_line(canvas, box, [0.26, 0.78, 0.74, 0.5], color, width)
 
 
 ## A point given as fractions of box.

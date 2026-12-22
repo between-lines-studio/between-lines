@@ -28,10 +28,13 @@ static func is_approved(profile: PlayerProfile, floor_number: int) -> bool:
 	return record.approved
 
 
-## The lowest floor that is open but not approved, or 0 when every floor is approved.
-## Floor 1 for a new profile or no profile.
+## The lowest playable floor that is open but not approved, or 0 when none is left. Floors
+## that FloorDirectory.needs_interpreter are skipped, so 0 also means "floors 1-25 approved,
+## the rest are not ready". Floor 1 for a new profile or no profile.
 static func next_floor(profile: PlayerProfile) -> int:
 	for floor_number: int in range(1, FloorDirectory.count() + 1):
+		if FloorDirectory.needs_interpreter(floor_number):
+			continue
 		if is_unlocked(profile, floor_number) and not is_approved(profile, floor_number):
 			return floor_number
 	return 0
@@ -56,11 +59,15 @@ static func approved_count(profile: PlayerProfile) -> int:
 
 
 ## Whether try_enter would change scene, without changing it. ERR_INVALID_PARAMETER for a
-## number outside the FloorDirectory, ERR_UNAUTHORIZED for a locked floor,
+## number outside the FloorDirectory, ERR_UNAVAILABLE for a floor that needs interpreter
+## features the game lacks (FloorDirectory.needs_interpreter; this wins over locked, since
+## approving the floor before it won't make it playable), ERR_UNAUTHORIZED for a locked floor,
 ## ERR_FILE_NOT_FOUND when the floor's scene is missing, otherwise OK.
 static func check_entry(profile: PlayerProfile, floor_number: int) -> Error:
 	if not FloorDirectory.is_valid(floor_number):
 		return ERR_INVALID_PARAMETER
+	if FloorDirectory.needs_interpreter(floor_number):
+		return ERR_UNAVAILABLE
 	if not is_unlocked(profile, floor_number):
 		return ERR_UNAUTHORIZED
 	if not ResourceLoader.exists(FloorDirectory.scene_for(floor_number)):
@@ -69,14 +76,24 @@ static func check_entry(profile: PlayerProfile, floor_number: int) -> Error:
 
 
 ## The only way into a floor. Changes scene to the floor and returns OK, or returns the
-## check_entry error and leaves the scene alone, or returns the change_scene_to_file error.
-static func try_enter(tree: SceneTree, profile: PlayerProfile, floor_number: int) -> Error:
+## check_entry error and leaves the scene alone, or returns the scene change error.
+## preloaded is optional: a PackedScene already loaded (for example during the lift ride)
+## whose resource_path is this floor's scene. It is used instead of loading from file, after
+## the same check_entry. One for a different scene is refused with ERR_INVALID_PARAMETER.
+static func try_enter(
+	tree: SceneTree, profile: PlayerProfile, floor_number: int, preloaded: PackedScene = null
+) -> Error:
 	var result := check_entry(profile, floor_number)
 	if result != OK:
 		return result
 	if tree == null:
 		return ERR_INVALID_PARAMETER
-	return tree.change_scene_to_file(FloorDirectory.scene_for(floor_number))
+	var scene_path := FloorDirectory.scene_for(floor_number)
+	if preloaded == null:
+		return tree.change_scene_to_file(scene_path)
+	if preloaded.resource_path != scene_path:
+		return ERR_INVALID_PARAMETER
+	return tree.change_scene_to_packed(preloaded)
 
 
 ## Marks the floor approved on the profile, creating its record if needed, which opens the

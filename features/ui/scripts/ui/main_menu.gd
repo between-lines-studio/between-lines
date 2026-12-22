@@ -30,6 +30,8 @@ const NOTHING_TO_CONTINUE_TEXT := "Nothing to resume yet. Choose NEW GAME to sta
 ## Shown when LevelProgress refuses CONTINUE's floor, or its scene can't load.
 const CONTINUE_LOCKED_TEXT := "That floor is locked. Choose NEW GAME to pick a floor."
 const FLOOR_LOAD_FAILED_TEXT := "That floor's files are missing. Choose NEW GAME to pick another."
+## ERR_UNAVAILABLE: the floor needs interpreter features the game lacks (floors 26-30).
+const CONTINUE_NOT_READY_TEXT := OfficeFloorCard.NOT_READY_NOTE
 
 ## Set by a screen that returns here (the floor directory sets NEW GAME): the rail action to
 ## focus when the menu opens. Cleared once used.
@@ -246,6 +248,8 @@ func _continue_floor() -> void:
 		_leaving = true
 	elif result == ERR_UNAUTHORIZED:
 		_show_status(CONTINUE_LOCKED_TEXT)
+	elif result == ERR_UNAVAILABLE:
+		_show_status(CONTINUE_NOT_READY_TEXT)
 	else:
 		_show_status(FLOOR_LOAD_FAILED_TEXT)
 

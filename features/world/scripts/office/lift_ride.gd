@@ -1,0 +1,351 @@
+class_name LiftRide
+extends Node3D
+## The short lift ride between the floor directory and a floor (docs/ux/level_map.md, "Lift
+## ride"): the inside of the lift car from elevator.glb, lift_car_interior.glb and
+## lift_shaft_landing.glb, all placed with no offset, seen from the car's own camera.
+##
+## play() runs the beats: the doors close, the header indicator steps from G to the target with
+## its arrow lit, the arrow switches off on arrival, and the car and landing doors open. It then
+## emits ride_finished; the caller fades to ink and enters the floor (beat 5). skip() and
+## cancel() stop it at any beat. The ride never reads or changes progress.
+##
+## Sound: each cue plays only if its file exists (the ride ships silent), on the SFX bus.
+
+signal beat_started(beat: Beat)
+signal ride_finished
+signal ride_skipped
+signal ride_cancelled
+
+enum Beat { IDLE, CUT_IN, DOORS_CLOSE, TRAVEL, ARRIVE, DOORS_OPEN, DONE }
+
+const CUT_IN_TIME := 0.2
+const DOORS_CLOSE_TIME := 0.5
+const TRAVEL_TIME := 1.2
+const ARRIVE_TIME := 0.3
+const DOORS_OPEN_TIME := 0.4
+## With reduce_motion: doors shut, indicator on the target, ding, hold, done.
+const REDUCED_HOLD_TIME := 0.6
+const MOTOR_FADE_IN := 0.15
+const MOTOR_FADE_OUT := 0.2
+const SILENT_DB := -40.0
+## How far each door leaf slides open along the doorway, in metres (a leaf is 0.79 wide).
+const DOOR_TRAVEL := 0.76
+## The camera's pitch (level_map.md, Camera): up 7° for beats 0-3, so the whole button panel and
+## the header show, tilting down to -12° while the doors open so the arrival frame shows the
+## corridor floor. It never travels or shakes; with reduce_motion it never tilts.
+const REST_PITCH_DEGREES := 7.0
+const ARRIVAL_PITCH_DEGREES := -12.0
+## The doorway's centre line, between the two leaves.
+const DOORWAY_Z := 0.9
+## Indicator values shown, G and the target included.
+const MAX_INDICATOR_VALUES := 8
+const GROUND_TEXT := "G"
+const BASEMENT_TEXT := "B1"
+const BASEMENT_FLOOR := 25
+const SFX_BUS := &"SFX"
+const DOOR_CLOSE_SOUND := "res://shared/assets/audio/sfx/lift_door_close.wav"
+const MOTOR_SOUND := "res://shared/assets/audio/sfx/lift_motor_loop.wav"
+const DING_SOUND := "res://shared/assets/audio/sfx/lift_ding.wav"
+const DOOR_OPEN_SOUND := "res://shared/assets/audio/sfx/lift_door_open.wav"
+const CAR_DOOR_PREFIX := "Elevator_ElevatorDoor"
+const LANDING_DOORS: Array[StringName] = [&"Landing_DoorBackLeft", &"Landing_DoorBackRight"]
+const ARROW_OFF := Color("#3a2a1a")
+## A lit arrow glows the amber of the indicator digits, so it stands apart from the brass plate.
+const ARROW_LIT := Color(1.0, 0.706, 0.227)
+const ARROW_LIT_ENERGY := 1.4
+
+var target_floor := 0
+var reduce_motion := false
+
+var _beat := Beat.IDLE
+var _tween: Tween
+var _tilt_tween: Tween
+var _motor_tween: Tween
+## Each door piece and its closed position.
+var _doors: Dictionary[Node3D, Vector3] = {}
+var _arrow_off_material: StandardMaterial3D
+var _arrow_lit_material: StandardMaterial3D
+var _players: Dictionary[String, AudioStreamPlayer] = {}
+
+@onready var _indicator: Label3D = %IndicatorNumber
+@onready var _landing_number: Label3D = %LandingNumber
+@onready var _camera: Camera3D = %RideCamera
+@onready var _arrow_up: MeshInstance3D = _find_mesh(&"Header_ArrowUp")
+@onready var _arrow_down: MeshInstance3D = _find_mesh(&"Header_ArrowDown")
+
+
+func _ready() -> void:
+	_arrow_off_material = StandardMaterial3D.new()
+	_arrow_off_material.albedo_color = ARROW_OFF
+	_arrow_off_material.roughness = 0.9
+	_arrow_lit_material = StandardMaterial3D.new()
+	_arrow_lit_material.albedo_color = ARROW_LIT
+	_arrow_lit_material.emission_enabled = true
+	_arrow_lit_material.emission = ARROW_LIT
+	_arrow_lit_material.emission_energy_multiplier = ARROW_LIT_ENERGY
+	_collect_doors()
+	for path: String in [DOOR_CLOSE_SOUND, MOTOR_SOUND, DING_SOUND, DOOR_OPEN_SOUND]:
+		_players[path] = _make_player(path)
+	_set_arrows(0)
+	_indicator.text = GROUND_TEXT
+	_landing_number.text = GROUND_TEXT
+	set_doors_open(0.0)
+
+
+## The indicator's values from G to target: at most MAX_INDICATOR_VALUES, evenly spaced,
+## rounded down. Floor 3: G 1 2 3. Floor 24: G 3 6 10 13 17 20 24. Floor 25 (B1): G B1.
+static func indicator_values(target: int) -> PackedStringArray:
+	var values := PackedStringArray([GROUND_TEXT])
+	if target == BASEMENT_FLOOR:
+		values.append(BASEMENT_TEXT)
+		return values
+	if target <= 0:
+		return values
+	var steps := mini(target, MAX_INDICATOR_VALUES - 1)
+	for step: int in range(1, steps + 1):
+		values.append(str(int(floor(float(target) * step / steps))))
+	return values
+
+
+## "B1" for floor 25, else the floor number.
+static func floor_text(floor_number: int) -> String:
+	return BASEMENT_TEXT if floor_number == BASEMENT_FLOOR else str(floor_number)
+
+
+## Whether the ride goes down (only to B1).
+static func goes_down(floor_number: int) -> bool:
+	return floor_number == BASEMENT_FLOOR
+
+
+## "Lift ride to Floor 12, Records Update."
+static func accessible_name_for(floor_number: int) -> String:
+	return "Lift ride to Floor %d, %s." % [floor_number, FloorDirectory.title_for(floor_number)]
+
+
+## Starts the ride to floor_number. With motion_reduced the doors stay shut, the indicator is
+## already on the target, the ding plays at once and the ride ends after REDUCED_HOLD_TIME.
+func play(floor_number: int, motion_reduced: bool) -> void:
+	target_floor = floor_number
+	reduce_motion = motion_reduced
+	_stop_tweens()
+	_camera.current = true
+	set_camera_pitch(REST_PITCH_DEGREES)
+	if reduce_motion:
+		_enter_beat(Beat.ARRIVE)
+		set_doors_open(0.0)
+		_indicator.text = floor_text(floor_number)
+		_landing_number.text = floor_text(floor_number)
+		_set_arrows(0)
+		_play_sound(DING_SOUND)
+		_tween = create_tween()
+		_tween.tween_interval(REDUCED_HOLD_TIME)
+		_tween.tween_callback(_finish)
+		return
+	_enter_beat(Beat.CUT_IN)
+	set_doors_open(1.0)
+	_indicator.text = GROUND_TEXT
+	_landing_number.text = GROUND_TEXT
+	_set_arrows(0)
+	var values := indicator_values(floor_number)
+	var step_time := TRAVEL_TIME / float(maxi(1, values.size() - 1))
+	_tween = create_tween()
+	_tween.tween_interval(CUT_IN_TIME)
+	_tween.tween_callback(_on_doors_close)
+	_tween.tween_method(_ease_doors.bind(true), 0.0, 1.0, DOORS_CLOSE_TIME)
+	_tween.tween_callback(_on_travel)
+	for index: int in range(1, values.size()):
+		_tween.tween_interval(step_time)
+		_tween.tween_callback(_show_indicator.bind(values[index]))
+	_tween.tween_callback(_on_arrive)
+	_tween.tween_interval(ARRIVE_TIME)
+	_tween.tween_callback(_on_doors_open)
+	_tween.tween_method(_ease_doors.bind(false), 0.0, 1.0, DOORS_OPEN_TIME)
+	_tween.tween_callback(_finish)
+
+
+## Goes straight to the hand-off: the sound stops, there is no ding.
+func skip() -> void:
+	if not is_playing():
+		return
+	_stop_tweens()
+	_stop_sounds()
+	_beat = Beat.DONE
+	ride_skipped.emit()
+
+
+## Stops the ride at any beat before the hand-off.
+func cancel() -> void:
+	if not is_playing():
+		return
+	_stop_tweens()
+	_stop_sounds()
+	_beat = Beat.IDLE
+	ride_cancelled.emit()
+
+
+func is_playing() -> bool:
+	return _beat != Beat.IDLE and _beat != Beat.DONE
+
+
+func beat() -> Beat:
+	return _beat
+
+
+func indicator_text() -> String:
+	return _indicator.text
+
+
+## Which header arrow is lit: 1 up, -1 down, 0 none.
+func lit_arrow() -> int:
+	if _arrow_up.material_override == _arrow_lit_material:
+		return 1
+	if _arrow_down.material_override == _arrow_lit_material:
+		return -1
+	return 0
+
+
+## 0 closed, 1 fully open; moves the car leaves and the landing doors together.
+func set_doors_open(amount: float) -> void:
+	for door: Node3D in _doors:
+		var rest: Vector3 = _doors[door]
+		var side := -1.0 if rest.z < DOORWAY_Z else 1.0
+		door.position = rest + Vector3(0.0, 0.0, side * DOOR_TRAVEL * amount)
+
+
+func door_count() -> int:
+	return _doors.size()
+
+
+func _ease_doors(t: float, closing: bool) -> void:
+	var eased := ease(t, -2.0)
+	set_doors_open(1.0 - eased if closing else eased)
+
+
+func _on_doors_close() -> void:
+	_enter_beat(Beat.DOORS_CLOSE)
+	_play_sound(DOOR_CLOSE_SOUND)
+
+
+func _on_travel() -> void:
+	_enter_beat(Beat.TRAVEL)
+	_set_arrows(-1 if goes_down(target_floor) else 1)
+	_start_motor()
+
+
+func _on_arrive() -> void:
+	_enter_beat(Beat.ARRIVE)
+	_indicator.text = floor_text(target_floor)
+	_landing_number.text = floor_text(target_floor)
+	_set_arrows(0)
+	_stop_motor()
+	_play_sound(DING_SOUND)
+
+
+func _on_doors_open() -> void:
+	_enter_beat(Beat.DOORS_OPEN)
+	_play_sound(DOOR_OPEN_SOUND)
+	if reduce_motion:
+		return
+	_tilt_tween = create_tween()
+	_tilt_tween.set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_CUBIC)
+	_tilt_tween.tween_method(
+		set_camera_pitch, REST_PITCH_DEGREES, ARRIVAL_PITCH_DEGREES, DOORS_OPEN_TIME
+	)
+
+
+## Pitch in degrees, positive up; the camera keeps facing the doors.
+func set_camera_pitch(degrees: float) -> void:
+	_camera.rotation.x = deg_to_rad(degrees)
+
+
+func camera_pitch() -> float:
+	return rad_to_deg(_camera.rotation.x)
+
+
+func _finish() -> void:
+	_tween = null
+	_beat = Beat.DONE
+	ride_finished.emit()
+
+
+func _show_indicator(text: String) -> void:
+	_indicator.text = text
+
+
+func _enter_beat(next: Beat) -> void:
+	_beat = next
+	beat_started.emit(next)
+
+
+func _set_arrows(direction: int) -> void:
+	_arrow_up.material_override = _arrow_lit_material if direction > 0 else _arrow_off_material
+	_arrow_down.material_override = (_arrow_lit_material if direction < 0 else _arrow_off_material)
+
+
+func _stop_tweens() -> void:
+	if _tween != null:
+		_tween.kill()
+		_tween = null
+	if _tilt_tween != null:
+		_tilt_tween.kill()
+		_tilt_tween = null
+
+
+func _collect_doors() -> void:
+	_doors.clear()
+	for node: Node in find_children("*", "MeshInstance3D", true, false):
+		var mesh := node as MeshInstance3D
+		var mesh_name := String(mesh.name)
+		if mesh_name.begins_with(CAR_DOOR_PREFIX) or LANDING_DOORS.has(mesh.name):
+			_doors[mesh] = mesh.position
+
+
+func _find_mesh(mesh_name: StringName) -> MeshInstance3D:
+	return find_child(String(mesh_name), true, false) as MeshInstance3D
+
+
+## A player for path on the SFX bus, with no stream when the file doesn't exist.
+func _make_player(path: String) -> AudioStreamPlayer:
+	var player := AudioStreamPlayer.new()
+	player.name = path.get_file().get_basename().to_pascal_case()
+	player.bus = SFX_BUS
+	if ResourceLoader.exists(path):
+		player.stream = load(path) as AudioStream
+	add_child(player)
+	return player
+
+
+func _play_sound(path: String) -> void:
+	var player: AudioStreamPlayer = _players.get(path)
+	if player != null and player.stream != null:
+		player.volume_db = 0.0
+		player.play()
+
+
+func _start_motor() -> void:
+	var player: AudioStreamPlayer = _players.get(MOTOR_SOUND)
+	if player == null or player.stream == null:
+		return
+	player.volume_db = SILENT_DB
+	player.play()
+	_motor_tween = create_tween()
+	_motor_tween.tween_property(player, ^"volume_db", 0.0, MOTOR_FADE_IN)
+
+
+func _stop_motor() -> void:
+	var player: AudioStreamPlayer = _players.get(MOTOR_SOUND)
+	if player == null or not player.playing:
+		return
+	if _motor_tween != null:
+		_motor_tween.kill()
+	_motor_tween = create_tween()
+	_motor_tween.tween_property(player, ^"volume_db", SILENT_DB, MOTOR_FADE_OUT)
+	_motor_tween.tween_callback(player.stop)
+
+
+func _stop_sounds() -> void:
+	if _motor_tween != null:
+		_motor_tween.kill()
+		_motor_tween = null
+	for player: AudioStreamPlayer in _players.values():
+		player.stop()

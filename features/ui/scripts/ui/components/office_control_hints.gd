@@ -34,6 +34,9 @@ const KEYCAP_GAP := 4
 const KEYCAP_MIN_SIDE := 28
 const LARGE_TEXT_KEYCAP_MIN_SIDE := 32
 const LABEL_GAP := 8
+## single_row: keys to their label, and the extra room after each label before the next keys.
+const ROW_KEY_GAP := 8
+const ROW_GAP := 20
 ## The physical keys the Operations Manager walks with, in the order the hint shows them.
 const WALK_KEYS: Array[StringName] = [&"physical:W", &"physical:A", &"physical:S", &"physical:D"]
 ## What a screen reader calls each icon keycap.
@@ -47,6 +50,9 @@ const ICON_KEY_NAMES: Dictionary[StringName, String] = {
 }
 
 @export var surface := Surface.SIDEBAR
+## One horizontal row (the floor directory's hint band): every hint side by side, ROW_GAP
+## apart, instead of two columns of keys and labels.
+@export var single_row := false
 
 var _rows: Array[Dictionary] = []
 var _device := InputDevice.KEYBOARD_MOUSE
@@ -146,6 +152,9 @@ func _rebuild() -> void:
 	for child: Node in get_children():
 		remove_child(child)
 		child.queue_free()
+	if single_row:
+		columns = maxi(1, _rows.size() * 2)
+		add_theme_constant_override(&"h_separation", ROW_KEY_GAP)
 	for index: int in _rows.size():
 		_add_row(index, _rows[index], index == _rows.size() - 1)
 
@@ -171,11 +180,21 @@ func _add_row(index: int, row: Dictionary, last: bool) -> void:
 	label_cell.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	label_cell.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	label_cell.add_theme_constant_override(&"separation", LABEL_GAP)
+	if single_row:
+		label_cell.size_flags_horizontal = Control.SIZE_FILL
 	add_child(label_cell)
 	var label := _make_label(str(row.get("label", "")), _label_color())
 	label.name = "Label%d" % index
 	label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	label_cell.add_child(label)
+	if single_row:
+		label.size_flags_horizontal = Control.SIZE_FILL
+		if not last:
+			var spacer := Control.new()
+			spacer.name = "RowGap%d" % index
+			spacer.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			spacer.custom_minimum_size.x = ROW_GAP - LABEL_GAP - ROW_KEY_GAP
+			label_cell.add_child(spacer)
 	if last and not _trailing_text.is_empty():
 		var trailing := _make_label(_trailing_text, _trailing_color(), TRAILING_TEXT_SIZE)
 		trailing.name = "Trailing"

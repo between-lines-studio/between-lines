@@ -245,6 +245,8 @@ The captions and the tray letter are Fredoka, ink #5a3217, `font_size` 64, `pixe
 
 Edit and save the shared module collections in `office_modular_library.blend`, then export the modules (commands at the end of this guide).
 
+The library's images (`office_paper_grain`, `office_corrugated`, `office_floor_tile`, `office_security_screens`) use relative paths to `features/world/assets/environments/office/textures/`.
+
 ### Elevator and wall decor
 
 | Piece | What it is |
@@ -252,6 +254,54 @@ Edit and save the shared module collections in `office_modular_library.blend`, t
 | Elevator module | the elevator, its lit car (red carpet behind glass doors), and the shaft |
 | Wall above the elevator doorway | part of each wall variant (`LeftElevatorBay` pieces) |
 | `ElevatorFloorNumber` | an amber `Label3D` above the doors, added by the room shell scenes; each floor sets its number |
+
+### Lift ride modules
+
+The level map's lift ride (`docs/ux/level_map.md`, "Lift ride") instances `elevator.glb` unchanged plus these two modules. They are not placed in floor shells.
+
+| Module | Source collection | GLB |
+| --- | --- | --- |
+| Lift car interior | `Shared_LiftCarInterior` | `modules/lift_car_interior.glb` |
+| Lift shaft landing | `Shared_LiftShaftLanding` | `modules/lift_shaft_landing.glb` |
+
+| Rule | |
+| --- | --- |
+| Placement | both are modelled in `elevator.glb`'s coordinates (car centred at x -7.695, z 0.9; doors at x -7.0), so they drop in at the origin with no offset |
+| Materials | reused existing materials only, kept inside the `.glb` like the elevator's: `Office_Elevator*` (`Frame`, `Brass`, `Indicator`, `Amber`, `Door`, `Shaft`), plus `Office_FloorTileLight`, `Office_Walls`, `Office_Trim` and `Office_UpperWalls` for the landing corridor. Their textures are embedded, so the corridor uses the Blender colours, not the room `.tres` files |
+| Edges | every piece keeps the "Soft structural edges" bevel (width 0.03 or 0.3 × its thinnest side, 3 segments) |
+| No text | the indicator number and the landing number are `Label3D`s added in Godot |
+
+`lift_car_interior.glb` (Godot axes, sizes x × y × z in metres):
+
+| Node | Size | Godot role |
+| --- | --- | --- |
+| `Header` | 0.06 × 0.30 × 1.60 at (-7.22, 2.22, 0.90) | static; the inside face over the doors, in front of the lintel, covering the top 8 cm of the leaves |
+| `Header_IndicatorWindow` | 0.012 × 0.20 × 0.36 at (-7.256, 2.22, 0.90) | static; the floor number `Label3D` goes 1 cm in front of it (x about -7.272) |
+| `Header_ArrowPlate` | 0.012 × 0.20 × 0.14 at (-7.256, 2.22, 0.59) | static dark backing (`Office_ElevatorIndicator`), so the lit amber arrows stand out |
+| `Header_ArrowUp`, `Header_ArrowDown` | 0.08 wide × 0.06 tall triangles at y 2.265 and 2.175 | material swaps on and off (`Office_ElevatorAmber` when lit) |
+| `ButtonPanel` | 0.24 × 0.60 × 0.04 at (-7.32, 1.20, 1.64) | static; on the right-hand side wall next to the doors |
+| `ButtonPanel_Button00`-`11` | radius 0.022, 2 columns × 6 rows | static, `Office_ElevatorIndicator` |
+| `ButtonPanel_ButtonG`, `ButtonPanel_ButtonB1` | radius 0.026, bottom row | static, `Office_ElevatorAmber`; their letters are `Label3D`s |
+
+There are no `PocketCover` meshes: from the ride camera, fully open leaves end up entirely behind the jambs and car walls.
+
+`lift_shaft_landing.glb` is one storey: 2.10 wide (z -0.15 to 1.95) and 3.0 tall (y 0 to 3.0). The shaft wall is 0.10 deep (x -6.70 to -6.60); a shallow corridor stub runs 1.0 m behind it (x -6.60 to -5.60, z -0.44 to 2.24) so the open doors show a floor. Its landing floor is at y 0, so a band at y 0 lines up with an arrived car; two instances 3.0 m apart leapfrog during travel.
+
+| Node | Size | Godot role |
+| --- | --- | --- |
+| `Landing_Wall` | 0.04 × 2.75 × 2.10, with a doorway 1.59 wide × 2.15 tall (z 0.105 to 1.695, y 0 to 2.15) | slides with the band |
+| `Landing_SlabEdge` | 0.10 × 0.25 × 2.10, at the top of the storey | slides with the band |
+| `Landing_Sill` | 0.08 × 0.03 × 1.60 | slides with the band |
+| `Landing_DoorBackLeft`, `Landing_DoorBackRight` | 0.04 × 2.15 × 0.79 each, at z 0.50 and 1.30 | slide open with the car leaves on arrival (or hide), or the landing still looks shut |
+| `Landing_DoorTrack` | 0.06 × 0.07 × 1.80 | slides with the band |
+| `Landing_NumberPlate` | 0.04 × 0.30 × 0.44 at y 2.50 | blank; the floor number `Label3D` goes in front of it |
+| `Landing_CorridorFloor` | 1.00 × 0.04 × 2.60, top at y 0 (`Office_FloorTileLight`) | slides with the band |
+| `Landing_CorridorBackWall` | 0.04 × 2.75 × 2.60 at x -5.62 (`Office_Walls`) | slides with the band |
+| `Landing_CorridorSideLeft`, `Landing_CorridorSideRight` | 1.00 × 2.75 × 0.04 each, at z -0.42 and 2.22 (`Office_Walls`) | slide with the band |
+| `Landing_CorridorBaseboard` | 0.02 × 0.10 × 2.60 on the back wall (`Office_Trim`) | slides with the band |
+| `Landing_CorridorCeiling` | 1.00 × 0.04 × 2.68 at y 2.77 (`Office_UpperWalls`) | slides with the band |
+
+The `elevator.glb` door leaves are solid boxes with the glass on their outside face, so the band cannot be seen through closed doors from inside the car.
 
 Wall decor follows the Between Lines demo's back-wall layout. Sign text is a `Label3D` in the room shell scenes, not part of the mesh; each floor sets its own text.
 
@@ -459,17 +509,37 @@ Lightning shows only on the rainy floors (6, 12, 16 and 24, the `dusk_rain` weat
 
 ### Export commands
 
+`tools/export_office_modular_library.gd` is a headless Godot tool that runs Blender in the background on `office_modular_library.blend` and exports each module collection with the same glTF settings (the Blender code is a constant inside the `.gd`; the repository has no Python files). It finds Blender from `--blender`, then the `BLENDER` environment variable, then `PATH`.
+
+| Setting | Value |
+| --- | --- |
+| Format | GLB, images embedded (`AUTO`, PNG) |
+| Axes | +Y up |
+| Placement | the collection's own coordinates (`WORLD_ORIGIN`, no re-centring) |
+| Modifiers | applied (the bevels are baked in) |
+| Contents | every object in the collection and its child collections; no cameras or lights |
+| Animation | exported only when an object in the collection has an action (the window backdrop) |
+| Data | materials, UVs and normals |
+
+| Module name | Collection | Written to |
+| --- | --- | --- |
+| `<name>` | `Shared_<Name>` | `modules/<name>.glb` |
+| `decor_<name>` | `Decor_<Name>` | `modules/decor/decor_<name>.glb` |
+| `window_backdrop` | `Shared_WindowBackdrop` | `features/world/assets/environments/backgrounds/window_backdrop_model.glb` |
+
 Re-export all modules:
 
 ```powershell
-blender --background "features/world/assets/environments/office/source/office_modular_library.blend" --python "tools/export_office_modular_library.py"
+& $godot --headless --path . --script res://tools/export_office_modular_library.gd
 ```
 
-Export selected modules by passing their names after Blender's `--` separator:
+Export selected modules by passing their names after Godot's `--` separator:
 
 ```powershell
-blender --background "features/world/assets/environments/office/source/office_modular_library.blend" --python "tools/export_office_modular_library.py" -- --modules floor walls_arched
+& $godot --headless --path . --script res://tools/export_office_modular_library.gd -- --modules floor walls_arched
 ```
+
+Write to another folder (for example to compare against the committed GLBs) with `--out <dir>`; the window backdrop then goes to the same folder. The tool exits with 1 when Blender or the library is missing, 2 for an unknown module name (it lists the known ones) or a failed export, and Blender's own code for any other Blender failure. Export only the modules you changed, and save the `.blend` first: the tool reads the saved file.
 
 ### Summary
 

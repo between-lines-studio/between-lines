@@ -4,7 +4,9 @@ extends Control
 ## A taped cream note on the office wall that answers the control the player just used:
 ## beside a rail button, or hanging under the profile chip. A third mode, set only through
 ## set_status_under, pins it just above a control inside a scrolling area, such as a
-## floor-directory tile, and hides it once that control scrolls out. It never takes focus, never
+## floor-directory tile, and hides it once that control scrolls out. A fourth, set_status_strip,
+## lays it out as a one-line strip along the bottom of an area (the floor directory's map
+## viewport, directly above its hint band). It never takes focus, never
 ## blocks a click and has no timer. It hides when focus moves away from its anchor, on a
 ## left or right click anywhere but the anchor, on a walk key (W, A, S, D) or when the menu calls
 ## hide_note before a panel or memo opens. Its label is a polite live region.
@@ -35,6 +37,11 @@ const ANCHOR_INSET := 16.0
 const CLIP_MARGIN := 8.0
 ## The walk keys, by physical position, so AZERTY's Z Q S D count too.
 const WALK_KEYS: Array[Key] = [KEY_W, KEY_A, KEY_S, KEY_D]
+## Strip mode (level_map.md, Status note): one line of Nunito 14 (17) cream on sidebar_edge,
+## a 1 px paper_edge top rule and 8 px vertical padding, so 36 px tall (40 with large text).
+const STRIP_HEIGHT := 36.0
+const LARGE_TEXT_STRIP_HEIGHT := 40.0
+const STRIP_PADDING := Vector2(12.0, 8.0)
 
 ## Left edge of the note beside an anchor on the rail: 16 px clear of the rail.
 @export var beside_left := 396.0
@@ -53,6 +60,8 @@ var _place_queued := false
 ## Set only by set_status_under: the scrolling area the note stays inside. Null keeps the
 ## beside-the-rail and under-the-chip modes.
 var _clip: ScrollContainer
+## Set only by set_status_strip: the area whose bottom edge the strip runs along.
+var _strip_area: Control
 ## Anchored mode: the screen's scroll helper for making room above the anchor, whether this
 ## note already asked for room, and whether that scroll is still to arrive.
 var _make_room := Callable()
@@ -115,6 +124,19 @@ func _input(event: InputEvent) -> void:
 ## re-announces it; in standard motion the entrance replays.
 func set_status(message: String, anchor: Control) -> void:
 	_set_clip(null)
+	_set_strip(null)
+	_make_room = Callable()
+	_room_requested = false
+	_room_scroll_pending = false
+	_show(message, anchor)
+
+
+## Shows message as a full-width one-line strip along the bottom edge of area. It answers
+## anchor (the control the player used) and hides like the other modes; it has no tape and
+## no flap, only a fade in standard motion. Text past one line ends in an ellipsis.
+func set_status_strip(message: String, anchor: Control, area: Control) -> void:
+	_set_clip(null)
+	_set_strip(area)
 	_make_room = Callable()
 	_room_requested = false
 	_room_scroll_pending = false
@@ -132,6 +154,7 @@ func set_status_under(
 	message: String, anchor: Control, clip: ScrollContainer, make_room := Callable()
 ) -> void:
 	_set_clip(clip)
+	_set_strip(null)
 	_make_room = make_room
 	_room_requested = false
 	_show(message, anchor)
@@ -181,6 +204,7 @@ func hide_note() -> void:
 	_pending_text = ""
 	_attach_to(null)
 	_set_clip(null)
+	_set_strip(null)
 	_make_room = Callable()
 	_room_requested = false
 	_room_scroll_pending = false
@@ -213,9 +237,28 @@ func note_width() -> float:
 	return LARGE_TEXT_WIDTH if _large_text else WIDTH
 
 
+## The strip's height for the current text mode.
+func strip_height() -> float:
+	return LARGE_TEXT_STRIP_HEIGHT if _large_text else STRIP_HEIGHT
+
+
+## True while the note shows as a strip, so the screen keeps its content clear of it.
+func is_strip() -> bool:
+	return visible and _strip_valid()
+
+
 ## Sizes the card to its text and moves it next to the anchor.
 func _place() -> void:
 	if not is_node_ready() or not visible or not _anchor_valid():
+		return
+	if _strip_valid():
+		var area_rect := _strip_area.get_global_rect()
+		var strip_size := Vector2(area_rect.size.x, strip_height())
+		_card.custom_minimum_size = Vector2.ZERO
+		_label.size = Vector2(strip_size.x - 2.0 * STRIP_PADDING.x, _label.size.y)
+		_card.size = strip_size
+		size = strip_size
+		global_position = Vector2(area_rect.position.x, area_rect.end.y - strip_size.y).round()
 		return
 	var width := note_width()
 	var inner := width - 2.0 * (PADDING.x + BORDER)
@@ -312,6 +355,32 @@ func _make_room_above() -> void:
 		_clip.scroll_vertical -= int(amount)
 
 
+func _strip_valid() -> bool:
+	return _strip_area != null and is_instance_valid(_strip_area)
+
+
+## Switches between the taped card and the strip: style, text colour, one line, no tape.
+func _set_strip(area: Control) -> void:
+	var was_strip := _strip_valid()
+	_strip_area = area
+	var strip := _strip_valid()
+	if strip == was_strip or not is_node_ready():
+		return
+	_card.add_theme_stylebox_override(&"panel", _strip_style() if strip else _card_style())
+	_label.add_theme_color_override(
+		&"font_color", OfficeUiStyle.CREAM if strip else OfficeUiStyle.INK
+	)
+	_label.max_lines_visible = 1 if strip else MAX_LINES
+	_label.autowrap_mode = TextServer.AUTOWRAP_OFF if strip else TextServer.AUTOWRAP_WORD_SMART
+	_label.text_overrun_behavior = (
+		TextServer.OVERRUN_TRIM_ELLIPSIS if strip else TextServer.OVERRUN_NO_TRIMMING
+	)
+	_label.clip_text = strip
+	_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_tape.visible = not strip
+	_card.size = Vector2.ZERO
+
+
 func _clip_valid() -> bool:
 	return _clip != null and is_instance_valid(_clip)
 
@@ -371,7 +440,8 @@ func _play_entrance() -> void:
 	_stop_motion()
 	if _reduced_motion:
 		return
-	rotation = deg_to_rad(FLAP_DEGREES)
+	if not _strip_valid():
+		rotation = deg_to_rad(FLAP_DEGREES)
 	modulate.a = 0.0
 	_tween = create_tween().set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	_tween.set_parallel()
@@ -390,6 +460,19 @@ func _stop_motion() -> void:
 func _on_focus_changed(control: Control) -> void:
 	if visible and control != _anchor:
 		hide_note()
+
+
+## sidebar_edge with a 1 px paper_edge rule along its top, square like the hint band below it.
+func _strip_style() -> StyleBoxFlat:
+	var style := StyleBoxFlat.new()
+	style.bg_color = OfficeUiStyle.SIDEBAR_EDGE
+	style.border_color = OfficeUiStyle.PAPER_EDGE
+	style.border_width_top = 1
+	style.content_margin_left = STRIP_PADDING.x
+	style.content_margin_right = STRIP_PADDING.x
+	style.content_margin_top = STRIP_PADDING.y
+	style.content_margin_bottom = STRIP_PADDING.y
+	return style
 
 
 func _card_style() -> StyleBoxFlat:

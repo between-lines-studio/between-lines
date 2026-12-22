@@ -133,3 +133,54 @@ func test_records_for_unknown_ids_do_not_count() -> void:
 	_profile.record_for(&"floor_99_nowhere").approved = true
 	assert_eq(LevelProgress.approved_count(_profile), 0)
 	assert_eq(LevelProgress.next_floor(_profile), 1)
+
+
+func test_interpreter_floors_are_refused_as_unavailable_even_when_unlocked() -> void:
+	for floor_number: int in range(1, 26):
+		LevelProgress.mark_approved(_profile, floor_number)
+	var scene_before := get_tree().current_scene
+	for floor_number: int in range(26, FloorDirectory.count() + 1):
+		LevelProgress.mark_approved(_profile, floor_number - 1)
+		assert_true(LevelProgress.is_unlocked(_profile, floor_number), str(floor_number))
+		assert_eq(LevelProgress.check_entry(_profile, floor_number), ERR_UNAVAILABLE)
+		assert_eq(LevelProgress.try_enter(get_tree(), _profile, floor_number), ERR_UNAVAILABLE)
+	assert_eq(get_tree().current_scene, scene_before)
+	assert_eq(LevelProgress.check_entry(_profile, 25), OK)
+
+
+func test_unavailable_wins_over_locked() -> void:
+	for floor_number: int in range(26, FloorDirectory.count() + 1):
+		assert_false(LevelProgress.is_unlocked(_profile, floor_number))
+		assert_eq(LevelProgress.check_entry(_profile, floor_number), ERR_UNAVAILABLE)
+		assert_eq(LevelProgress.check_entry(null, floor_number), ERR_UNAVAILABLE)
+	assert_true(_profile.floor_records.is_empty(), "checking entry created records")
+
+
+func test_preloaded_scene_for_another_floor_is_refused() -> void:
+	var scene_before := get_tree().current_scene
+	var other_floor: PackedScene = load(FloorDirectory.scene_for(2))
+	assert_eq(LevelProgress.try_enter(get_tree(), _profile, 1, other_floor), ERR_INVALID_PARAMETER)
+	var unsaved := PackedScene.new()
+	assert_eq(LevelProgress.try_enter(get_tree(), _profile, 1, unsaved), ERR_INVALID_PARAMETER)
+	assert_eq(get_tree().current_scene, scene_before)
+
+
+func test_preloaded_scene_still_goes_through_the_entry_check() -> void:
+	var scene_before := get_tree().current_scene
+	var floor_four: PackedScene = load(FloorDirectory.scene_for(4))
+	assert_eq(LevelProgress.try_enter(get_tree(), _profile, 4, floor_four), ERR_UNAUTHORIZED)
+	var floor_one: PackedScene = load(FloorDirectory.scene_for(1))
+	assert_eq(LevelProgress.try_enter(null, _profile, 1, floor_one), ERR_INVALID_PARAMETER)
+	assert_eq(get_tree().current_scene, scene_before)
+	assert_true(_profile.floor_records.is_empty())
+
+
+func test_next_floor_skips_floors_that_need_the_interpreter() -> void:
+	for floor_number: int in range(1, 25):
+		LevelProgress.mark_approved(_profile, floor_number)
+	assert_eq(LevelProgress.next_floor(_profile), 25)
+	LevelProgress.mark_approved(_profile, 25)
+	assert_true(LevelProgress.is_unlocked(_profile, 26))
+	assert_eq(LevelProgress.next_floor(_profile), 0, "no playable floor is left")
+	assert_eq(LevelProgress.blocking_floor(_profile, 26), 0)
+	assert_eq(LevelProgress.blocking_floor(_profile, 27), 26)

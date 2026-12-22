@@ -1,7 +1,8 @@
 class_name FloorDirectory
 extends RefCounted
 
-## The 30 office floors in number order, with their chapters and prerequisite graph. Floor
+## The 30 office floors in number order, with their chapters, briefs (objective, concept and
+## the four request kinds), interpreter needs and a proposed prerequisite graph. Floor
 ## numbers start at 1. A floor's id is its scene's base name, for example
 ## &"floor_03_visitor_log_nook", and is the key of its record in PlayerProfile.floor_records.
 ## Names come from docs/design/floor-challenge-guide.md and match the scene files. Floor 25
@@ -103,9 +104,120 @@ const CHAPTER_SHORTS: Array[String] = [
 	"STRUCTURED RECORDS",
 ]
 
-## Each floor's prerequisites, floor 1 first, from the graph in docs/ux/level_map.md. A floor
-## opens when ALL of them are approved. Floor 1 is the only start. Every prerequisite is a
-## lower floor number, so the graph has no cycles.
+## Each floor's objective, floor 1 first, copied from the Objective row of its brief in
+## docs/design/floor-challenge-guide.md.
+const OBJECTIVES: Array[String] = [
+	"Open the visitor register and welcome the first guests.",
+	"Keep visitor counts current as guests arrive.",
+	"Save an intake snapshot while the live visitor count changes.",
+	"Add deliveries to existing stock.",
+	"Calculate forms packed across boxes.",
+	"Check invoices with base amounts and repeated fees.",
+	"Resolve mismatched office totals.",
+	"Find why an invoice requests too many pages. The work order requests three copies.",
+	"Open the gate for a valid badge.",
+	"Route visitors through one of two lanes.",
+	"Send service tickets to the correct lane.",
+	"Admit a visitor only when both checks pass.",
+	"Permit access when a badge or escort is present.",
+	"Process print jobs with a known number of repetitions.",
+	"Track a running total across repeated batches.",
+	"Process parcels until none remain.",
+	"Fix a print run that repeats once too many.",
+	"Organize stock records as an ordered collection.",
+	"Retrieve a record from a specified position.",
+	"Correct one stock entry without changing the others.",
+	"Add new stock records as deliveries arrive.",
+	"Find the number of records in each collection.",
+	"Visit every record and calculate the total quantity.",
+	"Count queued jobs with positive quantities and prepare the report.",
+	"Restore the clearance system after finding its threshold misconfigured.",
+	"Package a repeated office routine as a reusable procedure.",
+	"Reuse one procedure with different job details.",
+	"Find and update records by their named keys.",
+	"Create reusable supply-bin objects that keep their own values.",
+	"Trace a routine that repeats by calling itself until it reaches a stopping condition.",
+]
+
+## Each floor's concept, floor 1 first, copied from the Concept row of its brief.
+const CONCEPTS: Array[String] = [
+	"Variables and assignment.",
+	"Reassignment practice.",
+	"Assigning a value from another variable.",
+	"Addition.",
+	"Multiplication.",
+	"Order of operations.",
+	"Arithmetic integration. No new concept.",
+	"Debugging a faulty numeric value.",
+	"Conditional tests. Comparisons are introduced as part of if.",
+	"else.",
+	"elif.",
+	"Logical and.",
+	"Logical or.",
+	"Counted for loop using range.",
+	"Accumulator pattern. Reuses loops and addition.",
+	"while loop.",
+	"Debug a faulty loop value.",
+	"Lists.",
+	"List indexing.",
+	"Updating a list item.",
+	"append.",
+	"len.",
+	"for item in list. Reuses loops and accumulation.",
+	"Integration. No new concept.",
+	"Debug and integration. No new concept.",
+	"Defining and calling a function without parameters.",
+	"Function parameters, arguments, and returned values.",
+	"Dictionaries and key-value pairs.",
+	"Classes, objects, attributes, and methods.",
+	"Recursion, base cases, recursive calls, and call-stack tracing.",
+]
+
+## Each floor's four request kinds, C1 to C4, copied from the "#### C1: Guided" style
+## headings of its brief. Free text, for example "Debug, Main request, and Explain".
+const CHALLENGE_KINDS: Array[Array] = [
+	["Guided", "Act", "Act", "Explain"],
+	["Act", "Act", "Act", "Explain"],
+	["Act", "Act", "Act", "Explain"],
+	["Guided", "Act", "Act", "Explain"],
+	["Guided", "Act", "Act", "Explain"],
+	["Guided", "Act", "Act", "Explain"],
+	["Act", "Act", "Act", "Explain"],
+	["Act", "Act", "Act", "Debug"],
+	["Guided", "Act", "Act", "Explain"],
+	["Guided", "Act", "Act", "Explain"],
+	["Guided", "Act", "Act", "Explain"],
+	["Guided", "Act", "Act", "Explain"],
+	["Guided", "Act", "Act", "Explain"],
+	["Guided", "Act", "Act", "Explain"],
+	["Guided", "Act", "Act", "Explain"],
+	["Guided", "Act", "Act", "Explain"],
+	["Act", "Act", "Act", "Debug"],
+	["Guided", "Act", "Act", "Explain"],
+	["Guided", "Act", "Act", "Explain"],
+	["Guided", "Act", "Act", "Explain"],
+	["Guided", "Act", "Act", "Explain"],
+	["Guided", "Act", "Act", "Explain"],
+	["Guided", "Act", "Act", "Explain"],
+	["Act", "Act", "Act", "Main request and Explain"],
+	["Act", "Act", "Act", "Debug, Main request, and Explain"],
+	["Guided", "Act", "Act", "Explain"],
+	["Guided", "Act", "Act", "Explain"],
+	["Guided", "Act", "Act", "Explain"],
+	["Guided", "Act", "Act", "Explain"],
+	["Guided", "Act", "Act", "Debug, Main request, and Explain"],
+]
+
+## The first floor whose cards need interpreter features the game doesn't have yet:
+## functions, dictionaries, classes and recursion. See "Interpreter support required for
+## Floors 26-30" in docs/design/floor-challenge-guide.md. Every floor from here on needs them.
+const FIRST_INTERPRETER_FLOOR := 26
+
+## PROPOSAL ONLY, not used for unlocking. LevelProgress unlocks floors one after another
+## (floor n opens once floor n - 1 is approved) and never reads this graph. Kept as a design
+## proposal, see Open question 1 in docs/ux/level_map.md, which records it but is not its
+## source. Read as: each floor's prerequisites, floor 1 first; a floor would open when ALL of
+## them are approved. Every prerequisite is a lower floor number, so the graph has no cycles.
 const PREREQUISITES: Array[Array] = [
 	[],
 	[1],
@@ -224,8 +336,39 @@ static func chapter_last_floor(chapter: int) -> int:
 	return CHAPTER_FIRST_FLOORS[chapter] - 1
 
 
-## The floors that must all be approved before this one opens, ascending. Empty for floor 1
-## and for an invalid number.
+## The floor's objective, or "" for an invalid number.
+static func objective_for(floor_number: int) -> String:
+	if not is_valid(floor_number):
+		return ""
+	return OBJECTIVES[floor_number - 1]
+
+
+## The floor's concept, or "" for an invalid number.
+static func concept_for(floor_number: int) -> String:
+	if not is_valid(floor_number):
+		return ""
+	return CONCEPTS[floor_number - 1]
+
+
+## The floor's four request kinds, C1 first, for example ["Guided", "Act", "Act", "Explain"].
+## A new array each call. Empty for an invalid number.
+static func challenge_kinds_for(floor_number: int) -> Array[String]:
+	var result: Array[String] = []
+	if not is_valid(floor_number):
+		return result
+	for kind: String in CHALLENGE_KINDS[floor_number - 1]:
+		result.append(kind)
+	return result
+
+
+## Whether the floor's cards need interpreter features the game doesn't support yet, so it
+## can't be played. True for floors 26-30 today. False for an invalid number.
+static func needs_interpreter(floor_number: int) -> bool:
+	return is_valid(floor_number) and floor_number >= FIRST_INTERPRETER_FLOOR
+
+
+## PROPOSAL ONLY, see PREREQUISITES: not used for unlocking. The floors that would all have to
+## be approved before this one opens, ascending. Empty for floor 1 and for an invalid number.
 static func prerequisites_for(floor_number: int) -> Array[int]:
 	var result: Array[int] = []
 	if not is_valid(floor_number):
@@ -236,7 +379,8 @@ static func prerequisites_for(floor_number: int) -> Array[int]:
 	return result
 
 
-## The floors that list this one as a prerequisite, ascending. Empty for an invalid number.
+## PROPOSAL ONLY, see PREREQUISITES. The floors that list this one as a prerequisite,
+## ascending. Empty for an invalid number.
 static func dependents_of(floor_number: int) -> Array[int]:
 	var result: Array[int] = []
 	if not is_valid(floor_number):

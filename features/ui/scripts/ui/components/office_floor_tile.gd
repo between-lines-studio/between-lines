@@ -9,7 +9,8 @@ extends OfficePaperButton
 ## stay focusable and clickable so the screen can explain them, but they never sink or rise.
 ## The tile only shows a state; LevelProgress decides it.
 
-enum Progress { LOCKED, OPEN, NEXT_UP, APPROVED }
+## NOT_READY: the floor's cards need interpreter features the game lacks (floors 26-30).
+enum Progress { LOCKED, OPEN, NEXT_UP, APPROVED, NOT_READY }
 
 const STAMP_GREEN := Color("#2f7a3f")
 const HEIGHT := 52.0
@@ -80,9 +81,11 @@ static func tag_word(state: Progress) -> String:
 		Progress.OPEN:
 			return "OPEN"
 		Progress.NEXT_UP:
-			return "NEXT UP"
+			return "NEXT\u00a0UP"
 		Progress.APPROVED:
 			return "APPROVED"
+		Progress.NOT_READY:
+			return "NOT\u00a0READY"
 	return "LOCKED"
 
 
@@ -94,6 +97,8 @@ static func glyph_for(state: Progress) -> StringName:
 			return OfficeIcons.FORWARD
 		Progress.APPROVED:
 			return OfficeIcons.CHECK
+		Progress.NOT_READY:
+			return OfficeIcons.OUT_OF_ORDER
 	return OfficeIcons.LOCK
 
 

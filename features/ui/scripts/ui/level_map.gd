@@ -1,331 +1,413 @@
 extends Control
 
 ## The floor directory (docs/ux/level_map.md): the rail with the SELECTED FLOOR card on the
-## left and a scrolling building board of all the floors in the office, floor 30 at the top
-## and floor 1 at the bottom. It reads each floor's state from LevelProgress and enters a
-## floor only through it (FloorEntry), so a locked floor is refused in logic, not only by its
-## look. It never decides whether a floor is open.
+## left and the branching board on the right, the Lift Lobby hub in the middle and one branch
+## per chapter, each floor a node with its four requests (C1-C4) fanned beside it. It reads
+## each floor's state from LevelProgress and only asks to enter: LevelProgress.check_entry
+## decides first, the lift ride plays on OK, and FloorEntry.enter changes scene at the
+## hand-off, so a locked or not-ready floor is refused in logic, not only by its look.
+
+signal floor_selected(floor_number: int)
+signal challenge_selected(floor_number: int, index: int)
+signal enter_requested(floor_number: int)
+signal overview_toggled(on: bool)
 
 const MAIN_MENU_SCENE := "res://features/ui/scenes/ui/menus/main_menu.tscn"
 const MainMenuScript := preload("res://features/ui/scripts/ui/main_menu.gd")
 const RAIL_WIDTH := 380.0
-const BACKDROP_SIZE := Vector2(920.0, 720.0)
-const BOARD_WIDTH := 600.0
-const BOARD_MARGIN_Y := 24.0
-const BOARD_PADDING := 16
+const BOARD_MARGIN := 24.0
+const BOARD_PADDING := 16.0
 const BOARD_BORDER := 3
 const BOARD_RADIUS := 10
-const BOARD_SHADOW_SIZE := 8
+const BOARD_SHADOW_SIZE := 6
 const BOARD_SHADOW_OFFSET := Vector2(0, 5)
-## Keeps every focus ring and hover shadow inside the board's clip (level_map.md, Layout).
-const RING_MARGIN := 6
-## The 2 px between the ring room and the scrollbar. ScrollContainer ignores
-## scrollbar_v_separation in SCROLL_MODE_RESERVE, so the ring room carries the gap itself.
-const SCROLLBAR_GAP := 2
-const SCROLLBAR_WIDTH := 10.0
-const FLOOR_GAP := 8.0
-## Room kept above and below a focused tile, and above a chapter band after a jump.
-const SCROLL_CLEARANCE := 16.0
-const SUBTITLE_GAP := 20.0
-const LARGE_TEXT_SUBTITLE_GAP := 16.0
-const HEADING_RULE_GAP := 6.0
-const RULE_HEIGHT := 2.0
-const CARD_GAP := 12.0
-const PROGRESS_GAP := 12.0
-const LARGE_TEXT_PROGRESS_GAP := 8.0
-const HINTS_GAP := 16.0
-const LARGE_TEXT_HINTS_GAP := 12.0
+const HINT_BAND_GAP := 8.0
+const HINT_BAND_HEIGHT := 48.0
+const LARGE_TEXT_HINT_BAND_HEIGHT := 56.0
+const TOOLBAR_INSET := 12.0
+const KEY_GAP := 12.0
+const TOOLBAR_HEIGHT := 40.0
+const LARGE_TEXT_TOOLBAR_HEIGHT := 48.0
+const TOOLBAR_MIN_WIDTH := 40.0
+const TOOLBAR_TEXT_SIZE := 14
 const SECTION_TEXT_SIZE := 14
-const PROGRESS_TEXT_SIZE := 14
-const BACK_ICON_BOX := 24.0
-const BACK_EDGE_PADDING := 20.0
+const COUNT_TEXT_SIZE := 14
+const BUTTON_HEIGHT := 44.0
 
 const HEADING_TEXT := "FLOOR DIRECTORY"
-const SUBTITLE_TEXT := "Each approved floor opens the next."
 const SECTION_TEXT := "SELECTED FLOOR"
-const BACK_TEXT := "BACK"
 const NOBODY_TEXT := "Nobody is clocked in."
+const EVERY_FLOOR_TEXT := "Every floor is approved."
+const REST_NOT_READY_TEXT := "Floors 1-%d approved. The rest are not ready yet."
 const LOAD_ERROR_TEXT := "That floor's files are missing. Try another floor."
+const NOT_READY_TEXT := "Not ready yet. This floor's cards can't run in the game."
+const CANCELLED_TEXT := "Lift cancelled."
+const OVERVIEW_ON_TEXT := "Overview on."
+const OVERVIEW_OFF_TEXT := "Overview off."
+const START_TEXT := "START"
+const CHAPTER_TEXT := "CH"
+const START_TOOLTIP := "Start, Lift Lobby (HOME / View)"
 
-## The floor number of each tile, and each floor's state, from LevelProgress.
-var _tiles: Dictionary[int, OfficeFloorTile] = {}
-var _states: Dictionary[int, OfficeFloorTile.Progress] = {}
-var _bands: Dictionary[int, OfficeDirectoryBand] = {}
 var _profile: PlayerProfile
 var _settings: Node
+var _states: Dictionary[int, OfficeFloorTile.Progress] = {}
 var _large_text := false
-## The tile that last had focus: Right and Tab from BACK return to it.
-var _last_tile: OfficeFloorTile
-## The tile under the pointer, only tracked while the pointer is the most recent input.
-var _hovered_tile: OfficeFloorTile
-## Where the pointer was when the card last followed it or a navigation input arrived.
-var _hover_rest := Vector2.ZERO
-## True from an accepted floor entry until the scene changes: input is ignored.
+var _reduce_motion := false
+var _joypad := false
 var _loading := false
+var _riding_floor := 0
+## The target the card shows: START, a floor (n, 0) or a request (n, 1-4).
+var _selected := OfficeMapLayout.START
+## Overview on/off is for screen readers only (level_map.md, Status note).
+var _overview_announcer: Label
 
-@onready var _office_dressing: TextureRect = $OfficeDressing
-@onready var _rail: Panel = $Rail
-@onready var _branding: OfficeMenuBranding = %Branding
-@onready var _subtitle_gap: Control = %SubtitleGap
-@onready var _section_label: Label = %SectionHeading
-@onready var _card: OfficeFloorCard = %FloorCard
-@onready var _progress_gap: Control = %ProgressGap
-@onready var _progress_label: Label = %ProgressLine
-@onready var _back_button: OfficePaperButton = %BackButton
-@onready var _hints_gap: Control = %HintsGap
+@onready var _board: Panel = %Board
+@onready var _view: Control = %Viewport
+@onready var _map: OfficeFloorMap = %FloorMap
+@onready var _toolbar: HBoxContainer = %Toolbar
+@onready var _prev_button: OfficePaperButton = %PrevChapterButton
+@onready var _hub_button: OfficePaperButton = %HubButton
+@onready var _next_button: OfficePaperButton = %NextChapterButton
+@onready var _overview_button: OfficePaperButton = %OverviewButton
+@onready var _key: OfficeMapKey = %Key
+@onready var _hint_band: PanelContainer = %HintBand
 @onready var _hints: OfficeControlHints = %ControlHints
-@onready var _board: PanelContainer = $Board
-@onready var _scroll: ScrollContainer = %Scroll
-@onready var _floors: VBoxContainer = %Floors
+@onready var _rail: PanelContainer = %Rail
+@onready var _branding: OfficeMenuBranding = %Branding
+@onready var _section_label: Label = %SectionHeading
+@onready var _count_label: Label = %ApprovedCount
+@onready var _card: OfficeFloorCard = %FloorCard
+@onready var _go_button: OfficePaperButton = %GoButton
+@onready var _back_button: OfficePaperButton = %BackButton
+@onready var _click: AudioStreamPlayer = %ButtonClickSfx
 @onready var _status_note: OfficeStatusNote = $StatusNote
+@onready var _ride_host: OfficeLiftRideHost = %LiftRideHost
 
 
 func _ready() -> void:
 	resized.connect(_layout)
-	_style_rail()
-	_style_board()
-	_build_floors()
+	_overview_announcer = _make_announcer()
+	_profile = _active_profile()
+	_style()
 	_hints.set_rows(control_rows())
+	_map.floor_selected.connect(_on_floor_selected)
+	_map.challenge_selected.connect(_on_challenge_selected)
+	_map.enter_requested.connect(_on_enter_requested)
+	_map.overview_toggled.connect(_on_overview_toggled)
+	_prev_button.pressed.connect(_on_prev_chapter_pressed)
+	_hub_button.pressed.connect(_on_hub_pressed)
+	_next_button.pressed.connect(_on_next_chapter_pressed)
+	_overview_button.toggled.connect(_on_overview_button_toggled)
+	_go_button.pressed.connect(_on_go_pressed)
 	_back_button.pressed.connect(_on_back_pressed)
+	_ride_host.handed_off.connect(_on_ride_handed_off)
+	_ride_host.cancelled.connect(_on_ride_cancelled)
+	_status_note.visibility_changed.connect(_layout)
+	_refresh_states()
 	_follow_user_settings()
-	_refresh_floors()
-	_layout()
 	_link_focus()
-	var first := _tiles[first_focus_floor(_profile, FloorEntry.last_entered_floor)]
-	FloorEntry.last_entered_floor = 0
-	first.grab_focus()
-	_show_card_for(first)
-	_centre_on_first.call_deferred(first)
+	_layout()
+	var first := Vector2i(first_focus_floor(_profile, FloorEntry.last_entered_floor), 0)
+	if first.x == 0:
+		first = OfficeMapLayout.START
+	_map.centre_on(first)
+	_show_card(first)
 
 
 func _input(event: InputEvent) -> void:
-	if _loading:
-		if not (event is InputEventMouseMotion):
-			get_viewport().set_input_as_handled()
-		return
 	var was_pointer := OfficeUiStyle.pointer_mode()
 	OfficeUiStyle.track_focus_ring(event, get_tree())
 	var device := MainMenuScript.input_device_of(event)
 	if device != OfficeControlHints.InputDevice.NONE:
 		_hints.set_input_device(device)
-	if event is InputEventMouseMotion:
-		_follow_pointer((event as InputEventMouseMotion).position)
-	elif was_pointer and not OfficeUiStyle.pointer_mode():
-		# A navigation input: the card goes back to the focused tile.
-		_hover_rest = get_viewport().get_mouse_position()
-		_hovered_tile = null
-		_refresh_card()
+		var joypad := device == OfficeControlHints.InputDevice.JOYPAD
+		if joypad != _joypad:
+			_joypad = joypad
+			# The branch tips' "Next up" line names RB on a controller.
+			_refresh_descriptions()
+			_show_card(_selected)
+	if was_pointer and not OfficeUiStyle.pointer_mode():
+		_show_card(_selected)
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed(&"ui_cancel", false, true):
+	if _loading or _ride_host.is_active():
+		return
+	if event.is_echo():
+		return
+	if event.is_action_pressed(&"ui_cancel"):
 		get_viewport().set_input_as_handled()
-		_return_to_menu()
-	elif event.is_action_pressed(&"ui_page_up", true, true):
-		get_viewport().set_input_as_handled()
-		_jump_chapter(1)
-	elif event.is_action_pressed(&"ui_page_down", true, true):
+		if _map.is_overview():
+			_set_overview(false)
+		else:
+			_on_back_pressed()
+	elif _is_action(event, [&"ui_page_up", &"map_prev_chapter"]):
 		get_viewport().set_input_as_handled()
 		_jump_chapter(-1)
+	elif _is_action(event, [&"ui_page_down", &"map_next_chapter"]):
+		get_viewport().set_input_as_handled()
+		_jump_chapter(1)
+	elif _is_action(event, [&"ui_home", &"map_hub"]):
+		get_viewport().set_input_as_handled()
+		_map.centre_on(OfficeMapLayout.START, true)
+	elif _is_action(event, [&"map_overview"]):
+		get_viewport().set_input_as_handled()
+		_set_overview(not _map.is_overview())
 
 
-## The hint rows (level_map.md, Copy). Chapter has no controller buttons, so it hides there.
+static func _is_action(event: InputEvent, actions: Array[StringName]) -> bool:
+	for action: StringName in actions:
+		if InputMap.has_action(action) and event.is_action_pressed(action):
+			return true
+	return false
+
+
+## The hint band (level_map.md, Copy): five items, one keycap each, a controller cap for all.
 static func control_rows() -> Array[Dictionary]:
 	return [
-		{
-			"keys": [OfficeIcons.ARROW_UP, OfficeIcons.ARROW_DOWN],
-			"joypad_keys": [OfficeIcons.DPAD],
-			"label": "Floors",
-		},
-		{"keys": ["ENTER"], "joypad_keys": ["(A)"], "label": "Go to floor"},
+		{"keys": ["ARROWS"], "joypad_keys": [OfficeIcons.DPAD], "label": "Move"},
+		{"keys": ["ENTER"], "joypad_keys": ["(A)"], "label": "Go"},
 		{"keys": ["ESC"], "joypad_keys": ["(B)"], "label": "Back"},
-		{"keys": ["PG UP", "PG DN"], "joypad_keys": [], "label": "Chapter"},
+		{"keys": ["PG UP/DN"], "joypad_keys": ["LB/RB"], "label": "Chapter"},
+		{"keys": ["Z"], "joypad_keys": ["(Y)"], "label": "Overview"},
 	]
 
 
-## The state each floor shows, as LevelProgress reports it. The lowest unlocked, unapproved
-## floor is next up; any other unlocked, unapproved floor (old saves) is open.
+## The state each floor shows, as LevelProgress reports it. A floor whose cards need
+## interpreter features the game lacks is NOT READY whatever else is true (check_entry
+## refuses it first). The lowest unlocked, unapproved playable floor is next up; next_floor
+## is 0 once none is left, so then no floor is next up.
 static func floor_state(profile: PlayerProfile, floor_number: int) -> OfficeFloorTile.Progress:
+	return _state_with_next(profile, floor_number, LevelProgress.next_floor(profile))
+
+
+static func _state_with_next(
+	profile: PlayerProfile, floor_number: int, next_up: int
+) -> OfficeFloorTile.Progress:
+	if FloorDirectory.needs_interpreter(floor_number):
+		return OfficeFloorTile.Progress.NOT_READY
 	return OfficeFloorTile.progress_for(
 		LevelProgress.is_unlocked(profile, floor_number),
 		LevelProgress.is_approved(profile, floor_number),
-		LevelProgress.next_floor(profile) == floor_number
+		next_up != 0 and next_up == floor_number
 	)
 
 
-## The floor that takes focus when the map opens. Never a locked floor: the floor just left,
-## then the next-up floor, then the highest approved floor, then floor 1.
+## The floor that takes focus when the map opens (level_map.md, First focus): after returning
+## from a floor that is now approved, the next floor; otherwise the floor just left; otherwise
+## the next floor. 0 means START: every floor approved, or the rest NOT READY. Never a locked
+## or not-ready floor.
 static func first_focus_floor(profile: PlayerProfile, returning_from: int) -> int:
-	if (
+	var returned := (
 		FloorDirectory.is_valid(returning_from)
+		and not FloorDirectory.needs_interpreter(returning_from)
 		and LevelProgress.is_unlocked(profile, returning_from)
-	):
+	)
+	if returned and not LevelProgress.is_approved(profile, returning_from):
 		return returning_from
 	var next_up := LevelProgress.next_floor(profile)
 	if FloorDirectory.is_valid(next_up):
 		return next_up
-	for floor_number: int in range(FloorDirectory.count(), 0, -1):
-		if LevelProgress.is_approved(profile, floor_number):
-			return floor_number
-	return 1
+	return 0
 
 
-## Where Page Up (direction 1) or Page Down (-1) lands from floor_number: the highest floor
-## of the chapter above or below. Past the top it is the top floor; past chapter 1, floor 1.
-static func chapter_jump_target(floor_number: int, direction: int) -> int:
-	var target_chapter := FloorDirectory.chapter_for(floor_number) + direction
-	if target_chapter > FloorDirectory.chapter_count():
-		return FloorDirectory.count()
-	if target_chapter < 1:
-		return 1
-	return FloorDirectory.chapter_last_floor(target_chapter)
+## Where Page Down (direction 1) or Page Up (-1) lands from a target's chapter: the first
+## floor of the next or previous chapter, wrapping 7 -> 1 and 1 -> 7. From START (chapter
+## 0) Page Down goes to chapter 1 and Page Up to chapter 7.
+static func chapter_jump_target(chapter: int, direction: int) -> int:
+	var chapters := FloorDirectory.chapter_count()
+	var target := chapter + direction
+	if chapter == 0:
+		target = 1 if direction > 0 else chapters
+	target = posmod(target - 1, chapters) + 1
+	return FloorDirectory.chapter_first_floor(target)
 
 
-## "2 of 30 floors approved", "All 30 floors approved" or "Nobody is clocked in."
-static func progress_text(profile: PlayerProfile) -> String:
+## "3 of 30 approved", "All 30 approved", or "" with nobody clocked in.
+static func count_text(profile: PlayerProfile) -> String:
 	if profile == null:
-		return NOBODY_TEXT
+		return ""
 	var total := FloorDirectory.count()
 	var approved := LevelProgress.approved_count(profile)
 	if approved >= total:
-		return "All %d floors approved" % total
-	return "%d of %d floors approved" % [approved, total]
+		return "All %d approved" % total
+	return "%d of %d approved" % [approved, total]
 
 
-## "Floor 4 is locked. Get Floor 3 approved first."
-static func locked_text(floor_number: int, blocking: int) -> String:
-	return "Floor %d is locked. Get Floor %d approved first." % [floor_number, blocking]
+## START's card note: the next floor, every floor approved, the approved run when the rest are
+## not ready (next_floor is 0 but not every floor is approved), or nobody clocked in.
+static func hub_note(profile: PlayerProfile) -> String:
+	if profile == null:
+		return NOBODY_TEXT
+	var next_up := LevelProgress.next_floor(profile)
+	if next_up != 0:
+		return "Your next floor is Floor %d." % next_up
+	var approved := LevelProgress.approved_count(profile)
+	if approved >= FloorDirectory.count():
+		return EVERY_FLOOR_TEXT
+	return REST_NOT_READY_TEXT % approved
 
 
-## Up and Down run through the floors without wrapping; Left, Tab and Shift+Tab reach BACK.
-## The board is one stop in the Tab order. Floor 30 is the top tile, floor 1 the bottom.
-func _link_focus() -> void:
-	var back_path := _back_button.get_path()
-	for floor_number: int in _tiles:
-		var tile := _tiles[floor_number]
-		var above := _tiles.get(floor_number + 1, tile) as OfficeFloorTile
-		var below := _tiles.get(floor_number - 1, tile) as OfficeFloorTile
-		tile.focus_neighbor_top = above.get_path()
-		tile.focus_neighbor_bottom = below.get_path()
-		tile.focus_neighbor_left = back_path
-		tile.focus_neighbor_right = tile.get_path()
-		tile.focus_next = back_path
-		tile.focus_previous = back_path
-	_back_button.focus_neighbor_top = back_path
-	_back_button.focus_neighbor_bottom = back_path
-	_back_button.focus_neighbor_left = back_path
-	_link_back_to(_last_tile if _last_tile != null else _tiles[1])
+## "Locked until Floor 3 is approved.", the same sentence as the card's note.
+static func locked_text(blocking: int) -> String:
+	return OfficeFloorCard.note_for(OfficeFloorTile.Progress.LOCKED, blocking)
 
 
-func _link_back_to(tile: OfficeFloorTile) -> void:
-	var tile_path := tile.get_path()
-	_back_button.focus_neighbor_right = tile_path
-	_back_button.focus_next = tile_path
-	_back_button.focus_previous = tile_path
+## The refusal line for a check_entry result other than OK.
+static func refusal_text(result: Error, _floor_number: int, blocking: int) -> String:
+	match result:
+		ERR_UNAVAILABLE:
+			return NOT_READY_TEXT
+		ERR_UNAUTHORIZED:
+			return locked_text(blocking)
+	return LOAD_ERROR_TEXT
 
 
-func _build_floors() -> void:
-	var roof := OfficeDirectoryBand.create(OfficeDirectoryBand.Kind.ROOF)
-	_floors.add_child(roof)
-	_floors.add_child(_gap(FLOOR_GAP))
-	for chapter: int in range(FloorDirectory.chapter_count(), 0, -1):
-		var band := OfficeDirectoryBand.create(OfficeDirectoryBand.Kind.CHAPTER, chapter)
-		_bands[chapter] = band
-		_floors.add_child(band)
-		var first := FloorDirectory.chapter_first_floor(chapter)
-		for floor_number: int in range(FloorDirectory.chapter_last_floor(chapter), first - 1, -1):
-			var tile := OfficeFloorTile.new()
-			tile.name = "Floor%02d" % floor_number
-			tile.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-			tile.configure(
-				floor_number,
-				FloorDirectory.title_for(floor_number),
-				OfficeFloorTile.Progress.LOCKED
-			)
-			tile.pressed.connect(_on_tile_pressed.bind(tile))
-			tile.focus_entered.connect(_on_tile_focused.bind(tile))
-			_tiles[floor_number] = tile
-			_floors.add_child(tile)
-			_floors.add_child(_gap(FLOOR_GAP))
-	_floors.add_child(OfficeDirectoryBand.create(OfficeDirectoryBand.Kind.GROUND))
-	_scroll.accessibility_name = "Floor directory, %d floors" % FloorDirectory.count()
-
-
-## Reads every floor's state from LevelProgress and the progress line from the profile.
-func _refresh_floors() -> void:
-	_profile = _active_profile()
-	for floor_number: int in _tiles:
-		_set_state(floor_number, floor_state(_profile, floor_number))
-	_progress_label.text = progress_text(_profile)
-
-
-func _set_state(floor_number: int, state: OfficeFloorTile.Progress) -> void:
-	_states[floor_number] = state
-	var tile := _tiles[floor_number]
-	tile.set_progress(state)
-	tile.accessibility_name = OfficeFloorTile.accessible_name(
-		floor_number, FloorDirectory.title_for(floor_number), state
+## A floor's accessible description (level_map.md, Accessibility).
+## A chapter end adds "Last floor of Chapter {c}."; an approved branch tip adds the way back
+## to the trunk (trunk_return_line), naming RB when joypad.
+static func floor_description(
+	floor_number: int, state: OfficeFloorTile.Progress, blocking: int, joypad: bool = false
+) -> String:
+	var chapter := FloorDirectory.chapter_for(floor_number)
+	var text := (
+		"Chapter %d, %s. %s Concept: %s"
+		% [
+			chapter,
+			FloorDirectory.chapter_title(chapter),
+			FloorDirectory.objective_for(floor_number),
+			FloorDirectory.concept_for(floor_number),
+		]
 	)
-	tile.accessibility_description = OfficeFloorTile.accessible_description(
-		state, FloorDirectory.chapter_for(floor_number), _blocking(floor_number)
-	)
+	if state == OfficeFloorTile.Progress.LOCKED and blocking > 0:
+		text += " " + OfficeFloorCard.note_for(state, blocking)
+	elif state == OfficeFloorTile.Progress.NOT_READY:
+		text += " " + NOT_READY_TEXT
+	if OfficeMapLayout.is_chapter_end(floor_number):
+		text += " Last floor of Chapter %d." % chapter
+	var trunk_line := chapter_end_note(floor_number, state, joypad)
+	if not trunk_line.is_empty():
+		text += " " + trunk_line
+	return text
 
 
-func _blocking(floor_number: int) -> int:
-	return LevelProgress.blocking_floor(_profile, floor_number)
+## The line an approved branch tip adds to its card note and description; "" otherwise.
+static func chapter_end_note(
+	floor_number: int, state: OfficeFloorTile.Progress, joypad: bool
+) -> String:
+	if state != OfficeFloorTile.Progress.APPROVED:
+		return ""
+	return OfficeMapLayout.trunk_return_line(floor_number, joypad)
 
 
-func _active_profile() -> PlayerProfile:
-	# ProfileSession is an autoload without a class_name, so call it by name and type the
-	# result; previews and tests may run without it.
-	var session := get_node_or_null(^"/root/ProfileSession")
-	if session == null or not session.has_method(&"active_profile"):
-		return null
-	return session.call(&"active_profile") as PlayerProfile
-
-
-func _on_tile_focused(tile: OfficeFloorTile) -> void:
-	_last_tile = tile
-	_link_back_to(tile)
-	_scroll_into_view(tile)
-	if not OfficeUiStyle.pointer_mode() or _hovered_tile == null or _hovered_tile == tile:
-		_show_card_for(tile)
-
-
-## Every floor goes through FloorEntry.enter (LevelProgress.try_enter), locked ones too, so a
-## stale look can never let the player in. Locked: the note sits just above the tile. Missing
-## files: the load-error note.
-func _on_tile_pressed(tile: OfficeFloorTile) -> void:
-	if _loading:
-		return
-	_play_click()
-	activate_floor(tile.floor_number)
-
-
-## Tries to enter floor_number and shows the answer; returns FloorEntry.enter's result.
+## Tries to enter floor_number. On OK from LevelProgress.check_entry the lift ride starts and
+## the scene changes at its hand-off; any other result shows its refusal and plays no ride.
 func activate_floor(floor_number: int) -> Error:
-	var tile: OfficeFloorTile = _tiles[floor_number]
-	var result := FloorEntry.enter(get_tree(), _profile, floor_number)
+	if _loading or _ride_host.is_active():
+		return ERR_BUSY
+	var node := _map.floor_node(floor_number)
+	var result := LevelProgress.check_entry(_profile, floor_number)
 	match result:
 		OK:
-			_loading = true
-			_status_note.hide_note()
-			_card.show_floor(
-				floor_number,
-				_states[floor_number],
-				_blocking(floor_number),
-				OfficeFloorCard.loading_note(floor_number)
-			)
+			enter_requested.emit(floor_number)
+			_start_ride(floor_number)
+		ERR_UNAVAILABLE:
+			_show_card(Vector2i(floor_number, 0))
+			_status_note.set_status_strip(NOT_READY_TEXT, node, _view)
 		ERR_UNAUTHORIZED:
-			if _states[floor_number] != OfficeFloorTile.Progress.LOCKED:
-				_set_state(floor_number, OfficeFloorTile.Progress.LOCKED)
-			_show_card_for(tile)
-			_status_note.set_status_under(
-				locked_text(floor_number, _blocking(floor_number)), tile, _scroll, _make_room_above
-			)
+			if _states.get(floor_number) != OfficeFloorTile.Progress.LOCKED:
+				_states[floor_number] = OfficeFloorTile.Progress.LOCKED
+				_map.set_states(_states, LevelProgress.approved_count(_profile))
+			_show_card(Vector2i(floor_number, 0))
+			_status_note.set_status_strip(locked_text(_blocking(floor_number)), node, _view)
 		_:
-			_status_note.set_status_under(LOAD_ERROR_TEXT, tile, _scroll, _make_room_above)
+			_status_note.set_status_strip(LOAD_ERROR_TEXT, node, _view)
 	return result
+
+
+func map() -> OfficeFloorMap:
+	return _map
+
+
+func card() -> OfficeFloorCard:
+	return _card
+
+
+func ride_host() -> OfficeLiftRideHost:
+	return _ride_host
+
+
+func status_note() -> OfficeStatusNote:
+	return _status_note
+
+
+## The Tab order: START, floors 1-30, the toolbar, GO TO FLOOR, BACK, then round again.
+func tab_order() -> Array[Control]:
+	var order: Array[Control] = _map.tab_stops()
+	order.append_array([_prev_button, _hub_button, _next_button, _overview_button])
+	order.append_array([_go_button, _back_button])
+	return order
+
+
+func _start_ride(floor_number: int) -> void:
+	_riding_floor = floor_number
+	_status_note.hide_note()
+	_card.show_floor(
+		floor_number,
+		_states.get(floor_number, OfficeFloorTile.Progress.OPEN),
+		_blocking(floor_number),
+		OfficeFloorCard.loading_note(floor_number)
+	)
+	_map.set_input_locked(true)
+	_rail.visible = false
+	_ride_host.start(floor_number, _reduce_motion, _large_text, _joypad)
+
+
+func _on_ride_handed_off(floor_number: int, preloaded: PackedScene) -> void:
+	_loading = true
+	var result := FloorEntry.enter(get_tree(), _profile, floor_number, preloaded)
+	if result == OK:
+		return
+	_loading = false
+	_end_ride()
+	var node := _map.floor_node(floor_number)
+	_map.focus_target(Vector2i(floor_number, 0), false)
+	_status_note.set_status_strip(
+		refusal_text(result, floor_number, _blocking(floor_number)), node, _view
+	)
+
+
+func _on_ride_cancelled(floor_number: int) -> void:
+	_end_ride()
+	_map.focus_target(
+		_selected if _selected.x == floor_number else Vector2i(floor_number, 0), false
+	)
+	_show_card(_selected)
+	_status_note.set_status_strip(CANCELLED_TEXT, _map.control_for(_selected), _view)
+
+
+func _end_ride() -> void:
+	_ride_host.close()
+	_rail.visible = true
+	_map.set_input_locked(false)
+	_riding_floor = 0
+
+
+func _on_enter_requested(floor_number: int) -> void:
+	_play_click()
+	activate_floor(floor_number)
+
+
+func _on_go_pressed() -> void:
+	_play_click()
+	var floor_number := _selected.x
+	if _selected == OfficeMapLayout.START:
+		floor_number = LevelProgress.next_floor(_profile) if _profile != null else 0
+		if floor_number == 0:
+			# Every floor approved, the rest not ready, or nobody clocked in.
+			_status_note.set_status_strip(hub_note(_profile), _go_button, _view)
+			return
+	activate_floor(floor_number)
 
 
 func _on_back_pressed() -> void:
@@ -343,232 +425,329 @@ func _return_to_menu() -> void:
 		MainMenuScript.focus_on_open = &""
 
 
+func _on_prev_chapter_pressed() -> void:
+	_play_click()
+	_jump_chapter(-1)
+
+
+func _on_next_chapter_pressed() -> void:
+	_play_click()
+	_jump_chapter(1)
+
+
+func _on_hub_pressed() -> void:
+	_play_click()
+	_map.centre_on(OfficeMapLayout.START, true)
+
+
+func _on_overview_button_toggled(on: bool) -> void:
+	_play_click()
+	_set_overview(on)
+
+
+func _set_overview(on: bool) -> void:
+	_map.set_overview(on)
+
+
+func _on_overview_toggled(on: bool) -> void:
+	if _overview_button.button_pressed != on:
+		_overview_button.set_pressed_no_signal(on)
+	_overview_button.icon_id = OfficeIcons.BOX_CHECKED if on else OfficeIcons.BOX_EMPTY
+	_announce_overview(OVERVIEW_ON_TEXT if on else OVERVIEW_OFF_TEXT)
+	overview_toggled.emit(on)
+
+
 func _jump_chapter(direction: int) -> void:
-	var from := _last_tile if _last_tile != null else _tiles[1]
-	var target := _tiles[chapter_jump_target(from.floor_number, direction)]
-	if target != from or not target.has_focus():
-		target.grab_focus()
-	_scroll_for_chapter(target)
+	var chapter := (
+		0 if _selected == OfficeMapLayout.START else FloorDirectory.chapter_for(_selected.x)
+	)
+	_map.focus_target(Vector2i(chapter_jump_target(chapter, direction), 0))
 
 
-## The card shows the hovered tile only after real pointer movement over the board; with the
-## pointer off the board, or after any navigation input, it shows the focused tile.
-func _follow_pointer(pointer: Vector2) -> void:
-	if not OfficeUiStyle.pointer_mode():
+func _on_floor_selected(floor_number: int) -> void:
+	var target := OfficeMapLayout.START if floor_number == 0 else Vector2i(floor_number, 0)
+	_show_card(target)
+	if floor_number > 0:
+		floor_selected.emit(floor_number)
+
+
+func _on_challenge_selected(floor_number: int, index: int) -> void:
+	_show_card(Vector2i(floor_number, index))
+	challenge_selected.emit(floor_number, index)
+
+
+func _show_card(target: Vector2i) -> void:
+	_selected = target
+	if target == OfficeMapLayout.START or not FloorDirectory.is_valid(target.x):
+		_selected = OfficeMapLayout.START
+		_card.show_hub(hub_note(_profile))
 		return
-	if pointer.distance_to(_hover_rest) < OfficeUiStyle.POINTER_JITTER:
+	var state: OfficeFloorTile.Progress = _states.get(target.x, OfficeFloorTile.Progress.LOCKED)
+	_card.show_floor(
+		target.x, state, _blocking(target.x), "", target.y, _card_extra(target.x, state)
+	)
+
+
+## The lines a chapter end adds under its card note: "End of Chapter {c}" and, on an approved
+## branch tip, the way back to the trunk.
+func _card_extra(floor_number: int, state: OfficeFloorTile.Progress) -> String:
+	if not OfficeMapLayout.is_chapter_end(floor_number):
+		return ""
+	var lines := PackedStringArray([OfficeMapLayout.chapter_end_line(floor_number)])
+	var trunk_line := chapter_end_note(floor_number, state, _joypad)
+	if not trunk_line.is_empty():
+		lines.append(trunk_line)
+	return "\n".join(lines)
+
+
+## Reads every floor's state from LevelProgress and the count from the profile.
+## next_floor is read once here rather than once per floor.
+func _refresh_states() -> void:
+	_states.clear()
+	var next_up := LevelProgress.next_floor(_profile)
+	for floor_number: int in range(1, FloorDirectory.count() + 1):
+		_states[floor_number] = _state_with_next(_profile, floor_number, next_up)
+	var approved := LevelProgress.approved_count(_profile) if _profile != null else 0
+	_map.set_states(_states, approved)
+	_refresh_descriptions()
+	_count_label.text = count_text(_profile)
+
+
+## Each floor's and request's accessible description, from the current states and device.
+func _refresh_descriptions() -> void:
+	for floor_number: int in _states:
+		var state: OfficeFloorTile.Progress = _states[floor_number]
+		_map.set_description(
+			Vector2i(floor_number, 0),
+			floor_description(floor_number, state, _blocking(floor_number), _joypad)
+		)
+		var kinds := FloorDirectory.challenge_kinds_for(floor_number)
+		for index: int in range(1, kinds.size() + 1):
+			_map.set_description(
+				Vector2i(floor_number, index),
+				OfficeMapLayout.request_accessible_description(kinds[index - 1])
+			)
+
+
+func _blocking(floor_number: int) -> int:
+	if _profile == null:
+		return maxi(1, floor_number - 1)
+	return LevelProgress.blocking_floor(_profile, floor_number)
+
+
+func _active_profile() -> PlayerProfile:
+	if not is_inside_tree():
+		return null
+	var session := get_node_or_null(^"/root/ProfileSession")
+	if session == null or not session.has_method(&"active_profile"):
+		return null
+	return session.call(&"active_profile") as PlayerProfile
+
+
+## Tab and Shift+Tab run hub -> floors 1-30 -> toolbar -> GO TO FLOOR -> BACK and wrap. The
+## map's own arrows decide everything else, so Godot's spatial focus never moves focus there.
+func _link_focus() -> void:
+	var order := tab_order()
+	for index: int in order.size():
+		var control := order[index]
+		control.focus_next = order[(index + 1) % order.size()].get_path()
+		control.focus_previous = order[posmod(index - 1, order.size())].get_path()
+	for floor_number: int in range(1, FloorDirectory.count() + 1):
+		var floor_control := _map.floor_node(floor_number)
+		for index: int in range(1, OfficeMapLayout.REQUEST_COUNT + 1):
+			var request := _map.request_node(floor_number, index)
+			request.focus_next = floor_control.focus_next
+			request.focus_previous = floor_control.get_path()
+	for button: Control in [_prev_button, _hub_button, _next_button, _overview_button]:
+		var own := button.get_path()
+		button.focus_neighbor_top = own
+		button.focus_neighbor_bottom = own
+	_go_button.focus_neighbor_top = _go_button.get_path()
+	_go_button.focus_neighbor_bottom = _back_button.get_path()
+	_back_button.focus_neighbor_top = _go_button.get_path()
+	_back_button.focus_neighbor_bottom = _back_button.get_path()
+	for button: Control in [_go_button, _back_button]:
+		button.focus_neighbor_left = button.get_path()
+		button.focus_neighbor_right = button.get_path()
+	_prev_button.focus_neighbor_left = _prev_button.get_path()
+	_overview_button.focus_neighbor_right = _overview_button.get_path()
+
+
+func _play_click() -> void:
+	if _click != null and _click.stream != null:
+		_click.play()
+
+
+## The rail at the left, the board filling the rest with a BOARD_MARGIN margin, the viewport
+## inside its padding with the hint band under it, and the toolbar and KEY card top-right.
+func _layout() -> void:
+	if not is_node_ready():
 		return
-	_hover_rest = pointer
-	var hovered: OfficeFloorTile = null
-	if _scroll.get_global_rect().has_point(pointer):
-		for tile: OfficeFloorTile in _tiles.values():
-			if tile.get_global_rect().has_point(pointer):
-				hovered = tile
-				break
-	if hovered != _hovered_tile:
-		_hovered_tile = hovered
-		_refresh_card()
+	var board_rect := Rect2(
+		Vector2(RAIL_WIDTH + BOARD_MARGIN, BOARD_MARGIN),
+		Vector2(size.x - RAIL_WIDTH - BOARD_MARGIN * 2.0, size.y - BOARD_MARGIN * 2.0)
+	)
+	_board.position = board_rect.position
+	_board.size = board_rect.size
+	var band_height := LARGE_TEXT_HINT_BAND_HEIGHT if _large_text else HINT_BAND_HEIGHT
+	var inner := Rect2(
+		Vector2(BOARD_PADDING, BOARD_PADDING), board_rect.size - Vector2.ONE * BOARD_PADDING * 2.0
+	)
+	_view.position = inner.position
+	_view.size = Vector2(inner.size.x, inner.size.y - band_height - HINT_BAND_GAP)
+	_hint_band.position = Vector2(inner.position.x, _view.position.y + _view.size.y + HINT_BAND_GAP)
+	_hint_band.size = Vector2(inner.size.x, band_height)
+	var toolbar_size := _toolbar.get_combined_minimum_size()
+	_toolbar.size = toolbar_size
+	_toolbar.position = Vector2(_view.size.x - TOOLBAR_INSET - toolbar_size.x, TOOLBAR_INSET)
+	var key_size := _key.get_combined_minimum_size()
+	_key.size = key_size
+	_key.position = Vector2(
+		_view.size.x - TOOLBAR_INSET - key_size.x, _toolbar.position.y + toolbar_size.y + KEY_GAP
+	)
+	var reserved: Array[Rect2] = [
+		Rect2(_toolbar.position, toolbar_size), Rect2(_key.position, key_size)
+	]
+	# While a note shows, the strip along the viewport's bottom is out of the camera safe area.
+	var strip := _status_note.strip_height() if _status_note.is_strip() else 0.0
+	_map.set_reserved_rects(reserved, strip)
 
 
-func _refresh_card() -> void:
-	var shown := _hovered_tile if OfficeUiStyle.pointer_mode() else null
-	if shown == null:
-		shown = _focused_tile()
-	if shown != null:
-		_show_card_for(shown)
-
-
-func _focused_tile() -> OfficeFloorTile:
-	var owner_control := get_viewport().gui_get_focus_owner()
-	if owner_control is OfficeFloorTile:
-		return owner_control as OfficeFloorTile
-	return _last_tile
-
-
-func _show_card_for(tile: OfficeFloorTile) -> void:
-	var floor_number := tile.floor_number
-	_card.show_floor(floor_number, _states[floor_number], _blocking(floor_number))
-
-
-## All focus scrolling lives here (follow_focus is off, so nothing undoes a chapter jump):
-## the tile comes fully into view with SCROLL_CLEARANCE above and below. Floor 30 scrolls to
-## the top so the roof cap shows whole; floor 1 to the bottom so the ground strip shows.
-func _scroll_into_view(tile: OfficeFloorTile) -> void:
-	if _scroll_to_end(tile):
-		return
-	var top := _content_top(tile) - SCROLL_CLEARANCE
-	var bottom := _content_top(tile) + tile.size.y + SCROLL_CLEARANCE
-	var view := _scroll.size.y
-	var current := float(_scroll.scroll_vertical)
-	if top < current:
-		_set_scroll(top)
-	elif bottom > current + view:
-		_set_scroll(bottom - view)
-
-
-## After a chapter jump the chapter's band sits SCROLL_CLEARANCE below the board's top, with
-## the tile under it. Chapter 7 (floor 30) goes to the very top, floor 1 to the very bottom.
-func _scroll_for_chapter(tile: OfficeFloorTile) -> void:
-	if _scroll_to_end(tile):
-		return
-	var band := _bands[FloorDirectory.chapter_for(tile.floor_number)]
-	_set_scroll(_content_top(band) - SCROLL_CLEARANCE)
-
-
-## On open the first tile sits in the middle of the board, or as close as the ends allow;
-## floor 30 and floor 1 follow the same end rule as every other scroll.
-func _centre_on_first(tile: OfficeFloorTile) -> void:
-	# The board's content settles over a frame after it is built.
-	await get_tree().process_frame
-	if not is_instance_valid(tile):
-		return
-	if _scroll_to_end(tile):
-		return
-	_set_scroll(_content_top(tile) + tile.size.y * 0.5 - _scroll.size.y * 0.5)
-
-
-## The end rule: the top floor (its chapter band is the highest) scrolls to 0 so the roof cap
-## is never cut off; floor 1 scrolls to the end so the ground strip shows. True if it applied.
-func _scroll_to_end(tile: OfficeFloorTile) -> bool:
-	if tile.floor_number == FloorDirectory.count():
-		_set_scroll(0.0)
-		return true
-	if tile.floor_number == 1:
-		_set_scroll(_floors.get_parent_control().get_combined_minimum_size().y)
-		return true
-	return false
-
-
-## The status note's make-room request: scroll the board up by amount px, instantly.
-func _make_room_above(amount: float) -> void:
-	_set_scroll(float(_scroll.scroll_vertical) - amount)
-
-
-func _set_scroll(value: float) -> void:
-	_scroll.scroll_vertical = roundi(maxf(value, 0.0))
-
-
-## A board child's top in the scrolled content's coordinates.
-func _content_top(control: Control) -> float:
-	return control.global_position.y - _floors.get_parent_control().global_position.y
-
-
-func _gap(height: float) -> Control:
-	var gap := Control.new()
-	gap.custom_minimum_size.y = height
-	gap.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	return gap
-
-
-func _style_rail() -> void:
-	var style := StyleBoxFlat.new()
-	style.bg_color = OfficeUiStyle.SIDEBAR
-	style.border_color = OfficeUiStyle.KRAFT_DARK
-	style.border_width_right = OfficeMenuRail.EDGE_WIDTH
-	style.shadow_color = OfficeUiStyle.SHADOW
-	style.shadow_size = OfficeMenuRail.SHADOW_SIZE
-	style.shadow_offset = OfficeMenuRail.SHADOW_OFFSET
-	_rail.add_theme_stylebox_override(&"panel", style)
-	_branding.configure(_branding.brand_text, HEADING_TEXT, SUBTITLE_TEXT)
-	_section_label.add_theme_stylebox_override(&"normal", OfficeUiStyle.zero_margin())
+func _style() -> void:
+	var board := StyleBoxFlat.new()
+	board.bg_color = OfficeUiStyle.SIDEBAR
+	board.border_color = OfficeUiStyle.KRAFT_DARK
+	board.set_border_width_all(BOARD_BORDER)
+	board.set_corner_radius_all(BOARD_RADIUS)
+	board.shadow_color = OfficeUiStyle.SHADOW
+	board.shadow_size = BOARD_SHADOW_SIZE
+	board.shadow_offset = BOARD_SHADOW_OFFSET
+	board.anti_aliasing = true
+	_board.add_theme_stylebox_override(&"panel", board)
+	var band := StyleBoxFlat.new()
+	band.bg_color = OfficeUiStyle.SIDEBAR_EDGE
+	band.border_color = OfficeUiStyle.PAPER_EDGE
+	band.border_width_top = 1
+	band.content_margin_left = 12
+	band.content_margin_right = 12
+	_hint_band.add_theme_stylebox_override(&"panel", band)
+	var rail := StyleBoxFlat.new()
+	rail.bg_color = OfficeUiStyle.SIDEBAR
+	rail.border_color = OfficeUiStyle.KRAFT_DARK
+	rail.border_width_right = OfficeMenuRail.EDGE_WIDTH
+	rail.shadow_color = OfficeUiStyle.SHADOW
+	rail.shadow_size = OfficeMenuRail.SHADOW_SIZE
+	rail.shadow_offset = OfficeMenuRail.SHADOW_OFFSET
+	_rail.add_theme_stylebox_override(&"panel", rail)
+	_branding.title_text = HEADING_TEXT
+	_section_label.text = SECTION_TEXT
 	_section_label.add_theme_color_override(&"font_color", OfficeUiStyle.TAPE)
 	OfficeUiStyle.style_text(_section_label, OfficeUiStyle.DISPLAY_FONT, SECTION_TEXT_SIZE, true)
-	_section_label.text = SECTION_TEXT
-	_progress_label.add_theme_stylebox_override(&"normal", OfficeUiStyle.zero_margin())
-	_progress_label.add_theme_color_override(&"font_color", OfficeUiStyle.KRAFT_LIGHT)
-	OfficeUiStyle.style_text(_progress_label, OfficeUiStyle.BODY_FONT, PROGRESS_TEXT_SIZE)
-	_back_button.text = BACK_TEXT
+	_count_label.add_theme_color_override(&"font_color", OfficeUiStyle.QUIET_TEXT)
+	OfficeUiStyle.style_text(_count_label, OfficeUiStyle.BODY_FONT, COUNT_TEXT_SIZE)
+	_go_button.icon_id = OfficeIcons.FORWARD
 	_back_button.icon_id = OfficeIcons.BACK
-	_back_button.icon_box = BACK_ICON_BOX
-	_back_button.edge_padding = BACK_EDGE_PADDING
+	for button: OfficePaperButton in [_go_button, _back_button]:
+		button.custom_minimum_size.y = BUTTON_HEIGHT
+		button.accessibility_name = button.text.capitalize()
+	# "← CH" is the BACK icon then "CH"; "CH →" is "CH" then the FORWARD icon; START has none.
+	_prev_button.text = CHAPTER_TEXT
+	_hub_button.text = START_TEXT
+	_next_button.text = CHAPTER_TEXT
+	_prev_button.icon_id = OfficeIcons.BACK
+	_hub_button.icon_id = &""
+	_next_button.icon_id = OfficeIcons.FORWARD
+	_next_button.icon_after_text = true
+	_prev_button.centre_icon_group = true
+	_next_button.centre_icon_group = true
+	_overview_button.icon_id = OfficeIcons.BOX_EMPTY
+	_prev_button.tooltip_text = "Previous chapter"
+	_hub_button.tooltip_text = START_TOOLTIP
+	_next_button.tooltip_text = "Next chapter"
+	_overview_button.tooltip_text = "Overview"
+	_prev_button.accessibility_name = "Previous chapter"
+	_hub_button.accessibility_name = "Start"
+	_next_button.accessibility_name = "Next chapter"
+	_overview_button.accessibility_name = "Overview"
+	_style_toolbar()
 
 
-## The board is the rail's material: sidebar fill, a kraft_dark border and a soft shadow. Its
-## scrollbar is 10 px: a kraft_dark grabber on a sidebar_edge track.
-func _style_board() -> void:
-	var style := StyleBoxFlat.new()
-	style.bg_color = OfficeUiStyle.SIDEBAR
-	style.border_color = OfficeUiStyle.KRAFT_DARK
-	style.set_border_width_all(BOARD_BORDER)
-	style.set_corner_radius_all(BOARD_RADIUS)
-	style.shadow_color = OfficeUiStyle.SHADOW
-	style.shadow_size = BOARD_SHADOW_SIZE
-	style.shadow_offset = BOARD_SHADOW_OFFSET
-	style.set_content_margin_all(BOARD_PADDING)
-	_board.add_theme_stylebox_override(&"panel", style)
-	_scroll.add_theme_stylebox_override(&"panel", StyleBoxEmpty.new())
-	_scroll.add_theme_stylebox_override(&"focus", StyleBoxEmpty.new())
-	var bar := _scroll.get_v_scroll_bar()
-	bar.add_theme_stylebox_override(&"scroll", _bar_style(OfficeUiStyle.SIDEBAR_EDGE))
-	bar.add_theme_stylebox_override(&"scroll_focus", _bar_style(OfficeUiStyle.SIDEBAR_EDGE))
-	for state: StringName in [&"grabber", &"grabber_highlight", &"grabber_pressed"]:
-		bar.add_theme_stylebox_override(state, _bar_style(OfficeUiStyle.KRAFT_DARK))
-	var ring_room := _floors.get_parent() as MarginContainer
-	for side: StringName in [&"margin_left", &"margin_top", &"margin_right", &"margin_bottom"]:
-		ring_room.add_theme_constant_override(side, RING_MARGIN)
-	ring_room.add_theme_constant_override(&"margin_right", RING_MARGIN + SCROLLBAR_GAP)
-
-
-func _bar_style(color: Color) -> StyleBoxFlat:
-	var style := StyleBoxFlat.new()
-	style.bg_color = color
-	style.set_corner_radius_all(roundi(SCROLLBAR_WIDTH * 0.5))
-	style.content_margin_left = SCROLLBAR_WIDTH * 0.5
-	style.content_margin_right = SCROLLBAR_WIDTH * 0.5
-	return style
-
-
-## The office art covers the area right of the rail, as on the main menu, and the board
-## stands centred in it, 24 px from the top and bottom.
-func _layout() -> void:
-	var stage_width := maxf(size.x - RAIL_WIDTH, 1.0)
-	var art_scale := maxf(stage_width / BACKDROP_SIZE.x, size.y / BACKDROP_SIZE.y)
-	var art_size := BACKDROP_SIZE * art_scale
-	_office_dressing.position = Vector2(
-		RAIL_WIDTH + (stage_width - art_size.x) * 0.5, size.y - art_size.y
-	)
-	_office_dressing.size = art_size
-	var board_left := RAIL_WIDTH + maxf(0.0, (stage_width - BOARD_WIDTH) * 0.5)
-	_board.position = Vector2(board_left, BOARD_MARGIN_Y)
-	_board.size = Vector2(BOARD_WIDTH, maxf(size.y - BOARD_MARGIN_Y * 2.0, 1.0))
+func _style_toolbar() -> void:
+	var height := LARGE_TEXT_TOOLBAR_HEIGHT if _large_text else TOOLBAR_HEIGHT
+	for button: OfficePaperButton in [_prev_button, _hub_button, _next_button, _overview_button]:
+		button.custom_minimum_size = Vector2(TOOLBAR_MIN_WIDTH, height)
+		button.add_theme_font_size_override(
+			&"font_size", OfficeUiStyle.text_size(TOOLBAR_TEXT_SIZE, _large_text)
+		)
 
 
 func _follow_user_settings() -> void:
-	# Previews and tests may run without the autoload; the screen then uses its defaults.
 	_settings = get_node_or_null(^"/root/UserSettings")
 	if _settings == null:
 		return
 	_settings.connect(&"setting_changed", _on_setting_changed)
-	_status_note.set_reduced_motion(_settings.get(&"reduce_motion"))
+	_apply_reduce_motion(_settings.get(&"reduce_motion"))
 	_apply_large_text(_settings.get(&"large_text"))
 
 
 func _on_setting_changed(key: StringName) -> void:
 	match key:
 		&"reduce_motion":
-			_status_note.set_reduced_motion(_settings.get(&"reduce_motion"))
+			_apply_reduce_motion(_settings.get(&"reduce_motion"))
 		&"large_text":
 			_apply_large_text(_settings.get(&"large_text"))
+
+
+func _apply_reduce_motion(enabled: bool) -> void:
+	_reduce_motion = enabled
+	_map.reduce_motion = enabled
+	_status_note.set_reduced_motion(enabled)
 
 
 func _apply_large_text(enabled: bool) -> void:
 	_large_text = enabled
 	_branding.set_large_text(enabled)
 	OfficeUiStyle.apply_large_text(_section_label, enabled)
-	OfficeUiStyle.apply_large_text(_progress_label, enabled)
-	OfficeUiStyle.apply_large_text(_back_button, enabled)
+	OfficeUiStyle.apply_large_text(_count_label, enabled)
 	_card.set_large_text(enabled)
 	_hints.set_large_text(enabled)
 	_status_note.set_large_text(enabled)
-	_subtitle_gap.custom_minimum_size.y = LARGE_TEXT_SUBTITLE_GAP if enabled else SUBTITLE_GAP
-	_progress_gap.custom_minimum_size.y = LARGE_TEXT_PROGRESS_GAP if enabled else PROGRESS_GAP
-	_hints_gap.custom_minimum_size.y = LARGE_TEXT_HINTS_GAP if enabled else HINTS_GAP
-	OfficeUiStyle.apply_large_text(_floors, enabled)
-	for band: Node in _floors.get_children():
-		if band is OfficeDirectoryBand:
-			(band as OfficeDirectoryBand).set_large_text(enabled)
+	_map.set_large_text(enabled)
+	_key.set_large_text(enabled)
+	_ride_host.set_large_text(enabled)
+	_style_toolbar()
+	_layout()
 
 
-func _play_click() -> void:
-	$ButtonClickSfx.stop()
-	$ButtonClickSfx.play()
+## Test hooks: the screen without UserSettings.
+func set_reduce_motion_for_test(enabled: bool) -> void:
+	_apply_reduce_motion(enabled)
+
+
+func set_large_text_for_test(enabled: bool) -> void:
+	_apply_large_text(enabled)
+
+
+## A polite live label the screen reader hears but nobody sees: in the tree and visible, so it
+## is exposed, but fully transparent and 1 px, behind everything.
+func _make_announcer() -> Label:
+	var label := Label.new()
+	label.name = "OverviewAnnouncer"
+	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	label.clip_text = true
+	label.size = Vector2.ONE
+	label.modulate = Color(1, 1, 1, 0)
+	label.accessibility_live = AccessibilityServer.LIVE_POLITE
+	add_child(label)
+	move_child(label, 0)
+	return label
+
+
+## Overview on/off: announced, never shown. Cleared first so a repeat is announced again.
+func _announce_overview(text: String) -> void:
+	_overview_announcer.text = ""
+	_overview_announcer.set_deferred(&"text", text)
+
+
+func overview_announcement() -> String:
+	return _overview_announcer.text

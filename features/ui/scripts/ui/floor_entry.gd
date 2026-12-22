@@ -26,9 +26,12 @@ var _floor_seen := false
 
 ## Enters floor_number for profile through LevelProgress.try_enter and returns its result.
 ## On OK the scene is changing and the Esc watcher is in place; on anything else nothing
-## changed: no scene change, no watcher, last_entered_floor kept.
-static func enter(tree: SceneTree, profile: PlayerProfile, floor_number: int) -> Error:
-	var result := LevelProgress.try_enter(tree, profile, floor_number)
+## changed: no scene change, no watcher, last_entered_floor kept. preloaded is the floor's
+## scene loaded ahead (the lift ride preloads it); null loads it from file.
+static func enter(
+	tree: SceneTree, profile: PlayerProfile, floor_number: int, preloaded: PackedScene = null
+) -> Error:
+	var result := LevelProgress.try_enter(tree, profile, floor_number, preloaded)
 	if result != OK:
 		return result
 	last_entered_floor = floor_number
