@@ -1,0 +1,57 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://features/world/scripts/interaction/interactable_object_slot.gd" id="1_slot"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cardboard"]
+albedo_color = Color(0.76, 0.61, 0.44, 1)
+roughness = 0.88
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_run_button"]
+albedo_color = Color(0.26, 0.72, 0.36, 1)
+roughness = 0.55
+
+[sub_resource type="BoxMesh" id="BoxMesh_pedestal"]
+material = SubResource("StandardMaterial3D_cardboard")
+size = Vector3(0.62, 0.86, 0.48)
+
+[sub_resource type="BoxMesh" id="BoxMesh_button"]
+material = SubResource("StandardMaterial3D_run_button")
+size = Vector3(0.36, 0.08, 0.24)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_collider"]
+size = Vector3(0.64, 0.94, 0.5)
+
+[node name="RunConsole" type="Node3D"]
+
+[node name="Visual" type="Node3D" parent="."]
+
+[node name="Pedestal" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.43, 0)
+mesh = SubResource("BoxMesh_pedestal")
+
+[node name="ButtonPad" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+mesh = SubResource("BoxMesh_button")
+
+[node name="RunLabel" type="Label3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.18, 0)
+billboard = 1
+modulate = Color(0.99, 0.97, 0.91, 1)
+outline_modulate = Color(0.18, 0.38, 0.2, 0.95)
+text = "RUN"
+font_size = 42
+outline_size = 10
+
+[node name="Collision" type="StaticBody3D" parent="Visual"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Visual/Collision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.47, 0)
+shape = SubResource("BoxShape3D_collider")
+
+[node name="InteractableObjectSlot" type="Node3D" parent="." node_paths=PackedStringArray("visual_root")]
+script = ExtResource("1_slot")
+object_id = &"run_console"
+object_label = "RUN Console"
+prompt_action_verb = "Run"
+prompt_input_hint = "E"
+visual_root = NodePath("../Visual")

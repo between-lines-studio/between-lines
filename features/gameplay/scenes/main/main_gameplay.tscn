@@ -52,7 +52,7 @@ text = "Floor 1"
 
 [node name="ControlsLabel" type="Label" parent="GameplayHud/Panel/Margin/VBox"]
 layout_mode = 2
-text = "WASD: Walk | Wheel: Zoom | [C]: Overview | [F]: Inspect | [E]: Interact | [R]: Run Trace | [Tab]: Sidebar | [ / ]: Floor | [M]: Menu"
+text = "WASD: Walk | Wheel: Zoom | [C]: Overview | [F]: Inspect | [E]: Interact / Predict / RUN | [Tab]: Sidebar | [ / ]: Floor | [M]: Menu"
 
 [node name="StatusLabel" type="Label" parent="GameplayHud/Panel/Margin/VBox"]
 layout_mode = 2
