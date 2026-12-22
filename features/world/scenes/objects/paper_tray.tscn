@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://yr1wh1xlngmb"]
+
+[ext_resource type="PackedScene" uid="uid://b4g5ld5ws5coe" path="res://features/world/assets/objects/paper_tray.glb" id="1_pt5j1"]
+
+[node name="PaperTray" type="Node3D" unique_id=233249524]
+
+[node name="Model" parent="." unique_id=106347509 instance=ExtResource("1_pt5j1")]

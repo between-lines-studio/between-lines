@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://b8ob658txrpiq"]
+
+[ext_resource type="PackedScene" uid="uid://ce3tjh2mdyw3l" path="res://features/world/assets/objects/low_table.glb" id="1_lt7k2"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_lt7k2"]
+size = Vector3(0.92, 0.32, 0.52)
+
+[node name="LowTable" type="Node3D" unique_id=10921966]
+
+[node name="Model" parent="." unique_id=785699791 instance=ExtResource("1_lt7k2")]
+
+[node name="Body" type="StaticBody3D" parent="." unique_id=105744362]
+
+[node name="Collision" type="CollisionShape3D" parent="Body" unique_id=578680281]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, 0)
+shape = SubResource("BoxShape3D_lt7k2")

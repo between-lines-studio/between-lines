@@ -1,1 +1,2 @@
 Contains reusable Claude commands for common project tasks.
+team-room.md: /team-room <floor>, design and furnish a floor with the interior team (interior-designer, set-dresser, room-critic, reviewers).

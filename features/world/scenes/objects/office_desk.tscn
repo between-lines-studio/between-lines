@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://cytvqjodu0dij"]
+
+[ext_resource type="PackedScene" uid="uid://gwv0cdgf3q0" path="res://features/world/assets/objects/office_desk.glb" id="1_ejjlm"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8i0i8"]
+size = Vector3(1.46, 0.9, 0.74)
+
+[node name="OfficeDesk" type="Node3D" unique_id=1628113061]
+
+[node name="Model" parent="." unique_id=1255914177 instance=ExtResource("1_ejjlm")]
+
+[node name="Body" type="StaticBody3D" parent="." unique_id=1447274635]
+
+[node name="Collision" type="CollisionShape3D" parent="Body" unique_id=1714876225]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.44, 0.04)
+shape = SubResource("BoxShape3D_8i0i8")

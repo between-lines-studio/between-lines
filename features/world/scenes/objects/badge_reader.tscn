@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://dm74ik2g6fikw"]
+
+[ext_resource type="PackedScene" uid="uid://boyvppnyedh5c" path="res://features/world/assets/objects/badge_reader.glb" id="1_bdgrd"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_bdgrd"]
+size = Vector3(0.3, 0.95, 0.3)
+
+[node name="BadgeReader" type="Node3D" unique_id=1093527461]
+
+[node name="Model" parent="." unique_id=1650218347 instance=ExtResource("1_bdgrd")]
+
+[node name="Body" type="StaticBody3D" parent="." unique_id=478123659]
+
+[node name="Collision" type="CollisionShape3D" parent="Body" unique_id=1872306514]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.475, 0)
+shape = SubResource("BoxShape3D_bdgrd")
