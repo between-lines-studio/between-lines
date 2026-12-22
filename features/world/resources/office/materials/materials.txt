@@ -1,0 +1,1 @@
+Purpose: Store the shared office materials used by the room modules. Floor themes recolor copies of these at runtime.

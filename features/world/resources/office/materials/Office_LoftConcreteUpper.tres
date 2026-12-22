@@ -1,0 +1,11 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://cxnhlbfaww08j"]
+
+[ext_resource type="Texture2D" uid="uid://6mrnhwn70nr5" path="res://features/world/assets/environments/office/textures/office_paper_grain.png" id="1_8uqu3"]
+
+[resource]
+resource_name = "Office_LoftConcreteUpper"
+cull_mode = 2
+albedo_color = Color(0.36556464, 0.3491902, 0.33183005, 1)
+albedo_texture = ExtResource("1_8uqu3")
+roughness = 0.95
+metadata/_gltf_primary_texture_coord = 0

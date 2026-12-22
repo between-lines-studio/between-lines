@@ -1,0 +1,84 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://features/gameplay/scripts/main_gameplay.gd" id="1_main_gameplay"]
+[ext_resource type="PackedScene" path="res://features/player/scenes/player/operations_manager.tscn" id="2_player"]
+[ext_resource type="Script" path="res://features/world/scripts/camera/world_camera_zoom_rig.gd" id="3_zoom_rig"]
+[ext_resource type="PackedScene" path="res://features/world/scenes/npcs/pip_execution_actor.tscn" id="4_pip_actor"]
+
+[node name="MainGameplay" type="Node3D"]
+script = ExtResource("1_main_gameplay")
+
+[node name="FloorContainer" type="Node3D" parent="."]
+
+[node name="OperationsManager" parent="." instance=ExtResource("2_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 3.6)
+walk_speed = 2.6
+
+[node name="PipExecutionActor" parent="." instance=ExtResource("4_pip_actor")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.4, 0, 3.2)
+
+[node name="WorldCameraZoomRig" type="Node3D" parent="." node_paths=PackedStringArray("camera", "follow_anchor")]
+script = ExtResource("3_zoom_rig")
+camera = NodePath("ZoomCamera")
+camera_axis_direction = Vector3(0, 0.866025, 0.5)
+follow_anchor = NodePath("../OperationsManager")
+
+[node name="ZoomCamera" type="Camera3D" parent="WorldCameraZoomRig"]
+transform = Transform3D(1, 0, 0, 0, 0.5, 0.8660254, 0, -0.8660254, 0.5, 0, 9.96, 5.75)
+current = true
+fov = 40.0
+
+[node name="GameplayHud" type="CanvasLayer" parent="."]
+
+[node name="Panel" type="PanelContainer" parent="GameplayHud"]
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 640.0
+offset_bottom = 136.0
+
+[node name="Margin" type="MarginContainer" parent="GameplayHud/Panel"]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 8
+
+[node name="VBox" type="VBoxContainer" parent="GameplayHud/Panel/Margin"]
+layout_mode = 2
+
+[node name="FloorLabel" type="Label" parent="GameplayHud/Panel/Margin/VBox"]
+layout_mode = 2
+text = "Floor 1"
+
+[node name="ControlsLabel" type="Label" parent="GameplayHud/Panel/Margin/VBox"]
+layout_mode = 2
+text = "WASD: Walk | Wheel: Zoom | [C]: Overview | [F]: Inspect | [E]: Interact | [R]: Run Trace | [Tab]: Sidebar | [ / ]: Floor | [M]: Menu"
+
+[node name="StatusLabel" type="Label" parent="GameplayHud/Panel/Margin/VBox"]
+layout_mode = 2
+text = "Focused: None | Zoom: FOLLOW (11.5m)"
+
+[node name="EventLabel" type="Label" parent="GameplayHud/Panel/Margin/VBox"]
+layout_mode = 2
+text = "Ready"
+
+[node name="SidebarOverlay" type="CanvasLayer" parent="."]
+layer = 10
+visible = false
+
+[node name="BackdropCatcher" type="Control" parent="SidebarOverlay"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+
+[node name="SidebarSlot" type="Control" parent="SidebarOverlay"]
+layout_mode = 3
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_right = 380.0
+grow_vertical = 2
+mouse_filter = 0
