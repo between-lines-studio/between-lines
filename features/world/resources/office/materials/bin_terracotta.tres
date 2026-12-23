@@ -1,0 +1,6 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://u03jtylbrpwi"]
+
+[resource]
+resource_name = "bin_terracotta"
+albedo_color = Color(0.761, 0.478, 0.333, 1)
+roughness = 0.9

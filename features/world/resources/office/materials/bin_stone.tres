@@ -1,0 +1,6 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://xc5a8kb4fl4e"]
+
+[resource]
+resource_name = "bin_stone"
+albedo_color = Color(0.722, 0.706, 0.667, 1)
+roughness = 0.9

@@ -1,0 +1,6 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://cynrfmkw1udhg"]
+
+[resource]
+resource_name = "bin_brass"
+albedo_color = Color(0.788, 0.635, 0.29, 1)
+roughness = 0.9

@@ -1,0 +1,6 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://b4c2bsa1176ip"]
+
+[resource]
+resource_name = "bin_plum"
+albedo_color = Color(0.557, 0.416, 0.557, 1)
+roughness = 0.9

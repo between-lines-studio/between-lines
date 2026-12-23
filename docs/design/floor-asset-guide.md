@@ -46,7 +46,7 @@
 | 1. Guest Area | warm wood, cream, and soft green | ENV-01, ENV-02, FUR-01, FUR-02, PRP-01, UI-01, UI-02 | **Material variant:** warm desk and chair finishes. Register is a shared board with a Godot label. | C1 register and guest count; C2 badges; C3 chairs; C4 visitor count. | OBS-02 trolley by the entrance. |
 | 2. Reception Desk | brighter white and blue | ENV-01, FUR-01, FUR-02, SEC-01, PRP-01, UI-01, UI-02 | **Material variant:** cleaner, brighter counter finish. Reuse the badge reader model. | C1 guest count; C2 badge count; C3 chair count; C4 form count. | Flickering sign uses UI-01. Godot animates the flicker. |
 | 3. Visitor Log Nook | muted green and cream | ENV-01, FUR-01, PRP-01, UI-02 | **Godot label variant:** live and snapshot counters use the same display style. Use the shared PRP-01 sign-in cards. | C1 signed and copied values; C2 stock and saved values; C3 queue and snapshot; C4 visitor and intake values. | OBS-03 spill beside the desk. |
-| 4. Supply Counter | practical storage with clear bin colors | ENV-01, FUR-01, STO-01, STO-02, PRP-01, UI-01, UI-02 | **Material and label variant:** bins use distinct Godot colors and labels. Keep the bin mesh the same. | C1 stock; C2 forms; C3 visitors and arrivals; C4 tray values. | OBS-01 boxes narrow an aisle. |
+| 4. Supply Counter | practical storage with clear bin colors | ENV-01, FUR-01, STO-01, STO-02, PRP-01, UI-01, UI-02 | **Material and label variant:** bins use distinct Godot colors and labels. Keep the bin mesh the same. | C1 stock; C2 forms; C3 visitors and arrivals; C4 tray values. | OBS-01 boxes block the short aisle; take the alternate aisle. |
 | 5. Copy Prep | bright work area with paper and cardboard tones | ENV-01, FUR-03, OBS-01, PRP-01, PRP-02, UI-02 | **Instance variant:** reuse OBS-01 boxes and PRP-02 form bundles in groups. Use UI-02 for the total display. No chair model is needed. | C1 and C2 boxes and forms; C3 stacks and forms; C4 trays and items. | OBS-02 trolley beside the walkway. |
 | 6. Invoice Corner | formal dark blue and grey | ENV-01, ENV-04, FUR-01, FUR-02, PRP-01, UI-01, UI-02, OBS-04 | **Material variant:** darker desk finish. Invoice values use Godot text on the shared display. | C1 base and fee; C2 starting and used values; C3 expression values; C4 base, rate, and extra. | ENV-04 light flickers; OBS-04 provides emergency-route lighting. |
 | 7. Stock Reconciliation | grey work area with green accents | ENV-01, FUR-03, STO-01, STO-02, PRP-01, PRP-02, UI-01, UI-02 | **Material and label variant:** reuse Floor 4 bins with a green total display. | C1 running total; C2 stock used; C3 boxes and extras; C4 base, copies, and used. | Reuse OBS-01 boxes and OBS-02 cart. |
@@ -163,7 +163,7 @@ Each `.glb` in `features/world/assets/objects/` that a floor places gets one reu
 | Child | What it is |
 | --- | --- |
 | `Model` | the GLB instance |
-| `Body/Collision` | a `StaticBody3D` with one `BoxShape3D` around the mesh; small props that sit on furniture (`numeric_counter`, `number_token`, `guest_token`, `badge_token`, `visitor_token`, `paper_stack`, `paper_tray`) and flat decor (`rug`) have none |
+| `Body/Collision` | a `StaticBody3D` with one `BoxShape3D` around the mesh; small props that sit on furniture (`numeric_counter`, `number_token`, `guest_token`, `badge_token`, `visitor_token`, `paper_stack`, `paper_tray`, `storage_bin`, `parcel_token`, `file_folder`) and flat decor (`rug`) have none |
 | `Text` | a `Label3D` on the board face, counter screen or token label anchor, in Fredoka with no outline. The shared scene shows a placeholder ("BOARD", "0", or empty); the floor sets the value |
 
 | Scene | Asset ID | Faces |
@@ -180,6 +180,14 @@ Each `.glb` in `features/world/assets/objects/` that a floor places gets one reu
 | `rug.tscn`, `low_table.tscn`, `side_table.tscn`, `floor_lamp.tscn` | decor | long side along X; the low table's `low_table_top_anchor` is at y 0.30, the side table's `side_table_top_anchor` at y 0.40 |
 | `paper_stack.tscn`, `paper_tray.tscn` | decor | +Z; the tray's `paper_tray_contents_anchor` is at y 0.02 |
 | `guest_token.tscn`, `badge_token.tscn`, `visitor_token.tscn` | PRP-01 | guest: a standing figure whose coat leans back 30° toward +Z and up; badge (clip on -Z): flat, face up; visitor speech bubble (band on -Z, tail toward -X and +Z): flat, face up. No collision. `guest_token.tscn` and `badge_token.tscn` have an empty `Text` on the coat or card at the label anchor; `visitor_token.tscn` has no `Text`, only a fixed flat `Hello` `Label3D` reading "HI" (Fredoka, ink, `font_size` 64, `pixel_size` 0.00165, at (0, 0.008, 0.0025), -90° about X, `double_sided` off) |
+| `storage_bin.tscn` | STO-02 | label panel on +Z; `storage_bin_contents_anchor` at y 0.018. No collision (it sits on furniture). `Text` is an ink Fredoka letter 6 mm in front of `storage_bin_label_anchor` (0, 0.10, 0.161), empty in the shared scene. Bin colours are the shared `bin_*.tres` materials in `features/world/resources/office/materials/`, set per instance on `storage_bin_body` surface 0 |
+| `parcel_token.tscn` | PRP-01 | label on +Z; no collision; empty `Text` 6 mm in front of `parcel_token_label_anchor` |
+| `work_table.tscn` | FUR-03 | long side along X; collision 1.62 × 0.64 × 0.82 at y 0.32 |
+| `pallet.tscn` | OBS-01 base | long side along X; collision 1.01 × 0.14 × 0.81 at y 0.07 |
+| `open_rack.tscn` | STO-02 | shelves open to +Z; collision 1.23 × 1.43 × 0.47 at y 0.715 |
+| `filing_cabinet.tscn`, `file_folder.tscn` | STO-01, decor | drawers and folder face on +Z; the cabinet has collision, the folder none (the scenes come from floor 3's branch unchanged) |
+| `floor_planter.tscn` | decor | square pot, the planter for the arched-shell floors, which have no shell planters; collision 0.50 × 1.00 × 0.50 at y 0.50 |
+| `office_pier.tscn` | decor | a free-standing capped pier; collision 0.56 × 4.29 × 0.56 at y 2.145. Its mesh names the shell's `Office_Pilaster` (surface 0), `Office_Trim` (1) and `Office_ArchStone` (2); a floor sets those three `.tres` from `features/world/resources/office/materials/` as surface overrides on `office_pier_body`, so the piers match the wall pilasters and follow later edits to those files |
 
 The props already use the warm wood, kraft and brass materials, so floor 1 needs no material override. A floor that needs a different finish sets a material override on its own instance, not in the shared scene: floor 2 turns on Editable Children for the instance and for its `Model`, and sets `surface_material_override/<n>` on the GLB's `MeshInstance3D` nodes, with the floor's own `StandardMaterial3D` sub-resources.
 
@@ -231,6 +239,27 @@ The captions and the tray letter are Fredoka, ink #5a3217, `font_size` 64, `pixe
 
 ```powershell
 & $godot --headless --path . -s res://features/world/tests/unit/objects/test_floor_02_props.gd
+```
+
+Floor 4 (`Props` in `floor_04_supply_counter.tscn`, spec `docs/design/rooms/floor_04_supply_counter.md`):
+
+| Group | Contents | Where |
+| --- | --- | --- |
+| `StockBoard` | `DisplayBoard` "STOCK", a `SideTable` holding the brass `StockBin` "S", a `FloorLamp`, and a `FileFolder` centred under the board between its feet (x -4.75) | back left, (-4.75, 0, -3.9) |
+| `IntakeTable` | a `WorkTable` turned 90°, with `ParcelToken1`-`7`, `VisitorToken1`-`2` and `NumberToken1`-`3` ("2", "3", "1") | left of centre, (-4.7, 0, -1.35) |
+| `Obstacle` | a `Pallet` turned 90° with `Box1`-`3` on it, blocking the wall aisle north of the lift (OBS-01) | (-6.05, 0, -0.75) |
+| `SupplyCounter` | `DeskLeft` and `DeskRight` as one counter, the `TotalCounter` with a flat "TOTAL" `Caption`, six bins on the ledge (F, V, A, T, P, E), a `FileFolder` on the left desk's work top and the sage `Rug` | centre, (0, 0, -2.0) |
+| `Piers` | `PierLeft` and `PierRight` at the rug's front corners, wearing the shell's pilaster materials | (±3.0, 0, 1.4), scale 1 |
+| `BackStock` | `OpenRack` with `StockBox1`-`2` on shelf 2 and `StockBox3` on the bottom shelf (their collision turned off, inside the rack's box), a `FilingCabinet` facing -X and a `FileFolder` on it | back right, (4.9, 0, -4.65) |
+| `Planters` | three `floor_planter`s: front left, front right, back right | room corners, scale 1 |
+| `ArrivalCorner` | a `FloorLamp` by the lift landing | (-6.25, 0, 2.95) |
+| `RightCorner` | a `FloorLamp` mirroring `ArrivalCorner` | (6.25, 0, 2.95) |
+| `RightMiddle` | a `SideTable` with a `FileFolder` on it | (6.2, 0, 0) |
+
+Every group except `Piers` and `Planters` is at scale 1.5. Every bin also has a flat `Caption` with its letter at (0, 0.26, 0), -90° about X, in floor 2's caption style: ink, except `TraysBin` and `PerTrayBin`, whose dark bins get a cream fill (#f3ead6) with the ink outline. All three lamp shades use a floor-owned `paper_warm` override. Each bin's `storage_bin_body` surface 0 uses one of the shared `bin_brass`, `bin_sky`, `bin_terracotta`, `bin_plum`, `bin_charcoal`, `bin_navy` and `bin_stone` materials, so floor 7 can reuse them. `features/world/tests/unit/objects/test_floor_04_props.gd` checks the counts (seven bins, seven parcels, two visitor and three number tokens, one counter, six boxes, one pallet, two piers, three planters, three lamps, two side tables, four file folders), every piece's spot and the turned pieces' facing, the board, counter, caption, number and bin labels, the bin captions' letters, spot, flat facing and fill colours, that the three rack boxes have their collision off and sit inside the rack's box, and the empty parcel labels, the bin and pier materials and lamp shades, the 21 `interactive_objects`, that the pallet leaves no gap wider than 0.2 m on either side, and that every enabled collision box stays inside the wainscot, clears the wall pilaster feet and the lift landing, and overlaps no other box (the obstacle stack excepted). Like the others, CI does not run it:
+
+```powershell
+& $godot --headless --path . -s res://features/world/tests/unit/objects/test_floor_04_props.gd
 ```
 
 ### Blender source and export
