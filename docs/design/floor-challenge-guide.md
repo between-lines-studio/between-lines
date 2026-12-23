@@ -581,18 +581,19 @@ else:
 #### C4: Explain
 
 ```python
-badge = 1
+badge = 3
+badge = badge - 2
 gate = 0
 
-if badge == 1:
+if badge > 1:
     gate = 1
 else:
     gate = 2
 ```
 
-**Expected:** gate is 1.
+**Expected:** gate is 2.
 
-**Steps:** Act out the true branch, Run, and Check. Explain when the else block would run.
+**Steps:** Work out the badge value before you reach the reader. Compare it with one, pick the lane, Run, and Check. Explain why a badge that started at three still goes to lane two.
 
 ### Floor 11: Priority Routing
 
@@ -660,20 +661,21 @@ else:
 #### C4: Explain
 
 ```python
-priority = 2
+priority = 1
+priority = priority + 2
 lane = 0
 
-if priority == 1:
-    lane = 1
-elif priority == 2:
-    lane = 2
-else:
+if priority > 2:
     lane = 3
+elif priority > 0:
+    lane = 1
+else:
+    lane = 2
 ```
 
-**Expected:** lane is 2.
+**Expected:** lane is 3.
 
-**Steps:** Follow the matching elif, Run, and Check. Explain why the fallback branch does not run.
+**Steps:** Work out the ticket's priority first. Test each condition from the top and stop at the first one that passes. Run and Check. Explain why lane 1 is not chosen even though `priority > 0` is also true.
 
 ### Floor 12: Escort Checkpoint
 
@@ -828,53 +830,64 @@ if badge == 1 or escort == 1:
 
 ```python
 copies = 0
+jobs = 3
 
-for i in range(3):
+for i in range(jobs):
     copies = copies + 1
 ```
 
 **Expected:** copies is 3.
 
-**Steps:** The guide points to the copier counter. Act out one increment per pass, Run, and Check.
+**Steps:** The guide points to the job card, which sets how many passes the copier makes. Act out one increment on the output counter per pass, Run, and Check.
 
 #### C2: Act
 
 ```python
 copies = 0
+sheets = 0
 
 for i in range(4):
     copies = copies + 1
+    sheets = sheets + 2
 ```
 
-**Expected:** copies is 4.
+**Expected:** copies is 4 and sheets is 8.
 
-**Steps:** Act through all four passes. Run and compare the final counter.
+**Steps:** Keep copies on the output counter and sheets on a job card. On every pass, update both before starting the next pass. Run and Check.
 
 #### C3: Act
 
 ```python
 copies = 0
+jobs = 2
+jobs = jobs + 3
 
-for i in range(2):
+for i in range(jobs):
     copies = copies + 1
+
+if copies > 4:
+    copies = copies - 1
 ```
 
-**Expected:** copies is 2.
+**Expected:** jobs is 5 and copies is 4.
 
-**Steps:** Act through both passes. Run and Check.
+**Steps:** Work out the job count before the copier starts. Act out every pass, then check whether more than four copies came out; if so, pull one for a jam check. Run and Check.
 
 #### C4: Explain
 
 ```python
 copies = 0
 
-for i in range(5):
+for i in range(3):
+    copies = copies + 2
+
+for i in range(2):
     copies = copies + 1
 ```
 
-**Expected:** copies is 5.
+**Expected:** copies is 8.
 
-**Steps:** Track each pass, Run, and Check. Explain what determines the number of passes.
+**Steps:** Run the first job to the end before starting the second. Track the output counter through every pass, Run, and Check. Explain how many passes happened in total and how much each loop added.
 
 ### Floor 15: Mail Sorting
 
@@ -889,53 +902,61 @@ for i in range(5):
 
 ```python
 total = 0
+batch = 2
 
 for i in range(3):
-    total = total + 2
+    total = total + batch
 ```
 
 **Expected:** total is 6.
 
-**Steps:** The guide points to the total board. Add two on each of three passes, Run, and Check.
+**Steps:** The guide points to the batch card and the total board. Add the batch to the running total on each of three passes, Run, and Check.
 
 #### C2: Act
 
 ```python
 total = 0
+batch = 1
 
-for i in range(4):
-    total = total + 1
+for i in range(3):
+    total = total + batch
+    batch = batch + 1
 ```
 
-**Expected:** total is 4.
+**Expected:** total is 6 and batch is 4.
 
-**Steps:** Add one per pass across four passes. Run and Check.
+**Steps:** On each pass, add the current batch to the total board, then raise the batch card by one. Run and Check.
 
 #### C3: Act
 
 ```python
 total = 0
+batch = 3
 
-for i in range(3):
-    total = total + 3
+for i in range(2):
+    batch = batch - 1
+    total = total + batch
 ```
 
-**Expected:** total is 9.
+**Expected:** total is 3 and batch is 1.
 
-**Steps:** Add three per pass across three passes. Run and Check.
+**Steps:** On each pass, lower the batch card first, then add the new batch to the total board. Run and Check.
 
 #### C4: Explain
 
 ```python
 total = 0
+batch = 4
 
-for i in range(2):
-    total = total + 5
+for i in range(3):
+    if batch > 2:
+        total = total + batch
+    batch = batch - 1
 ```
 
-**Expected:** total is 10.
+**Expected:** total is 7 and batch is 1.
 
-**Steps:** Add five on each pass, Run, and Check. Explain how each pass changes the running total.
+**Steps:** On each pass, add the batch to the total board only if it is above two, then lower the batch card. Run and Check. Explain why the last batch was not added, and why the batch card still changed on that pass.
 
 ### Floor 16: Loading Dock
 
@@ -964,17 +985,17 @@ while remaining > 0:
 #### C2: Act
 
 ```python
-remaining = 3
+remaining = 5
 passes = 0
 
-while remaining > 0:
-    remaining = remaining - 1
+while remaining > 1:
+    remaining = remaining - 2
     passes = passes + 1
 ```
 
-**Expected:** passes is 3 and remaining is 0.
+**Expected:** passes is 2 and remaining is 1.
 
-**Steps:** Act out three countdown passes. Run and Check.
+**Steps:** Remove two parcels per pass, but check the remaining-count display against one before every pass. Run and Check why one parcel is left on the dock.
 
 #### C3: Act
 
@@ -983,28 +1004,34 @@ remaining = 4
 passes = 0
 
 while remaining > 0:
-    remaining = remaining - 1
-    passes = passes + 1
-```
-
-**Expected:** passes is 4 and remaining is 0.
-
-**Steps:** Act out each countdown pass. Run and Check.
-
-#### C4: Explain
-
-```python
-remaining = 6
-passes = 0
-
-while remaining > 0:
-    remaining = remaining - 2
+    if remaining > 2:
+        remaining = remaining - 2
+    else:
+        remaining = remaining - 1
     passes = passes + 1
 ```
 
 **Expected:** passes is 3 and remaining is 0.
 
-**Steps:** Remove two parcels per pass. Run and Check. Explain what makes the condition become false.
+**Steps:** On each pass, decide whether to move two parcels or one from the remaining count, then mark the pass. Run and Check.
+
+#### C4: Explain
+
+```python
+remaining = 0
+passes = 0
+
+while remaining > 0:
+    remaining = remaining - 1
+    passes = passes + 1
+
+if passes == 0:
+    remaining = 3
+```
+
+**Expected:** passes is 0 and remaining is 3.
+
+**Steps:** Check the condition before the first pass. If no pass happens, a new delivery of three parcels arrives. Run and Check. Explain why the loop body never ran.
 
 ### Floor 17: Printer Station
 
@@ -1018,46 +1045,51 @@ while remaining > 0:
 #### C1: Act
 
 ```python
-copies = 0
+copies = 2
+printed = 0
 
-for i in range(2):
-    copies = copies + 1
+for i in range(copies):
+    printed = printed + 1
 ```
 
-**Expected:** copies is 2.
+**Expected:** printed is 2.
 
-**Steps:** Practise a known loop count. Act each pass, Run, and Check.
+**Steps:** Read the copy count from the print request and set the copy-count display. Act out one print on the output counter per pass, Run, and Check.
 
 #### C2: Act
 
 ```python
-copies = 0
+copies = 3
+printed = 0
 
-for i in range(3):
-    copies = copies + 1
+while printed < copies:
+    printed = printed + 1
 ```
 
-**Expected:** copies is 3.
+**Expected:** printed is 3.
 
-**Steps:** Act out three passes, Run, and Check.
+**Steps:** Compare the output counter with the copy-count display before every pass. Keep printing while it is lower, Run, and Check.
 
 #### C3: Act
 
 ```python
-copies = 0
+requests = 2
+copies = requests * 2
+printed = 0
 
-for i in range(5):
-    copies = copies + 1
+for i in range(copies):
+    printed = printed + 1
 ```
 
-**Expected:** copies is 5.
+**Expected:** copies is 4 and printed is 4.
 
-**Steps:** Act out five passes, Run, and Check.
+**Steps:** Each print request needs two copies. Work out the copy-count display from the requests, then act out every pass. Run and Check.
 
 #### C4: Debug
 
 ```python
-copies = 4
+requests = 3
+copies = requests + 1
 printed = 0
 
 for i in range(copies):
@@ -1066,9 +1098,9 @@ for i in range(copies):
 
 **Expected before fix:** printed is 4.
 
-**Expected after fix:** Change copies to 3; printed is 3.
+**Expected after fix:** Change `copies = requests + 1` to `copies = requests`; printed is 3.
 
-**Steps:** Read the print request for three copies. Observe the four-copy result. Find the faulty value, fix it, Act out the corrected count, Run again, Check, and explain why the extra pass happened.
+**Steps:** Read the print request for three copies. Observe the four-copy result. Trace where the copy count comes from, fix the calculation, Act out the corrected run, Run again, Check, and explain why the extra pass happened.
 
 ## Chapter 4: Records and Dispatch
 
@@ -1094,32 +1126,40 @@ stock = [2, 4, 1]
 #### C2: Act
 
 ```python
-folders = [3, 1]
+boxes = 3
+spare = 1
+folders = [boxes, spare]
 ```
 
 **Expected:** The list contains 3 and 1 in that order.
 
-**Steps:** Place the two folder values in order. Run and Check.
+**Steps:** Read the two values off the stock card first. Place them in the bins in the order the list names them, Run, and Check.
 
 #### C3: Act
 
 ```python
-deliveries = [5, 2, 2]
+first = 2
+second = first + 3
+deliveries = [first, second, 2]
 ```
 
-**Expected:** The list contains 5, 2, and 2 in that order.
+**Expected:** The list contains 2, 5, and 2 in that order.
 
-**Steps:** Arrange the delivery values in order, Run, and Check.
+**Steps:** Work out second before you fill any bin. Arrange the three delivery values in order, Run, and Check.
 
 #### C4: Explain
 
 ```python
 tickets = [1, 4, 3]
+urgent = 4
+
+if urgent > 3:
+    tickets = [urgent, 1, 3]
 ```
 
-**Expected:** The list contains 1, 4, and 3 in that order.
+**Expected:** The list contains 4, 1, and 3 in that order.
 
-**Steps:** Arrange and verify the ticket values. Explain what information their order preserves.
+**Steps:** Arrange the first list, decide whether the check passes, and rearrange the bins if it does. Run and Check. Explain what information the new order preserves that the old one did not.
 
 ### Floor 19: Cabinet Index
 
@@ -1145,34 +1185,45 @@ picked = stock[0]
 
 ```python
 stock = [2, 4, 1]
-picked = stock[1]
+slot = 0
+slot = slot + 2
+picked = stock[slot]
 ```
 
-**Expected:** picked is 4.
+**Expected:** picked is 1.
 
-**Steps:** Retrieve the value at index one. Run and Check.
+**Steps:** Work out which drawer slot to open before you touch the cabinet. Retrieve that drawer into the retrieval tray, Run, and Check.
 
 #### C3: Act
 
 ```python
 stock = [2, 4, 1]
-picked = stock[2]
+slot = 0
+
+if stock[0] < 3:
+    slot = 1
+
+picked = stock[slot]
 ```
 
-**Expected:** picked is 1.
+**Expected:** picked is 4.
 
-**Steps:** Retrieve the value at index two. Run and Check.
+**Steps:** Read the first drawer on the stock card and decide which slot to open. Retrieve that drawer into the retrieval tray, Run, and Check.
 
 #### C4: Explain
 
 ```python
 folders = [3, 5, 7]
 picked = folders[0]
+
+for i in range(3):
+    if folders[i] > picked:
+        picked = folders[i]
 ```
 
-**Expected:** picked is 3.
+**Expected:** picked is 7.
 
-**Steps:** Retrieve the first folder value, Run, and Check. Explain why the first position is index zero.
+**Steps:** Start with the first drawer in the retrieval tray. On each pass, open the drawer whose index matches i and swap it in if it holds more. Run and Check. Explain why the passes use indexes 0, 1, and 2, and why the first position is index zero.
 
 ### Floor 20: Records Update
 
@@ -1198,35 +1249,42 @@ stock[1] = 5
 
 ```python
 stock = [2, 4, 1]
-stock[0] = 3
+stock[0] = stock[0] + 3
 ```
 
-**Expected:** stock is [3, 4, 1].
+**Expected:** stock is [5, 4, 1].
 
-**Steps:** Replace the first entry. Run and check that the other two remain unchanged.
+**Steps:** Read the first entry, add three to it, and put the result back in the same slot. Run and check that the other two remain unchanged.
 
 #### C3: Act
 
 ```python
 stock = [2, 4, 1]
-stock[2] = 6
+
+if stock[2] < 2:
+    stock[2] = 6
+
+stock[1] = stock[1] * 2
 ```
 
-**Expected:** stock is [2, 4, 6].
+**Expected:** stock is [2, 8, 6].
 
-**Steps:** Replace the last entry. Run and Check.
+**Steps:** Check whether the last entry is low and replace it if so. Then double the middle entry. Run and Check.
 
 #### C4: Explain
 
 ```python
 stock = [2, 4, 1]
-stock[1] = 5
+
+for i in range(3):
+    stock[i] = stock[i] + 1
+
 picked = stock[1]
 ```
 
-**Expected:** picked is 5 and stock is [2, 5, 1].
+**Expected:** stock is [3, 5, 2] and picked is 5.
 
-**Steps:** Update the middle entry, retrieve it, Run, and Check. Explain which entry changed.
+**Steps:** On each pass, add one to the slot whose index matches i, then retrieve the middle entry. Run and Check. Explain which entry each pass changed and why none was changed twice.
 
 ### Floor 21: Incoming Records
 
@@ -1252,34 +1310,45 @@ stock.append(1)
 
 ```python
 stock = [3]
-stock.append(5)
+
+for i in range(2):
+    stock.append(2)
 ```
 
-**Expected:** stock is [3, 5].
+**Expected:** stock is [3, 2, 2].
 
-**Steps:** Add the incoming item after the existing item. Run and Check.
+**Steps:** Add one item token to the end of the stock slots on every pass. Run and check how many items arrived.
 
 #### C3: Act
 
 ```python
-stock = [1, 2]
-stock.append(3)
+stock = [3, 1]
+new_box = 5
+
+if new_box > 4:
+    stock.append(new_box)
+else:
+    stock[0] = new_box
 ```
 
-**Expected:** stock is [1, 2, 3].
+**Expected:** stock is [3, 1, 5].
 
-**Steps:** Place the new item at the end. Run and Check.
+**Steps:** Decide which branch the incoming box takes before you touch the slots. Add it to the end or replace the first slot, Run, and Check.
 
 #### C4: Explain
 
 ```python
-stock = [4, 1]
-stock.append(2)
+stock = [4]
+amount = 1
+
+for i in range(2):
+    amount = amount + 1
+    stock.append(amount)
 ```
 
-**Expected:** stock is [4, 1, 2].
+**Expected:** stock is [4, 2, 3].
 
-**Steps:** Add the final item, Run, and Check. Explain where append places it.
+**Steps:** Track amount on each pass and add its new value to the end. Run and Check. Explain where append places each item and why the 4 stays first.
 
 ### Floor 22: Inventory Count
 
@@ -1305,34 +1374,42 @@ count = len(stock)
 
 ```python
 stock = [2, 4, 1]
-count = len(stock)
-```
-
-**Expected:** count is 3.
-
-**Steps:** Count the entries, not their values. Run and Check.
-
-#### C3: Act
-
-```python
-stock = [5, 1, 3, 2]
+stock.append(5)
 count = len(stock)
 ```
 
 **Expected:** count is 4.
 
-**Steps:** Count the four positions, Run, and Check.
+**Steps:** Add the new entry marker to the rack first, then count the entries, not their values. Run and Check.
+
+#### C3: Act
+
+```python
+stock = [5, 1, 3]
+
+if len(stock) < 4:
+    stock.append(2)
+
+count = len(stock)
+```
+
+**Expected:** count is 4.
+
+**Steps:** Count the entries on the rack and decide whether a fourth entry marker is needed. Add it if so, count again, Run, and Check.
 
 #### C4: Explain
 
 ```python
 stock = [7]
-count = len(stock)
+count = 0
+
+while count < len(stock):
+    count = count + 1
 ```
 
 **Expected:** count is 1.
 
-**Steps:** Count the entries, Run, and Check. Explain why the result is not seven.
+**Steps:** Count up one entry on each pass until every entry is counted. Run and Check. Explain why the result is not seven.
 
 ### Floor 23: Records Sweep
 
@@ -1360,44 +1437,48 @@ for amount in stock:
 #### C2: Act
 
 ```python
-stock = [3, 3]
+stock = [3, 3, 2]
 total = 0
+count = 0
 
 for amount in stock:
     total = total + amount
+    count = count + 1
 ```
 
-**Expected:** total is 6.
+**Expected:** total is 8 and count is 3.
 
-**Steps:** Process both entries once. Run and Check.
+**Steps:** At each stock card, add its value to the total and one to the count on the running-total board. Run and Check.
 
 #### C3: Act
 
 ```python
-stock = [5, 1, 2]
+stock = [5, 1, 2, 4]
 total = 0
 
 for amount in stock:
-    total = total + amount
+    if amount > 1:
+        total = total + amount
 ```
 
-**Expected:** total is 8.
+**Expected:** total is 11.
 
-**Steps:** Follow the list order and update the total at each entry. Run and Check.
+**Steps:** Visit every stock card in order, but add it to the running total only if it holds more than one. Run and Check.
 
 #### C4: Explain
 
 ```python
-stock = [1, 1, 1, 1]
-total = 0
+stock = [2, 6, 3, 5]
+biggest = 0
 
 for amount in stock:
-    total = total + amount
+    if amount > biggest:
+        biggest = amount
 ```
 
-**Expected:** total is 4.
+**Expected:** biggest is 6.
 
-**Steps:** Visit all four entries, Run, and Check. Explain how many times the loop body runs and why.
+**Steps:** Keep the biggest value seen so far on the running-total board. At each card, replace it only if the card holds more. Run and Check. Explain why biggest stays at 6 after the 3 and the 5.
 
 ### Floor 24: Dispatch Control
 
@@ -1426,32 +1507,38 @@ for item in queue:
 #### C2: Act
 
 ```python
-queue = [0, 0, 4]
+queue = [0, 4, 0, 2]
 ready = 0
+load = 0
 
 for item in queue:
     if item > 0:
         ready = ready + 1
+        load = load + item
 ```
 
-**Expected:** ready is 1.
+**Expected:** ready is 2 and load is 6.
 
-**Steps:** Check each entry. Only the final entry qualifies. Run and Check.
+**Steps:** For each positive queue tray, add one to the ready-count display and its quantity to the load on the dispatch board. Run and Check.
 
 #### C3: Act
 
 ```python
-queue = [1, 2, 3]
+queue = [1, 3, 0, 5]
+limit = 2
 ready = 0
+waiting = 0
 
 for item in queue:
-    if item > 0:
+    if item > limit:
         ready = ready + 1
+    else:
+        waiting = waiting + 1
 ```
 
-**Expected:** ready is 3.
+**Expected:** ready is 2 and waiting is 2.
 
-**Steps:** Check each entry and count each positive value. Run and Check.
+**Steps:** Compare each queue tray with the limit. Count it as ready if it is above the limit, otherwise as waiting on the dispatch board. Run and Check.
 
 #### C4: Main request and Explain
 
@@ -1462,11 +1549,13 @@ ready = 0
 for item in queue:
     if item > 0:
         ready = ready + 1
+
+waiting = len(queue) - ready
 ```
 
-**Expected:** ready is 3.
+**Expected:** ready is 3 and waiting is 1.
 
-**Steps:** Read the full dispatch request. Trace the queue one item at a time. Act out the ready count. Run and Check. Explain why the zero entry is skipped.
+**Steps:** Read the full dispatch request. Trace the queue one item at a time and act out the ready count, then work out the waiting count for the dispatch board. Run and Check. Explain why the zero entry is skipped and how waiting is found without a second loop.
 
 ## Chapter 5: B1 Core Systems
 
@@ -1601,11 +1690,16 @@ def count_pages():
     return 6
 
 pages = count_pages()
+
+if pages > 5:
+    pages = pages + count_pages()
+
+pages = pages - 2
 ```
 
-**Expected:** `pages` is 6.
+**Expected:** `pages` is 10.
 
-**Steps:** Find the function definition, call it, and place the returned value on the page counter. Run and Check.
+**Steps:** Call the procedure and place its result on the result display. Decide whether the check passes; if it does, call the procedure again and add the result. Remove two form bundles, Run, and Check.
 
 #### C4: Explain
 
@@ -1613,12 +1707,18 @@ pages = count_pages()
 def next_batch():
     return 2
 
-total = next_batch() + next_batch()
+total = 0
+
+for i in range(3):
+    total = total + next_batch()
+
+if total > 5:
+    total = total - next_batch()
 ```
 
 **Expected:** `total` is 4.
 
-**Steps:** Act out both calls, Run, and Check. Explain the difference between defining a function and calling it.
+**Steps:** Call the procedure on every pass and add each returned batch to the result display. Then check the total and, if it is too high, call the procedure once more and remove that batch. Run and Check. Explain how many times the procedure was called, and the difference between defining a function and calling it.
 
 ### Floor 27: Parameter Desk
 
@@ -1648,25 +1748,30 @@ total = forms_for(3, 4)
 def pages_for(copies, pages_per_copy):
     return copies * pages_per_copy
 
-pages = pages_for(3, 2)
+first = pages_for(3, 2)
+second = pages_for(2, 4)
+pages = first + second
 ```
 
-**Expected:** `pages` is 6.
+**Expected:** `first` is 6, `second` is 8, and `pages` is 14.
 
-**Steps:** Place the copy count and pages-per-copy value in the correct argument positions. Run and Check.
+**Steps:** Fill the parameter cards for the first job ticket and record its result, then refill them for the second ticket. Add both results on the result display. Run and Check.
 
 #### C3: Act
 
 ```python
 def total_stock(forms, badges):
+    if badges < 2:
+        badges = 2
     return forms + badges
 
-total = total_stock(4, 3)
+stock = 4
+total = total_stock(stock, 1)
 ```
 
-**Expected:** `total` is 7.
+**Expected:** `total` is 6.
 
-**Steps:** Match each value to its named parameter, follow the return calculation, Run, and Check.
+**Steps:** Copy the value of `stock` onto the first parameter card and 1 onto the second. Inside the function, check the badge card and raise it if it is too low, then return the total. Run and Check.
 
 #### C4: Explain
 
@@ -1674,12 +1779,14 @@ total = total_stock(4, 3)
 def invoice_total(base, fee, count):
     return base + fee * count
 
-total = invoice_total(10, 2, 3)
+first = invoice_total(10, 2, 3)
+swapped = invoice_total(3, 2, 10)
+difference = swapped - first
 ```
 
-**Expected:** `total` is 16.
+**Expected:** `first` is 16, `swapped` is 23, and `difference` is 7.
 
-**Steps:** Trace each argument into its parameter, calculate the returned value, Run, and Check. Explain why the arguments must be in the correct order.
+**Steps:** Trace each argument into its parameter card for both calls, calculate each returned value, then the difference. Run and Check. Explain why the same three numbers give different totals, and why the arguments must be in the correct order.
 
 ## Chapter 7: Structured Records and Repeated Patterns
 
@@ -1707,36 +1814,47 @@ forms = stock["forms"]
 
 ```python
 stock = {"forms": 4, "badges": 2}
-stock["forms"] = 6
+stock["forms"] = stock["forms"] + 2
+
+if stock["badges"] < 3:
+    stock["badges"] = 5
+
 forms = stock["forms"]
 ```
 
-**Expected:** `forms` is 6 and `stock["badges"]` remains 2.
+**Expected:** `forms` is 6 and `stock["badges"]` is 5.
 
-**Steps:** Find the `"forms"` record, update its value, and verify that the unrelated badge record stays the same.
+**Steps:** Find the `"forms"` record and add two to it. Then check the badge record and restock it if it is low. Run and Check.
 
 #### C3: Act
 
 ```python
-stock = {"forms": 4}
-stock["folders"] = 3
-total = stock["forms"] + stock["folders"]
+stock = {"forms": 4, "folders": 3}
+stock["badges"] = 2
+total = 0
+
+for name in ["forms", "folders", "badges"]:
+    total = total + stock[name]
 ```
 
-**Expected:** `total` is 7.
+**Expected:** `stock` has three records and `total` is 9.
 
-**Steps:** Add the `"folders"` key-value pair, retrieve both values, Run, and Check.
+**Steps:** Add the `"badges"` key-value pair, then visit each named folder in the list order and add its value to the running total. Run and Check.
 
 #### C4: Explain
 
 ```python
 stock = {"forms": 4, "folders": 3}
-folders = stock["folders"]
+key = "folders"
+found = stock[key]
+
+stock["badges"] = 5
+found = stock[key]
 ```
 
-**Expected:** `folders` is 3.
+**Expected:** `found` is 3 both times, and `stock` has three records.
 
-**Steps:** Retrieve the record by its key, Run, and Check. Explain how a dictionary key differs from a list index.
+**Steps:** Retrieve the `"folders"` record into the retrieval tray. Add the new `"badges"` folder, then retrieve by the same key again. Run and Check. Explain how a dictionary key differs from a list index, and why adding a record did not change what the key finds.
 
 ### Floor 29: Prototype Workshop
 
