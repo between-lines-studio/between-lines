@@ -21,8 +21,6 @@ const TITLE_GAP := 6.0
 @export var brand_text := "BYTEWORKS INC."
 @export_multiline var title_text := "BETWEEN\nLINES"
 @export var subtitle_text := "Trace the code. Understand the story."
-## The title's text size. The floor directory sets 30 for its one-line heading.
-@export var title_text_size := TITLE_TEXT_SIZE
 
 var _large_text := false
 var _stamp_holder: Control
@@ -38,7 +36,7 @@ func _ready() -> void:
 	_build_stamp()
 	_add_gap(STAMP_GAP)
 	_title_label = OfficeUiStyle.make_label(
-		title_text, OfficeUiStyle.CREAM, OfficeUiStyle.DISPLAY_FONT, title_text_size, true
+		title_text, OfficeUiStyle.CREAM, OfficeUiStyle.DISPLAY_FONT, TITLE_TEXT_SIZE, true
 	)
 	_title_label.name = "Title"
 	_title_label.add_theme_constant_override(&"line_spacing", TITLE_LINE_SPACING)

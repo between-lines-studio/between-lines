@@ -4,9 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://vm0wmggmfen0" path="res://features/world/scenes/office/room_shell_lounge.tscn" id="1_room_shell_lounge"]
 [ext_resource type="Resource" uid="uid://bdejgnivjfug2" path="res://features/world/resources/office/themes/floor_02_reception_desk.tres" id="2_floor_02_reception_desk"]
 [ext_resource type="PackedScene" uid="uid://c1o8wq31tkjh3" path="res://features/world/assets/environments/office/modules/decor/decor_emblem_lobby.glb" id="3_decor_emblem_lobby"]
-[ext_resource type="PackedScene" path="res://features/world/scenes/office/wall_collision.tscn" id="3_xccwe"]
 [ext_resource type="PackedScene" uid="uid://dw5rlw5ojohwk" path="res://features/world/scenes/office/lighting_afternoon.tscn" id="4_lighting_afternoon"]
-[ext_resource type="PackedScene" path="res://features/player/scenes/player/operations_manager.tscn" id="4_w1coh"]
 [ext_resource type="PackedScene" uid="uid://cytvqjodu0dij" path="res://features/world/scenes/objects/office_desk.tscn" id="5_office_desk"]
 [ext_resource type="PackedScene" uid="uid://bhesktxnd3r2h" path="res://features/world/scenes/objects/numeric_counter.tscn" id="6_numeric_counter"]
 [ext_resource type="FontFile" uid="uid://dp60b7s3umfia" path="res://features/ui/assets/fonts/fredoka.ttf" id="7_fredoka"]
@@ -42,6 +40,21 @@ _data = {
 &"flicker": SubResource("Animation_flicker")
 }
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_counter_white"]
+resource_name = "counter_white"
+albedo_color = Color(0.933, 0.945, 0.961, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_paint_lobby_blue"]
+resource_name = "paint_lobby_blue"
+albedo_color = Color(0.4, 0.553, 0.69, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_paint_lobby_blue_dark"]
+resource_name = "paint_lobby_blue_dark"
+albedo_color = Color(0.302, 0.435, 0.561, 1)
+roughness = 0.9
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_paint_lobby_blue_floor"]
 resource_name = "paint_lobby_blue_floor"
 albedo_color = Color(0.227, 0.337, 0.447, 1)
@@ -57,14 +70,6 @@ interactive_objects = Array[NodePath]([NodePath("Props/Reception/GuestCounter"),
 
 [node name="RoomShellLounge" parent="." unique_id=356300786 instance=ExtResource("1_room_shell_lounge")]
 room_theme = ExtResource("2_floor_02_reception_desk")
-
-[node name="WallCollision2" parent="RoomShellLounge" unique_id=1819451321 instance=ExtResource("3_xccwe")]
-
-[node name="OperationsManager" parent="RoomShellLounge/WallCollision2" unique_id=1693823154 instance=ExtResource("4_w1coh")]
-transform = Transform3D(1.34, 0, 0, 0, 1.34, 0, 0, 0, 1.34, -6.2, 0, 0.5)
-walk_speed = 1.55
-walk_animation_speed = 1.6
-collide_with_world = true
 
 [node name="Header" parent="RoomShellLounge/Decor/FloorBoard" parent_id_path=PackedInt32Array(356300786, 1384187638) index="3" unique_id=547107837]
 text = "FLOOR 2  ·  RECEPTION DESK"
@@ -117,8 +122,44 @@ transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0, -2)
 [node name="DeskLeft" parent="Props/Reception" unique_id=1320200103 instance=ExtResource("5_office_desk")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.74, 0, 0)
 
+[node name="office_desk_body" parent="Props/Reception/DeskLeft/Model" parent_id_path=PackedInt32Array(1320200103, 1255914177) index="0" unique_id=1757908616]
+surface_material_override/0 = SubResource("StandardMaterial3D_counter_white")
+surface_material_override/3 = SubResource("StandardMaterial3D_paint_lobby_blue")
+surface_material_override/4 = SubResource("StandardMaterial3D_paint_lobby_blue_dark")
+
+[node name="office_desk_drawer_1" parent="Props/Reception/DeskLeft/Model/office_desk_body" index="0" unique_id=212050019]
+surface_material_override/0 = SubResource("StandardMaterial3D_paint_lobby_blue")
+
+[node name="office_desk_drawer_2" parent="Props/Reception/DeskLeft/Model/office_desk_body" index="1" unique_id=1631725122]
+surface_material_override/0 = SubResource("StandardMaterial3D_paint_lobby_blue")
+
+[node name="office_desk_drawer_3" parent="Props/Reception/DeskLeft/Model/office_desk_body" index="2" unique_id=1320496878]
+surface_material_override/0 = SubResource("StandardMaterial3D_paint_lobby_blue")
+
+[node name="office_desk_counter" parent="Props/Reception/DeskLeft/Model" parent_id_path=PackedInt32Array(1320200103, 1255914177) index="1" unique_id=1329393742]
+surface_material_override/0 = SubResource("StandardMaterial3D_counter_white")
+surface_material_override/2 = SubResource("StandardMaterial3D_paint_lobby_blue")
+
 [node name="DeskRight" parent="Props/Reception" unique_id=1320200104 instance=ExtResource("5_office_desk")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.74, 0, 0)
+
+[node name="office_desk_body" parent="Props/Reception/DeskRight/Model" parent_id_path=PackedInt32Array(1320200104, 1255914177) index="0" unique_id=1757908616]
+surface_material_override/0 = SubResource("StandardMaterial3D_counter_white")
+surface_material_override/3 = SubResource("StandardMaterial3D_paint_lobby_blue")
+surface_material_override/4 = SubResource("StandardMaterial3D_paint_lobby_blue_dark")
+
+[node name="office_desk_drawer_1" parent="Props/Reception/DeskRight/Model/office_desk_body" index="0" unique_id=212050019]
+surface_material_override/0 = SubResource("StandardMaterial3D_paint_lobby_blue")
+
+[node name="office_desk_drawer_2" parent="Props/Reception/DeskRight/Model/office_desk_body" index="1" unique_id=1631725122]
+surface_material_override/0 = SubResource("StandardMaterial3D_paint_lobby_blue")
+
+[node name="office_desk_drawer_3" parent="Props/Reception/DeskRight/Model/office_desk_body" index="2" unique_id=1320496878]
+surface_material_override/0 = SubResource("StandardMaterial3D_paint_lobby_blue")
+
+[node name="office_desk_counter" parent="Props/Reception/DeskRight/Model" parent_id_path=PackedInt32Array(1320200104, 1255914177) index="1" unique_id=1329393742]
+surface_material_override/0 = SubResource("StandardMaterial3D_counter_white")
+surface_material_override/2 = SubResource("StandardMaterial3D_paint_lobby_blue")
 
 [node name="GuestCounter" parent="Props/Reception" unique_id=1320200105 instance=ExtResource("6_numeric_counter")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8825, 0.25)
@@ -195,7 +236,7 @@ transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 4.25, 0, 0)
 [node name="Rug" parent="Props/Waiting" unique_id=1320200121 instance=ExtResource("13_rug")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0, 0, 0)
 
-[node name="rug_body" parent="Props/Waiting/Rug/Model" parent_id_path=PackedInt32Array(1320200121, 426682380) index="0" unique_id=1713339335]
+[node name="rug_body" parent="Props/Waiting/Rug/Model" parent_id_path=PackedInt32Array(1320200121, 426682380) index="0" unique_id=484552719]
 surface_material_override/0 = SubResource("StandardMaterial3D_paint_lobby_blue_floor")
 
 [node name="VisitorChair1" parent="Props/Waiting" unique_id=1320200122 instance=ExtResource("14_visitor_chair")]
@@ -226,7 +267,7 @@ outline_size = 14
 [node name="FloorLamp" parent="Props/Waiting" unique_id=1320200128 instance=ExtResource("15_floor_lamp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 0, 1.6)
 
-[node name="floor_lamp_body" parent="Props/Waiting/FloorLamp/Model" parent_id_path=PackedInt32Array(1320200128, 337144057) index="0" unique_id=1077957906]
+[node name="floor_lamp_body" parent="Props/Waiting/FloorLamp/Model" parent_id_path=PackedInt32Array(1320200128, 337144057) index="0" unique_id=1751941271]
 surface_material_override/2 = SubResource("StandardMaterial3D_paper_warm")
 
 [node name="FloorMarkings" type="Node3D" parent="Props" unique_id=1320200129]

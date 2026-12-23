@@ -14,7 +14,6 @@
 [ext_resource type="PackedScene" uid="uid://btt20a1wa0vdx" path="res://features/world/assets/environments/office/modules/decor/decor_loft_pipes.glb" id="12_decor_loft_pipes"]
 [ext_resource type="PackedScene" uid="uid://d1g4cgreywey5" path="res://features/world/assets/environments/office/modules/decor/decor_loft_duct.glb" id="13_decor_loft_duct"]
 [ext_resource type="PackedScene" uid="uid://cwfxw3s8dhqlr" path="res://features/world/assets/environments/office/modules/decor/decor_loft_duct_streamers.glb" id="14_decor_loft_duct_streamers"]
-[ext_resource type="PackedScene" path="res://features/world/scenes/office/wall_collision.tscn" id="wc_wall_collision"]
 
 [sub_resource type="Animation" id="Animation_wind"]
 resource_name = "wind"
@@ -235,8 +234,6 @@ script = ExtResource("1_office_room_shell")
 [node name="Windows" parent="." unique_id=500680368 instance=ExtResource("4_windows_loft")]
 
 [node name="Elevator" parent="." unique_id=1946816684 instance=ExtResource("5_elevator")]
-
-[node name="WallCollision" parent="." instance=ExtResource("wc_wall_collision")]
 
 [node name="Decor" type="Node3D" parent="." unique_id=1442581095]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.025)
