@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dxnrcd6ydkspt"]
 [ext_resource type="Script" path="res://features/gameplay/scripts/floor_object_config.gd" id="23_floor_object_config"]
 
+[ext_resource type="PackedScene" path="res://features/player/scenes/player/operations_manager.tscn" id="1_7dghx"]
 [ext_resource type="PackedScene" uid="uid://vm0wmggmfen0" path="res://features/world/scenes/office/room_shell_lounge.tscn" id="1_room_shell_lounge"]
 [ext_resource type="Resource" uid="uid://dcjyu224n62h4" path="res://features/world/resources/office/themes/floor_01_guest_area.tres" id="2_floor_01_guest_area"]
 [ext_resource type="PackedScene" uid="uid://c1o8wq31tkjh3" path="res://features/world/assets/environments/office/modules/decor/decor_emblem_lobby.glb" id="3_decor_emblem_lobby"]

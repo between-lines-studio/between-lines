@@ -19,7 +19,11 @@ const IDLE_ANIMATION := &"idle"
 @export_range(0.0, 1.0, 0.01) var personal_space := 0.4
 ## Turn back toward the camera when standing still.
 @export var face_camera_when_idle := false
+@export var collide_with_world := false
+@export_range(0.05, 1.0, 0.01) var body_radius := 0.22
+@export_flags_3d_physics var collision_mask := 1
 
+var _query: PhysicsShapeQueryParameters3D
 var _far_z := -INF
 var _near_z := INF
 var _far_half_width := INF
@@ -56,6 +60,12 @@ func _ready() -> void:
 	var settings := get_node_or_null(^"/root/UserSettings")
 	if settings != null:
 		_follow_user_settings(settings)
+	if collide_with_world:
+		var shape := SphereShape3D.new()
+		shape.radius = body_radius
+		_query = PhysicsShapeQueryParameters3D.new()
+		_query.shape = shape
+		_query.collision_mask = collision_mask
 
 
 ## With reduced motion the figure holds its rest pose instead of looping the idle clip and
@@ -101,7 +111,12 @@ func walk(direction: Vector2, delta: float) -> void:
 	var step := direction.limit_length() * walk_speed * delta
 	# Only the character that is walking steps around others; standing ones hold their ground.
 	if not step.is_zero_approx():
-		var candidate := _clamp_to_walk_area(_keep_clear(position + Vector3(step.x, 0.0, step.y)))
+		var target := _keep_clear(position + Vector3(step.x, 0.0, step.y))
+		var candidate: Vector3
+		if collide_with_world:
+			candidate = _sweep(position, target - position)
+		else:
+			candidate = _clamp_to_walk_area(target)
 		# Clamping to the floor edge can undo the side-step, so check the final spot again.
 		if not _crowds_someone(candidate):
 			position = candidate
@@ -171,6 +186,23 @@ func _crowds_someone(target: Vector3) -> bool:
 		if new_distance < gap - 0.001 and new_distance < old_distance:
 			return true
 	return false
+
+
+## Moves along x, then z, stopping each part at the first wall or prop, so the walker slides.
+func _sweep(from: Vector3, motion: Vector3) -> Vector3:
+	var parent := get_parent_node_3d()
+	var to_world := parent.global_transform if parent else Transform3D.IDENTITY
+	var lift := Vector3.UP * (body_radius + 0.05)
+	var space := get_world_3d().direct_space_state
+	var result := from
+	for part: Vector3 in [Vector3(motion.x, 0.0, 0.0), Vector3(0.0, 0.0, motion.z)]:
+		if part.is_zero_approx():
+			continue
+		_query.transform = Transform3D(Basis.IDENTITY, to_world * (result + lift))
+		_query.motion = to_world.basis * part
+		var fractions := space.cast_motion(_query)
+		result += part * fractions[0]
+	return result
 
 
 func _clamp_to_walk_area(target: Vector3) -> Vector3:

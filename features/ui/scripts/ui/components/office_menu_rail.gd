@@ -2,7 +2,7 @@ class_name OfficeMenuRail
 extends Panel
 
 ## The dark menu rail on the left of the title screen: branding, the menu buttons and the
-## control hints in one column. The buttons grow to fill the space between the two section
+## version footer in one column. The buttons grow to fill the space between the two section
 ## gaps (rail_layout), so there is no empty band and nothing pinned to the bottom.
 
 signal action_selected(action: StringName)
@@ -18,6 +18,7 @@ const CONTINUE_ACTION := &"continue"
 const NEW_GAME_ACTION := &"play"
 ## Between the subtitle and the buttons, and between the buttons and the footer, at 720.
 const SECTION_GAP := 24
+const VERSION_TEXT_SIZE := 14
 
 @export var brand_text := "BYTEWORKS INC."
 @export_multiline var title_text := "BETWEEN\nLINES"
@@ -37,7 +38,7 @@ var _fit_queued := false
 @onready var _section_gap_top: Control = %SectionGapTop
 @onready var _actions: OfficeMenuActionList = %Actions
 @onready var _section_gap_bottom: Control = %SectionGapBottom
-@onready var _hints: OfficeControlHints = %ControlHints
+@onready var _version: Label = %Version
 
 
 func _ready() -> void:
@@ -49,12 +50,13 @@ func _ready() -> void:
 	_actions.action_selected.connect(_forward_action)
 	_actions.click_requested.connect(_forward_click)
 	_actions.action_focused.connect(_forward_focus)
-	_hints.set_rows(OfficeControlHints.menu_rows())
 	var version := str(ProjectSettings.get_setting("application/config/version", ""))
-	_hints.set_trailing_text("v%s" % version if not version.is_empty() else "")
+	_version.text = "v%s" % version if not version.is_empty() else ""
+	OfficeUiStyle.style_text(_version, OfficeUiStyle.BODY_FONT, VERSION_TEXT_SIZE)
+	_version.add_theme_color_override(&"font_color", OfficeUiStyle.QUIET_TEXT)
 	resized.connect(_fit_buttons)
 	_branding.minimum_size_changed.connect(_queue_fit)
-	_hints.minimum_size_changed.connect(_queue_fit)
+	_version.minimum_size_changed.connect(_queue_fit)
 	_fit_buttons()
 
 
@@ -160,16 +162,8 @@ func set_actions_focusable(enabled: bool) -> void:
 func set_large_text(enabled: bool) -> void:
 	_branding.set_large_text(enabled)
 	_actions.set_large_text(enabled)
-	_hints.set_large_text(enabled)
+	OfficeUiStyle.apply_large_text(_version, enabled)
 	_fit_buttons()
-
-
-func set_input_device(device: OfficeControlHints.InputDevice) -> void:
-	_hints.set_input_device(device)
-
-
-func control_hints() -> OfficeControlHints:
-	return _hints
 
 
 ## Applies the height rule for the rail's current height.
@@ -187,7 +181,7 @@ func _fit_buttons() -> void:
 		size.y
 		- padding
 		- _branding.get_combined_minimum_size().y
-		- _hints.get_combined_minimum_size().y
+		- _version.get_combined_minimum_size().y
 		- base_total
 	)
 	var layout := rail_layout(budget, counts)
