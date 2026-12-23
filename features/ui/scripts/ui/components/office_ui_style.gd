@@ -31,9 +31,17 @@ const _TEXT_META := &"office_text_style"
 ## Every control that draws a focus ring joins this group and has refresh_focus_ring(), which
 ## redraws it when the focus-visible state changes.
 const FOCUS_RING_GROUP := &"office_focus_ring"
-## Keyboard and controller moves that show the focus ring again.
+## Keyboard and controller moves that show the focus ring again. Page Up and Page Down jump
+## a chapter on the floor directory.
 const NAVIGATION_ACTIONS: Array[StringName] = [
-	&"ui_up", &"ui_down", &"ui_left", &"ui_right", &"ui_focus_next", &"ui_focus_prev"
+	&"ui_up",
+	&"ui_down",
+	&"ui_left",
+	&"ui_right",
+	&"ui_focus_next",
+	&"ui_focus_prev",
+	&"ui_page_up",
+	&"ui_page_down",
 ]
 ## A mouse must move at least this far (logical px) from where it rested at the last
 ## navigation input to hide the rings, so a resting or jittery mouse can't hide them.
@@ -126,6 +134,12 @@ static func _apply_text(control: Control, base: Font, font_size: int, caps: bool
 ## True while focus rings should show: the last navigation came from a keyboard or controller.
 static func focus_ring_visible() -> bool:
 	return _focus_ring_visible
+
+
+## True while the pointer is the most recent input: the inverse of focus_ring_visible, so a
+## screen that follows the hovered item (the floor card) and the focus rings never disagree.
+static func pointer_mode() -> bool:
+	return not _focus_ring_visible
 
 
 ## Shows or hides every focus ring in tree. Unchanged state redraws nothing.

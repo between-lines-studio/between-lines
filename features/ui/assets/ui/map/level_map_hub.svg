@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160">
+  <!-- Lift Lobby hub: floor-indicator dial. Flat fills, office_ui_style palette. -->
+  <!-- soft down-right shadow -->
+  <circle cx="81" cy="81" r="72" fill="#1a120b" fill-opacity="0.35"/>
+  <!-- bezel: kraft_dark ring, thick ink outline -->
+  <circle cx="76" cy="76" r="68" fill="#8a5a34" stroke="#2b1d10" stroke-width="8"/>
+  <!-- face -->
+  <circle cx="76" cy="76" r="54" fill="#e3c896" stroke="#2b1d10" stroke-width="4"/>
+  <!-- bezel screws -->
+  <g fill="#c9a86a" stroke="#2b1d10" stroke-width="2.5">
+    <circle cx="32.9" cy="119.1" r="4.5"/>
+    <circle cx="119.1" cy="119.1" r="4.5"/>
+  </g>
+  <g stroke="#2b1d10" stroke-width="2" stroke-linecap="round">
+    <line x1="30.1" y1="121.9" x2="35.7" y2="116.3"/>
+    <line x1="116.3" y1="121.9" x2="121.9" y2="116.3"/>
+  </g>
+  <!-- tick marks: major -->
+  <g stroke="#2b1d10" stroke-width="5" stroke-linecap="round">
+    <line x1="76" y1="38" x2="76" y2="27" transform="rotate(-60 76 76)"/>
+    <line x1="76" y1="38" x2="76" y2="27" transform="rotate(-30 76 76)"/>
+    <line x1="76" y1="38" x2="76" y2="27"/>
+    <line x1="76" y1="38" x2="76" y2="27" transform="rotate(30 76 76)"/>
+    <line x1="76" y1="38" x2="76" y2="27" transform="rotate(60 76 76)"/>
+  </g>
+  <!-- tick marks: minor -->
+  <g stroke="#2b1d10" stroke-width="3" stroke-linecap="round">
+    <line x1="76" y1="33" x2="76" y2="27" transform="rotate(-45 76 76)"/>
+    <line x1="76" y1="33" x2="76" y2="27" transform="rotate(-15 76 76)"/>
+    <line x1="76" y1="33" x2="76" y2="27" transform="rotate(15 76 76)"/>
+    <line x1="76" y1="33" x2="76" y2="27" transform="rotate(45 76 76)"/>
+  </g>
+  <!-- "G" label, drawn as a path -->
+  <path d="M84.5 99.5 A12 12 0 1 0 88 108 H78" fill="none" stroke="#2b1d10" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- needle: tape, resting at the ground tick -->
+  <polygon points="76,32 82,76 76,88 70,76" fill="#f5c842" stroke="#2b1d10" stroke-width="3.5" stroke-linejoin="round" transform="rotate(-60 76 76)"/>
+  <!-- pivot -->
+  <circle cx="76" cy="76" r="8" fill="#2b1d10"/>
+  <circle cx="76" cy="76" r="3.5" fill="#f5c842"/>
+</svg>
