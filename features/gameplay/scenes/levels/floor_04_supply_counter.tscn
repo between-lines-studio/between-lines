@@ -4,7 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://ijcd3by8ayp5" path="res://features/world/scenes/office/room_shell_arched.tscn" id="1_room_shell_arched"]
 [ext_resource type="Resource" uid="uid://cwgq4pexxhhdb" path="res://features/world/resources/office/themes/floor_04_supply_counter.tres" id="2_floor_04_supply_counter"]
 [ext_resource type="PackedScene" uid="uid://c1o8wq31tkjh3" path="res://features/world/assets/environments/office/modules/decor/decor_emblem_lobby.glb" id="3_decor_emblem_lobby"]
-[ext_resource type="PackedScene" uid="uid://c8sd7dur14pao" path="res://features/world/scenes/office/lighting_cloudy.tscn" id="4_lighting_cloudy"]
+[ext_resource type="PackedScene" path="res://features/world/scenes/office/lighting_dawn.tscn" id="4_lighting_dawn"]
 [ext_resource type="PackedScene" uid="uid://cjyvo8uxj86jr" path="res://features/world/scenes/objects/display_board.tscn" id="5_display_board"]
 [ext_resource type="PackedScene" uid="uid://boknxfo653ymx" path="res://features/world/scenes/objects/side_table.tscn" id="6_side_table"]
 [ext_resource type="PackedScene" uid="uid://c2eijfy6gietu" path="res://features/world/scenes/objects/storage_bin.tscn" id="7_storage_bin"]
@@ -67,7 +67,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.92, 3, -5.07)
 [node name="HeaterCovers" parent="RoomShellArched/Arched" parent_id_path=PackedInt32Array(1063910327, 904808619) index="2" unique_id=935878086]
 visible = false
 
-[node name="LightingCloudy" parent="." unique_id=847561636 instance=ExtResource("4_lighting_cloudy")]
+[node name="LightingDawn" parent="." unique_id=847561636 instance=ExtResource("4_lighting_dawn")]
 
 [node name="PreviewCamera" type="Camera3D" parent="." unique_id=506471646]
 transform = Transform3D(1, 0, 0, 0, 0.49999997, 0.86602545, 0, -0.86602545, 0.49999997, 0, 18.99, 9.9)

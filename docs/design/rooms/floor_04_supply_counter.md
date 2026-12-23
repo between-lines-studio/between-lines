@@ -3,8 +3,8 @@
 | Item | Value |
 | --- | --- |
 | Scene | `features/gameplay/scenes/levels/floor_04_supply_counter.tscn` |
-| Room shell and lighting | `room_shell_arched.tscn` (`RoomShellArched`), `lighting_cloudy.tscn` (`LightingCloudy`, unchanged), `PreviewCamera` (keep as is). No `Flicker` on this floor |
-| Theme | `features/world/resources/office/themes/floor_04_supply_counter.tres` (walls cream #e6dec9, warm brown tiles #8c7358 / #79634b, trim sage #78965c) |
+| Room shell and lighting | `room_shell_arched.tscn` (`RoomShellArched`), `lighting_dawn.tscn` (`LightingDawn`: rainy dawn, rain in the windows under a lilac-to-rose sky, soft lilac light from the right-rear windows, lavender shadows, bright warm lamps, two faint cool sunbeam shafts that belong to the lighting scene), `PreviewCamera` (keep as is). No `Flicker` on this floor |
+| Theme | `features/world/resources/office/themes/floor_04_supply_counter.tres` (walls pale sage plaster #dee0cb, terracotta quarry tiles #8a6856 / #785747, grout #4d382e, trim sage #78965c) |
 | Concept | "A stocked supply counter": deliveries come up in the lift, are laid out on an intake table, and are carried to colour-coded supply bins. The stock board and the counter's TOTAL display show each sum. The direct aisle from the lift is blocked by a pallet of boxes |
 | Status | Approved and built. Fix round 1 after the room-critic (3.6): a front-right floor lamp and a low right-middle side table for R6; file folders in zones 2 and 3 for R7; both rack boxes on one shelf; raised flat captions on the seven bins; placement changes for the side table, stock bin, stock lamp, filing cabinet and back-right planter |
 | Test | `features/world/tests/unit/objects/test_floor_04_props.gd` (to be written by the set-dresser, like floors 1 and 2) |

@@ -1,0 +1,119 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" uid="uid://bo40h3n171jcr" path="res://features/world/scenes/office/lighting.tscn" id="1_lighting"]
+[ext_resource type="PackedScene" uid="uid://di2pawd1m76j5" path="res://features/world/scenes/office/window_backdrop.tscn" id="2_window_backdrop"]
+[ext_resource type="Resource" path="res://features/world/resources/office/weather/backdrop_dawn.tres" id="3_backdrop_dawn"]
+[ext_resource type="Shader" path="res://features/world/resources/office/sunbeam.gdshader" id="4_sunbeam"]
+
+[sub_resource type="Environment" id="Environment_room"]
+background_mode = 1
+background_color = Color(0.0706, 0.0392, 0.0784, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.72, 0.7, 0.8, 1)
+ambient_light_energy = 0.45
+tonemap_mode = 2
+tonemap_exposure = 0.95
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_beam_wide"]
+render_priority = 0
+shader = ExtResource("4_sunbeam")
+shader_parameter/beam_size = Vector3(2.7, 2.4, 7.98)
+shader_parameter/beam_color = Color(0.82, 0.84, 0.95, 1)
+shader_parameter/intensity = 0.14
+
+[sub_resource type="BoxMesh" id="BoxMesh_beam_wide"]
+material = SubResource("ShaderMaterial_beam_wide")
+size = Vector3(2.7, 2.4, 7.98)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_beam_narrow"]
+render_priority = 0
+shader = ExtResource("4_sunbeam")
+shader_parameter/beam_size = Vector3(1.1, 2.4, 7.98)
+shader_parameter/beam_color = Color(0.82, 0.84, 0.95, 1)
+shader_parameter/intensity = 0.09
+
+[sub_resource type="BoxMesh" id="BoxMesh_beam_narrow"]
+material = SubResource("ShaderMaterial_beam_narrow")
+size = Vector3(1.1, 2.4, 7.98)
+
+[node name="LightingDawn" unique_id=1584203317 instance=ExtResource("1_lighting")]
+
+[node name="Lamp00" parent="Lamps" parent_id_path=PackedInt32Array(2115773929) index="0" unique_id=856639675]
+light_color = Color(1, 0.808, 0.561, 1)
+light_energy = 1.35
+
+[node name="Lamp01" parent="Lamps" parent_id_path=PackedInt32Array(2115773929) index="1" unique_id=1746301818]
+light_color = Color(1, 0.808, 0.561, 1)
+light_energy = 1.35
+
+[node name="Lamp02" parent="Lamps" parent_id_path=PackedInt32Array(2115773929) index="2" unique_id=1335870924]
+light_color = Color(1, 0.808, 0.561, 1)
+light_energy = 1.35
+
+[node name="Lamp03" parent="Lamps" parent_id_path=PackedInt32Array(2115773929) index="3" unique_id=1122494463]
+light_color = Color(1, 0.808, 0.561, 1)
+light_energy = 1.35
+
+[node name="Lamp04" parent="Lamps" parent_id_path=PackedInt32Array(2115773929) index="4" unique_id=411653355]
+light_color = Color(1, 0.808, 0.561, 1)
+light_energy = 1.35
+
+[node name="KeyLight" parent="." index="1" unique_id=66208185]
+transform = Transform3D(-0.3227, -0.2907, 0.9008, 0, 0.9517, 0.3071, -0.9465, 0.0991, -0.3071, 0, 0, 0)
+shadow_caster_mask = 4294967293
+light_color = Color(0.86, 0.82, 0.9, 1)
+light_energy = 0.35
+
+[node name="FillLight" parent="." index="2" unique_id=931145985]
+light_color = Color(0.66, 0.64, 0.84, 1)
+light_energy = 0.3
+
+[node name="WorldEnvironment" parent="." index="3" unique_id=177956261]
+environment = SubResource("Environment_room")
+
+[node name="WindowBackdrop" parent="." index="4" unique_id=2143350792 instance=ExtResource("2_window_backdrop")]
+weather = ExtResource("3_backdrop_dawn")
+
+[node name="FillBack" parent="WindowBackdrop" index="1" unique_id=1311976213]
+light_color = Color(0.82, 0.8, 0.88, 1)
+light_energy = 0.4
+
+[node name="FillLeft" parent="WindowBackdrop" index="2" unique_id=1573476915]
+light_color = Color(0.82, 0.8, 0.88, 1)
+light_energy = 0.4
+
+[node name="FillRight" parent="WindowBackdrop" index="3" unique_id=920226121]
+light_color = Color(0.82, 0.8, 0.88, 1)
+light_energy = 0.4
+
+[node name="SpotBackLeft" parent="WindowBackdrop" index="4" unique_id=471116591]
+light_color = Color(0.82, 0.8, 0.88, 1)
+
+[node name="SpotBackRight" parent="WindowBackdrop" index="5" unique_id=540713621]
+light_color = Color(0.82, 0.8, 0.88, 1)
+
+[node name="SpotLeftRear" parent="WindowBackdrop" index="6" unique_id=673075277]
+light_color = Color(0.82, 0.8, 0.88, 1)
+
+[node name="SpotLeftFront" parent="WindowBackdrop" index="7" unique_id=1169536714]
+light_color = Color(0.82, 0.8, 0.88, 1)
+
+[node name="SpotRightRear" parent="WindowBackdrop" index="8" unique_id=1271337910]
+light_color = Color(0.82, 0.8, 0.88, 1)
+
+[node name="SpotRightFront" parent="WindowBackdrop" index="9" unique_id=490969618]
+light_color = Color(0.82, 0.8, 0.88, 1)
+
+[node name="Sunbeams" type="Node3D" parent="." unique_id=1722049381]
+
+[node name="BeamCentre" type="MeshInstance3D" parent="Sunbeams" unique_id=1722049382]
+transform = Transform3D(-0.3227, -0.2907, 0.9008, 0, 0.9517, 0.3071, -0.9465, 0.0991, -0.3071, 3.257, 1.225, 1.025)
+cast_shadow = 0
+mesh = SubResource("BoxMesh_beam_wide")
+
+[node name="BeamRear" type="MeshInstance3D" parent="Sunbeams" unique_id=1722049383]
+transform = Transform3D(-0.3227, -0.2907, 0.9008, 0, 0.9517, 0.3071, -0.9465, 0.0991, -0.3071, 3.257, 1.225, -2.025)
+cast_shadow = 0
+mesh = SubResource("BoxMesh_beam_narrow")
+
+[editable path="WindowBackdrop"]
