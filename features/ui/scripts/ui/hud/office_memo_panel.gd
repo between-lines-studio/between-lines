@@ -9,13 +9,20 @@ signal language_changed(language_id: String)
 const Loader = preload("res://features/puzzles/scripts/puzzles/challenge_loader.gd")
 const TaskSkin = preload("res://features/ui/scripts/ui/learning_task_skin.gd")
 const Languages = preload("res://features/learning/resources/language_activities.gd")
-const PHASES := ["READ", "ACT", "RUN", "CHECK"]
+const PHASE_PROMPTS := {
+	"WATCH": "Watch the faulty run",
+	"FIND": "Find the bug",
+	"FIX": "Fix the bug",
+	"CHECK": "Check your result",
+	"EXPLAIN": "Explain your result",
+}
 
 var collapsed := false
 var floor_id := 0
 var challenge_id := 0
 var language_id := Languages.PYTHON
-var phase := "READ"
+var phases: Array[String] = []
+var phase := ""
 var _slide: Tween
 var _speed := 1
 var _objective := ""
@@ -43,13 +50,6 @@ func _ready() -> void:
 	var paper := TaskSkin.panel_style(&"paper")
 	paper.set_content_margin_all(14)
 	%Memo.add_theme_stylebox_override("panel", paper)
-	for title in PHASES:
-		var chip := Label.new()
-		chip.text = title
-		chip.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		chip.add_theme_font_size_override("font_size", 12)
-		chip.add_theme_font_override("font", %Action.get_theme_font("font"))
-		%Phases.add_child(chip)
 	%Snippet.language_requested.connect(set_language)
 	_setup_controls()
 	clear_challenge()
@@ -68,15 +68,14 @@ func _display(data: Dictionary, language: String) -> void:
 	floor_id = data.floor_id
 	challenge_id = data.challenge_id
 	language_id = language
-	%Challenge.text = "%d · %s" % [data.level_id, data.mode]
-	%Room.text = data.room_name
+	%Challenge.text = "%d · %s" % [data.level_id, data.room_name]
 	%Concept.text = data.concept.trim_suffix(".")
 	set_steps([])
 	_objective = data.objective
 	_instruction = data.instruction
 	_show_note(&"Intro")
 	%Snippet.show_code(data.code, language)
-	set_phase("READ")
+	_build_phases(data.mode)
 	$Margin/Scroll.scroll_vertical = 0
 	show()
 
@@ -98,8 +97,35 @@ func highlight_line(number: int) -> void:
 	_update_action()
 
 
+func _clear_phases() -> void:
+	phase = ""
+	phases.clear()
+	for chip in %Phases.get_children():
+		%Phases.remove_child(chip)
+		chip.queue_free()
+
+
+func _build_phases(mode: String) -> void:
+	_clear_phases()
+	if mode.contains("Debug"):
+		phases.append_array(["WATCH", "FIND", "FIX"])
+	else:
+		phases.append("READ")
+	phases.append_array(["ACT", "RUN", "CHECK"])
+	if mode.contains("Explain"):
+		phases.append("EXPLAIN")
+	for title in phases:
+		var chip := Label.new()
+		chip.text = title
+		chip.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		chip.add_theme_font_size_override("font_size", 12)
+		chip.add_theme_font_override("font", %Action.get_theme_font("font"))
+		%Phases.add_child(chip)
+	set_phase(phases[0])
+
+
 func set_phase(value: String) -> void:
-	if value.to_upper() not in PHASES:
+	if value.to_upper() not in phases:
 		return
 	phase = value.to_upper()
 	for chip in %Phases.get_children():
@@ -119,8 +145,8 @@ func set_phase(value: String) -> void:
 
 func _update_action() -> void:
 	var line: int = %Snippet.active_line
-	if phase == "CHECK":
-		%Action.text = "Check your result"
+	if phase in PHASE_PROMPTS:
+		%Action.text = PHASE_PROMPTS[phase]
 	elif line > 0:
 		%Action.text = ("Run line " if phase == "RUN" else "Act out line ") + str(line)
 	else:
@@ -135,9 +161,9 @@ func clear_challenge() -> void:
 	set_steps([])
 	floor_id = 0
 	challenge_id = 0
-	phase = "READ"
+	_clear_phases()
 	%Snippet.show_code("", language_id)
-	for label in [%Room, %Concept, %Challenge, %Objective, %Instruction, %Action]:
+	for label in [%Concept, %Challenge, %Objective, %Instruction, %Action]:
 		label.text = ""
 	hide()
 

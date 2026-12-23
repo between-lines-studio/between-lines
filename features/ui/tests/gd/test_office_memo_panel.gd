@@ -2,6 +2,9 @@ extends SceneTree
 
 const Preview = preload("res://features/ui/scenes/ui/previews/office_memo_preview.tscn")
 const Loader = preload("res://features/puzzles/scripts/puzzles/challenge_loader.gd")
+const TaskSkin = preload("res://features/ui/scripts/ui/learning_task_skin.gd")
+const ACT_PHASES := ["READ", "ACT", "RUN", "CHECK"]
+const DEBUG_PHASES := ["WATCH", "FIND", "FIX", "ACT", "RUN", "CHECK"]
 
 var _failed := false
 
@@ -27,7 +30,8 @@ func _run() -> void:
 	var selectors := preview.get_node("Dock/Panel/Controls/Selectors")
 	await _settle()
 	_check(hud.floor_id == 1 and hud.challenge_id == 1, "Campaign start")
-	_check(hud.get_node("%Room").text == "Guest Area", "First room")
+	_check(hud.get_node("%Challenge").text == "1 · Guest Area", "First title")
+	_check(not hud.has_node("%Room"), "No duplicate room label")
 	_check(hud.get_node("%Memo").visible, "Show the assignment on entry")
 	_check(not preview.get_node("Dock").visible, "Debug selectors hidden")
 	_check(selectors.get_child(0).item_count == 30, "Only campaign floors")
@@ -72,7 +76,7 @@ func _run() -> void:
 	_check(not dock.get_global_rect().intersects(hud.get_global_rect()), "No HUD overlap")
 	_select(selectors.get_child(1), 1)
 	_check(hud.challenge_id == 2 and _source(snippet) == "badges = 2", "Second task")
-	_select(selectors.get_child(1), 0)
+	await _check_phase_picker(hud, selectors)
 	_press_key(KEY_F2)
 	_check(not preview.get_node("Dock").visible, "F2 hides selectors")
 	await _settle()
@@ -109,6 +113,7 @@ func _run() -> void:
 	await _check_listings(hud, snippet)
 	_check(not hud.load_challenge(31, 1), "Reject missing floor")
 	_check(not hud.visible and snippet.line_count() == 0, "Clear outdated content")
+	_check(hud.get_node("%Phases").get_child_count() == 0, "Clear outdated phases")
 	preview.queue_free()
 	await process_frame
 	if not _failed:
@@ -132,6 +137,80 @@ func _check_tabs(hud: Node, snippet: Node) -> void:
 			_check(tabs.get_node(other).button_pressed == (other == label), "Active " + label)
 
 
+func _check_phase_picker(hud: Node, selectors: Node) -> void:
+	var floor_picker := selectors.get_child(0) as OptionButton
+	var challenge := selectors.get_child(1) as OptionButton
+	var picker := selectors.get_child(2) as OptionButton
+	var action := hud.get_node("%Action") as Label
+	_select(challenge, 3)
+	_check(picker.item_count == 5 and picker.get_item_text(4) == "Explain", "Explain picker")
+	_select(floor_picker, 7)
+	_check(picker.item_count == 6 and picker.get_item_text(5) == "Check", "Debug picker")
+	_check(picker.selected == 0 and action.text == "Watch the faulty run", "Start with Watch")
+	hud.set_phase("explain")
+	_check(hud.phase == "WATCH", "Reject unavailable phases")
+	_select(picker, 1)
+	_check(hud.phase == "FIND" and action.text == "Find the bug", "Find phase")
+	_select(picker, 2)
+	_check(hud.phase == "FIX" and action.text == "Fix the bug", "Fix phase")
+	_select(floor_picker, 29)
+	_check(picker.selected == 0 and hud.phase == "WATCH", "Reset on combined challenge")
+	var options: Array[String] = []
+	for i in range(picker.item_count):
+		options.append(picker.get_item_text(i).to_upper())
+	_check(options == DEBUG_PHASES + ["EXPLAIN"], "Combined picker")
+	_select(picker, 6)
+	_check(hud.phase == "EXPLAIN" and action.text == "Explain your result", "Explain phase")
+	hud.set_language("typescript")
+	_check(picker.selected == 6 and hud.phase == "EXPLAIN", "Keep Explain on language change")
+	await _settle()
+	_check_header_layout(hud)
+	await _capture("debug-explain")
+	hud.set_language("python")
+	_select(floor_picker, 0)
+	_select(challenge, 0)
+	_check(picker.item_count == 4 and picker.selected == 0, "Reset picker for Guided")
+	_check(hud.phase == "READ" and hud.phases == ACT_PHASES, "Reset Guided objectives")
+
+
+func _check_header_layout(hud: Node) -> void:
+	var header: Rect2 = hud.get_node("%Header").get_global_rect()
+	var title := hud.get_node("%Challenge") as Label
+	var phases := hud.get_node("%Phases") as HFlowContainer
+	_check(hud.get_global_rect().encloses(header), "Header fits sidebar")
+	_check(title.get_visible_line_count() == title.get_line_count(), "Long title fits")
+	_check(title.get_global_rect().end.x <= hud.get_node("%Menu").global_position.x, "Menu fits")
+	if root.get_visible_rect().size.x <= root.content_scale_size.x:
+		_check(phases.get_line_count() > 1, "Seven phases wrap at the project viewport width")
+	var links_top: float = hud.get_node("%Intro").global_position.y
+	for chip in phases.get_children():
+		_check(header.encloses(chip.get_global_rect()), "Chip fits header " + chip.text)
+		_check(chip.get_global_rect().end.y <= links_top, "Links fit")
+		var highlighted: bool = chip.get_theme_stylebox("normal").bg_color == TaskSkin.TAPE
+		_check(highlighted == (chip.text == "EXPLAIN"), "Active chip " + chip.text)
+
+
+func _check_header(hud: Node, data: Dictionary) -> void:
+	var context := "Level %d (%s) " % [data.level_id, data.language_id]
+	var title := "%d · %s" % [data.level_id, data.room_name]
+	_check(hud.get_node("%Challenge").text == title, context + "title")
+	_check(hud.get_node("%Concept").text == data.concept.trim_suffix("."), context + "concept")
+	var expected := ACT_PHASES
+	match data.level_id:
+		32, 68:
+			expected = DEBUG_PHASES
+		100, 120:
+			expected = DEBUG_PHASES + ["EXPLAIN"]
+		_:
+			if data.challenge_id == 4:
+				expected = ACT_PHASES + ["EXPLAIN"]
+	var displayed: Array[String] = []
+	for chip in hud.get_node("%Phases").get_children():
+		displayed.append(chip.text)
+	_check(displayed == expected, context + "objective order")
+	_check(hud.phase == expected[0], context + "initial phase")
+
+
 func _check_listings(hud: Node, snippet: Node) -> void:
 	_check(hud.load_challenge(1, 1, "javascript_typescript"), "Legacy picker ID")
 	_check(snippet.get_node("Content/Tabs/JS").button_pressed, "Legacy picker selects JS")
@@ -151,7 +230,8 @@ func _check_listings(hud: Node, snippet: Node) -> void:
 		for language in ["python", "javascript", "typescript"]:
 			var data := Loader.load_level(level, language)
 			_check(hud.load_challenge(data.floor_id, data.challenge_id, language), "Load level")
-			_check(hud.phase == "READ" and snippet.active_line == 1, "Reset on change")
+			_check_header(hud, data)
+			_check(snippet.active_line == 1, "Reset on change")
 			_check(hud.get_node("%Memo").is_visible_in_tree(), "Memo on entry")
 			_check(hud.get_node("%Objective").text == data.objective, "Task objective")
 			_check(hud.get_node("%Instruction").text == data.instruction, "Memo text")

@@ -18,11 +18,9 @@ func _ready() -> void:
 	panel.set_content_margin_all(18)
 	panel.set_corner_radius_all(12)
 	$Dock/Panel.add_theme_stylebox_override("panel", panel)
-	for title in _hud.PHASES:
-		_phase.add_item(title.capitalize())
 	_floor.item_selected.connect(_refresh)
 	_challenge.item_selected.connect(_refresh)
-	_phase.item_selected.connect(func(i): _hud.set_phase(_hud.PHASES[i]))
+	_phase.item_selected.connect(func(i): _hud.set_phase(_hud.phases[i]))
 	_line.item_selected.connect(func(i): _hud.highlight_line(i + 1))
 	_hud.language_changed.connect(_refresh_lines)
 	_hud.get_node("%Handle").pressed.connect($Dock.hide)
@@ -54,12 +52,16 @@ func _picker(title: String, count: int) -> OptionButton:
 func _refresh(_index: int) -> void:
 	var room: int = _floor.selected + 1
 	var challenge: int = _challenge.selected + 1
+	_phase.clear()
 	if _hud.load_challenge(room, challenge):
 		var level := (room - 1) * Loader.CHALLENGES_PER_FLOOR + challenge
 		_status.text = "Level %d of %d    ·    F2 to hide" % [level, Loader.LEVEL_COUNT]
 	else:
 		_status.text = "Challenge unavailable"
+		_line.clear()
 		return
+	for title in _hud.phases:
+		_phase.add_item(title.capitalize())
 	_phase.select(0)
 	_refresh_lines(_hud.language_id)
 

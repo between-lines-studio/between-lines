@@ -44,7 +44,6 @@ theme_override_constants/separation = 10
 [node name="Header" type="PanelContainer" parent="Margin/Scroll/Stack"]
 unique_name_in_owner = true
 layout_mode = 2
-custom_minimum_size = Vector2(0, 178)
 
 [node name="Info" type="VBoxContainer" parent="Margin/Scroll/Stack/Header"]
 layout_mode = 2
@@ -55,28 +54,16 @@ unique_name_in_owner = true
 layout_mode = 2
 theme_override_constants/separation = 6
 
-[node name="Titles" type="VBoxContainer" parent="Margin/Scroll/Stack/Header/Info/Top"]
+[node name="Challenge" type="Label" parent="Margin/Scroll/Stack/Header/Info/Top"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_constants/separation = 0
-
-[node name="Challenge" type="Label" parent="Margin/Scroll/Stack/Header/Info/Top/Titles"]
-unique_name_in_owner = true
-layout_mode = 2
+size_flags_vertical = 0
 text = ""
 theme_override_colors/font_color = Color(0.98, 0.92, 0.82, 1)
 theme_override_font_sizes/font_size = 20
 autowrap_mode = 3
 theme_override_fonts/font = SubResource("Display")
-
-[node name="Room" type="Label" parent="Margin/Scroll/Stack/Header/Info/Top/Titles"]
-unique_name_in_owner = true
-layout_mode = 2
-text = ""
-theme_override_colors/font_color = Color(0.85, 0.78, 0.63, 1)
-theme_override_font_sizes/font_size = 13
-autowrap_mode = 3
 
 [node name="Menu" type="Button" parent="Margin/Scroll/Stack/Header/Info/Top"]
 unique_name_in_owner = true
@@ -102,14 +89,15 @@ theme_override_colors/font_color = Color(0.85, 0.78, 0.63, 1)
 theme_override_font_sizes/font_size = 13
 autowrap_mode = 3
 
-[node name="Phases" type="HBoxContainer" parent="Margin/Scroll/Stack/Header/Info"]
+[node name="Phases" type="HFlowContainer" parent="Margin/Scroll/Stack/Header/Info"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_constants/separation = 4
+theme_override_constants/h_separation = 4
+theme_override_constants/v_separation = 4
 
 [node name="Space" type="Control" parent="Margin/Scroll/Stack/Header/Info"]
 layout_mode = 2
-size_flags_vertical = 3
+custom_minimum_size = Vector2(0, 6)
 
 [node name="Links" type="HBoxContainer" parent="Margin/Scroll/Stack/Header/Info"]
 unique_name_in_owner = true
