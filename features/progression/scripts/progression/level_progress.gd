@@ -7,14 +7,22 @@ extends RefCounted
 
 const SESSION_PATH := ^"/root/ProfileSession"
 
-
 ## Whether the profile may enter the floor. False for a number outside the FloorDirectory.
-static func is_unlocked(profile: PlayerProfile, floor_number: int) -> bool:
+# static func is_unlocked(profile: PlayerProfile, floor_number: int) -> bool:
+# 	if not FloorDirectory.is_valid(floor_number):
+# 		return false
+# 	if floor_number == 1:
+# 		return true
+# 	return is_approved(profile, floor_number - 1)
+
+
+static func is_unlocked(_profile: PlayerProfile, floor_number: int) -> bool:
 	if not FloorDirectory.is_valid(floor_number):
 		return false
-	if floor_number == 1:
-		return true
-	return is_approved(profile, floor_number - 1)
+	return true
+
+
+## temporary unlocked all levels for testing
 
 
 ## Whether the profile has the floor approved. Doesn't create a record.

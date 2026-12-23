@@ -1,3 +1,4 @@
+class_name LevelMap
 extends Control
 
 ## The floor directory (docs/ux/level_map.md): the rail with the SELECTED FLOOR card on the
@@ -6,16 +7,38 @@ extends Control
 ## each floor's state from LevelProgress and only asks to enter: LevelProgress.check_entry
 ## decides first, the lift ride plays on OK, and FloorEntry.enter changes scene at the
 ## hand-off, so a locked or not-ready floor is refused in logic, not only by its look.
+##
+## Behind it the parked lift (OfficeLiftBackdrop, "Lift backdrop and arrival intro"): the first
+## main-menu open of a session plays the intro ride up to the first-focus floor, later opens
+## slide the UI in over the parked car, and GO TO FLOOR rides that same car.
 
 signal floor_selected(floor_number: int)
 signal challenge_selected(floor_number: int, index: int)
 signal enter_requested(floor_number: int)
 signal overview_toggled(on: bool)
 
+## Where the map was opened from; it decides whether the intro plays (arrival_for).
+enum OpenReason { MAIN_MENU, FROM_FLOOR }
+## How the UI comes in on open.
+enum Arrival { INTRO, UI_ONLY, INSTANT }
+
 const MAIN_MENU_SCENE := "res://features/ui/scenes/ui/menus/main_menu.tscn"
 const MainMenuScript := preload("res://features/ui/scripts/ui/main_menu.gd")
 const RAIL_WIDTH := 380.0
-const BOARD_MARGIN := 24.0
+## The wider lift frame: the board's margins, left from the rail.
+const BOARD_MARGIN_LEFT := 72.0
+const BOARD_MARGIN_TOP := 72.0
+const BOARD_MARGIN_RIGHT := 32.0
+const BOARD_MARGIN_BOTTOM := 24.0
+const LARGE_TEXT_BOARD_MARGIN_LEFT := 40.0
+const LARGE_TEXT_BOARD_MARGIN_RIGHT := 24.0
+## The UI over the lift: arrives in ARRIVAL_TIME (EASE_OUT), leaves in DEPART_TIME (EASE_IN);
+## the intro starts the arrival at INTRO_UI_START. The board rises BOARD_RISE px as it arrives.
+const ARRIVAL_TIME := 0.4
+const DEPART_TIME := 0.25
+const INTRO_UI_START := 2.0
+const BOARD_RISE := 16.0
+const INTRO_LIVE_TEXT := "Going up to the Floor Directory."
 const BOARD_PADDING := 16.0
 const BOARD_BORDER := 3
 const BOARD_RADIUS := 10
@@ -48,6 +71,11 @@ const START_TEXT := "START"
 const CHAPTER_TEXT := "CH"
 const START_TOOLTIP := "Start, Lift Lobby (HOME / View)"
 
+## Set by main_menu.gd before it opens the map, and by FloorEntry when a floor returns here.
+static var open_reason := OpenReason.MAIN_MENU
+## The full intro has started (or been skipped) this session.
+static var intro_played := false
+
 var _profile: PlayerProfile
 var _settings: Node
 var _states: Dictionary[int, OfficeFloorTile.Progress] = {}
@@ -60,6 +88,14 @@ var _riding_floor := 0
 var _selected := OfficeMapLayout.START
 ## Overview on/off is for screen readers only (level_map.md, Status note).
 var _overview_announcer: Label
+## The parked lift behind the UI, or null when lift_ride.tscn failed (OfficeDressing shows).
+var _backdrop: OfficeLiftBackdrop
+## How far the UI has arrived over the lift: 0 away (rail out, board clear, no dim), 1 in.
+var _arrival := 1.0
+var _arrival_tween: Tween
+var _intro_running := false
+## The target focused once the intro is over.
+var _first_target := OfficeMapLayout.START
 
 @onready var _board: Panel = %Board
 @onready var _view: Control = %Viewport
@@ -104,14 +140,21 @@ func _ready() -> void:
 	_ride_host.cancelled.connect(_on_ride_cancelled)
 	_status_note.visibility_changed.connect(_layout)
 	_refresh_states()
+	_joypad = OfficeControlHints.last_device == OfficeControlHints.InputDevice.JOYPAD
+	_hints.set_input_device(OfficeControlHints.last_device)
 	_follow_user_settings()
 	_link_focus()
+	_setup_backdrop()
 	_layout()
 	var first := Vector2i(first_focus_floor(_profile, FloorEntry.last_entered_floor), 0)
 	if first.x == 0:
 		first = OfficeMapLayout.START
-	_map.centre_on(first)
+	_first_target = first
+	var arrival_kind := arrival_for(open_reason, intro_played, _reduce_motion, _backdrop != null)
+	# The intro focuses only once the UI is in (or on skip), so it doesn't talk over the ride.
+	_map.centre_on(first, false, arrival_kind != Arrival.INTRO)
 	_show_card(first)
+	_arrive(arrival_kind, first.x)
 
 
 func _input(event: InputEvent) -> void:
@@ -119,15 +162,19 @@ func _input(event: InputEvent) -> void:
 	OfficeUiStyle.track_focus_ring(event, get_tree())
 	var device := MainMenuScript.input_device_of(event)
 	if device != OfficeControlHints.InputDevice.NONE:
+		OfficeControlHints.last_device = device
 		_hints.set_input_device(device)
 		var joypad := device == OfficeControlHints.InputDevice.JOYPAD
 		if joypad != _joypad:
 			_joypad = joypad
+			if _backdrop != null:
+				_backdrop.set_skip_joypad(joypad)
 			# The branch tips' "Next up" line names RB on a controller.
 			_refresh_descriptions()
 			_show_card(_selected)
 	if was_pointer and not OfficeUiStyle.pointer_mode():
 		_show_card(_selected)
+	_consume_intro_input(event)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -359,8 +406,14 @@ func _start_ride(floor_number: int) -> void:
 		OfficeFloorCard.loading_note(floor_number)
 	)
 	_map.set_input_locked(true)
-	_rail.visible = false
+	if _backdrop == null:
+		_rail.visible = false
+	else:
+		# The UI leaves over DEPART_TIME while the same car sets off (no ink, no cut).
+		_tween_arrival(0.0, DEPART_TIME, Tween.EASE_IN)
 	_ride_host.start(floor_number, _reduce_motion, _large_text, _joypad)
+	if _backdrop != null:
+		_backdrop.redraw()
 
 
 func _on_ride_handed_off(floor_number: int, preloaded: PackedScene) -> void:
@@ -370,6 +423,8 @@ func _on_ride_handed_off(floor_number: int, preloaded: PackedScene) -> void:
 		return
 	_loading = false
 	_end_ride()
+	if _backdrop != null:
+		_backdrop.park(floor_number, DEPART_TIME)
 	var node := _map.floor_node(floor_number)
 	_map.focus_target(Vector2i(floor_number, 0), false)
 	_status_note.set_status_strip(
@@ -379,6 +434,9 @@ func _on_ride_handed_off(floor_number: int, preloaded: PackedScene) -> void:
 
 func _on_ride_cancelled(floor_number: int) -> void:
 	_end_ride()
+	if _backdrop != null:
+		# The host parked the car; it turns back to the backdrop framing as the UI returns.
+		_backdrop.park(_backdrop.ride().parked_floor, DEPART_TIME)
 	_map.focus_target(
 		_selected if _selected.x == floor_number else Vector2i(floor_number, 0), false
 	)
@@ -389,6 +447,7 @@ func _on_ride_cancelled(floor_number: int) -> void:
 func _end_ride() -> void:
 	_ride_host.close()
 	_rail.visible = true
+	_tween_arrival(1.0, DEPART_TIME, Tween.EASE_OUT)
 	_map.set_input_locked(false)
 	_riding_floor = 0
 
@@ -578,17 +637,15 @@ func _play_click() -> void:
 		_click.play()
 
 
-## The rail at the left, the board filling the rest with a BOARD_MARGIN margin, the viewport
-## inside its padding with the hint band under it, and the toolbar and KEY card top-right.
+## The rail at the left, the board in board_rect() (the wider lift frame), the viewport inside
+## its padding with the hint band under it, and the toolbar and KEY card top-right. The arrival
+## over the lift offsets the rail and board; at 1 both sit exactly where they rest.
 func _layout() -> void:
 	if not is_node_ready():
 		return
-	var board_rect := Rect2(
-		Vector2(RAIL_WIDTH + BOARD_MARGIN, BOARD_MARGIN),
-		Vector2(size.x - RAIL_WIDTH - BOARD_MARGIN * 2.0, size.y - BOARD_MARGIN * 2.0)
-	)
-	_board.position = board_rect.position
+	var board_rect := board_rect_for(size, _large_text)
 	_board.size = board_rect.size
+	_place_arrival()
 	var band_height := LARGE_TEXT_HINT_BAND_HEIGHT if _large_text else HINT_BAND_HEIGHT
 	var inner := Rect2(
 		Vector2(BOARD_PADDING, BOARD_PADDING), board_rect.size - Vector2.ONE * BOARD_PADDING * 2.0
@@ -624,6 +681,7 @@ func _style() -> void:
 	board.shadow_offset = BOARD_SHADOW_OFFSET
 	board.anti_aliasing = true
 	_board.add_theme_stylebox_override(&"panel", board)
+	OfficeLiftBackdrop.add_keyline(_board, BOARD_RADIUS, false)
 	var band := StyleBoxFlat.new()
 	band.bg_color = OfficeUiStyle.SIDEBAR_EDGE
 	band.border_color = OfficeUiStyle.PAPER_EDGE
@@ -639,6 +697,7 @@ func _style() -> void:
 	rail.shadow_size = OfficeMenuRail.SHADOW_SIZE
 	rail.shadow_offset = OfficeMenuRail.SHADOW_OFFSET
 	_rail.add_theme_stylebox_override(&"panel", rail)
+	OfficeLiftBackdrop.add_keyline(_rail, 0, true)
 	_branding.title_text = HEADING_TEXT
 	_section_label.text = SECTION_TEXT
 	_section_label.add_theme_color_override(&"font_color", OfficeUiStyle.TAPE)
@@ -702,10 +761,16 @@ func _apply_reduce_motion(enabled: bool) -> void:
 	_reduce_motion = enabled
 	_map.reduce_motion = enabled
 	_status_note.set_reduced_motion(enabled)
+	if _backdrop != null:
+		_backdrop.set_reduce_motion(enabled)
+		if enabled:
+			_skip_intro()
 
 
 func _apply_large_text(enabled: bool) -> void:
 	_large_text = enabled
+	if _backdrop != null:
+		_backdrop.set_large_text(enabled)
 	_branding.set_large_text(enabled)
 	OfficeUiStyle.apply_large_text(_section_label, enabled)
 	OfficeUiStyle.apply_large_text(_count_label, enabled)
@@ -751,3 +816,180 @@ func _announce_overview(text: String) -> void:
 
 func overview_announcement() -> String:
 	return _overview_announcer.text
+
+
+## How the UI comes in (level_map.md, When the intro plays): never an intro with reduce_motion
+## (the UI is in at once) or without the backdrop (as before it); the full intro on the session's
+## first main-menu open; otherwise the UI slides in over the parked car.
+static func arrival_for(
+	reason: OpenReason, played: bool, reduce_motion: bool, backdrop_ok: bool
+) -> Arrival:
+	if reduce_motion or not backdrop_ok:
+		return Arrival.INSTANT
+	if reason == OpenReason.MAIN_MENU and not played:
+		return Arrival.INTRO
+	return Arrival.UI_ONLY
+
+
+## The board's rect in the wider lift frame for a canvas of that size (level_map.md, Wider lift
+## frame): 72/72/32/24 from the rail and edges, 40 and 24 left and right with large_text.
+static func board_rect_for(canvas: Vector2, large_text: bool) -> Rect2:
+	var left := LARGE_TEXT_BOARD_MARGIN_LEFT if large_text else BOARD_MARGIN_LEFT
+	var right := LARGE_TEXT_BOARD_MARGIN_RIGHT if large_text else BOARD_MARGIN_RIGHT
+	return Rect2(
+		Vector2(RAIL_WIDTH + left, BOARD_MARGIN_TOP),
+		Vector2(
+			canvas.x - RAIL_WIDTH - left - right, canvas.y - BOARD_MARGIN_TOP - BOARD_MARGIN_BOTTOM
+		)
+	)
+
+
+func is_intro_running() -> bool:
+	return _intro_running
+
+
+func arrival() -> float:
+	return _arrival
+
+
+func backdrop() -> OfficeLiftBackdrop:
+	return _backdrop
+
+
+## Puts the lift behind the UI: LiftBackdrop, then LiftDim, under everything; the intro's ink and
+## skip plate over everything. Without it OfficeDressing stays, with no intro and no error.
+func _setup_backdrop() -> void:
+	_backdrop = OfficeLiftBackdrop.attach(self, _ride_host)
+	if _backdrop == null:
+		return
+	_backdrop.set_reduce_motion(_reduce_motion)
+	_backdrop.set_large_text(_large_text)
+	_backdrop.set_skip_joypad(_joypad)
+	_backdrop.paused_changed.connect(_on_backdrop_paused)
+
+
+func _arrive(kind: Arrival, first_floor: int) -> void:
+	match kind:
+		Arrival.INTRO:
+			intro_played = true
+			_start_intro(first_floor)
+		Arrival.UI_ONLY:
+			# The idle shake waits for the UI to arrive, then fades in.
+			var ride := _backdrop.ride()
+			_backdrop.park(FloorEntry.last_entered_floor)
+			_set_arrival(0.0)
+			_tween_arrival(1.0, ARRIVAL_TIME, Tween.EASE_OUT)
+			ride.set_shake_enabled(false)
+			_arrival_tween.tween_callback(ride.set_shake_enabled.bind(true))
+		Arrival.INSTANT:
+			if _backdrop != null:
+				_backdrop.park(FloorEntry.last_entered_floor)
+			_set_arrival(1.0)
+
+
+## The full intro (Intro sequence): the UI is away and unfocused until 2.0 s, then arrives with
+## the camera's turn to the backdrop framing; the first press skips it.
+func _start_intro(park_floor: int) -> void:
+	_intro_running = true
+	_set_arrival(0.0)
+	_announce_overview(INTRO_LIVE_TEXT)
+	_backdrop.ride().intro_finished.connect(_end_intro, CONNECT_ONE_SHOT)
+	_backdrop.begin_intro(park_floor, _joypad)
+	_kill_arrival()
+	_arrival_tween = create_tween()
+	_arrival_tween.tween_interval(INTRO_UI_START)
+	_arrival_tween.tween_callback(_focus_first)
+	_arrival_tween.tween_callback(_backdrop.hide_skip_plate)
+	(
+		_arrival_tween
+		. tween_method(_set_arrival, 0.0, 1.0, ARRIVAL_TIME)
+		. set_trans(Tween.TRANS_CUBIC)
+		. set_ease(Tween.EASE_OUT)
+	)
+	if _backdrop.is_paused():
+		_arrival_tween.pause()
+
+
+## The skip: the car jumps to its parked end (which emits intro_finished), the UI is in at once.
+func _skip_intro() -> void:
+	if not _intro_running:
+		return
+	_backdrop.ride().finish_intro()
+	_end_intro()
+
+
+## The first focus, once, through the normal opening fit: as the UI starts to arrive, or on skip.
+func _focus_first() -> void:
+	if _map.focused_target() == OfficeMapLayout.NONE:
+		_map.centre_on(_first_target)
+
+
+func _end_intro() -> void:
+	if not _intro_running:
+		return
+	_intro_running = false
+	_kill_arrival()
+	_set_arrival(1.0)
+	_backdrop.end_intro()
+	_focus_first()
+
+
+## During the intro the first press only skips (OfficeLiftBackdrop.consume_skip).
+func _consume_intro_input(event: InputEvent) -> void:
+	if _backdrop != null and _backdrop.consume_skip(event, _intro_running):
+		_skip_intro()
+
+
+func _on_backdrop_paused(paused: bool) -> void:
+	if _arrival_tween == null or not _arrival_tween.is_valid():
+		return
+	if paused:
+		_arrival_tween.pause()
+	else:
+		_arrival_tween.play()
+
+
+func _tween_arrival(to: float, seconds: float, ease_type: Tween.EaseType) -> void:
+	_kill_arrival()
+	if _backdrop == null:
+		_set_arrival(1.0)
+		return
+	if _reduce_motion or seconds <= 0.0:
+		_set_arrival(to)
+		return
+	_arrival_tween = create_tween().set_trans(Tween.TRANS_CUBIC).set_ease(ease_type)
+	_arrival_tween.tween_method(_set_arrival, _arrival, to, seconds)
+	if _backdrop.is_paused():
+		_arrival_tween.pause()
+
+
+## Stops the arrival where it is. A UI-only arrival holds the shake off until it ends, so a
+## press that cuts it short (GO during the 0.4 s) must turn the shake back on here.
+func _kill_arrival() -> void:
+	if _arrival_tween != null:
+		_arrival_tween.kill()
+		_arrival_tween = null
+	if _backdrop != null:
+		_backdrop.ride().set_shake_enabled(true)
+
+
+func _set_arrival(amount: float) -> void:
+	_arrival = amount
+	_board.modulate.a = amount
+	if _backdrop != null:
+		_backdrop.dim.modulate.a = amount
+	_place_arrival()
+
+
+## The rail and board at the arrival: both at rest at 1, the rail out left and the board
+## BOARD_RISE lower at 0.
+func _place_arrival() -> void:
+	_board.position = (
+		board_rect_for(size, _large_text).position + Vector2(0.0, BOARD_RISE * (1.0 - _arrival))
+	)
+	# Offsets, not position: setting position would bake a transient first-frame size into the
+	# anchored rail's offsets.
+	_rail.offset_left = -RAIL_WIDTH * (1.0 - _arrival)
+	_rail.offset_right = _rail.offset_left + RAIL_WIDTH
+	_rail.offset_top = 0.0
+	_rail.offset_bottom = 0.0

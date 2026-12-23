@@ -6,6 +6,9 @@ extends Control
 ## on a thread, and owns the ride's input and its ink fades. ui_accept or a click skips to the
 ## hand-off; ui_cancel cancels back to the map. It never enters a floor itself: it emits
 ## handed_off with the preloaded scene, and the map calls FloorEntry.enter.
+## With use_backdrop() it drives the map's own backdrop car instead (level_map.md, Hand-off into
+## the floor ride): no ink fade-in, the ride continues from the parked floor, and a cancel parks
+## the car again rather than freeing it.
 
 signal handed_off(floor_number: int, preloaded: PackedScene)
 signal cancelled(floor_number: int)
@@ -48,6 +51,9 @@ var _skip_label: Label
 var _back_label: Label
 var _loading_label: Label
 var _preload_path := ""
+## The map's LiftBackdrop car, or null when the host makes its own.
+var _backdrop_ride: LiftRide
+var _park := 0
 
 
 func _init() -> void:
@@ -107,10 +113,24 @@ func start(floor_number: int, reduce_motion: bool, large_text: bool, joypad: boo
 	_live_label.text = live_line(floor_number)
 	_skip_label.text = skip_line(joypad)
 	_back_label.text = back_line(joypad)
-	accessibility_name = LiftRide.accessible_name_for(floor_number)
+	accessibility_name = LiftFloors.accessible_name_for(floor_number)
 	visible = true
 	_start_preload()
-	_ride = (load(RIDE_SCENE) as PackedScene).instantiate() as LiftRide
+	if _backdrop_ride != null:
+		_ride = _backdrop_ride
+		_park = maxi(_ride.parked_floor, 0)
+		_ride.play(floor_number, reduce_motion, _park)
+		_fade.modulate.a = 0.0
+		return
+	var scene: PackedScene = null
+	if ResourceLoader.exists(RIDE_SCENE):
+		scene = load(RIDE_SCENE) as PackedScene
+	_ride = scene.instantiate() as LiftRide if scene != null else null
+	if _ride == null:
+		# No lift to show: straight to the hand-off under ink, as a skip would.
+		_fade.modulate.a = 1.0
+		_hand_off.call_deferred()
+		return
 	_stage_viewport.add_child(_ride)
 	_ride.ride_finished.connect(_on_ride_finished)
 	_ride.play(floor_number, reduce_motion)
@@ -119,6 +139,20 @@ func start(floor_number: int, reduce_motion: bool, large_text: bool, joypad: boo
 	else:
 		_fade.modulate.a = 1.0
 		_fade_to(0.0, Callable())
+
+
+## Uses an existing stage and ride (the map's LiftBackdrop) instead of making its own; start()
+## then continues from the ride's parked floor with no ink fade-in, and cancel() parks it again.
+func use_backdrop(stage: SubViewportContainer, backdrop_ride: LiftRide) -> void:
+	_backdrop_ride = backdrop_ride
+	_stage.visible = stage == null
+	if backdrop_ride != null and not backdrop_ride.ride_finished.is_connected(_on_ride_finished):
+		backdrop_ride.ride_finished.connect(_on_ride_finished)
+
+
+## Where a cancelled backdrop ride parks: back at park before ARRIVE, at the target from then on.
+static func floor_number_after_cancel(park: int, target: int, arrived: bool) -> int:
+	return target if arrived else park
 
 
 func is_active() -> bool:
@@ -141,7 +175,7 @@ func plate_rect() -> Rect2:
 
 ## Goes to the hand-off: the ride stops and its sound with it, then a FADE_TIME fade to ink.
 func skip() -> void:
-	if not _active or _ending:
+	if not _active or _ending or _ride == null:
 		return
 	_ride.skip()
 	_hand_off()
@@ -149,11 +183,19 @@ func skip() -> void:
 
 ## Stops the ride before the hand-off and returns to the map; any preloaded scene is dropped.
 func cancel() -> void:
-	if not _active or _ending:
+	if not _active or _ending or _ride == null:
 		return
 	_ending = true
+	var arrived := (
+		_ride.beat() in [LiftRide.Beat.ARRIVE, LiftRide.Beat.DOORS_OPEN, LiftRide.Beat.DONE]
+	)
 	_ride.cancel()
 	_drop_preload()
+	if _backdrop_ride != null:
+		# The car stays on screen: it parks where it is, with no ink flash.
+		_ride.set_idle(floor_number_after_cancel(_park, _floor, arrived))
+		_finish_cancel()
+		return
 	var done := func() -> void: _finish_cancel()
 	if _reduce_motion:
 		done.call()
@@ -218,19 +260,20 @@ func _finish_cancel() -> void:
 	_ending = false
 	visible = false
 	_fade.modulate.a = 0.0
-	if _ride != null:
+	if _ride != null and _ride != _backdrop_ride:
 		_ride.queue_free()
 		_ride = null
 	cancelled.emit(_floor)
 
 
-## Called by the map when the hand-off failed: the ride goes and the map comes back.
+## Called by the map when the hand-off failed: the ride goes and the map comes back. A backdrop
+## ride stays; the map parks it.
 func close() -> void:
 	_active = false
 	_ending = false
 	visible = false
 	_fade.modulate.a = 0.0
-	if _ride != null:
+	if _ride != null and _ride != _backdrop_ride:
 		_ride.queue_free()
 		_ride = null
 
@@ -321,6 +364,17 @@ static func pending_drops() -> int:
 	return _dropped.size()
 
 
+## The ride plate's panel: sidebar paper with a paper-edge rule (also the intro's skip plate).
+static func plate_style() -> StyleBoxFlat:
+	var style := StyleBoxFlat.new()
+	style.bg_color = OfficeUiStyle.SIDEBAR
+	style.border_color = OfficeUiStyle.PAPER_EDGE
+	style.set_border_width_all(1)
+	style.set_corner_radius_all(6)
+	style.set_content_margin_all(PLATE_PADDING)
+	return style
+
+
 func _build_plate() -> void:
 	_plate = PanelContainer.new()
 	_plate.name = "RidePlate"
@@ -332,13 +386,7 @@ func _build_plate() -> void:
 	_plate.grow_horizontal = Control.GROW_DIRECTION_BOTH
 	_plate.grow_vertical = Control.GROW_DIRECTION_BEGIN
 	_plate.offset_bottom = -PLATE_BOTTOM
-	var style := StyleBoxFlat.new()
-	style.bg_color = OfficeUiStyle.SIDEBAR
-	style.border_color = OfficeUiStyle.PAPER_EDGE
-	style.set_border_width_all(1)
-	style.set_corner_radius_all(6)
-	style.set_content_margin_all(PLATE_PADDING)
-	_plate.add_theme_stylebox_override(&"panel", style)
+	_plate.add_theme_stylebox_override(&"panel", plate_style())
 	add_child(_plate)
 	var column := VBoxContainer.new()
 	column.mouse_filter = Control.MOUSE_FILTER_IGNORE

@@ -49,6 +49,10 @@ const ICON_KEY_NAMES: Dictionary[StringName, String] = {
 	OfficeIcons.DPAD: "D-pad",
 }
 
+## The input device the player last used in any menu this session (main menu, floor directory),
+## so a screen that opens shows the right hints and skip text before the first press.
+static var last_device := InputDevice.KEYBOARD_MOUSE
+
 @export var surface := Surface.SIDEBAR
 ## One horizontal row (the floor directory's hint band): every hint side by side, ROW_GAP
 ## apart, instead of two columns of keys and labels.

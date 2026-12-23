@@ -35,9 +35,12 @@ const CHAPTER_TAG_HEIGHT := 28.0
 const LARGE_TEXT_CHAPTER_TAG_HEIGHT := 32.0
 const CHAPTER_TAG_MIN_WIDTH := 64.0
 const LARGE_TEXT_CHAPTER_TAG_MIN_WIDTH := 72.0
-## The trunk: a dark band at canvas x 0 from START up to Floor 30, behind everything.
-const TRUNK_WIDTH := 24.0
+## Board decoration without design tokens (level_map.md): the trunk, boughs and bark stubs,
+## the CH2 / CH4 washes (sidebar 20% and 40% toward sidebar_edge) and the ledger rules (70%).
 const TRUNK_COLOR := Color("#3a2d20")
+const WASH_OUTER := Color("#281f16")
+const WASH_INNER := Color("#241c13")
+const LEDGER_RULE := Color("#1f170f")
 const CHAPTER_TAG_PADDING := 8.0
 const CHAPTER_TAG_TEXT := 14
 const CHAPTER_TAG_LOCK_GAP := 4.0
@@ -73,6 +76,8 @@ var _leader := PackedVector2Array()
 var _obstacles := OfficeMapObstacles.new()
 ## Pan bounds widened to the focused group, so a pan after focusing an edge tip doesn't snap.
 var _focus_bounds := PAN_BOUNDS
+## The control the map opened on; its first fit also keeps the START hub in view (Floors 1-2).
+var _opening: Control
 
 
 func _init() -> void:
@@ -145,8 +150,9 @@ func focused_target() -> Vector2i:
 
 
 ## Focuses target and centres the camera on it: at once on first open, or with the usual glide
-## when glide is true (HOME and the START button; reduce_motion makes it instant).
-func centre_on(target: Vector2i, glide: bool = false) -> void:
+## when glide is true (HOME and the START button; reduce_motion makes it instant). With focus
+## false the opening view is set but nothing is focused yet (the lift intro focuses later).
+func centre_on(target: Vector2i, glide: bool = false, focus: bool = true) -> void:
 	var control := control_for(target)
 	if glide and is_inside_tree() and size.x > 0.0:
 		if not _overview:
@@ -163,8 +169,10 @@ func centre_on(target: Vector2i, glide: bool = false) -> void:
 		_set_view(_clamp_camera(_camera_for_target(target)), _view_scale)
 	if control == null:
 		return
-	control.set_meta(&"no_follow", true)
-	focus_target(target, false)
+	_opening = control
+	if focus:
+		control.set_meta(&"no_follow", true)
+		focus_target(target, false)
 	# Sizes settle after the first layout pass; fit the fan and tag then, without a glide.
 	_follow.call_deferred(control, false)
 
@@ -372,15 +380,8 @@ func _place(node: Control, canvas_point: Vector2) -> void:
 
 func _draw() -> void:
 	var width_scale := maxf(_view_scale, 0.5)
-	var trunk_top := to_screen(OfficeMapLayout.floor_position(FloorDirectory.count()))
-	var trunk_bottom := to_screen(Vector2.ZERO)
-	var trunk_half := TRUNK_WIDTH * width_scale * 0.5
-	draw_rect(
-		Rect2(
-			trunk_top.x - trunk_half, trunk_top.y, trunk_half * 2.0, trunk_bottom.y - trunk_top.y
-		),
-		TRUNK_COLOR
-	)
+	OfficeMapBark.draw_background(self, _overview)
+	OfficeMapBark.draw_tree(self, width_scale, _overview)
 	for link: Vector3i in OfficeMapLayout.connectors():
 		_draw_connector(link.x, link.y, link.z == 1, width_scale)
 	if _overview:
@@ -412,7 +413,9 @@ func _draw_connector(from_floor: int, target_floor: int, curved: bool, width_sca
 	var points := PackedVector2Array()
 	var start := to_screen(from)
 	var end := to_screen(to)
-	for point: Vector2 in OfficeMapLayout.connector_points(from, to, curved):
+	for point: Vector2 in OfficeMapLayout.link_points(
+		Vector3i(from_floor, target_floor, 1 if curved else 0)
+	):
 		var on_screen := to_screen(point)
 		if (
 			on_screen.distance_to(start) >= start_radius
@@ -515,6 +518,7 @@ func _has_focus_inside() -> bool:
 
 
 func _on_node_focused(control: Control) -> void:
+	_opening = control if control == _opening else null
 	var glide: bool = control.get_meta(&"glide", true)
 	control.remove_meta(&"glide")
 	if control.has_meta(&"no_follow"):
@@ -548,6 +552,8 @@ func _follow(control: Control, glide: bool) -> void:
 ## The camera centre that keeps control, its fan and its focus tag in the safe area.
 func _camera_for_control(control: Control) -> Vector2:
 	var group := _group_rect(control)
+	if control == _opening:
+		group = OfficeMapLayout.opening_group(group, _hub.get_rect(), safe_rect())
 	var grown: Array[Rect2] = []
 	for rect: Rect2 in _reserved:
 		grown.append(rect.grow(SAFE_MARGIN))
@@ -592,16 +598,9 @@ func _clamp_camera(point: Vector2) -> Vector2:
 func _clamp_to_canvas(point: Vector2, view_scale: float, bounds: Rect2 = PAN_BOUNDS) -> Vector2:
 	var half := size * 0.5 / view_scale
 	return Vector2(
-		_clamp_axis(point.x, bounds.position.x + half.x, bounds.end.x - half.x),
-		_clamp_axis(point.y, bounds.position.y + half.y, bounds.end.y - half.y)
+		OfficeMapLayout.clamp_axis(point.x, bounds.position.x + half.x, bounds.end.x - half.x),
+		OfficeMapLayout.clamp_axis(point.y, bounds.position.y + half.y, bounds.end.y - half.y)
 	)
-
-
-## value inside low..high, or their middle when the view is larger than the canvas.
-static func _clamp_axis(value: float, low: float, high: float) -> float:
-	if low > high:
-		return (low + high) * 0.5
-	return clampf(value, low, high)
 
 
 ## The overview camera: x fixed on the tree, y kept inside the canvas.

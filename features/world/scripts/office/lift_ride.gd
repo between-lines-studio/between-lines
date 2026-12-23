@@ -9,18 +9,36 @@ extends Node3D
 ## emits ride_finished; the caller fades to ink and enters the floor (beat 5). skip() and
 ## cancel() stop it at any beat. The ride never reads or changes progress.
 ##
-## Sound: each cue plays only if its file exists (the ride ships silent), on the SFX bus.
+## Sound: each cue plays only if its file exists, on the SFX bus.
+##
+## The floor directory also keeps one ride as its backdrop ("Lift backdrop and arrival intro"):
+## play_intro() rides up from G to the park floor, set_idle() parks the car behind the board,
+## and play(..., from_floor) continues from the park floor into a floor. The camera shake
+## (LiftCameraShake) is written to ShakePivot only, never to RideCamera, so it composes with the
+## beat-4 tilt; it is off with reduce_motion.
 
 signal beat_started(beat: Beat)
 signal ride_finished
 signal ride_skipped
 signal ride_cancelled
+signal intro_finished
 
-enum Beat { IDLE, CUT_IN, DOORS_CLOSE, TRAVEL, ARRIVE, DOORS_OPEN, DONE }
+## DEPART is the 0.25 s lead of a ride that starts from the parked car (play with from_floor),
+## while the UI leaves; that ride has no CUT_IN or DOORS_CLOSE.
+enum Beat { IDLE, CUT_IN, DOORS_CLOSE, TRAVEL, ARRIVE, DOORS_OPEN, DONE, DEPART }
 
 const CUT_IN_TIME := 0.2
 const DOORS_CLOSE_TIME := 0.5
 const TRAVEL_TIME := 1.2
+## The intro's travel from G to the park floor, and its still hold after the stop.
+const INTRO_TRAVEL_TIME := 1.0
+const INTRO_HOLD_TIME := 0.3
+## The camera's turn into and out of the backdrop framing (level_map.md, Backdrop camera framing).
+const FRAMING_IN_TIME := 0.4
+## A ride from the parked car starts after the UI's 0.25 s exit; the framing eases back in it.
+const DEPART_TIME := 0.25
+const BACKDROP_PITCH_DEGREES := 3.5
+const BACKDROP_YAW_DEGREES := 10.0
 const ARRIVE_TIME := 0.3
 const DOORS_OPEN_TIME := 0.4
 ## With reduce_motion: doors shut, indicator on the target, ding, hold, done.
@@ -37,19 +55,16 @@ const REST_PITCH_DEGREES := 7.0
 const ARRIVAL_PITCH_DEGREES := -12.0
 ## The doorway's centre line, between the two leaves.
 const DOORWAY_Z := 0.9
-## Indicator values shown, G and the target included.
-const MAX_INDICATOR_VALUES := 8
 ## The window in the car's left wall (lift_car_interior.glb's Window_* pieces) replaces this
 ## elevator.glb wall, which is hidden in the ride so elevator.glb itself stays unchanged.
 const WALLS_REPLACED_BY_WINDOW: Array[StringName] = [&"Elevator_CarSide01"]
-## Metres between floors, and how far the view sinks for the basement: deep enough that the
-## window shows only ground.
-const FLOOR_HEIGHT := 3.0
-const BASEMENT_DEPTH := 24.0
+## The floor arithmetic lives in LiftFloors; these stay here for existing callers.
+const MAX_INDICATOR_VALUES := LiftFloors.MAX_INDICATOR_VALUES
+const FLOOR_HEIGHT := LiftFloors.FLOOR_HEIGHT
 const OUTSIDE_HEIGHT_PARAM := &"height"
-const GROUND_TEXT := "G"
-const BASEMENT_TEXT := "B1"
-const BASEMENT_FLOOR := 25
+const GROUND_TEXT := LiftFloors.GROUND_TEXT
+const BASEMENT_TEXT := LiftFloors.BASEMENT_TEXT
+const BASEMENT_FLOOR := LiftFloors.BASEMENT_FLOOR
 const SFX_BUS := &"SFX"
 const DOOR_CLOSE_SOUND := "res://shared/assets/audio/sfx/lift_door_close.wav"
 const MOTOR_SOUND := "res://shared/assets/audio/sfx/lift_motor_loop.wav"
@@ -72,7 +87,17 @@ const BUTTON_TEXT_DARK := Color("#2a1c0e")
 const BUTTON_LABEL_OFFSET := Vector3(0.0, 0.0, -0.0075)
 
 var target_floor := 0
-var reduce_motion := false
+## Changing it while the car is on screen zeroes the shake on the next frame (or idles again).
+var reduce_motion := false:
+	set = _set_reduce_motion
+## Read-only outside this class: an intro is running.
+var intro_playing := false
+## Read-only outside this class: the floor the car is parked at (set_idle, play_intro), or -1.
+var parked_floor := -1
+## Read-only outside this class: 0 the ride framing, 1 the backdrop framing, or between.
+var framing := 0.0
+## The shake state; LiftRide writes its offset to ShakePivot. Read-only outside this class.
+var shake := LiftCameraShake.new()
 
 var _beat := Beat.IDLE
 var _tween: Tween
@@ -88,10 +113,19 @@ var _players: Dictionary[String, AudioStreamPlayer] = {}
 var _buttons: Dictionary[String, MeshInstance3D] = {}
 var _button_labels: Dictionary[String, Label3D] = {}
 var _lit_button := ""
+var _intro_tween: Tween
+var _framing_tween: Tween
+## The floor a ride or the intro travels from (0 for G).
+var _travel_from := 0
+var _base_pitch := REST_PITCH_DEGREES
+var _shake_enabled := true
+var _paused := false
+var _pivot_rest := Transform3D.IDENTITY
 
 @onready var _indicator: Label3D = %IndicatorNumber
 @onready var _landing_number: Label3D = %LandingNumber
 @onready var _camera: Camera3D = %RideCamera
+@onready var _pivot: Node3D = %ShakePivot
 @onready var _outside_view: MeshInstance3D = %OutsideView
 @onready var _arrow_up: MeshInstance3D = _find_mesh(&"Header_ArrowUp")
 @onready var _arrow_down: MeshInstance3D = _find_mesh(&"Header_ArrowDown")
@@ -118,90 +152,217 @@ func _ready() -> void:
 		var wall := _find_mesh(wall_name)
 		if wall != null:
 			wall.visible = false
-	set_outside_height(0.0)
+	_set_outside_height(0.0)
 	set_doors_open(0.0)
+	_pivot_rest = _pivot.transform
+	# Every ride (the backdrop or the host's own) holds still while the window is out of focus.
+	set_paused(not LiftCameraShake.window_has_focus(self))
 
 
-## The indicator's values from G to target: at most MAX_INDICATOR_VALUES, evenly spaced,
-## rounded down. Floor 3: G 1 2 3. Floor 24: G 3 6 10 13 17 20 24. Floor 25 (B1): G B1.
-static func indicator_values(target: int) -> PackedStringArray:
-	var values := PackedStringArray([GROUND_TEXT])
-	if target == BASEMENT_FLOOR:
-		values.append(BASEMENT_TEXT)
-		return values
-	if target <= 0:
-		return values
-	var steps := mini(target, MAX_INDICATOR_VALUES - 1)
-	for step: int in range(1, steps + 1):
-		values.append(str(int(floor(float(target) * step / steps))))
-	return values
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_APPLICATION_FOCUS_OUT:
+		set_paused(true)
+	elif what == NOTIFICATION_APPLICATION_FOCUS_IN:
+		set_paused(false)
 
 
-## "B1" for floor 25, else the floor number.
-static func floor_text(floor_number: int) -> String:
-	return BASEMENT_TEXT if floor_number == BASEMENT_FLOOR else str(floor_number)
-
-
-## Whether the ride goes down (only to B1).
-static func goes_down(floor_number: int) -> bool:
-	return floor_number == BASEMENT_FLOOR
-
-
-## How high above the street the car is at a floor, in metres; below 0 for the basement.
-static func outside_height_for(floor_number: int) -> float:
-	if floor_number == BASEMENT_FLOOR:
-		return -BASEMENT_DEPTH
-	return floor_number * FLOOR_HEIGHT
-
-
-## "Lift ride to Floor 12, Records Update."
-static func accessible_name_for(floor_number: int) -> String:
-	return "Lift ride to Floor %d, %s." % [floor_number, FloorDirectory.title_for(floor_number)]
+func _process(delta: float) -> void:
+	if _paused or not _shake_active():
+		return
+	if not shake.is_active():
+		if _pivot.transform != _pivot_rest:
+			_pivot.transform = _pivot_rest
+		return
+	_apply_shake(shake.advance(delta))
 
 
 ## Starts the ride to floor_number. With motion_reduced the doors stay shut, the indicator is
 ## already on the target, the ding plays at once and the ride ends after REDUCED_HOLD_TIME.
-func play(floor_number: int, motion_reduced: bool) -> void:
+## from_floor >= 0 continues from the car parked there (the map's backdrop): the doors are
+## already shut, so CUT_IN and DOORS_CLOSE are skipped; DEPART_TIME first lets the UI leave
+## while the framing eases back, then TRAVEL runs from from_floor (or, on the same floor,
+## straight to ARRIVE with no travel and no jolts).
+func play(floor_number: int, motion_reduced: bool, from_floor: int = -1) -> void:
 	target_floor = floor_number
 	reduce_motion = motion_reduced
+	_travel_from = maxi(from_floor, 0)
 	_stop_tweens()
+	_stop_intro()
+	intro_playing = false
+	# From the parked car the idle shake fades out during DEPART; otherwise it stops now.
+	if from_floor < 0 or reduce_motion or not _shake_active():
+		shake.reset()
+		_reset_pivot()
 	_camera.current = true
-	set_camera_pitch(REST_PITCH_DEGREES)
+	parked_floor = -1
+	_base_pitch = REST_PITCH_DEGREES
+	_set_lit_button(LiftFloors.floor_text(floor_number))
 	if reduce_motion:
+		_set_framing(0.0)
 		_enter_beat(Beat.ARRIVE)
 		set_doors_open(0.0)
-		_indicator.text = floor_text(floor_number)
-		_landing_number.text = floor_text(floor_number)
-		set_outside_height(outside_height_for(floor_number))
+		_indicator.text = LiftFloors.floor_text(floor_number)
+		_landing_number.text = LiftFloors.floor_text(floor_number)
+		_set_outside_height(LiftFloors.outside_height_for(floor_number))
 		_set_arrows(0)
 		_set_lit_button("")
 		_play_sound(DING_SOUND)
-		_tween = create_tween()
+		_tween = _new_tween()
 		_tween.tween_interval(REDUCED_HOLD_TIME)
 		_tween.tween_callback(_finish)
 		return
-	_enter_beat(Beat.CUT_IN)
-	_set_lit_button(floor_text(floor_number))
-	set_doors_open(1.0)
-	set_outside_height(0.0)
-	_indicator.text = GROUND_TEXT
-	_landing_number.text = GROUND_TEXT
+	var start_text := LiftFloors.level_text(LiftFloors.level_of(_travel_from))
+	_indicator.text = start_text
+	_landing_number.text = start_text
+	_set_outside_height(LiftFloors.outside_height_for(_travel_from))
 	_set_arrows(0)
-	var values := indicator_values(floor_number)
-	var step_time := TRAVEL_TIME / float(maxi(1, values.size() - 1))
-	_tween = create_tween()
-	_tween.tween_interval(CUT_IN_TIME)
-	_tween.tween_callback(_on_doors_close)
-	_tween.tween_method(_ease_doors.bind(true), 0.0, 1.0, DOORS_CLOSE_TIME)
-	_tween.tween_callback(_on_travel)
-	for index: int in range(1, values.size()):
-		_tween.tween_interval(step_time)
-		_tween.tween_callback(_show_indicator.bind(values[index]))
+	var values := LiftFloors.indicator_values_between(_travel_from, floor_number)
+	_tween = _new_tween()
+	if from_floor >= 0:
+		_enter_beat(Beat.DEPART)
+		set_doors_open(0.0)
+		shake.stop_idle(DEPART_TIME)
+		set_backdrop_framing(false, DEPART_TIME)
+		_tween.tween_interval(DEPART_TIME)
+	else:
+		_set_framing(0.0)
+		_enter_beat(Beat.CUT_IN)
+		set_doors_open(1.0)
+		_tween.tween_interval(CUT_IN_TIME)
+		_tween.tween_callback(_on_doors_close)
+		_tween.tween_method(_ease_doors.bind(true), 0.0, 1.0, DOORS_CLOSE_TIME)
+	if values.size() > 1:
+		var step_time := TRAVEL_TIME / float(values.size() - 1)
+		_tween.tween_callback(_on_travel)
+		for index: int in range(1, values.size()):
+			_tween.tween_interval(step_time)
+			_tween.tween_callback(_show_indicator.bind(values[index]))
 	_tween.tween_callback(_on_arrive)
 	_tween.tween_interval(ARRIVE_TIME)
 	_tween.tween_callback(_on_doors_open)
 	_tween.tween_method(_ease_doors.bind(false), 0.0, 1.0, DOORS_OPEN_TIME)
 	_tween.tween_callback(_finish)
+
+
+## The intro behind the floor directory (level_map.md, Intro sequence, Lift rows): doors open
+## at G, they close, the car travels INTRO_TRAVEL_TIME to park_floor with the travel shake, the
+## stop jolt, a still hold, then the camera turns to the backdrop framing and the car parks.
+## Emits intro_finished at the end. With motion_reduced it parks at once.
+func play_intro(park_floor: int, motion_reduced: bool) -> void:
+	reduce_motion = motion_reduced
+	target_floor = park_floor
+	_travel_from = 0
+	_stop_tweens()
+	_stop_intro()
+	shake.reset()
+	_reset_pivot()
+	_camera.current = true
+	_beat = Beat.IDLE
+	intro_playing = true
+	if reduce_motion:
+		finish_intro()
+		return
+	_set_framing(0.0)
+	set_doors_open(1.0)
+	_set_outside_height(0.0)
+	_indicator.text = GROUND_TEXT
+	_landing_number.text = GROUND_TEXT
+	_set_arrows(0)
+	_set_lit_button("")
+	var values := LiftFloors.indicator_values_between(0, park_floor)
+	_intro_tween = _new_tween()
+	_intro_tween.tween_interval(CUT_IN_TIME)
+	_intro_tween.tween_callback(_play_sound.bind(DOOR_CLOSE_SOUND))
+	_intro_tween.tween_method(_ease_doors.bind(true), 0.0, 1.0, DOORS_CLOSE_TIME)
+	if values.size() > 1:
+		var step_time := INTRO_TRAVEL_TIME / float(values.size() - 1)
+		_intro_tween.tween_callback(_start_travel.bind(INTRO_TRAVEL_TIME))
+		for index: int in range(1, values.size()):
+			_intro_tween.tween_interval(step_time)
+			_intro_tween.tween_callback(_show_indicator.bind(values[index]))
+		_intro_tween.tween_callback(_stop_travel)
+	else:
+		_intro_tween.tween_interval(INTRO_TRAVEL_TIME)
+	_intro_tween.tween_interval(INTRO_HOLD_TIME)
+	_intro_tween.tween_callback(set_backdrop_framing.bind(true, FRAMING_IN_TIME))
+	_intro_tween.tween_interval(FRAMING_IN_TIME)
+	_intro_tween.tween_callback(_end_intro)
+
+
+## Jumps any intro to its parked end state; no sound, emits intro_finished.
+func finish_intro() -> void:
+	if not intro_playing:
+		return
+	_stop_intro()
+	_stop_sounds()
+	_end_intro.call()
+
+
+## Parked state: doors shut, indicator/height at floor_number, no arrow, no lit button.
+## Starts the Idle shake layers (fade in 0.5 s) unless reduce_motion or shake is disabled.
+func set_idle(floor_number: int) -> void:
+	_stop_tweens()
+	_stop_motor_now()
+	_beat = Beat.IDLE
+	parked_floor = floor_number
+	target_floor = floor_number
+	set_doors_open(0.0)
+	var text := LiftFloors.level_text(LiftFloors.level_of(floor_number))
+	_indicator.text = text
+	_landing_number.text = text
+	_set_outside_height(LiftFloors.outside_height_for(floor_number))
+	_set_arrows(0)
+	_set_lit_button("")
+	_base_pitch = REST_PITCH_DEGREES
+	_apply_camera()
+	shake.reset()
+	_reset_pivot()
+	if _shake_active():
+		shake.start_idle()
+
+
+## Backdrop framing (pitch +3.5°, yaw +10°) or the ride framing (+7°, yaw 0), eased over seconds;
+## seconds 0 snaps (reduce_motion).
+func set_backdrop_framing(on: bool, seconds: float) -> void:
+	if _framing_tween != null:
+		_framing_tween.kill()
+		_framing_tween = null
+	var to := 1.0 if on else 0.0
+	if seconds <= 0.0 or reduce_motion:
+		_set_framing(to)
+		return
+	_framing_tween = _new_tween().set_trans(Tween.TRANS_CUBIC)
+	_framing_tween.set_ease(Tween.EASE_OUT if on else Tween.EASE_IN)
+	_framing_tween.tween_method(_set_framing, framing, to, seconds)
+	if _paused:
+		_framing_tween.pause()
+
+
+## Pauses or resumes every shake layer and intro tween in place (window focus out / in).
+func set_paused(paused: bool) -> void:
+	_paused = paused
+	for tween: Tween in [
+		_tween, _intro_tween, _framing_tween, _tilt_tween, _view_tween, _motor_tween
+	]:
+		if tween == null or not tween.is_valid():
+			continue
+		if paused:
+			tween.pause()
+		else:
+			tween.play()
+	for player: AudioStreamPlayer in _players.values():
+		player.stream_paused = paused
+
+
+## Turns all Shake table layers (idle and travel) on or off; always off while reduce_motion is true.
+func set_shake_enabled(enabled: bool) -> void:
+	_shake_enabled = enabled
+	_refresh_shake()
+
+
+## Whether the shake may run: enabled and not reduce_motion.
+func _shake_active() -> bool:
+	return _shake_enabled and not reduce_motion
 
 
 ## Goes straight to the hand-off: the sound stops, there is no ding.
@@ -210,6 +371,8 @@ func skip() -> void:
 		return
 	_stop_tweens()
 	_stop_sounds()
+	shake.reset()
+	_reset_pivot()
 	_beat = Beat.DONE
 	ride_skipped.emit()
 
@@ -220,6 +383,8 @@ func cancel() -> void:
 		return
 	_stop_tweens()
 	_stop_sounds()
+	shake.reset()
+	_reset_pivot()
 	_beat = Beat.IDLE
 	ride_cancelled.emit()
 
@@ -269,28 +434,29 @@ func _on_doors_close() -> void:
 
 func _on_travel() -> void:
 	_enter_beat(Beat.TRAVEL)
-	_set_arrows(-1 if goes_down(target_floor) else 1)
-	_start_motor()
-	_view_tween = create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-	_view_tween.tween_method(set_outside_height, 0.0, outside_height_for(target_floor), TRAVEL_TIME)
+	_start_travel(TRAVEL_TIME)
 
 
 func _on_arrive() -> void:
 	_enter_beat(Beat.ARRIVE)
-	_indicator.text = floor_text(target_floor)
-	_landing_number.text = floor_text(target_floor)
+	_indicator.text = LiftFloors.floor_text(target_floor)
+	_landing_number.text = LiftFloors.floor_text(target_floor)
 	_set_arrows(0)
 	_set_lit_button("")
 	_stop_motor()
+	if shake.is_travelling():
+		shake.stop_travel()
 	_play_sound(DING_SOUND)
 
 
 func _on_doors_open() -> void:
 	_enter_beat(Beat.DOORS_OPEN)
+	shake.reset()
+	_reset_pivot()
 	_play_sound(DOOR_OPEN_SOUND)
 	if reduce_motion:
 		return
-	_tilt_tween = create_tween()
+	_tilt_tween = _new_tween()
 	_tilt_tween.set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_CUBIC)
 	_tilt_tween.tween_method(
 		set_camera_pitch, REST_PITCH_DEGREES, ARRIVAL_PITCH_DEGREES, DOORS_OPEN_TIME
@@ -299,15 +465,17 @@ func _on_doors_open() -> void:
 
 ## Pitch in degrees, positive up; the camera keeps facing the doors.
 func set_camera_pitch(degrees: float) -> void:
-	_camera.rotation.x = deg_to_rad(degrees)
+	_base_pitch = degrees
+	_apply_camera()
 
 
+## The base pitch (the ride's +7° or the beat-4 tilt), without the backdrop framing or shake.
 func camera_pitch() -> float:
-	return rad_to_deg(_camera.rotation.x)
+	return _base_pitch
 
 
 ## Slides the view outside the window to the car's height above the street, in metres.
-func set_outside_height(metres: float) -> void:
+func _set_outside_height(metres: float) -> void:
 	_outside_material().set_shader_parameter(OUTSIDE_HEIGHT_PARAM, metres)
 
 
@@ -422,6 +590,7 @@ func _play_sound(path: String) -> void:
 	if player != null and player.stream != null:
 		player.volume_db = 0.0
 		player.play()
+		player.stream_paused = _paused
 
 
 func _start_motor() -> void:
@@ -430,7 +599,8 @@ func _start_motor() -> void:
 		return
 	player.volume_db = SILENT_DB
 	player.play()
-	_motor_tween = create_tween()
+	player.stream_paused = _paused
+	_motor_tween = _new_tween()
 	_motor_tween.tween_property(player, ^"volume_db", 0.0, MOTOR_FADE_IN)
 
 
@@ -440,7 +610,7 @@ func _stop_motor() -> void:
 		return
 	if _motor_tween != null:
 		_motor_tween.kill()
-	_motor_tween = create_tween()
+	_motor_tween = _new_tween()
 	_motor_tween.tween_property(player, ^"volume_db", SILENT_DB, MOTOR_FADE_OUT)
 	_motor_tween.tween_callback(player.stop)
 
@@ -451,3 +621,114 @@ func _stop_sounds() -> void:
 		_motor_tween = null
 	for player: AudioStreamPlayer in _players.values():
 		player.stop()
+
+
+## The car starts to move from _travel_from to target_floor over duration: the arrow for the
+## direction (down to a lower level, B1 included), the target's button, the motor, the outside
+## view easing between the two heights, and the travel shake with its start jolt.
+func _start_travel(duration: float) -> void:
+	var direction := signi(LiftFloors.level_of(target_floor) - LiftFloors.level_of(_travel_from))
+	_set_arrows(direction if direction != 0 else 1)
+	_set_lit_button(LiftFloors.floor_text(target_floor))
+	_start_motor()
+	_view_tween = _new_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	_view_tween.tween_method(
+		_set_outside_height,
+		LiftFloors.outside_height_for(_travel_from),
+		LiftFloors.outside_height_for(target_floor),
+		duration
+	)
+	if _paused:
+		_view_tween.pause()
+	if _shake_active():
+		shake.start_travel(duration)
+
+
+## The intro's stop: arrow off, the button stays lit, motor out, the stop jolt, no ding.
+func _stop_travel() -> void:
+	_indicator.text = LiftFloors.level_text(LiftFloors.level_of(target_floor))
+	_landing_number.text = _indicator.text
+	_set_arrows(0)
+	_stop_motor()
+	if shake.is_travelling():
+		shake.stop_travel()
+
+
+func _end_intro() -> void:
+	_intro_tween = null
+	intro_playing = false
+	if _framing_tween != null:
+		_framing_tween.kill()
+		_framing_tween = null
+	set_idle(target_floor)
+	_set_framing(1.0)
+	intro_finished.emit()
+
+
+func _stop_intro() -> void:
+	if _intro_tween != null:
+		_intro_tween.kill()
+		_intro_tween = null
+	if _framing_tween != null:
+		_framing_tween.kill()
+		_framing_tween = null
+
+
+func _set_framing(amount: float) -> void:
+	framing = amount
+	_apply_camera()
+
+
+## RideCamera's own rotation: the base pitch (the ride's +7°, or the beat-4 tilt) blended with
+## the backdrop framing. The shake is never added here; it lives on ShakePivot.
+func _apply_camera() -> void:
+	var pitch := lerpf(_base_pitch, BACKDROP_PITCH_DEGREES, framing)
+	_camera.rotation = Vector3(deg_to_rad(pitch), deg_to_rad(BACKDROP_YAW_DEGREES * framing), 0.0)
+
+
+func _apply_shake(offset: LiftCameraShake.Offset) -> void:
+	var turn := Basis.from_euler(
+		Vector3(
+			deg_to_rad(offset.rotation.x),
+			deg_to_rad(offset.rotation.y),
+			deg_to_rad(offset.rotation.z)
+		)
+	)
+	_pivot.transform = _pivot_rest * Transform3D(turn, offset.position)
+
+
+func _reset_pivot() -> void:
+	if _pivot != null:
+		_pivot.transform = _pivot_rest
+
+
+## The shake turned off (setting or reduce_motion): zero now. Turned on while parked: idle again.
+func _refresh_shake() -> void:
+	if not _shake_active():
+		shake.reset()
+		_reset_pivot()
+	elif parked_floor >= 0 and not intro_playing and _beat == Beat.IDLE:
+		shake.start_idle()
+
+
+func _stop_motor_now() -> void:
+	if _motor_tween != null:
+		_motor_tween.kill()
+		_motor_tween = null
+	var player: AudioStreamPlayer = _players.get(MOTOR_SOUND)
+	if player != null:
+		player.stop()
+
+
+func _set_reduce_motion(enabled: bool) -> void:
+	reduce_motion = enabled
+	if is_node_ready():
+		_refresh_shake()
+
+
+## Every tween here starts paused while the window is out of focus (set_paused resumes it).
+func _new_tween() -> Tween:
+	var tween := create_tween()
+	if _paused:
+		tween.pause()
+	return tween

@@ -24,6 +24,10 @@ const LEVEL_MAP_SCENE := "res://features/ui/scenes/ui/menus/level_map.tscn"
 const MENU_MESSAGES: Dictionary[StringName, String] = {
 	&"how_to_play": "Read the evidence, rebuild the Work Queue, and watch Pip run it.",
 }
+## The fade to dark when leaving the menu for another scene.
+const LEAVE_FADE_SECONDS := 0.35
+const LEAVE_FADE_Z_INDEX := 10
+const LEAVE_FADE_COLOR := Color(0.07, 0.06, 0.05)
 const SWITCH_FAILED_TEXT := "That profile file couldn't be opened."
 ## Shown when CONTINUE is pressed with no unfinished floor to resume.
 const NOTHING_TO_CONTINUE_TEXT := "Nothing to resume yet. Choose NEW GAME to start a floor."
@@ -110,7 +114,7 @@ func _input(event: InputEvent) -> void:
 	OfficeUiStyle.track_focus_ring(event, get_tree())
 	var device := input_device_of(event)
 	if device != OfficeControlHints.InputDevice.NONE:
-		_menu_rail.set_input_device(device)
+		OfficeControlHints.last_device = device
 		_settings_memo.set_input_device(device)
 
 
@@ -225,7 +229,7 @@ func _open_floor_directory() -> void:
 		_map_after_clock_in = true
 		_open_profile_file()
 		return
-	_change_scene(LEVEL_MAP_SCENE)
+	_open_level_map()
 
 
 ## CONTINUE goes straight into the next-up floor through LevelProgress (via FloorEntry). With
@@ -239,14 +243,18 @@ func _continue_floor() -> void:
 		return
 	var next_floor := LevelProgress.next_floor(profile)
 	if next_floor == 0:
-		_change_scene(LEVEL_MAP_SCENE)
+		_open_level_map()
 		return
 	if _leaving:
 		return
+	_status_note.hide_note()
+	_leaving = true
+	await _fade_out()
 	var result := FloorEntry.enter(get_tree(), profile, next_floor)
 	if result == OK:
-		_leaving = true
-	elif result == ERR_UNAUTHORIZED:
+		return
+	_cancel_leave()
+	if result == ERR_UNAUTHORIZED:
 		_show_status(CONTINUE_LOCKED_TEXT)
 	elif result == ERR_UNAVAILABLE:
 		_show_status(CONTINUE_NOT_READY_TEXT)
@@ -254,11 +262,48 @@ func _continue_floor() -> void:
 		_show_status(FLOOR_LOAD_FAILED_TEXT)
 
 
+## The floor directory, opened from here: it plays its lift intro once per session.
+func _open_level_map() -> void:
+	if not _leaving:
+		LevelMap.open_reason = LevelMap.OpenReason.MAIN_MENU
+	_change_scene(LEVEL_MAP_SCENE)
+
+
 func _change_scene(scene_path: String) -> void:
 	if _leaving:
 		return
 	_status_note.hide_note()
-	_leaving = get_tree().change_scene_to_file(scene_path) == OK
+	_leaving = true
+	await _fade_out()
+	if get_tree().change_scene_to_file(scene_path) != OK:
+		_cancel_leave()
+
+
+## Fades the whole menu to dark and blocks input meanwhile, so leaving reads as one smooth
+## step. Reduced motion skips the fade (the scene still changes).
+func _fade_out() -> void:
+	if _settings != null and _settings.get(&"reduce_motion"):
+		return
+	var cover := ColorRect.new()
+	cover.name = "LeaveFade"
+	cover.color = LEAVE_FADE_COLOR
+	cover.modulate.a = 0.0
+	# The menu's panels use z_index up to 4; the cover must sit above them all.
+	cover.z_index = LEAVE_FADE_Z_INDEX
+	cover.mouse_filter = Control.MOUSE_FILTER_STOP
+	cover.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	add_child(cover)
+	var fade := create_tween()
+	fade.tween_property(cover, "modulate:a", 1.0, LEAVE_FADE_SECONDS).set_trans(Tween.TRANS_SINE)
+	await fade.finished
+
+
+## The scene change failed after the fade: take the cover off and let the menu work again.
+func _cancel_leave() -> void:
+	_leaving = false
+	var cover := get_node_or_null("LeaveFade")
+	if cover != null:
+		cover.queue_free()
 
 
 ## Shows message on the status note beside the control that has focus after the action, or
@@ -420,7 +465,7 @@ func _on_profile_file_closed() -> void:
 		_map_after_clock_in = false
 		if _profile_session.active_profile() != null:
 			# Clocked in from NEW GAME: carry on to the floor directory once the file is shut.
-			_change_scene.call_deferred(LEVEL_MAP_SCENE)
+			_open_level_map.call_deferred()
 	_set_menu_interactive(true)
 	if not _top_bar.focus_item(OfficeMenuTopBar.PROFILE_ITEM):
 		_menu_rail.focus_first_action()

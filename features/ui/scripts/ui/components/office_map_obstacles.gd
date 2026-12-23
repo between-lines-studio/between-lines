@@ -3,10 +3,10 @@ extends RefCounted
 
 ## What the floor directory's focus tag, its leader and the NEXT UP flags must not cover
 ## (level_map.md, "Focus tag placement"), in canvas px: floor discs and leaves as Vector3 circles
-## (centre x, y, radius), chapter tags and the START plate as Rect2s, and twigs and connectors as
-## polylines a leader may not cross. The map builds it once per layout (states, text size,
-## overview), not on every glide or pan frame. Each shape remembers its node, so a label can
-## skip its own without copying the list.
+## (centre x, y, radius), chapter tags and the START plate as Rect2s, and twigs, connectors and
+## bark stubs as polylines a leader may not cross. The map builds it once per layout (states,
+## text size, overview), not on every glide or pan frame. Each shape remembers its node, so a
+## label can skip its own without copying the list.
 
 var shapes: Array = []
 var owners: Array[Control] = []
@@ -36,9 +36,9 @@ func build(
 ) -> void:
 	clear()
 	for link: Vector3i in OfficeMapLayout.connectors():
-		var from := OfficeMapLayout.floor_position(link.x) if link.x > 0 else Vector2.ZERO
-		var to := OfficeMapLayout.floor_position(link.y)
-		lines.append(OfficeMapLayout.connector_points(from, to, link.z == 1))
+		lines.append(OfficeMapLayout.link_points(link))
+	if not overview:
+		_add_bark_stubs()
 	for floor_number: int in floors:
 		var centre := OfficeMapLayout.floor_position(floor_number)
 		_add(
@@ -78,6 +78,23 @@ func blocks(leader: PackedVector2Array, skip: Control) -> bool:
 		leader.size() == 2
 		and OfficeMapPlacement.segment_blocked(leader[0], leader[1], shapes, owners, skip, lines)
 	)
+
+
+## The bark stubs (shown at 100% only): each as a line a leader may not cross, plus circles
+## along it at its tapering half-width so tags and flags keep off the bark too.
+func _add_bark_stubs() -> void:
+	for stub: Vector3i in OfficeMapLayout.BARK_STUBS:
+		var points := OfficeMapLayout.bark_stub_points(stub)
+		lines.append(points)
+		for share: float in [0.0, 0.5, 1.0]:
+			var centre := points[0].lerp(points[1], share)
+			var half_width := (
+				lerpf(
+					OfficeMapLayout.BARK_STUB_BASE_WIDTH, OfficeMapLayout.BARK_STUB_TIP_WIDTH, share
+				)
+				* 0.5
+			)
+			_add(Vector3(centre.x, centre.y, half_width))
 
 
 func _add(shape: Variant, owner_node: Control = null) -> void:

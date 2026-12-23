@@ -77,16 +77,89 @@ node on its branch. Each floor's four requests (C1-C4) are small sub-nodes that 
 - **Camera safe area:** the viewport minus the toolbar and KEY card rectangles, minus a 24 px
   margin, and minus the status note strip while a note shows. The camera keeps the focused node,
   its leaves and its focus tag inside it, and scrolls mainly vertically: it re-centres on x only
-  when a branch floor or its leaves would leave the safe area (branches reach x -873 and 528; the
+  when a branch floor or its leaves would leave the safe area (branches reach x -822 and 478; the
   viewport shows 820 px).
 
 **The tree (climbing, bottom to top, dead-end branches).** Canvas origin is the START marker's
 centre; y grows downward (Godot), so the tree climbs into negative y. Floor 1 is at the bottom,
 Floor 30 at the top.
 
-- **Trunk:** a vertical band at canvas x 0 from START (y 0) to Floor 30 (y -2940): 24 px wide,
-  `#3A2D20` (no token; decoration only, it carries no information), drawn behind everything. It
-  reads as the lift shaft the building climbs.
+- **Trunk:** a band that winds from START (0, 0) through each trunk floor to Floor 30 (y -2940),
+  `#3A2D20` (no token; decoration only, it carries no information), drawn behind everything
+  except the board background. Trunk floors sway up to 70 px either side of x 0, each towards its
+  own leaf side, so the trunk reads as a growing branch and its links leave a floor on the side
+  away from its leaves.
+  - **One curve, not straight segments.** The trunk path is a single smooth curve through
+    START→1→…→8→9→14→18→25→26→28→29→30. Each trunk link P1→P2 (neighbours P0 before, P3 after) is
+    a cubic Bézier with controls `c1 = P1 + 0.25 × (P2 − P0) / 3` and `c2 = P2 − 0.25 × (P3 − P1) / 3`
+    (Catmull-Rom tangents at **half** the usual 0.5, so bends stay gentle and never overshoot).
+    The ends leave and arrive vertically: on START→1 `c1 = P1 + (0, (P2.y − P1.y) / 3)`, and on
+    29→30 `c2 = P2 − (0, (P2.y − P1.y) / 3)`. Sample each link at **24 segments**
+    (25 points). New pure function `OfficeMapLayout.link_points(link: Vector3i) ->
+    PackedVector2Array` returns these points for trunk links and the existing quadratic for branch
+    links, and is the **only** source for the band, the 4 px trunk connectors on top of it,
+    `office_map_obstacles.gd` and the focus departures, so the four never disagree.
+  - **Taper from base to crown.** The band is **26 px** wide at START and narrows linearly by
+    trunk link to **14 px** at Floor 30: link *i* of 16 (START→1 is 1) runs from
+    `26 − 0.75 × (i − 1)` to `26 − 0.75 × i` px, interpolated along its samples. Draw each link as
+    one filled polygon offset ±width/2 along the sample normals (antialiased), with a filled circle
+    of the local width at every trunk floor and at START, so there are no seams or notches.
+    Overview multiplies every width by the overview scale, as today.
+- **Boughs:** under every branch link, the same quadratic curve as its connector is drawn as a
+  `#3A2D20` band that tapers linearly along the branch from **16 px** at the fork floor to
+  **8 px** at the tip (CH2 over 4 links, CH3 3, CH4 6, CH6 1), with the same polygon-and-circle
+  construction. The 4 px `paper_edge` connector draws on top, centred. Measured with the leaf
+  table: every leaf disc and every other floor's disc stays **≥ 10.2 px** (12.5 px with
+  `large_text`) outside any band or bough edge, measured on the continuous curve; the drawn
+  band's 1 px antialiased edge comes about 0.5 px closer (closest: Floor 9's C4 and the 8→9
+  band). The band
+  and boughs are **not** obstacles for focus tags, leaders or chapter tags (those are opaque
+  pills and may sit over the bark); the 4 px connectors on top stay obstacles, as today.
+- **Bark stubs (decoration):** ten short, non-interactive stubs break the long trunk runs. Each
+  leaves the trunk curve at the midpoint sample (t = 0.5) of its link, is **30 px** long from
+  the curve's centre line, tapers from **9 px** at the base to **4 px** with a round tip, and is
+  `#3A2D20`, drawn with the band (behind connectors). They are not focus targets, not in the focus
+  table, not announced, and hidden in overview. They are added to the obstacle set for focus-tag
+  and leader placement. None points at a dead-end gap (13→14, 17→18, 24→25, 27→28), and they are
+  never `paper_edge`, so they cannot read as a path. Angles are Godot degrees (−45 up-right,
+  −135 up-left); base points are approximate and come from `link_points`:
+
+  | Link | Base (approx.) | Angle | Link | Base (approx.) | Angle |
+  | --- | --- | --- | --- | --- | --- |
+  | 1→2 | 2, -277 | −135 | 6→7 | 0, -1025 | −45 |
+  | 2→3 | 0, -425 | −45 | 7→8 | -4, -1174 | −135 |
+  | 3→4 | 0, -575 | −135 | 9→14 | -4, -1555 | −45 |
+  | 4→5 | 0, -725 | −45 | 14→18 | -4, -1860 | −135 |
+  | 5→6 | 0, -875 | −135 | 26→28 | -22, -2540 | −135 |
+
+  Measured: every stub stays **≥ 46 px** edge to edge from every disc, leaf, other connector,
+  chapter tag and the START dial at both text sizes.
+- **Board background (decoration, drawn first):** a faint ledger sheet under the tree, drawn in
+  `office_floor_map.gd` at the start of `_draw()`, clipped to the map viewport, in canvas space so
+  it pans and zooms with the tree. No art file, shader or texture. Every mark is **darker** than
+  `sidebar` (a mix toward `sidebar_edge`), so no text, rim, glyph or connector on the board loses
+  contrast (see Contrast). Opaque colours are used, not alpha, so overlaps never stack darker.
+  - **Chapter washes:** the two long left-hand branches, **CH2 and CH4**, get a soft two-step
+    wash so the board reads as two leafy zones. Each is a round-capped capsule along the
+    chapter's floor centres in order (CH2 9→13, CH4 18→24) in `#281F16` (`sidebar` 20% toward
+    `sidebar_edge`), with an inner capsule in `#241C13` (40%) on top. Radii: **CH2 72 px outer,
+    56 px inner; CH4 120 px outer, 96 px inner.** Each radius stays ≥ 8 px clear of every other
+    chapter's disc and leaf at both text sizes (measured: CH2 may reach 91 px, 81 px with
+    `large_text`, before touching Floor 14 C1; CH4 may reach 176 px, 170 px). CH2's own leaves
+    may extend past its wash edge. No other chapter has a wash: CH6's would have to stay under
+    54 px to clear Floor 28 C4, which only reads as a halo. Washes carry no meaning; the chapter
+    tag, card and accessible description still name the chapter.
+  - **Ledger rules:** 1 px horizontal lines in `#1F170F` (70% toward `sidebar_edge`) across the
+    full viewport width at canvas y = every multiple of **48 px** (y 0 runs through START), drawn
+    over the washes. Snap each line to a whole screen pixel. In overview draw only every third
+    line (every 144 canvas px: 50 px on screen at 0.35, 55 px at 0.38), so the sheet never turns
+    into fine noise.
+  - **Draw order:** board fill, washes, rules, trunk band, boughs and stubs, connectors and twigs,
+    nodes, tags. LOCKED discs stay unfilled, so rules and washes show through them, as the board
+    does today; their number only gains contrast.
+  - **Still:** the background has no motion of its own, no parallax and no drift. It moves only
+    with the camera, so `reduce_motion` needs nothing extra. It is not focusable and not in the
+    accessibility tree. `large_text` does not change it.
 - **START marker:** the lift-dial art (`level_map_hub.svg`) at canvas (0, 0), 120 px, with a
   "START" plate under it (see Floor node anatomy). It replaces the hub.
 - **On the trunk:** Chapter 1 (floors 1-8, 150 px apart from y -200), then each later chapter's
@@ -109,39 +182,47 @@ Floor 30 at the top.
   floor needed ("Locked until Floor 13 is approved."). The chapter-end ring tells the player where
   each chapter finishes.
 - **Floor centres (canvas px) and leaf direction** (Godot degrees: 0 right, 90 down, 180 left,
-  270 up). This table is the layout's source; the engineer can hard-code it.
+  270 up). This table is the layout's source; the engineer can hard-code it. It matches the
+  built `FLOOR_CENTRES` and `LEAF_DIRECTIONS` (trunk sway ±70 px, branch origins 9/14/18 at
+  x 50/-50/50). The trunk sway and branch shift (±70 / ±50 px) moved these centres away from the earlier straight
+  trunk at x 0, and all clearances here were re-measured on the moved centres. The organic-branch
+  drawing revision on top of that **does not move any floor**: the branch floors
+  already sit on rising arcs (the a0 + `turn` rule above), and every leaf, badge and tag
+  clearance below depends on these centres, so the new shape comes from the curved, tapering
+  trunk, the boughs and the stubs instead.
 
   | Floor | Centre | Leaves | Floor | Centre | Leaves | Floor | Centre | Leaves |
-  | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-  | 1 | 0, -200 | 180 | 11 | -290, -1572 | 140 | 21 | -432, -2241 | 145 |
-  | 2 | 0, -350 | 0 | 12 | -416, -1670 | 150 | 22 | -557, -2342 | 150 |
-  | 3 | 0, -500 | 180 | 13 | -525, -1787 | 320 | 23 | -668, -2457 | 155 |
-  | 4 | 0, -650 | 0 | 14 | 0, -1680 | 180 | 24 | -764, -2585 | 325 |
-  | 5 | 0, -800 | 180 | 15 | 148, -1739 | 65 | 25 | 0, -2280 | 0 |
-  | 6 | 0, -950 | 0 | 16 | 284, -1824 | 40 | 26 | 0, -2440 | 180 |
-  | 7 | 0, -1100 | 180 | 17 | 402, -1931 | 225 | 27 | 147, -2525 | 70 |
-  | 8 | 0, -1250 | 0 | 18 | 0, -2040 | 0 | 28 | 0, -2640 | 0 |
-  | 9 | 0, -1440 | 0 | 19 | -152, -2089 | 110 | 29 | 0, -2790 | 180 |
-  | 10 | -150, -1494 | 115 | 20 | -297, -2157 | 135 | 30 | 0, -2940 | 260 |
+  | ---: | --- | ---: | ---: | --- | ---: | ---: | --- | ---: |
+  | 1 | -70, -200 | 180 | 11 | -240, -1572 | 140 | 21 | -382, -2241 | 145 |
+  | 2 | 70, -350 | 0 | 12 | -366, -1670 | 150 | 22 | -507, -2342 | 150 |
+  | 3 | -70, -500 | 180 | 13 | -475, -1787 | 320 | 23 | -618, -2457 | 155 |
+  | 4 | 70, -650 | 0 | 14 | -50, -1680 | 180 | 24 | -714, -2585 | 325 |
+  | 5 | -70, -800 | 180 | 15 | 98, -1739 | 65 | 25 | 70, -2280 | 0 |
+  | 6 | 70, -950 | 0 | 16 | 234, -1824 | 40 | 26 | -40, -2440 | 180 |
+  | 7 | -70, -1100 | 180 | 17 | 352, -1931 | 225 | 27 | 147, -2525 | 70 |
+  | 8 | 70, -1250 | 0 | 18 | 50, -2040 | 0 | 28 | 0, -2640 | 0 |
+  | 9 | 50, -1440 | 0 | 19 | -102, -2089 | 110 | 29 | -50, -2790 | 180 |
+  | 10 | -100, -1494 | 115 | 20 | -247, -2157 | 135 | 30 | 0, -2940 | 260 |
 
-- **Canvas:** everything spans x -873..528, y -3046..98 (with `large_text` leaves). With a 40 px
-  margin the canvas is **1480×3230** (x -913..567, y -3090..140).
-- **Connectors (30):** trunk links START→1→…→8→9→14→18→25→26→28→29→30 are straight; branch links
+- **Canvas:** everything spans x -822..478, y -3046..98 (with `large_text` leaves). With a 40 px
+  margin the canvas is **1480×3230** (x -913..567, y -3090..140); since the trunk sway the
+  margin is 91 px at each side, kept so the overview centre (x -172) is unchanged.
+- **Connectors (30):** trunk links START→1→…→8→9→14→18→25→26→28→29→30 follow the trunk curve (`link_points`, above), centred on the band; branch links
   9→10→11→12→13, 14→15→16→17, 18→19→…→24 and 26→27 are quadratic curves whose control point is the
-  chord midpoint pushed **upward** by 0.10 × the chord length (a rising bough). 4 px `paper_edge`
+  chord midpoint pushed **upward** by 0.10 × the chord length (a rising bough), centred on their bough. 4 px `paper_edge`
   (6.91:1 on `sidebar`) when the destination is open, 10/8 px dashes when locked.
   `FloorDirectory.PREREQUISITES` is not drawn.
 - **Leaves (C1-C4):** four 40 px discs (44 with `large_text`) on a 78 px fan (86) centred on the
   floor's **leaf direction** in the table, at −48°, −16°, +16°, +48° from it. C1 is the most
   counter-clockwise, then C2-C4 clockwise. Each hangs on a 3 px `paper_edge` twig. Directions
   were chosen per floor in a scratch layout of these coordinates to keep the most room. Measured
-  with one table for both sizes: every leaf clears every connector by **≥ 16 px edge to edge** (measured 18.1 px, 19.8 px with
+  with one table for both sizes: every leaf clears every connector by **≥ 16 px edge to edge** (measured on the curved trunk: 18.0 px, 19.8 px with
   `large_text`); the closest disc pair is a floor's own adjacent leaves, **3.0 px** (3.4 px); no
-  leaf touches another floor's disc; every floor disc is ≥ 101 px from connectors that aren't its
-  own.
+  leaf touches another floor's disc; every floor disc is ≥ 70 px from connectors that aren't its
+  own (measured 75.1 px, 71.1 px with `large_text`; closest: Floor 10 and the 9→14 link).
 - **Chapter tags** (pill 64×28, 72×32 with `large_text`), each beyond its branch tip or beside its
-  trunk floor: CH1 (110, -80); CH2 (-607, -1875); CH3 (492, -2012); CH4 (-836, -2681);
-  CH5 (-120, -2280); CH6 (251, -2585); CH7 (-130, -2640). Clearance from every disc and connector
+  trunk floor: CH1 (110, -80); CH2 (-557, -1875); CH3 (442, -2012); CH4 (-786, -2681);
+  CH5 (-50, -2280); CH6 (251, -2585); CH7 (-130, -2640). Clearance from every disc and connector
   ≥ 29.9 px (24.7 px with `large_text`).
 - **Focus tag placement** (at 100% only): try the sides in this order: **opposite the leaves**,
   **up**, **down**, **toward the leaves**. Pick the first whose tag is inside the camera safe area
@@ -180,7 +261,7 @@ Overview shrinks the **spacing** so more of the tree shows at once. It **does no
   That breaks the 40 px hit target and the 12 px text minimum, so it is rejected.
 - Floor nodes draw at **40 px** (44; chapter-end tips 46 / 50 with their `paper_edge` second ring kept), number Fredoka 14 (17), with the state badge kept at 16 px
   (18) on the lower-right rim; the badge stays visible, so OPEN and APPROVED don't differ only by
-  the rim. Leaves, twigs, chapter tags and the START plate hide; the START dial draws at 60 px.
+  the rim. Leaves, twigs, bark stubs, chapter tags and the START plate hide; the trunk band, boughs and chapter washes stay (scaled), and the ledger rules thin to every third line; the START dial draws at 60 px.
 - OPEN, NEXT UP and APPROVED nodes show a 4-segment rim, one segment per request. LOCKED and NOT
   READY show **no** rim.
 - The full KEY card stays visible as the legend at both sizes.
@@ -349,6 +430,9 @@ Arrows follow **what is drawn**: the arrow nearest a connector goes along it.
 
 **Arrow-to-target table** (the test oracle; "—" means no move). Generated from the layout with the
 rule above; the ordering constraint (Up never lower, Down never higher) applies to floors only.
+Re-checked for the curved trunk: with trunk departures taken from the first segment of
+`link_points` (the curve's tangent, not the chord), all 30 rows come out the same, so
+`FOCUS_TABLE` does not change. Bark stubs and the background are never targets.
 
 | Floor | Up | Down | Left | Right |
 | --- | --- | --- | --- | --- |
@@ -421,7 +505,7 @@ No timers, scores, star ratings, or hints about the answer appear anywhere on th
 - **Overview zoom** in/out: same token. Reduced motion: instant swap.
 - **Hover lift / press sink**: 2 px, as `OfficePaperButton`. Reduced motion: the 2 px offset
   **snaps** with no tween.
-- No pulsing NEXT UP, no animated connectors, no looping decoration. Input is never blocked during
+- No pulsing NEXT UP, no animated connectors, no looping decoration. The board background, boughs and bark stubs never move on their own. Input is never blocked during
   a glide.
 
 ## Accessibility
@@ -538,7 +622,11 @@ it shows mostly empty shaft and the player never sees the car they will step out
   panel (all 31 floor buttons, G and B1 included; the old 1.45 m / +10° / FOV 70 cut it to six rows).
   In beat 4 the camera **tilts down to −12°** over the 0.40 s door opening (ease-out), so the
   arrival frame shows the corridor floor tiles and threshold, not only the lit back wall. It never
-  travels or shakes. With `reduce_motion` the doors stay closed and the tilt does not happen.
+  travels. It **does shake during TRAVEL** (required): the start jolt as the car departs, the
+  travel sway, hum and bumps, and the stop jolt at ARRIVE before the doors open. All of it is on
+  the `ShakePivot` parent, so it never touches this pitch tween (see "Lift backdrop and arrival
+  intro", Shake). With `reduce_motion` the doors stay closed, the tilt does not happen, and there is
+  no shake.
 - **Travel cue:** the car doors in `elevator.glb` are opaque from inside, so nothing is seen
   passing. Travel is shown by the indicator stepping and the lit arrow (`Header_ArrowUp`, or
   `Header_ArrowDown` for Floor 25, G → B1), plus the motor sound once it exists. The target floor's
@@ -547,7 +635,7 @@ it shows mostly empty shaft and the player never sees the car they will step out
   pieces), which replaces `elevator.glb`'s `Elevator_CarSide01`; `lift_ride.gd` hides that
   wall, so `elevator.glb` itself is unchanged. Just behind the glass, the `OutsideView` quad draws a flat city with `lift_outside_view.gdshader`: sky, far and near
   blocks with lit windows, the street and the ground under it. Its `height` parameter (metres
-  above the street, `LiftRide.outside_height_for`: floor × 3 m, B1 at −24 m) slides from 0 to the
+  above the street, `LiftFloors.outside_height_for`: floor × 3 m, B1 at −24 m) slides from 0 to the
   target over the travel beat (sine ease), so going up the city drops past the window into sky
   and going down to B1 the street rises out of view into ground. With `reduce_motion` it jumps
   straight to the target.
@@ -576,8 +664,8 @@ it shows mostly empty shaft and the player never sees the car they will step out
 | --- | --- | --- | --- | --- | --- |
 | 0 | Cut in | 0.20 s | map fades to the car interior, doors open, landing at G, indicator "G" | — | ride plate: "Taking the lift to Floor {n}." (live) and the skip lines |
 | 1 | Doors close | 0.50 s | both leaves slide to centre, ease-in-out | `lift_door_close` | — |
-| 2 | Travel | 1.20 s | doors stay shut; the indicator steps from G to the target and the direction arrow is lit | `lift_motor_loop` (fades in 0.15 s, out 0.2 s) | indicator |
-| 3 | Arrive | 0.30 s | indicator holds the target with its amber ▲/▼ arrow switched off | `lift_ding` | the floor-name plate is already up |
+| 2 | Travel | 1.20 s | doors stay shut; the indicator steps from G to the target and the direction arrow is lit; **start jolt** at the start, then travel sway, hum and bumps on `ShakePivot` (Shake) | `lift_motor_loop` (fades in 0.15 s, out 0.2 s) | indicator |
+| 3 | Arrive | 0.30 s | indicator holds the target with its amber ▲/▼ arrow switched off; **stop jolt** at the start, settled within 0.30 s, before the doors open | `lift_ding` | the floor-name plate is already up |
 | 4 | Doors open | 0.40 s | car leaves and the landing's `Landing_DoorBackLeft/Right` slide apart together; the camera tilts down to −12° onto the open doorway and corridor floor | `lift_door_open` | — |
 | 5 | Hand-off | 0.20 s | fade to `ink`, then `FloorEntry.enter` | — | — |
 
@@ -607,7 +695,8 @@ With `reduce_motion` on:
 - The map cuts (no fade) to the car with its doors **already closed** and the indicator already on
   the target floor.
 - The ding plays at once, the scene holds for 0.6 s, and then the hand-off follows with no fade.
-- Nothing slides, steps or eases.
+- Nothing slides, steps, eases or shakes. The camera shake (start jolt, travel layers, stop jolt)
+  is fully off.
 - The total is about 0.6 s, and skip and Back both still work.
 - The ding still plays on the `SFX` bus, so it follows the Effects volume and is silent at 0.
 - Fades: every fade outside reduced motion lasts at least 0.2 s and goes to `ink`. No frame is ever
@@ -620,10 +709,10 @@ only when the scene visibly changes". The cues are short, warm and mechanical, n
 
 | Cue | File | Status | Bus | Level / notes |
 | --- | --- | --- | --- | --- |
-| Door close | `shared/assets/audio/sfx/lift_door_close.wav` | **needed** | `SFX` | soft rubber-and-runner slide, about 0.5 s, peak around -12 dBFS |
-| Motor hum | `shared/assets/audio/sfx/lift_motor_loop.wav` | **needed** | `SFX` | seamless loop of 1-2 s, low and steady, about 6 dB under the ding; tweened in and out by the player node, never cut hard |
-| Ding | `shared/assets/audio/sfx/lift_ding.wav` | **needed** | `SFX` | a single warm bell, about 0.6 s with a natural decay, the loudest cue (around -9 dBFS peak), no second chime |
-| Door open | `shared/assets/audio/sfx/lift_door_open.wav` | **needed** | `SFX` | a mirror of the close, 0.4 s |
+| Door close | `shared/assets/audio/sfx/lift_door_close.wav` | **exists** | `SFX` | soft rubber-and-runner slide, about 0.5 s, peak around -12 dBFS |
+| Motor hum | `shared/assets/audio/sfx/lift_motor_loop.wav` | **exists** | `SFX` | seamless loop of 1-2 s, low and steady, about 6 dB under the ding; tweened in and out by the player node, never cut hard |
+| Ding | `shared/assets/audio/sfx/lift_ding.wav` | **exists** | `SFX` | a single warm bell, about 0.6 s with a natural decay, the loudest cue (around -9 dBFS peak), no second chime |
+| Door open | `shared/assets/audio/sfx/lift_door_open.wav` | **exists** | `SFX` | a mirror of the close, 0.4 s |
 | UI click on GO TO FLOOR | `shared/assets/audio/sfx/ui_click.wav` | **exists** | `SFX` | unchanged; it plays before the ride starts |
 | Menu music | `shared/assets/audio/music/menu_theme.wav` | **exists** | `Music` | fades out over beats 1-2 (1.0 s) and stays off; the floor owns its own audio |
 
@@ -652,7 +741,317 @@ only when the scene visibly changes". The cues are short, warm and mechanical, n
   plate and the status note.
 - The ride never runs for a refused floor, so a locked floor gives no false sense of progress.
 
-## Data and events
+## Lift backdrop and arrival intro
+
+The floor directory sits inside the lift. The first time per session that the player opens it
+from the main menu, a short first-person ride plays full-frame. Then the rail and board arrive
+over the lift, which stays behind them, dimmed and parked. GO TO FLOOR continues that same car into
+the existing ride, so there is no hard cut between picking and riding. It reuses `lift_ride.tscn`
+unchanged and adds no new assets.
+
+### What the player can actually see (measured, not assumed)
+
+Renders of `lift_ride.tscn` at 1280×720 and 1920×1080 (camera as in Staging):
+
+- The side window and city cover x 0-330 at 1280. That is entirely under the 380 px opaque rail.
+- The indicator (x ≈ 570-710, y 37-110) and the button panel (x ≈ 945-1100) are under the board.
+- With today's 24 px board margins (36 px at 1080p), only a thin strip of the lift would show.
+
+**User decision (2026-12-23): a wider lift frame.** The board shrinks so the lift shows around it
+(see "Wider lift frame" below), and the backdrop uses its own camera framing. That puts the
+indicator in the top strip, and the door frame plus a sliver of the window in the rail-to-board
+gutter. The board and rail stay fully opaque. The motion while picking is the gentle idle shake
+(Shake). The big motion is still in the intro and the hand-off, when the lift fills the frame.
+**Rejected:** a translucent board (tried at 82% `sidebar`). The lift ghosts
+through the ledger, and the verified contrast list stops holding. `quiet_text` on the trunk band
+is only 4.60:1. **Rejected:** easing the window `height` to each focused floor. The window is under
+the rail at both sizes, so the cost would buy motion nobody sees, and it would turn GO TO FLOOR on
+the parked floor into a ride with no travel.
+
+### When the intro plays
+
+| How the map opens | What plays |
+|---|---|
+| From the main menu, first time this session | **Full intro**, 2.4 s (below) |
+| From the main menu, later in the session | No ride. The lift is parked at `FloorEntry.last_entered_floor` (G if 0), and the UI arrives in 0.4 s |
+| Back from a floor (Esc / B watcher, or the floor ends) | No ride. The lift is parked at the floor just left, and the UI arrives in 0.4 s |
+| `reduce_motion` on | Never an intro. The UI is in at once over the still, parked frame |
+
+Detecting where the map opened from needs a new flag, because `last_entered_floor` stays set for the
+whole session. **Needed (`ui-engineer`, `features/ui`):** `static var open_reason: LevelMap.OpenReason`
+(`MAIN_MENU`, `FROM_FLOOR`) on `level_map.gd`. `main_menu.gd` sets it before its scene change, and
+the `FloorEntry` watcher sets it on return. Also add `static var intro_played := false` on
+`level_map.gd`, set when the full intro starts or is skipped.
+
+### Intro sequence (2.4 s; numbers are tween lengths)
+
+| Time | Lift (3D) | UI (2D) | Sound |
+|---|---|---|---|
+| 0.00-0.20 | Ink fade 1 → 0 (the host's `FADE_TIME`). Car at G, doors open on the landing, indicator "G", no button lit | Hidden; input listens for skip | none |
+| 0.20-0.70 | Doors close (`DOORS_CLOSE_TIME` 0.5, same easing as the ride) | Hidden | door cue, if its file exists |
+| 0.70 | **Start jolt** (Shake). Up arrow lit, the park floor's button lit | | motor fades in (`MOTOR_FADE_IN`) |
+| 0.70-1.70 | Travel 1.0 s: `height` 0 → `outside_height_for(park)`; the indicator steps through `indicator_values(park)`; **travel shake** | Hidden | motor |
+| 1.70 | **Stop jolt**. Arrow off; the button stays lit | | motor fades out (`MOTOR_FADE_OUT`); **no ding** (the ding means the doors are opening) |
+| 1.70-2.00 | Hold, still | Hidden | none |
+| 2.00-2.40 | Camera eases to the backdrop framing (pitch +7° → +3.5°, yaw 0 → +10°), TRANS_CUBIC, EASE_OUT | At 2.00 the skip plate hides and focus goes to `first_focus_floor(...)` through the normal opening fit (board still at alpha 0, so the camera is settled before it shows). Rail slides x −380 → 0 (−570 → 0 at 1080p). Board alpha 0 → 1 and y +16 → 0 px. Dim alpha 0 → 0.55. All TRANS_CUBIC, EASE_OUT | none |
+| 2.40 | Parked: `set_idle(park)`. The idle shake fades in over 0.5 s | Input is live (focus was placed at 2.00) | none |
+
+- **Park floor** for the full intro is `first_focus_floor(profile, last_entered_floor)`, the floor
+  the board focuses first (NEXT UP on a fresh profile). For Floor 25 (B1) the car goes down, as the
+  ride already does.
+- **Skip:** the first key press, mouse click, controller button or touch from 0.00 to 2.40 jumps
+  to the parked end state. The UI is shown at once, dim 0.55, and the sound stops. The event is
+  consumed with `set_input_as_handled()`, so that press never moves focus, toggles overview or
+  enters a floor. Focus is grabbed when the UI starts to arrive (2.00 s) or on skip, never earlier. *Built at 2.00 rather than 2.40:* the opening fit sizes the focus tag only for a focused node, so focusing at 2.40 made the board camera jump after the UI was already visible; at 2.00 the board is still at alpha 0.
+  Mouse motion and analogue drift under 0.5 don't skip. The skip hint reuses
+  `OfficeLiftRideHost.skip_line(joypad)` in the ride plate's style, bottom-centre, from 0.20 s
+  until the UI starts to arrive (2.00 s), so it never covers the hint band. It adds no new copy.
+- **UI arrival without the intro** (the two "no ride" rows) is the 2.00-2.40 row alone, 0.4 s.
+  Input is live from frame 0. A press during the 0.4 s completes the tween and also acts, because
+  nothing is being skipped. This follows the "do not block input during animation" rule.
+- **Accessibility:** at intro start, the polite live label says "Going up to the Floor Directory."
+  At 2.00, or on skip, the existing first-focus announcement takes over. Nothing is announced per
+  indicator step.
+
+### Backdrop while picking
+
+- **Node (needed):** `LiftBackdrop`, a full-rect `SubViewportContainer` (`stretch = true`,
+  `stretch_shrink = 1`, `mouse_filter = IGNORE`) as the first child of `LevelMap`, above
+  `OfficeDressing`. It holds an `own_world_3d` `SubViewport` with one `LiftRide`. Next comes
+  `LiftDim`, a full-rect `ColorRect` in `ink` `#2B1D10` at alpha **0.55** (0 during the intro and
+  hand-off), then the rail and board as today. The board and rail stay at alpha 1.0.
+- **No blur and no downscale.** Downscaling by 4 blocked the 1080p margin into visible pixels,
+  which clashes with the flat, outlined art. The dim alone does the job.
+- **`OfficeDressing` stays** as the fallback. It is hidden while the backdrop is live, and shown if
+  `lift_ride.tscn` fails to load or instantiate. In that case there is no intro either.
+- **Idle state:** doors closed, `height = outside_height_for(park)`, indicator showing the park
+  floor, no arrow, no button lit, camera in the **backdrop framing** (Wider lift frame), and the
+  **idle shake** running (Shake). There is no drift and no lamp flicker. The idle shake is the
+  only looping motion. It is a documented exception to the UI guide's no-looping rule (see
+  Accessibility exception).
+- **Focus changes don't touch the lift.** The target button is lit when GO TO FLOOR is pressed
+  (Hand-off), not while browsing.
+- **Contrast**, re-measured on the wider frame (all lift pixels around the board in the composite
+  renders, dim 0.55, backdrop framing; the lightest pixel is `#797A77`, the window glass):
+  - The worst single pixel scores max(`kraft_dark` border, `sidebar` body) of **1.63** at both
+    1280×720 and 1920×1080. On that test, 1% of the frame pixels are at 3:1 or above, 59% are
+    between 2 and 3:1, and 40% are below 2:1. Today's `menu_office_dressing.svg` scores
+    **1.66 / 1.64** on the same test. The edge holds **by parity** with the shipped look, and the
+    6 px board shadow still separates it. It does not reach 3:1, and the current backdrop doesn't
+    either. See Open questions.
+  - No text sits on the backdrop. Everything is on the opaque board, rail, chips or cards. If text
+    is ever placed on the backdrop, `cream` against the lightest pixel is only 3.90:1, which fails
+    the 4.5:1 body-text rule.
+- **`large_text` and overview:** the board uses the large-text margins (Wider lift frame), and the
+  backdrop itself doesn't scale. Both sizes were rendered at 1280×720 and 1920×1080.
+
+### Wider lift frame (board rect and backdrop camera)
+
+`canvas_items` stretch with `expand` keeps the logical canvas at 1280×720 on a 16:9 screen. The
+rects below are logical px, and 1920×1080 is the same rect ×1.5.
+
+| | Left gutter (rail → board) | Top | Right | Bottom | Board rect at 1280×720 | At 1920×1080 (physical) |
+|---|---:|---:|---:|---:|---|---|
+| Today | 24 | 24 | 24 | 24 | x 404, y 24, 852×672 | x 606, y 36, 1278×1008 |
+| **Normal text** | **72** | **72** | **32** | **24** | **x 452, y 72, 796×624** | **x 678, y 108, 1194×936** |
+| **`large_text`** | **40** | **72** | **24** | **24** | **x 420, y 72, 836×624** | **x 630, y 108, 1254×936** |
+
+- **Constants (`level_map.gd`, needed):** replace `BOARD_MARGIN` with `BOARD_MARGIN_LEFT := 72.0`,
+  `BOARD_MARGIN_TOP := 72.0`, `BOARD_MARGIN_RIGHT := 32.0`, `BOARD_MARGIN_BOTTOM := 24.0`, and
+  `LARGE_TEXT_BOARD_MARGIN_LEFT := 40.0`, `LARGE_TEXT_BOARD_MARGIN_RIGHT := 24.0`. `_layout()`
+  builds `board_rect` from those. When `large_text` changes, `_layout()` runs again.
+  `BOARD_PADDING`, `HINT_BAND_*`, `TOOLBAR_*` and `KEY_GAP` are unchanged. With `OfficeDressing` as
+  the fallback (backdrop failed to load), keep the same margins. The dressing shows through them.
+- **Why large text gets narrower gutters:** the one-row hint band needs about 795 px at
+  `large_text` (measured). With normal-text margins, the board's inner width is 764 px, and the
+  rendered band ran 22 px past the board's right edge. At 40/24 the inner width is 804 px and it
+  fits. At normal text the band needs about 690 px, so 764 px fits.
+- **Map view size:** normal 764×536 (today 820×584), large 804×528. `fit_shift` and the safe area
+  already work from the view's size, so the leaf, label and tag spacing rules hold unchanged. The
+  fan and focus tag of the focused floor still land inside the safe area in every render.
+- **Overview:** `OVERVIEW_SCALE` 0.35 and `LARGE_TEXT_OVERVIEW_SCALE` 0.38 are unchanged. The
+  overview pans; it doesn't fit the whole tree. So it shows about one floor row less, with floors
+  01-07 in view on open instead of 01-08 at 1280×720. *Rejected:* lowering the scale to 0.31,
+  because discs and numbers would fall under the legibility rules.
+- **START plate (needed fix, `office_floor_map.gd`):** today the hub's START plate is visible on
+  open only by luck, because it sits about 7 px above the hint band. With the view 48 px shorter,
+  the rendered plate disappears under the band. Fix: when the map opens on a floor whose
+  fan-and-tag group plus the hub group fits inside `safe_rect()` together, `_camera_for_control`
+  merges the hub's rect (disc and plate) into the group for that opening fit only. That covers
+  Floors 1 and 2 at both text sizes. Later focus moves keep today's behaviour.
+- **Backdrop camera framing:** in the backdrop, `RideCamera` uses its own framing: pitch
+  **+3.5°** (the ride uses +7°), yaw **+10°** from its built −90° (so −80°, turned toward the
+  window), and FOV **84°** (unchanged). In the renders:
+  - The indicator window and its "G" sit in the 72 px top strip, at about x 630-740, y 0-60.
+  - The door frame and the left door edge sit in the gutter.
+  - The window frame and a sliver of glass sit at x ≈ 384-420.
+  - The button panel's edge shows in the right strip, low down.
+  The intro runs in the ride framing (+7°, yaw 0). The camera eases to the backdrop framing during
+  the UI arrival, 2.00-2.40 s (TRANS_CUBIC, EASE_OUT). At the hand-off it eases back during the UI
+  exit (0.25 s, EASE_IN), so the existing ride starts from its own framing. With `reduce_motion`
+  both changes snap.
+- **Known, pre-existing:** with `large_text` toggled while the map is open, the focus tag of
+  Floor 1 slid under the KEY card. That happens with today's margins too (rendered), so it isn't
+  caused by this change. It goes to the `quality-reviewer`.
+
+### Rendering cost
+
+| State | `SubViewport.render_target_update_mode` | Shake / tweens |
+|---|---|---|
+| Intro, UI departing, hand-off ride | `UPDATE_ALWAYS` | running |
+| Idle (picking) | `UPDATE_ALWAYS`, for the idle shake | idle shake running; no tweens |
+| Window loses focus (`NOTIFICATION_APPLICATION_FOCUS_OUT`) | `UPDATE_DISABLED`; restore the previous mode on focus in | Intro tween and shake **paused** (`Tween.pause()`), then resumed |
+| `reduce_motion` | `UPDATE_ONCE` only | none ever |
+
+### Shake (3D camera only)
+
+A real lift barely moves when parked, hums and sways gently while travelling, and jolts softly when
+it starts and stops. The shake is written to a **new `ShakePivot` Node3D, the parent of `RideCamera`** (needed in `lift_ride.tscn`). It is never written to `RideCamera` itself, so it cannot fight
+the beat-4 pitch tween in `set_camera_pitch()`; the two transforms compose. The 2D board, rail, plate and status note never move. `camera_pitch()`
+keeps returning the base pitch without the shake, so the existing tests are unaffected.
+
+Scale check: vertical FOV 84° at 720 px gives a focal length of about 400 px, so 0.1° of rotation
+is about 0.7 px at 720p (1.05 px at 1080p). Translation is negligible next to it, because the doors
+are about 2 m away.
+
+| Layer | When | Translation (local) | Rotation | Frequency / shape |
+|---|---|---|---|---|
+| Idle sway | parked, picking (backdrop only) | y ±0.75 mm, x ±0.5 mm | pitch ±0.05°, roll ±0.04°, yaw ±0.02° | the travel sway noise sampled at **0.6 Hz**, which is 50% of travel amplitude at half the rate |
+| Idle hum | parked, picking (backdrop only) | y ±0.16 mm | pitch ±0.012° | the travel hum at 40% amplitude, 14 Hz |
+| Idle bump | parked, picking (backdrop only); random gap **2.5-5.0 s** | y −1.25 mm | pitch −0.06° | the Bump spring at half strength (6 Hz, to 5% in 0.25 s) |
+| Sway | travel, with envelope | y ±1.5 mm, x ±1.0 mm | pitch ±0.10°, roll ±0.08°, yaw ±0.04° | `FastNoiseLite` simplex, 1 octave, sampled at 1.2 Hz; each axis gets its own seed |
+| Hum | travel, with envelope | y ±0.4 mm | pitch ±0.03° | sine at 14 Hz (under the 30 Hz Nyquist limit at 60 fps) with phase jitter ±10% each second |
+| Bump | travel only; a random gap of 0.9-1.6 s, never within 0.3 s of a jolt | y −2.5 mm | pitch −0.12° | damped spring: 6 Hz, decays to 5% in 0.25 s |
+| Start jolt | moment the car moves | y −4 mm (the car pulls the floor up) | pitch −0.25° | damped spring: 5 Hz, settled in 0.35 s |
+| Stop jolt | moment the car stops | y +3 mm, one overshoot | pitch +0.20° | damped spring: 6 Hz, settled in 0.30 s |
+
+- **Envelope** for sway and hum: 0 → 1 over 0.25 s after the start jolt, and 1 → 0 over the last
+  0.30 s before the stop jolt (TRANS_SINE). It is 0 whenever the car is not travelling.
+- **Hard caps:** the summed rotation is clamped to **0.35°** on each axis (about 2.5 px at 720p),
+  and the summed translation to **6 mm**. No layer runs while the doors are moving. The worst
+  unclamped sum is 0.38° pitch and 5.9 mm (sway + hum + start jolt). The clamp is what holds the
+  cap, so apply it after summing, every frame.
+- **Idle cap:** the summed idle layers are clamped to **0.15°** and **2 mm**. The worst unclamped
+  idle sum is 0.122° and 2.16 mm. At 0.05° the sway is about 0.35 px at 720p (0.5 px at 1080p),
+  and a bump is about 0.4 px. The idle shake reads as a faint, living drift at the frame's edges,
+  not as visible shaking. *Tuning range:* after a playtest, the `ui-engineer` may raise the idle
+  gain to at most **0.7×** travel. Never higher, and never above the idle cap.
+- **Idle starts and stops softly:** the idle layers fade in over 0.5 s (TRANS_SINE) once the
+  UI has arrived, and out over 0.25 s when the UI starts to leave. They never overlap the travel
+  layers.
+- **Comfort limits:** nothing above 0.35° in travel or 0.15° idle, no low-frequency roll over
+  0.08°, and no camera travel. Travel shake runs at most 1.2 s at a time. The idle shake is
+  continuous, but it is at most 0.15° and at 0.6 Hz or above, with no rhythmic pattern.
+- **`reduce_motion`:** every layer, idle included, is 0 and the shake code isn't processed. A
+  setting change zeroes the shake on the next frame, and the backdrop goes to `UPDATE_ONCE`.
+- **Window loses focus:** the idle and travel shake pause, keeping their current offset, and the
+  backdrop is `UPDATE_DISABLED` (Rendering cost). They resume on focus in.
+- **Where it runs:** idle while picking, travel in the intro (0.70-1.70 s), and travel in every
+  enter-floor ride (below). Focus changes don't move the car and add no extra shake. The car moving
+  on focus change was considered and is out (Open question 23).
+- **The existing enter-floor ride (user decision, 2026-12-23: required).** Every ride, from the map
+  backdrop or standalone, gets the travel layers:
+  - the **start jolt** at the start of TRAVEL (`_on_travel()`), with sway and hum under the
+    envelope through TRAVEL, and bumps;
+  - the **stop jolt** at ARRIVE (`_on_arrive()`), which settles within the 0.3 s ARRIVE, before the
+    doors open;
+  - no shake during CUT_IN, DOORS_CLOSE or DOORS_OPEN.
+  The shake is written to `ShakePivot`. The beat-4 pitch tween stays on `RideCamera`, separate.
+  It is fully off with `reduce_motion`, where the ride already has no travel beat. The hand-off
+  case `park = target` has no TRAVEL, so it has no jolts.
+
+### Accessibility exception (looping motion)
+
+`accessibility-motion.md` says not to "use looping decoration". **User decision
+(2026-12-23):** the lift backdrop's idle shake is a narrow, documented exception. Its limits:
+
+- It applies to the floor directory's lift backdrop only.
+- It is camera-only. No 2D element moves.
+- It stays within the idle cap of 0.15° / 2 mm.
+- It is not attention-grabbing. There is no flash, sound or rhythm, and it runs behind an opaque
+  board.
+- It is fully off with `reduce_motion`, and it pauses when the window loses focus.
+
+No other screen may cite this exception. The guide itself is outside `docs/ux/`, so the proposed
+guide wording goes to the owner of the UI skill (see the report). Until it is added, this
+paragraph is the record.
+
+### Hand-off into the floor ride (same car, no cut)
+
+On GO TO FLOOR / Enter / A, with `check_entry` OK (unchanged):
+
+1. The UI departs in **0.25 s**: the rail slides 0 → −380, board alpha 1 → 0, dim 0.55 → 0
+   (TRANS_CUBIC, EASE_IN). At the same moment the backdrop switches to `UPDATE_ALWAYS` and the ride
+   starts on the **same** `LiftRide`. There is **no ink fade-in**, because the car is already on
+   screen. The ride plate appears as today.
+2. `play(target, reduce_motion, park)`. The doors are already shut, so CUT_IN and DOORS_CLOSE are
+   skipped and the target button lights.
+   - If `park ≠ target`: start jolt, then TRAVEL (`TRAVEL_TIME` 1.2 s). The indicator steps through
+     `indicator_values_between(park, target)`, and `height` eases from the park floor to the target.
+     The arrow is up, or down when the target is lower (including B1). Then the stop jolt, ARRIVE
+     (0.3 s), and DOORS_OPEN (0.4 s, with the −12° tilt). The hand-off is as today. Total
+     0.25 + 1.2 + 0.3 + 0.4 = **2.15 s**.
+   - If `park = target`: the ding, ARRIVE, then DOORS_OPEN. Total 0.25 + 0.3 + 0.4 = **0.95 s**.
+3. Skip, preload, failure and the `FADE_TIME` fade to ink before the scene change stay exactly as
+   in "Lift ride".
+4. **Back during the ride** (existing cancel) stops the ride. Before ARRIVE the car snaps back to
+   `set_idle(park)`; from ARRIVE on, to `set_idle(target)`, which becomes the new park floor. In
+   both cases the doors close at once, the UI returns in 0.25 s, and focus goes back to the node.
+   There is no ink flash.
+5. **`reduce_motion`:** the UI hides at once, the ride runs its reduced path (indicator at the
+   target, ding, `REDUCED_HOLD_TIME`), and there is no shake.
+
+### API additions (`ui-engineer`)
+
+`lift_ride.gd`. Every existing call keeps working with its defaults.
+
+```gdscript
+signal intro_finished
+## Full intro from G to park_floor (Intro sequence, Lift rows). Ends parked; emits intro_finished.
+func play_intro(park_floor: int, motion_reduced: bool) -> void
+## Jumps any intro to its parked end state; no sound, emits intro_finished.
+func finish_intro() -> void
+## Parked state: doors shut, indicator/height at floor_number, no arrow, no lit button.
+## Starts the Idle shake layers (fade in 0.5 s) unless reduce_motion or shake is disabled.
+func set_idle(floor_number: int) -> void
+## Backdrop framing (pitch +3.5°, yaw +10°) or the ride framing (+7°, yaw 0), eased over seconds;
+## seconds 0 snaps (reduce_motion).
+func set_backdrop_framing(on: bool, seconds: float) -> void
+## Pauses or resumes every shake layer and intro tween in place (window focus out / in).
+func set_paused(paused: bool) -> void
+## Existing; from_floor >= 0 starts with the doors shut at from_floor (skips CUT_IN, DOORS_CLOSE).
+## Every play() now runs the travel shake: start jolt at _on_travel(), stop jolt at _on_arrive().
+func play(floor_number: int, motion_reduced: bool, from_floor: int = -1) -> void
+## Indicator values from one floor to another, at most MAX_INDICATOR_VALUES, like indicator_values().
+static func indicator_values_between(from_floor: int, to_floor: int) -> PackedStringArray
+## Turns all Shake table layers (idle and travel) on or off; always off while reduce_motion is true.
+func set_shake_enabled(enabled: bool) -> void
+```
+
+`office_lift_ride_host.gd`:
+
+```gdscript
+## Uses an existing stage and ride (the map's LiftBackdrop) instead of making its own; start()
+## then reuses ride, skips the ink fade-in and leaves the stage visible after cancel().
+func use_backdrop(stage: SubViewportContainer, ride: LiftRide) -> void
+```
+
+`level_map.gd` (needed): `enum OpenReason { MAIN_MENU, FROM_FLOOR }`,
+`static var open_reason := OpenReason.MAIN_MENU` and `static var intro_played := false`, plus the
+board margin constants in Wider lift frame (replacing `BOARD_MARGIN`).
+
+`lift_ride.tscn` (needed): a `ShakePivot` `Node3D` between the ride root and `RideCamera`, at
+`RideCamera`'s current position. `RideCamera` moves to local origin under it, so the existing
+framing is unchanged.
+
+`office_floor_map.gd` (needed): the opening-fit START plate merge in Wider lift frame.
+
+### Blender / 3D assets
+
+**None needed.** At G with the doors open (0.00-0.20 s), the landing shows the plain striped
+`lift_shaft_landing` back wall. It is on screen for 0.2 s while the ink fades, which is enough to
+read as "lobby". No new GLB, animation or asset ID. If a real lobby view through the doors is
+wanted later, it is an open question, not part of this spec.
 
 ## Data and events
 
@@ -695,6 +1094,22 @@ It reads `FloorDirectory.title_for` for the floor-name plate. It emits `ride_fin
    run in order, so a count suffices), saved with the record, set by the run lifecycle. Without
    it, sub-nodes show only the floor-level state (see the table above).
 
+
+**Needed for the lift backdrop (see "Lift backdrop and arrival intro", API additions):**
+
+- `features/ui`, `level_map.gd`: `enum OpenReason { MAIN_MENU, FROM_FLOOR }`, `static var
+  open_reason`, `static var intro_played`. `main_menu.gd` sets `MAIN_MENU`. The `FloorEntry`
+  watcher (`features/progression`) sets `FROM_FLOOR` when it returns to the map.
+- `features/world`, `lift_ride.gd`: `signal intro_finished`, `play_intro()`, `finish_intro()`,
+  `set_idle()`, `set_backdrop_framing()`, `set_paused()`, `play(..., from_floor := -1)`,
+  `indicator_values_between()` and `set_shake_enabled()`. Every `play()` runs the travel shake
+  (start jolt, travel layers, stop jolt), which is required. `lift_ride.tscn` gets a `ShakePivot`
+  `Node3D` between the ride root and `RideCamera`.
+- `features/ui`, `level_map.gd`: board margin constants (Wider lift frame). `office_floor_map.gd`:
+  the opening-fit START plate merge.
+- `features/ui`, `office_lift_ride_host.gd`: `use_backdrop(stage, ride)`.
+- The map emits nothing new. The intro skip is consumed input, not a signal.
+
 **Needed input actions (`ui-engineer`, project settings change to be explained):**
 `map_prev_chapter`, `map_next_chapter`, `map_hub`, `map_overview`, `map_pan_left/right/up/down`.
 
@@ -706,7 +1121,7 @@ Its comment says it comes from this file. It did not; this file only records it.
 
 ## Art needed (`ui-artist`)
 
-Most of the board is drawn in code, as the rest of the paper UI is (`OfficeIcons`, `StyleBoxFlat`).
+Most of the board is drawn in code, as the rest of the paper UI is (`OfficeIcons`, `StyleBoxFlat`). The curved trunk, boughs, bark stubs and board background (washes and ledger rules) are code-drawn too and need **no** art.
 New files:
 
 | File | Size | Format | Use | Notes |
@@ -762,6 +1177,9 @@ doors don't show past the frame.
 | `stamp_green` on `sidebar` | **2.96, fails** | so the APPROVED ring sits inside the cream face |
 | `tape` on `cream` | **1.43, fails** | not used as a bar or text on the card |
 | `paper_edge` 50% over `sidebar` | **2.80, fails** | not used; LOCKED connectors are full alpha, dashed |
+| `quiet_text` on `#241C13` (inner wash, darkest area under text) | 5.80 | LOCKED number and count over a wash; `#281F16` outer wash 5.58, `#1F170F` rule 6.11 |
+| `paper_edge` on `#241C13` | 7.45 | rims, connectors and dashes over a wash (`#1F170F` rule 7.85) |
+| `#3A2D20` trunk/bough on `#241C13` | 1.26 | decoration only; the band, boughs, stubs and background carry no information |
 
 ## Acceptance checks
 
@@ -769,7 +1187,7 @@ doors don't show past the frame.
    and their C1-C4 leaves render. No two discs, tags, the START plate or focus tags overlap at
    100%, in overview, or with `large_text`. No connector is visible behind any text.
 1a. **Disc-to-connector clearance:** no leaf disc touches any connector; every leaf edge is at
-   at least 16 px edge to edge from every connector at both text sizes (measured 18.1 px, 19.8 px with
+   at least 16 px edge to edge from every connector at both text sizes (measured 18.0 px, 19.8 px with
    `large_text`). The only discs closer than 6 px are a floor's own adjacent leaves (3.0 px).
 1b. **Dead-end branches:** no connector joins 13→14, 17→18, 24→25 or 27→28. Chapter-end floors
    (8, 13, 17, 24, 25, 27, 30) draw 12 px larger with a gapped 2 px `paper_edge` second ring (never `tape`) and say "End of Chapter
@@ -778,6 +1196,18 @@ doors don't show past the frame.
    PG DN or CH → goes there." ("RB" on a controller); likewise 17→18, 24→25, 27→28. Returning to
    the map after Floor 13 is approved focuses Floor 14 (`next_floor`), not 13; with every floor
    approved or unavailable, START.
+1d. **Organic tree:** at 100% no part of the trunk band is a straight segment with a corner: it
+   bends smoothly through every trunk floor and leaves START straight up. It is visibly wider at
+   START (26 px) than at Floor 30 (14 px). Each branch has a bough (16 → 8 px) under its
+   connectors that leaves the trunk floor at an angle and arcs upward. Ten bark stubs show on
+   the trunk; none touches a disc, leaf, tag or connector, none sits in a dead-end gap, and none
+   can take focus (arrows never stop on one). Overview hides the stubs. The arrow-to-target table
+   passes unchanged.
+1e. **Board background:** faint horizontal rules every 48 canvas px and darker washes behind
+   chapters 2 and 4 are visible only on close look; they pan with the tree and never move
+   by themselves (also with `reduce_motion`). In overview only every third rule shows. Every
+   mark is darker than `sidebar`, and no text or rim on the board is harder to read than on a
+   plain board.
 2. Nothing on the map draws inside the hint band; the band text sits on its opaque fill. The status
    note strip appears directly above the band only while a note shows, and the camera keeps the
    focused node, its leaves and tag clear of it.
@@ -828,7 +1258,7 @@ doors don't show past the frame.
 21. With Effects volume at 0, the ride is silent and its result can still be read: the indicator,
     and the ride plate's floor name and "Taking the lift to Floor {n}." line. The cues play only on
     the `SFX` bus (the reduced-motion ding included), and the menu music fades on the `Music` bus.
-22. The camera never travels or shakes; its only motion is the 19° pitch-down during beat 4 (none with `reduce_motion`). The ride plate stays visible for the whole ride while the
+22. The camera never travels. In every ride it **shakes during TRAVEL** (start jolt, sway, hum and bumps, clamped to 0.35° / 6 mm) and gives the **stop jolt** at ARRIVE, settled before the doors open. The shake is on `ShakePivot`, and the beat-4 −19° pitch tween on `RideCamera` still runs unchanged. There is no shake in CUT_IN, DOORS_CLOSE or DOORS_OPEN, and none at all with `reduce_motion`. The ride plate stays visible for the whole ride while the
     rail is hidden. Its live label announces the ride once. The plate scales with `large_text`, and
     its skip line is at least 4.5:1 (`quiet_text` on `sidebar`, 5.38). No frame is white.
 23. In the ride, the travel frame (render from `lift_ride.tscn`, 1280×720) shows the header, the
@@ -841,6 +1271,46 @@ doors don't show past the frame.
 26. Card blocks are sized to their text with 4 px gaps; on a floor with short text the spare height
     is below the note line, not between blocks.
 27. Examples and copy use the real floor names (Floor 12 is "Escort Checkpoint").
+28. **Lift backdrop:** the first time per session that the map opens from the main menu, the intro
+    plays for 2.4 s: the doors close, the indicator steps from G to the first-focus floor, the
+    window city drops, then the rail and board arrive. Opening it again from the main menu, or
+    coming back from a floor, shows no ride: the UI arrives in 0.4 s over the lift, parked at the
+    last floor.
+29. Pressing Enter or A during the intro shows the board at once with the first-focus floor
+    focused, and does **not** enter that floor. A second press does. A click on a node during the
+    intro only skips.
+30. While the map is idle, the backdrop moves only by the idle shake. With a debug print, its summed
+    offset stays within 0.15° and 2 mm, a bump comes every 2.5-5.0 s, and there is no drift or
+    flicker. The board, rail, plate and hint band positions are pixel-identical on every frame.
+31. GO TO FLOOR on a floor other than the parked one: the UI leaves in 0.25 s, and the same car
+    travels from the parked floor to the target, with no black frame between the map and the ride.
+    On the parked floor itself, the ride is the ding plus the doors opening (0.95 s, including the
+    0.25 s UI exit).
+32. Back during that ride returns the UI in 0.25 s over a parked car, with no black frame. The car
+    goes back to the backdrop framing, and the idle shake fades back in.
+33. With `reduce_motion`: no intro ever, the UI is present on the first frame, the backdrop never
+    moves, and there is no shake anywhere: idle, intro or ride.
+34. Shake: during intro travel and in every ride's TRAVEL, the camera's summed offset never
+    exceeds 0.35° or 6 mm, which a debug print can check. The start jolt fires as the car departs,
+    and the stop jolt fires at ARRIVE and settles before DOORS_OPEN. The beat-4 pitch-down still
+    reaches −12°, because the shake is on `ShakePivot`.
+35. Alt-tab while the map is idle or during the intro: the shake and the intro pause, the backdrop
+    viewport is `UPDATE_DISABLED`, and both resume where they stopped on focus in.
+36. If `lift_ride.tscn` can't load, the map shows `OfficeDressing` behind it as today, with no
+    intro and no error to the player.
+37. **Wider lift frame:** at 1280×720 the board is x 452-1248, y 72-696. At 1920×1080 it is
+    x 678-1872, y 108-1044.
+    - The lift's floor indicator is fully visible above the board.
+    - The door frame, and a strip of the window, are visible in the gutter between the rail and the
+      board.
+    - At default text size, all four toolbar buttons and the key fit with no overlap, and the hint
+      band shows all five hints.
+38. With `large_text` on, the board widens to x 420-1256 at 1280 (630-1884 at 1080p). The hint
+    band's five hints fit inside the board with no clipping, and the indicator stays visible.
+39. In overview, at 1280×720, Floors 01-07 and the hub are in view on open, and the rest is
+    reached by panning. Nothing sits under the key or toolbar, at both sizes.
+40. On opening on Floor 1 or 2, the hub's START plate is fully visible above the hint band at both
+    sizes and text sizes.
 
 ## Open questions
 
@@ -880,3 +1350,47 @@ doors don't show past the frame.
     come from a scratch layout of the same formulas, not from the built class.
 14. **Trunk colour** `#3A2D20` has no token. It is decoration with no meaning, so no contrast
     target applies. *Recommendation:* add it to the design system as `trunk` if it is kept.
+15. **Background colours** `#281F16`, `#241C13` and `#1F170F` have no tokens; they are `sidebar`
+    mixed 20%, 40% and 70% toward `sidebar_edge`. *Recommendation:* keep them as named constants in
+    `office_floor_map.gd` (`WASH_OUTER`, `WASH_INNER`, `LEDGER_RULE`) rather than new design-system
+    tokens, since nothing outside the map uses them. If the board ever reads as too busy, drop the
+    inner wash first, then the rules; never raise their contrast.
+16. **No floor moved in the organic-branch revision.** Measured in a scratch layout: offsetting the
+    interior branch floors (10-12, 19-23) alternately perpendicular to their branch by ±8 px
+    already breaks the 16 px leaf-to-connector rule (11.4 px at Floor 21 C4 and 13.7 px at Floor 22
+    C4) and, at −8, changes two arrow-table rows; ±16 px makes leaves overlap. *Recommendation:*
+    keep the table; the curved trunk, boughs and stubs carry the tree shape. Bending the rows
+    further needs new leaf directions and a fresh arrow table.
+17. **Backdrop visibility while picking:** *closed (user decision 2026-12-23).* The lift
+    shows through a wider frame (Wider lift frame). The board stays opaque.
+18. **Board edge contrast:** *resolved (2026-12-23).* The board and the rail get a 1 px
+    `paper_edge` (`#C9A86A`) outer keyline (all round on the board, right edge on the rail),
+    measured by the `accessibility-reviewer` at 3.02:1 or better on the board and 3.54:1 on the
+    rail against the lift. History: re-measured on the wider frame. At the worst pixel the
+    best of `kraft_dark` and `sidebar` scores 1.63, against 1.66 today. The edge pixels score 1%
+    at 3:1 or above, 59% between 2:1 and 3:1, and 40% below 2:1. *Recommendation:* the
+    `accessibility-reviewer` decides whether the board needs a 1 px `paper_edge` outer keyline.
+    That would be a guide change, not part of this spec.
+19. **Idle shake:** *closed (user decision 2026-12-23).* A gentle idle shake, 50% sway / 40% hum
+    / half-strength bumps every 2.5-5.0 s, capped at 0.15° / 2 mm, off with `reduce_motion`.
+    It is a documented exception (Accessibility exception). Open: the owner of
+    `.agents/skills/between-lines-ui/guides/accessibility-motion.md` should add the exception
+    there; the proposed wording is in the report.
+20. **Shake in the enter-floor ride:** *closed (user decision 2026-12-23): required.* It covers
+    TRAVEL with the start jolt and the stop jolt at ARRIVE (Shake, Sequence, acceptance check 22).
+21. **Lobby view through the open doors at G:** today it's the plain landing wall for 0.2 s.
+    *Recommendation:* no Blender work now. If wanted later, the `blender-designer` would add a
+    lobby back plate to `lift_shaft_landing.glb`.
+22. **Intro once per session vs every main-menu open:** *closed: once per session* (adopted
+    recommendation).
+23. **Car movement and shake on focus change (deviates from the request).** The request asked for
+    stronger shake "when the focused floor changes and the car moves". This spec doesn't move the
+    car on focus change, for three measured reasons:
+    - The window is under the rail, and the indicator is under the board.
+    - Only the 24 px margins show the movement.
+    - Holding an arrow key repeats focus about every 0.1 s, which would fire a stream of jolts.
+    *Optional gated version, if wanted:* after focus has rested for 0.5 s on a floor other than the
+    parked one, run a silent micro-travel. It uses `set_idle()` easing over 0.6 s (TRANS_SINE), the
+    Sway and Hum layers at 0.5 gain, and start and stop jolts at 0.5 gain. Any new focus change
+    cancels the micro-travel and parks the car where it is. It is off with `reduce_motion`.
+    *Closed (2026-12-23): out.*

@@ -12,35 +12,35 @@ extends RefCounted
 
 ## Each floor's centre on the canvas, floor 1 first, from the spec's layout table.
 const FLOOR_CENTRES: Array[Vector2] = [
-	Vector2(0, -200),
-	Vector2(0, -350),
-	Vector2(0, -500),
-	Vector2(0, -650),
-	Vector2(0, -800),
-	Vector2(0, -950),
-	Vector2(0, -1100),
-	Vector2(0, -1250),
-	Vector2(0, -1440),
-	Vector2(-150, -1494),
-	Vector2(-290, -1572),
-	Vector2(-416, -1670),
-	Vector2(-525, -1787),
-	Vector2(0, -1680),
-	Vector2(148, -1739),
-	Vector2(284, -1824),
-	Vector2(402, -1931),
-	Vector2(0, -2040),
-	Vector2(-152, -2089),
-	Vector2(-297, -2157),
-	Vector2(-432, -2241),
-	Vector2(-557, -2342),
-	Vector2(-668, -2457),
-	Vector2(-764, -2585),
-	Vector2(0, -2280),
-	Vector2(0, -2440),
+	Vector2(-70, -200),
+	Vector2(70, -350),
+	Vector2(-70, -500),
+	Vector2(70, -650),
+	Vector2(-70, -800),
+	Vector2(70, -950),
+	Vector2(-70, -1100),
+	Vector2(70, -1250),
+	Vector2(50, -1440),
+	Vector2(-100, -1494),
+	Vector2(-240, -1572),
+	Vector2(-366, -1670),
+	Vector2(-475, -1787),
+	Vector2(-50, -1680),
+	Vector2(98, -1739),
+	Vector2(234, -1824),
+	Vector2(352, -1931),
+	Vector2(50, -2040),
+	Vector2(-102, -2089),
+	Vector2(-247, -2157),
+	Vector2(-382, -2241),
+	Vector2(-507, -2342),
+	Vector2(-618, -2457),
+	Vector2(-714, -2585),
+	Vector2(70, -2280),
+	Vector2(-40, -2440),
 	Vector2(147, -2525),
 	Vector2(0, -2640),
-	Vector2(0, -2790),
+	Vector2(-50, -2790),
 	Vector2(0, -2940),
 ]
 ## Each floor's leaf direction in whole screen degrees (0 right, 90 down), floor 1 first: the
@@ -77,7 +77,7 @@ const LEAF_DIRECTIONS: Array[int] = [
 	180,
 	260,
 ]
-## The trunk, bottom to top, START (0) first. Its links are straight.
+## The trunk, bottom to top, START (0) first. Its links follow link_points' smooth curve.
 const TRUNK: Array[int] = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 14, 18, 25, 26, 28, 29, 30]
 ## The dead-end branches, each from its trunk floor to its tip. Their links are curves.
 const BRANCHES: Array[Array] = [
@@ -86,10 +86,10 @@ const BRANCHES: Array[Array] = [
 ## The chapter tags' centres, chapter 1 first.
 const CHAPTER_TAGS: Array[Vector2] = [
 	Vector2(110, -80),
-	Vector2(-607, -1875),
-	Vector2(492, -2012),
-	Vector2(-836, -2681),
-	Vector2(-120, -2280),
+	Vector2(-557, -1875),
+	Vector2(442, -2012),
+	Vector2(-786, -2681),
+	Vector2(-50, -2280),
 	Vector2(251, -2585),
 	Vector2(-130, -2640),
 ]
@@ -103,6 +103,34 @@ const LARGE_TEXT_FAN_RADIUS := 86.0
 const FAN_OFFSETS: Array[int] = [-48, -16, 16, 48]
 ## A branch link's control point: the chord's midpoint pushed up by this share of the chord.
 const CURVE_LIFT := 0.10
+## Samples per link: every link_points curve has LINK_SEGMENTS + 1 points.
+const LINK_SEGMENTS := 24
+## The trunk's Catmull-Rom tangents at half the usual 0.5, so its bends stay gentle.
+const TRUNK_TENSION := 0.25
+## The trunk band's width in px at START and at Floor 30; it narrows linearly by link.
+const TRUNK_BASE_WIDTH := 26.0
+const TRUNK_CROWN_WIDTH := 14.0
+## A bough's width in px at its fork floor and at its tip.
+const BOUGH_FORK_WIDTH := 16.0
+const BOUGH_TIP_WIDTH := 8.0
+## The ten bark stubs as Vector3i(trunk link from, to, angle in screen degrees). Each leaves its
+## link's midpoint sample; none points at a dead-end gap.
+const BARK_STUBS: Array[Vector3i] = [
+	Vector3i(1, 2, -135),
+	Vector3i(2, 3, -45),
+	Vector3i(3, 4, -135),
+	Vector3i(4, 5, -45),
+	Vector3i(5, 6, -135),
+	Vector3i(6, 7, -45),
+	Vector3i(7, 8, -135),
+	Vector3i(9, 14, -45),
+	Vector3i(14, 18, -135),
+	Vector3i(26, 28, -135),
+]
+## A bark stub's length from the trunk's centre line, and its width at the base and the tip.
+const BARK_STUB_LENGTH := 30.0
+const BARK_STUB_BASE_WIDTH := 9.0
+const BARK_STUB_TIP_WIDTH := 4.0
 const OVERVIEW_SCALE := 0.35
 const LARGE_TEXT_OVERVIEW_SCALE := 0.38
 ## The overview is centred on this x and pans vertically only.
@@ -249,6 +277,70 @@ static func connector_points(
 	return points
 
 
+## The points of a connector link Vector3i(from, to, curved), LINK_SEGMENTS + 1 of them, both
+## ends included. A trunk link P1-P2 (P0 before it, P3 after) is a cubic Bezier with tangents
+## TRUNK_TENSION x (P2 - P0) and (P3 - P1); START-1 leaves START and 29-30 reaches Floor 30
+## vertically. A branch link is the quadratic of connector_points. This is the only source for
+## the trunk band, the connectors, the obstacles and the focus departures.
+static func link_points(link: Vector3i) -> PackedVector2Array:
+	var from := _point_of(link.x)
+	var to := _point_of(link.y)
+	var index := TRUNK.find(link.y)
+	if link.z == 1 or index < 1 or TRUNK[index - 1] != link.x:
+		return connector_points(from, to, true, LINK_SEGMENTS)
+	var rise := Vector2(0.0, (to.y - from.y) / 3.0)
+	var control_from := from + rise
+	if index >= 2:
+		control_from = from + TRUNK_TENSION * (to - _point_of(TRUNK[index - 2])) / 3.0
+	var control_to := to - rise
+	if index + 1 < TRUNK.size():
+		control_to = to - TRUNK_TENSION * (_point_of(TRUNK[index + 1]) - from) / 3.0
+	var points := PackedVector2Array()
+	for step: int in LINK_SEGMENTS + 1:
+		var t := float(step) / LINK_SEGMENTS
+		var u := 1.0 - t
+		points.append(
+			(
+				from * (u * u * u)
+				+ control_from * (3.0 * u * u * t)
+				+ control_to * (3.0 * u * t * t)
+				+ to * (t * t * t)
+			)
+		)
+	return points
+
+
+## The trunk band's width in px at share t (0-1) along trunk link index (1 is START-1).
+static func trunk_width(index: int, t: float) -> float:
+	var links := TRUNK.size() - 1
+	var share := (index - 1 + clampf(t, 0.0, 1.0)) / links
+	return lerpf(TRUNK_BASE_WIDTH, TRUNK_CROWN_WIDTH, share)
+
+
+## A bough's width in px at share t (0-1) along branch link Vector3i(from, to, 1): 16 px at the
+## fork floor down to 8 px at the tip, linearly by link.
+static func bough_width(link: Vector3i, t: float) -> float:
+	for branch: Array in BRANCHES:
+		var index := branch.find(link.y)
+		if index >= 1 and branch[index - 1] == link.x:
+			var share := (index - 1 + clampf(t, 0.0, 1.0)) / (branch.size() - 1)
+			return lerpf(BOUGH_FORK_WIDTH, BOUGH_TIP_WIDTH, share)
+	return BOUGH_TIP_WIDTH
+
+
+## A bark stub's centre line [base, tip] in canvas px: from its link's midpoint sample,
+## BARK_STUB_LENGTH long at its angle.
+static func bark_stub_points(stub: Vector3i) -> PackedVector2Array:
+	var base := link_points(Vector3i(stub.x, stub.y, 0))[roundi(LINK_SEGMENTS * 0.5)]
+	var tip := base + Vector2.from_angle(deg_to_rad(stub.z)) * BARK_STUB_LENGTH
+	return PackedVector2Array([base, tip])
+
+
+## A trunk entry's canvas point: START (0) or a floor's centre.
+static func _point_of(trunk_entry: int) -> Vector2:
+	return Vector2.ZERO if trunk_entry == 0 else floor_position(trunk_entry)
+
+
 ## d = wrap(degrees) into (-180, 180], in whole degrees.
 static func wrap_degrees(degrees: int) -> int:
 	var wrapped := posmod(degrees + 180, 360) - 180
@@ -348,3 +440,20 @@ static func trunk_return_line(floor_number: int, joypad: bool) -> String:
 		return ""
 	var how := "RB goes there." if joypad else "PG DN or CH → goes there."
 	return "Next up: Floor %d, back on the trunk. %s" % [next, how]
+
+
+## value inside low..high, or their middle when the view is larger than the canvas.
+static func clamp_axis(value: float, low: float, high: float) -> float:
+	if low > high:
+		return (low + high) * 0.5
+	return clampf(value, low, high)
+
+
+## The opening fit (level_map.md, Wider lift frame, START plate): the focused group merged with
+## the START hub's rect (disc and plate) when both fit inside safe together, so opening on
+## Floor 1 or 2 keeps the START plate in view above the hint band; otherwise group alone.
+static func opening_group(group: Rect2, hub_rect: Rect2, safe: Rect2) -> Rect2:
+	var merged := group.merge(hub_rect)
+	if merged.size.x <= safe.size.x and merged.size.y <= safe.size.y:
+		return merged
+	return group
