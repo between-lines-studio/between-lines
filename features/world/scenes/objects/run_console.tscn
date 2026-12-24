@@ -1,6 +1,6 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://features/world/scripts/interaction/interactable_object_slot.gd" id="1_slot"]
+[ext_resource type="Script" path="res://features/world/scripts/interaction/interactive_object.gd" id="1_slot"]
 [ext_resource type="PackedScene" path="res://features/world/assets/objects/run_01_console.glb" id="2_model"]
 [ext_resource type="FontFile" uid="uid://dp60b7s3umfia" path="res://features/ui/assets/fonts/fredoka.ttf" id="3_fredoka"]
 

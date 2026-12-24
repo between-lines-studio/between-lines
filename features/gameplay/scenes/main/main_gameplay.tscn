@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://features/gameplay/scripts/main_gameplay.gd" id="1_main_gameplay"]
 [ext_resource type="PackedScene" path="res://features/player/scenes/player/operations_manager.tscn" id="2_player"]
-[ext_resource type="Script" path="res://features/world/scripts/camera/world_camera_zoom_rig.gd" id="3_zoom_rig"]
+[ext_resource type="Script" path="res://features/world/scripts/camera/room_camera.gd" id="3_zoom_rig"]
 
 [node name="MainGameplay" type="Node3D"]
 script = ExtResource("1_main_gameplay")
