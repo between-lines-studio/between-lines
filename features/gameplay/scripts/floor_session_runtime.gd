@@ -20,13 +20,17 @@ const FRONT_PRIORITY_BIAS := 0.45
 const CAMERA_AXIS_DEFAULT := Vector3(0.0, 0.866025, 0.5)
 const CAMERA_PITCH_DEGREES := -60.0
 const CAMERA_FOV := 40.0
+const ROOM_ZOOM_MAX_DISTANCE := 21.4
+const ROOM_HALF_EXTENTS := Vector2(7.5, 5.2)
 
 var floor_number: int = 1
 var language_id: String = "python"
 
 var _binder: WorldFloorInteractableBinder = WorldFloorInteractableBinder.new()
 var _registry: WorldInteractionRegistry = WorldInteractionRegistry.new()
-var _zoom_controller: WorldCameraZoomController = WorldCameraZoomController.new()
+var _zoom_controller: WorldCameraZoomController = WorldCameraZoomController.new(
+	WorldCameraZoomController.DEFAULT_DISTANCE_MIN, ROOM_ZOOM_MAX_DISTANCE
+)
 
 var _floor_root: Node = null
 var _player: OperationsManager = null
@@ -92,7 +96,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey:
 		_handle_key_event(event as InputEventKey)
 		return
-	if not _sidebar_open and event is InputEventMouseButton:
+	if event is InputEventMouseButton:
 		_handle_mouse_button_event(event as InputEventMouseButton)
 
 
@@ -145,6 +149,9 @@ func _setup_camera_zoom_rig() -> void:
 	_zoom_rig.name = "WorldCameraZoomRig"
 	_zoom_rig.camera_axis_direction = CAMERA_AXIS_DEFAULT
 	_zoom_rig.follow_anchor = _player
+	_zoom_rig.clamp_to_room_bounds = true
+	_zoom_rig.room_center = Vector3.ZERO
+	_zoom_rig.room_half_extents = ROOM_HALF_EXTENTS
 	add_child(_zoom_rig)
 
 	_zoom_camera = Camera3D.new()
@@ -206,8 +213,6 @@ func _sync_sidebar_state(is_open: bool) -> void:
 	if _backdrop_catcher != null:
 		_backdrop_catcher.visible = is_open
 	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE if is_open else Input.MOUSE_MODE_HIDDEN)
-	if _player != null and is_instance_valid(_player):
-		_player.set_input_enabled(not is_open)
 	sidebar_visibility_changed.emit(is_open)
 
 
@@ -233,10 +238,9 @@ func _handle_key_event(key_event: InputEventKey) -> void:
 		set_sidebar_open(not _sidebar_open)
 		get_viewport().set_input_as_handled()
 		return
-	if _sidebar_open:
-		if key_event.keycode == KEY_ESCAPE:
-			set_sidebar_open(false)
-			get_viewport().set_input_as_handled()
+	if _sidebar_open and key_event.keycode == KEY_ESCAPE:
+		set_sidebar_open(false)
+		get_viewport().set_input_as_handled()
 		return
 
 	match key_event.keycode:

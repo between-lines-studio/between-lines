@@ -16,6 +16,9 @@ signal camera_zoom_applied(snapshot: CameraZoomSnapshot)
 @export var camera_axis_direction: Vector3 = Vector3(0.0, 0.72, 0.69)
 @export var follow_anchor: Node3D
 @export var enable_input_handling: bool = false
+@export var clamp_to_room_bounds: bool = false
+@export var room_center: Vector3 = Vector3.ZERO
+@export var room_half_extents: Vector2 = Vector2(7.5, 5.2)
 
 var _controller_bound: WorldCameraZoomController = null
 var _snapshot_latest: CameraZoomSnapshot = null
@@ -80,8 +83,32 @@ func get_last_zoom_snapshot() -> CameraZoomSnapshot:
 
 
 func _resolve_anchor_position(snapshot: CameraZoomSnapshot) -> Vector3:
+	var anchor := Vector3.ZERO
 	if snapshot.zoom_mode == CameraZoomSnapshot.ZoomMode.INSPECT_OBJECT:
-		return snapshot.focus_target_position
-	if follow_anchor != null and is_instance_valid(follow_anchor):
-		return follow_anchor.position
-	return Vector3.ZERO
+		anchor = snapshot.focus_target_position
+	elif snapshot.zoom_mode == CameraZoomSnapshot.ZoomMode.OVERVIEW:
+		anchor = room_center
+	elif follow_anchor != null and is_instance_valid(follow_anchor):
+		anchor = follow_anchor.position
+	if clamp_to_room_bounds:
+		return _clamp_anchor_to_room(anchor, snapshot)
+	return anchor
+
+
+func _clamp_anchor_to_room(anchor: Vector3, snapshot: CameraZoomSnapshot) -> Vector3:
+	var fov_degrees := camera.fov if camera != null and is_instance_valid(camera) else 40.0
+	var aspect := 16.0 / 9.0
+	var viewport := get_viewport()
+	if viewport != null:
+		var vp_size := viewport.get_visible_rect().size
+		if vp_size.y > 1.0:
+			aspect = vp_size.x / vp_size.y
+	var visible_half_z := snapshot.distance_current * tan(deg_to_rad(fov_degrees) * 0.5)
+	var visible_half_x := visible_half_z * aspect
+	var max_offset_x := maxf(room_half_extents.x - visible_half_x, 0.0)
+	var max_offset_z := maxf(room_half_extents.y - visible_half_z, 0.0)
+	return Vector3(
+		clampf(anchor.x, room_center.x - max_offset_x, room_center.x + max_offset_x),
+		anchor.y,
+		clampf(anchor.z, room_center.z - max_offset_z, room_center.z + max_offset_z)
+	)

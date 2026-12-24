@@ -10,6 +10,7 @@ var _failures: Array[String] = []
 func _initialize() -> void:
 	_test_rig_works_without_camera_node()
 	_test_rig_positions_camera_for_follow_and_inspect()
+	_test_rig_clamps_to_room_edges_by_zoom_level()
 	_test_rig_unbind_stops_receiving_updates()
 
 	if _failures.is_empty():
@@ -70,6 +71,39 @@ func _test_rig_positions_camera_for_follow_and_inspect() -> void:
 	_expect(
 		camera.position.is_equal_approx(expected_inspect),
 		"camera must re-anchor to focus_target_position in INSPECT_OBJECT mode"
+	)
+
+	rig.free()
+	camera.free()
+	anchor.free()
+
+
+func _test_rig_clamps_to_room_edges_by_zoom_level() -> void:
+	var controller := WorldCameraZoomController.new(5.5, 21.4, 8.0)
+	var rig := WorldCameraZoomRig.new()
+	var camera := Camera3D.new()
+	camera.fov = 40.0
+	var anchor := Node3D.new()
+	anchor.position = Vector3(7.0, 0.0, 4.5)
+
+	rig.camera = camera
+	rig.follow_anchor = anchor
+	rig.camera_axis_direction = Vector3(0.0, 0.0, 1.0)
+	rig.clamp_to_room_bounds = true
+	rig.room_center = Vector3.ZERO
+	rig.room_half_extents = Vector2(7.5, 5.2)
+	rig.bind_to_controller(controller)
+
+	_expect(
+		camera.position.x < anchor.position.x and camera.position.x > 0.0,
+		"zoomed-in camera must clamp inside room edge instead of centering on wall player"
+	)
+
+	controller.set_overview_mode(true)
+	controller.snap_to_target()
+	_expect(
+		is_equal_approx(camera.position.x, 0.0),
+		"overview camera must center on room_center with no edge void"
 	)
 
 	rig.free()
