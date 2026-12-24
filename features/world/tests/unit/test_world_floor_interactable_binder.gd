@@ -43,14 +43,18 @@ func _test_binds_floor_scene(scene_path: String, label: String) -> void:
 	if configured is Array and not (configured as Array).is_empty():
 		var expected_count := (configured as Array).size()
 		_expect(
-			slots.size() == expected_count,
+			slots.size() >= expected_count,
 			(
-				"%s must bind all %d configured interactive_objects (got %d)"
+				"%s must bind at least %d configured interactive_objects (got %d)"
 				% [label, expected_count, slots.size()]
 			)
 		)
 	else:
 		_expect(slots.size() >= 10, "%s must dynamically bind all room objects" % label)
+	_expect(
+		registry.has_object(&"run_console"),
+		"%s must bind shared RunConsole from room shell" % label
+	)
 	_expect(
 		registry.get_object_ids().size() == slots.size(),
 		"%s registry count must match bound slot count" % label

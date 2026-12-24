@@ -1,0 +1,33 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://features/world/scripts/interaction/interactable_object_slot.gd" id="1_slot"]
+[ext_resource type="PackedScene" path="res://features/world/assets/objects/run_01_console.glb" id="2_model"]
+[ext_resource type="FontFile" uid="uid://dp60b7s3umfia" path="res://features/ui/assets/fonts/fredoka.ttf" id="3_fredoka"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_run_console"]
+size = Vector3(0.45, 0.79, 0.43)
+
+[node name="RunConsole" type="Node3D" node_paths=PackedStringArray("visual_root")]
+script = ExtResource("1_slot")
+object_id = &"run_console"
+object_label = "RUN Console"
+prompt_action_verb = "Run"
+prompt_input_hint = "E"
+visual_root = NodePath("Model")
+
+[node name="Model" parent="." instance=ExtResource("2_model")]
+
+[node name="Body" type="StaticBody3D" parent="."]
+
+[node name="Collision" type="CollisionShape3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.395, 0)
+shape = SubResource("BoxShape3D_run_console")
+
+[node name="Text" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.375, 0.193)
+pixel_size = 0.0022
+modulate = Color(0.353, 0.196, 0.09, 1)
+text = "RUN"
+font = ExtResource("3_fredoka")
+font_size = 44
+outline_size = 0

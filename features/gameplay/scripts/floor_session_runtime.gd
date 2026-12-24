@@ -20,7 +20,7 @@ const FRONT_PRIORITY_BIAS := 0.45
 const CAMERA_AXIS_DEFAULT := Vector3(0.0, 0.866025, 0.5)
 const CAMERA_PITCH_DEGREES := -60.0
 const CAMERA_FOV := 40.0
-const ROOM_ZOOM_MAX_DISTANCE := 16.9
+const ROOM_ZOOM_MAX_DISTANCE := 21.4
 const ROOM_HALF_EXTENTS := Vector2(7.5, 5.2)
 
 var floor_number: int = 1
