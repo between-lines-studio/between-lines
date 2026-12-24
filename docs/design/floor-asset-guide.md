@@ -147,6 +147,7 @@ A floor scene keeps only what is its own:
 | `PreviewCamera` | the floor's camera |
 | `Flicker` | only on floors 2, 6, 16 and 23: an `AnimationPlayer` that flickers a sign or light (see "Flickering lights"); floors 16 and 23 also add their `FlickerLight_<Pendant>` spot lights |
 | `CopierGlow` | only on floor 5: a static scan-glass glow on the photocopier (`Glass`, a `PlaneMesh` with `features/world/resources/office/copier_glow.gdshader`) and a small `Spill` omni light. It sits over `Props/FormsTable/Photocopier`, so move it with the copier |
+| `Director` | only on floor 1, as its floor manager: `features/world/scenes/npcs/director.tscn` at the floor root (not under `Props`), scale 1.8 so he stands taller than the 1.5x reception counter, at (1.5, 0, -3.3) behind the counter beside the staff chair. He stays in place (`stroll_distance` 0) and faces the camera when idle |
 | `Props` | the floor's placed object scenes (see "Object scenes"), grouped by role: so far floors 1, 2, 4 and 5 |
 
 | Editable Children is on for | Floors | Why |

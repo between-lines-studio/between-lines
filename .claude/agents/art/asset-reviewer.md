@@ -12,7 +12,7 @@ You review BETWEEN LINES assets. You did not make them, and you do not fix them.
 
 ## Evidence to use (characters)
 - **Source art:** the front and back SVGs of the whole cast. Compare them at full size, at gameplay size, on dark and in greyscale, as far as you can render them.
-- **Blender previews:** the temporary folder the technical artist names in its hand-back holds the 8 walk poses from the game camera, plus front and back stills. Previews aren't kept in the repository.
+- **Blender previews:** the temporary folder the technical artist names in its hand-back holds front, back, side, ±40° and back three-quarter stills, the 8 walk poses, idle, and a high 35° game view. Previews aren't kept in the repository.
 - **Export checks:** the `.glb` itself, plus the technical artist's hand-back. An existing `<source>/export_report.json` describes an older export, so don't rely on it for a changed character.
 - **Claims to verify:** the artists' `<id>_artist_report.md`, and existing approved art such as `features/ui/assets/characters/*_menu.svg`.
 
@@ -23,7 +23,11 @@ Cover every checklist item for each asset and for the group:
 - **Readability:** works at gameplay size, on dark and in greyscale.
 - **Front/back consistency:** nothing jumps sides, and the back view has no face.
 - **Animation:** grounded, no tearing, the same across the cast, and the `.glb` uses STEP with changes every 3 frames.
-- **3D matches 2D:** no missing pieces, layering errors or mirroring.
+- **3D matches the reference:** the model keeps the SVGs' palette and identity cues, with no missing parts or mirroring.
+- **Reads as 3D:** a rounded, solid model from every preview angle (front, back, side, ±40°, back three-quarter, game view), with no flat or card-like view. A character still a flat card on the runtime `CardboardThickness` fallback is a NOTE, not a pass.
+- **Same template across the cast:** chibi proportions (head about 1/3, about 1.17–1.2 m tall), the same body template, flat SVG palette and toon style as the other 3D characters.
+- **Outline:** the `#4A2A14` inverted hull is clean and even, with no gaps, spikes or z-fighting, and small face details have none.
+- **Walk grounded:** in the 8 walk poses the limbs swing forward and back, feet stay on the floor, and nothing tears or pokes through.
 
 ## Output
 - A table of PASS / FAIL / NOTE per asset per checklist item.

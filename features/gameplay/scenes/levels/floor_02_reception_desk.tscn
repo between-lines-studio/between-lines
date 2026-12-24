@@ -63,7 +63,7 @@ room_theme = ExtResource("2_floor_02_reception_desk")
 [node name="OperationsManager" parent="RoomShellLounge/WallCollision2" unique_id=1693823154 instance=ExtResource("4_w1coh")]
 transform = Transform3D(1.34, 0, 0, 0, 1.34, 0, 0, 0, 1.34, -6.2, 0, 0.5)
 walk_speed = 1.55
-walk_animation_speed = 1.6
+walk_animation_speed = 2.9
 collide_with_world = true
 
 [node name="Header" parent="RoomShellLounge/Decor/FloorBoard" parent_id_path=PackedInt32Array(356300786, 1384187638) index="3" unique_id=547107837]

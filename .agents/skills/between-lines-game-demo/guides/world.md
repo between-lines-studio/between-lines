@@ -18,7 +18,7 @@ Treat these coordinates as current layout references, not permission to create a
 
 ## Character behavior
 
-Paper-doll characters are 2D drawings displayed in 3D. Existing character helpers support walking, path walking, posing, facing, and hold-point placement. Keep NPCs acting like office workers; they do background work during setup. Program-driven tasks must be triggered by execution events, never by a hard-coded desired outcome.
+Characters are 3D toon models (Pip so far; the Operations Manager is a layered card); the rest are flat paper-doll cards until they are converted. Existing character helpers support walking, path walking, posing, facing, and hold-point placement. Keep NPCs acting like office workers; they do background work during setup. Program-driven tasks must be triggered by execution events, never by a hard-coded desired outcome.
 
 ### Random background coworkers
 

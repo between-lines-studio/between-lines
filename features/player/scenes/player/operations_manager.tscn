@@ -5,5 +5,7 @@
 
 [node name="OperationsManager" type="Node3D"]
 script = ExtResource("1")
+walk_animation_speed = 2.75
+turn_to_heading = true
 
 [node name="Visual" parent="." instance=ExtResource("2")]
