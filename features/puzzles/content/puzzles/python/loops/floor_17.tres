@@ -1,0 +1,10 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://features/puzzles/scripts/puzzles/floor_snippets.gd" id="1_source"]
+
+[resource]
+script = ExtResource("1_source")
+snippets = PackedStringArray("copies = 2\nprinted = 0\n\nfor i in range(copies):\n    printed = printed + 1",
+"copies = 3\nprinted = 0\n\nwhile printed < copies:\n    printed = printed + 1",
+"requests = 2\ncopies = requests * 2\nprinted = 0\n\nfor i in range(copies):\n    printed = printed + 1",
+"requests = 3\ncopies = requests + 1\nprinted = 0\n\nfor i in range(copies):\n    printed = printed + 1")
