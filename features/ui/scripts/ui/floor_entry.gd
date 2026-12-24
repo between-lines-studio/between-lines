@@ -76,6 +76,21 @@ static func _attach(root: Window, watcher: FloorEntry) -> void:
 	watcher.add_to_group(WATCHER_GROUP)
 	root.add_child(watcher)
 	root.move_child(watcher, 0)
+	root.get_tree().node_added.connect(watcher._on_tree_node_added)
+
+
+func _exit_tree() -> void:
+	var tree := get_tree()
+	if tree != null and tree.node_added.is_connected(_on_tree_node_added):
+		tree.node_added.disconnect(_on_tree_node_added)
+
+
+func _on_tree_node_added(node: Node) -> void:
+	if _floor_seen or node == null:
+		return
+	if node.scene_file_path == _floor_scene and node.get_parent() == get_tree().root:
+		_floor_seen = true
+		_attach_floor_runtime(node)
 
 
 func _process(_delta: float) -> void:

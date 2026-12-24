@@ -160,9 +160,27 @@ func _setup_camera_zoom_rig() -> void:
 	_zoom_camera.rotation_degrees = Vector3(CAMERA_PITCH_DEGREES, 0.0, 0.0)
 	_zoom_rig.add_child(_zoom_camera)
 	_zoom_rig.camera = _zoom_camera
-	_zoom_camera.make_current()
 	_zoom_rig.bind_to_controller(_zoom_controller)
 	_zoom_controller.snap_to_target()
+	_zoom_camera.make_current()
+	_play_entry_fade_in()
+
+
+func _play_entry_fade_in() -> void:
+	var fade_layer := CanvasLayer.new()
+	fade_layer.name = "EntryFadeLayer"
+	fade_layer.layer = 20
+	add_child(fade_layer)
+
+	var fade_rect := ColorRect.new()
+	fade_rect.color = Color(0.07, 0.06, 0.05, 1.0)
+	fade_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	fade_rect.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	fade_layer.add_child(fade_rect)
+
+	var tween := create_tween()
+	tween.tween_property(fade_rect, "color:a", 0.0, 0.25)
+	tween.finished.connect(fade_layer.queue_free)
 
 
 func _setup_sidebar_overlay() -> void:
