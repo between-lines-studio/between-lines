@@ -106,6 +106,14 @@ func _test_rig_clamps_to_room_edges_by_zoom_level() -> void:
 		"overview camera must center on room_center with no edge void"
 	)
 
+	# Zooming in one step from overview must immediately move linearly toward corner player.
+	controller.zoom_by_steps(-1.0)
+	controller.snap_to_target()
+	_expect(
+		camera.position.x > 0.1,
+		"first zoom-in step from overview must move directly toward corner player"
+	)
+
 	rig.free()
 	camera.free()
 	anchor.free()

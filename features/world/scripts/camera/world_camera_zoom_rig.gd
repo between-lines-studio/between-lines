@@ -103,12 +103,14 @@ func _clamp_anchor_to_room(anchor: Vector3, snapshot: CameraZoomSnapshot) -> Vec
 		var vp_size := viewport.get_visible_rect().size
 		if vp_size.y > 1.0:
 			aspect = vp_size.x / vp_size.y
-	var visible_half_z := snapshot.distance_current * tan(deg_to_rad(fov_degrees) * 0.5)
-	var visible_half_x := visible_half_z * aspect
-	var max_offset_x := maxf(room_half_extents.x - visible_half_x, 0.0)
-	var max_offset_z := maxf(room_half_extents.y - visible_half_z, 0.0)
-	return Vector3(
+	var min_visible_half_z := snapshot.distance_min * tan(deg_to_rad(fov_degrees) * 0.5)
+	var min_visible_half_x := min_visible_half_z * aspect
+	var max_offset_x := maxf(room_half_extents.x - min_visible_half_x, 0.0)
+	var max_offset_z := maxf(room_half_extents.y - min_visible_half_z, 0.0)
+	var closest_anchor := Vector3(
 		clampf(anchor.x, room_center.x - max_offset_x, room_center.x + max_offset_x),
 		anchor.y,
 		clampf(anchor.z, room_center.z - max_offset_z, room_center.z + max_offset_z)
 	)
+	var overview_anchor := Vector3(room_center.x, anchor.y, room_center.z)
+	return closest_anchor.lerp(overview_anchor, snapshot.get_zoom_ratio())
