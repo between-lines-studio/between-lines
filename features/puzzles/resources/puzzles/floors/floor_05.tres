@@ -1,0 +1,42 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://features/puzzles/scripts/puzzles/floor_data.gd" id="1_floor"]
+[ext_resource type="Script" path="res://features/puzzles/scripts/puzzles/challenge_data.gd" id="2_challenge"]
+[ext_resource type="Resource" path="res://features/puzzles/content/puzzles/python/arithmetic/floor_05.tres" id="python"]
+[ext_resource type="Resource" path="res://features/puzzles/content/puzzles/javascript/arithmetic/floor_05.tres" id="javascript"]
+[ext_resource type="Resource" path="res://features/puzzles/content/puzzles/typescript/arithmetic/floor_05.tres" id="typescript"]
+
+[sub_resource type="Resource" id="Challenge_1"]
+script = ExtResource("2_challenge")
+mode = "Guided"
+instruction = "The guide points to the boxes and bundles. Make three groups of four forms, Run, and Check."
+expected = {"total":12}
+
+[sub_resource type="Resource" id="Challenge_2"]
+script = ExtResource("2_challenge")
+mode = "Act"
+instruction = "Make two groups of five forms. Run and check the total."
+expected = {"total":10}
+
+[sub_resource type="Resource" id="Challenge_3"]
+script = ExtResource("2_challenge")
+mode = "Act"
+instruction = "Arrange four stacks with three forms in each stack. Run and compare."
+expected = {"total":12}
+
+[sub_resource type="Resource" id="Challenge_4"]
+script = ExtResource("2_challenge")
+mode = "Explain"
+instruction = "Arrange the five trays and two items per tray. Run and check. Explain why multiplication fits this grouping."
+expected = {"total":10}
+
+[resource]
+script = ExtResource("1_floor")
+floor_id = 5
+room_name = "Copy Prep"
+objective = "Calculate forms packed across boxes."
+concept = "Multiplication."
+challenges = Array[ExtResource("2_challenge")]([SubResource("Challenge_1"), SubResource("Challenge_2"), SubResource("Challenge_3"), SubResource("Challenge_4")])
+python = ExtResource("python")
+javascript = ExtResource("javascript")
+typescript = ExtResource("typescript")

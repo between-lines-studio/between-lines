@@ -1,0 +1,44 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://features/puzzles/scripts/puzzles/floor_data.gd" id="1_floor"]
+[ext_resource type="Script" path="res://features/puzzles/scripts/puzzles/challenge_data.gd" id="2_challenge"]
+[ext_resource type="Resource" path="res://features/puzzles/content/puzzles/python/integration/floor_25.tres" id="python"]
+[ext_resource type="Resource" path="res://features/puzzles/content/puzzles/javascript/integration/floor_25.tres" id="javascript"]
+[ext_resource type="Resource" path="res://features/puzzles/content/puzzles/typescript/integration/floor_25.tres" id="typescript"]
+
+[sub_resource type="Resource" id="Challenge_1"]
+script = ExtResource("2_challenge")
+mode = "Act"
+instruction = "Inspect the load panel and count its entries. Run and Check."
+expected = {"rack_count":3}
+
+[sub_resource type="Resource" id="Challenge_2"]
+script = ExtResource("2_challenge")
+mode = "Act"
+instruction = "Visit each rack and add its load to the total. Run and Check."
+expected = {"total":7}
+
+[sub_resource type="Resource" id="Challenge_3"]
+script = ExtResource("2_challenge")
+mode = "Act"
+instruction = "Compare each load with the threshold. Count each load below three. Run and Check."
+expected = {"cleared":2}
+
+[sub_resource type="Resource" id="Challenge_4"]
+script = ExtResource("2_challenge")
+mode = "Debug, Main request, and Explain"
+instruction = "Read the full system-repair request. Observe that no racks clear. Set the threshold so loads two and one pass while load four does not. Act through each load, Run again, and Check. Explain how the threshold determines clearance."
+expected = {"cleared":2}
+before_fix = {"cleared":0}
+correction = "Change limit to 3."
+
+[resource]
+script = ExtResource("1_floor")
+floor_id = 25
+room_name = "B1, Core Systems"
+objective = "Restore the clearance system after finding its threshold misconfigured."
+concept = "Debug and integration. No new concept."
+challenges = Array[ExtResource("2_challenge")]([SubResource("Challenge_1"), SubResource("Challenge_2"), SubResource("Challenge_3"), SubResource("Challenge_4")])
+python = ExtResource("python")
+javascript = ExtResource("javascript")
+typescript = ExtResource("typescript")

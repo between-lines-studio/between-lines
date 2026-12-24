@@ -1,0 +1,42 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://features/puzzles/scripts/puzzles/floor_data.gd" id="1_floor"]
+[ext_resource type="Script" path="res://features/puzzles/scripts/puzzles/challenge_data.gd" id="2_challenge"]
+[ext_resource type="Resource" path="res://features/puzzles/content/puzzles/python/loops/floor_14.tres" id="python"]
+[ext_resource type="Resource" path="res://features/puzzles/content/puzzles/javascript/loops/floor_14.tres" id="javascript"]
+[ext_resource type="Resource" path="res://features/puzzles/content/puzzles/typescript/loops/floor_14.tres" id="typescript"]
+
+[sub_resource type="Resource" id="Challenge_1"]
+script = ExtResource("2_challenge")
+mode = "Guided"
+instruction = "The guide points to the job card, which sets how many passes the copier makes. Act out one increment on the output counter per pass, Run, and Check."
+expected = {"copies":3}
+
+[sub_resource type="Resource" id="Challenge_2"]
+script = ExtResource("2_challenge")
+mode = "Act"
+instruction = "Keep copies on the output counter and sheets on a job card. On every pass, update both before starting the next pass. Run and Check."
+expected = {"copies":4,"sheets":8}
+
+[sub_resource type="Resource" id="Challenge_3"]
+script = ExtResource("2_challenge")
+mode = "Act"
+instruction = "Work out the job count before the copier starts. Act out every pass, then check whether more than four copies came out; if so, pull one for a jam check. Run and Check."
+expected = {"jobs":5,"copies":4}
+
+[sub_resource type="Resource" id="Challenge_4"]
+script = ExtResource("2_challenge")
+mode = "Explain"
+instruction = "Run the first job to the end before starting the second. Track the output counter through every pass, Run, and Check. Explain how many passes happened in total and how much each loop added."
+expected = {"copies":8}
+
+[resource]
+script = ExtResource("1_floor")
+floor_id = 14
+room_name = "Copy Room"
+objective = "Process print jobs with a known number of repetitions."
+concept = "Counted for loop."
+challenges = Array[ExtResource("2_challenge")]([SubResource("Challenge_1"), SubResource("Challenge_2"), SubResource("Challenge_3"), SubResource("Challenge_4")])
+python = ExtResource("python")
+javascript = ExtResource("javascript")
+typescript = ExtResource("typescript")

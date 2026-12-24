@@ -5,9 +5,12 @@ extends RefCounted
 ## them to WorldInteractionRegistry with InteractableObjectSlot + fading outline
 ## visuals, avoiding per-level hardcoding.
 ##
-## All world object scenes under `features/world/scenes/objects/` (except flat
-## floor decals like rugs and arrows) are bound so wrong-object picks can trigger
-## negative reinforcement in gameplay.
+## Binding priority:
+## 1. Explicit `InteractableObjectSlot` nodes already placed in the floor.
+## 2. `FloorObjectConfig.interactive_objects` (`Array[NodePath]`) when present
+##    and non-empty on the floor root.
+## 3. Fallback: nodes in group `"interactable"` or world object scenes under
+##    `features/world/scenes/objects/` (excluding flat floor decals).
 
 const INTERACTABLE_GROUP := &"interactable"
 const OBJECT_SCENES_PREFIX := "res://features/world/scenes/objects/"
@@ -30,8 +33,37 @@ func bind_floor_root(
 
 	var claimed_nodes: Dictionary = {}
 	_collect_explicit_slots(floor_root, registry, slots_bound, claimed_nodes)
+	if _bind_configured_object_paths(floor_root, registry, slots_bound, claimed_nodes):
+		return slots_bound
+
 	_bind_discovered_props(floor_root, registry, slots_bound, claimed_nodes)
 	return slots_bound
+
+
+func _bind_configured_object_paths(
+	floor_root: Node,
+	registry: WorldInteractionRegistry,
+	slots_bound: Array[InteractableObjectSlot],
+	claimed_nodes: Dictionary
+) -> bool:
+	var configured_variant: Variant = floor_root.get(&"interactive_objects")
+	if not (configured_variant is Array):
+		return false
+	var configured_paths := configured_variant as Array
+	if configured_paths.is_empty():
+		return false
+
+	for path_item in configured_paths:
+		var node_path := NodePath(path_item)
+		var target := floor_root.get_node_or_null(node_path)
+		if target == null or claimed_nodes.has(target) or not (target is Node3D):
+			continue
+		var prop_node := target as Node3D
+		var slot := _attach_runtime_slot(prop_node, registry)
+		if slot != null:
+			slots_bound.append(slot)
+			claimed_nodes[prop_node] = true
+	return true
 
 
 func _collect_explicit_slots(

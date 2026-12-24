@@ -39,7 +39,18 @@ func _test_binds_floor_scene(scene_path: String, label: String) -> void:
 	var binder := WorldFloorInteractableBinder.new()
 	var slots := binder.bind_floor_root(floor_root, registry)
 
-	_expect(slots.size() >= 10, "%s must dynamically bind all room objects" % label)
+	var configured: Variant = floor_root.get(&"interactive_objects")
+	if configured is Array and not (configured as Array).is_empty():
+		var expected_count := (configured as Array).size()
+		_expect(
+			slots.size() == expected_count,
+			(
+				"%s must bind all %d configured interactive_objects (got %d)"
+				% [label, expected_count, slots.size()]
+			)
+		)
+	else:
+		_expect(slots.size() >= 10, "%s must dynamically bind all room objects" % label)
 	_expect(
 		registry.get_object_ids().size() == slots.size(),
 		"%s registry count must match bound slot count" % label
