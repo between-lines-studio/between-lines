@@ -1,0 +1,42 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://features/puzzles/scripts/puzzles/floor_data.gd" id="1_floor"]
+[ext_resource type="Script" path="res://features/puzzles/scripts/puzzles/challenge_data.gd" id="2_challenge"]
+[ext_resource type="Resource" path="res://features/puzzles/content/puzzles/python/loops/floor_16.tres" id="python"]
+[ext_resource type="Resource" path="res://features/puzzles/content/puzzles/javascript/loops/floor_16.tres" id="javascript"]
+[ext_resource type="Resource" path="res://features/puzzles/content/puzzles/typescript/loops/floor_16.tres" id="typescript"]
+
+[sub_resource type="Resource" id="Challenge_1"]
+script = ExtResource("2_challenge")
+mode = "Guided"
+instruction = "The guide points to the remaining counter. Reduce it one parcel per pass until the condition fails. Run and Check."
+expected = {"passes":2,"remaining":0}
+
+[sub_resource type="Resource" id="Challenge_2"]
+script = ExtResource("2_challenge")
+mode = "Act"
+instruction = "Remove two parcels per pass, but check the remaining-count display against one before every pass. Run and Check why one parcel is left on the dock."
+expected = {"passes":2,"remaining":1}
+
+[sub_resource type="Resource" id="Challenge_3"]
+script = ExtResource("2_challenge")
+mode = "Act"
+instruction = "On each pass, decide whether to move two parcels or one from the remaining count, then mark the pass. Run and Check."
+expected = {"passes":3,"remaining":0}
+
+[sub_resource type="Resource" id="Challenge_4"]
+script = ExtResource("2_challenge")
+mode = "Explain"
+instruction = "Check the condition before the first pass. If no pass happens, a new delivery of three parcels arrives. Run and Check. Explain why the loop body never ran."
+expected = {"passes":0,"remaining":3}
+
+[resource]
+script = ExtResource("1_floor")
+floor_id = 16
+room_name = "Loading Dock"
+objective = "Process parcels until none remain."
+concept = "while loop."
+challenges = Array[ExtResource("2_challenge")]([SubResource("Challenge_1"), SubResource("Challenge_2"), SubResource("Challenge_3"), SubResource("Challenge_4")])
+python = ExtResource("python")
+javascript = ExtResource("javascript")
+typescript = ExtResource("typescript")

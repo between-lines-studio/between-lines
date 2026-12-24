@@ -1,0 +1,10 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://features/puzzles/scripts/puzzles/floor_snippets.gd" id="1_source"]
+
+[resource]
+script = ExtResource("1_source")
+snippets = PackedStringArray("let base = 10;\nlet fee = 2;\nlet total = base + fee * 3;",
+"let starting = 20;\nlet used = 3;\nlet total = starting - used * 2;",
+"let a = 4;\nlet b = 2;\nlet c = 3;\nlet total = a + b * c;",
+"let base = 6;\nlet rate = 2;\nlet extra = 4;\nlet total = base * rate + extra;")

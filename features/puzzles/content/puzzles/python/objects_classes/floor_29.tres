@@ -1,0 +1,10 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://features/puzzles/scripts/puzzles/floor_snippets.gd" id="1_source"]
+
+[resource]
+script = ExtResource("1_source")
+snippets = PackedStringArray("class SupplyBin:\n    def __init__(self, items):\n        self.items = items\n\nforms = SupplyBin(4)\ncount = forms.items",
+"class SupplyBin:\n    def __init__(self, items):\n        self.items = items\n\nforms = SupplyBin(4)\nbadges = SupplyBin(2)\ntotal = forms.items + badges.items",
+"class SupplyBin:\n    def __init__(self, items):\n        self.items = items\n\n    def add_items(self, amount):\n        self.items = self.items + amount\n\nforms = SupplyBin(3)\nforms.add_items(2)\ncount = forms.items",
+"class SupplyBin:\n    def __init__(self, items):\n        self.items = items\n\n    def add_items(self, amount):\n        self.items = self.items + amount\n\nforms = SupplyBin(3)\nbadges = SupplyBin(1)\nforms.add_items(2)\ntotal = forms.items + badges.items")

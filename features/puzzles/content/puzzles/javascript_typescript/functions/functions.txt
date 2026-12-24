@@ -1,1 +1,0 @@
-Contains JavaScript and TypeScript puzzles about function calls and returns.

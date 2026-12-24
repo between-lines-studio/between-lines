@@ -1,0 +1,42 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://features/puzzles/scripts/puzzles/floor_data.gd" id="1_floor"]
+[ext_resource type="Script" path="res://features/puzzles/scripts/puzzles/challenge_data.gd" id="2_challenge"]
+[ext_resource type="Resource" path="res://features/puzzles/content/puzzles/python/arrays/floor_21.tres" id="python"]
+[ext_resource type="Resource" path="res://features/puzzles/content/puzzles/javascript/arrays/floor_21.tres" id="javascript"]
+[ext_resource type="Resource" path="res://features/puzzles/content/puzzles/typescript/arrays/floor_21.tres" id="typescript"]
+
+[sub_resource type="Resource" id="Challenge_1"]
+script = ExtResource("2_challenge")
+mode = "Guided"
+instruction = "The guide points to the end of the collection. Add the new item there, Run, and Check."
+expected = {"stock":[2,4,1]}
+
+[sub_resource type="Resource" id="Challenge_2"]
+script = ExtResource("2_challenge")
+mode = "Act"
+instruction = "Add one item token to the end of the stock slots on every pass. Run and check how many items arrived."
+expected = {"stock":[3,2,2]}
+
+[sub_resource type="Resource" id="Challenge_3"]
+script = ExtResource("2_challenge")
+mode = "Act"
+instruction = "Decide which branch the incoming box takes before you touch the slots. Add it to the end or replace the first slot, Run, and Check."
+expected = {"stock":[3,1,5]}
+
+[sub_resource type="Resource" id="Challenge_4"]
+script = ExtResource("2_challenge")
+mode = "Explain"
+instruction = "Track amount on each pass and add its new value to the end. Run and Check. Explain where each new item goes and why the 4 stays first."
+expected = {"stock":[4,2,3]}
+
+[resource]
+script = ExtResource("1_floor")
+floor_id = 21
+room_name = "Incoming Records"
+objective = "Add new stock records as deliveries arrive."
+concept = "Adding an item to the end of a list."
+challenges = Array[ExtResource("2_challenge")]([SubResource("Challenge_1"), SubResource("Challenge_2"), SubResource("Challenge_3"), SubResource("Challenge_4")])
+python = ExtResource("python")
+javascript = ExtResource("javascript")
+typescript = ExtResource("typescript")

@@ -1,0 +1,10 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://features/puzzles/scripts/puzzles/floor_snippets.gd" id="1_source"]
+
+[resource]
+script = ExtResource("1_source")
+snippets = PackedStringArray("loads = [2, 4, 1]\nrack_count = len(loads)",
+"loads = [2, 4, 1]\ntotal = 0\n\nfor load in loads:\n    total = total + load",
+"loads = [2, 4, 1]\nlimit = 3\ncleared = 0\n\nfor load in loads:\n    if load < limit:\n        cleared = cleared + 1",
+"loads = [2, 4, 1]\nlimit = 1\ncleared = 0\n\nfor load in loads:\n    if load < limit:\n        cleared = cleared + 1")

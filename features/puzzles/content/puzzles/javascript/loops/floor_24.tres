@@ -1,0 +1,10 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://features/puzzles/scripts/puzzles/floor_snippets.gd" id="1_source"]
+
+[resource]
+script = ExtResource("1_source")
+snippets = PackedStringArray("let queue = [2, 0, 3];\nlet ready = 0;\n\nfor (const item of queue) {\n    if (item > 0) {\n        ready = ready + 1;\n    }\n}",
+"let queue = [0, 4, 0, 2];\nlet ready = 0;\nlet load = 0;\n\nfor (const item of queue) {\n    if (item > 0) {\n        ready = ready + 1;\n        load = load + item;\n    }\n}",
+"let queue = [1, 3, 0, 5];\nlet limit = 2;\nlet ready = 0;\nlet waiting = 0;\n\nfor (const item of queue) {\n    if (item > limit) {\n        ready = ready + 1;\n    } else {\n        waiting = waiting + 1;\n    }\n}",
+"let queue = [2, 0, 3, 1];\nlet ready = 0;\n\nfor (const item of queue) {\n    if (item > 0) {\n        ready = ready + 1;\n    }\n}\n\nlet waiting = queue.length - ready;")

@@ -1,0 +1,42 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://features/puzzles/scripts/puzzles/floor_data.gd" id="1_floor"]
+[ext_resource type="Script" path="res://features/puzzles/scripts/puzzles/challenge_data.gd" id="2_challenge"]
+[ext_resource type="Resource" path="res://features/puzzles/content/puzzles/python/conditionals/floor_09.tres" id="python"]
+[ext_resource type="Resource" path="res://features/puzzles/content/puzzles/javascript/conditionals/floor_09.tres" id="javascript"]
+[ext_resource type="Resource" path="res://features/puzzles/content/puzzles/typescript/conditionals/floor_09.tres" id="typescript"]
+
+[sub_resource type="Resource" id="Challenge_1"]
+script = ExtResource("2_challenge")
+mode = "Guided"
+instruction = "The guide points to the badge reader. Compare the badge value with the required value. Set the gate when the condition passes. Run and Check."
+expected = {"gate":1}
+
+[sub_resource type="Resource" id="Challenge_2"]
+script = ExtResource("2_challenge")
+mode = "Act"
+instruction = "Use the invalid badge. Follow the condition, Run, and Check that the gate stays closed."
+expected = {"gate":0}
+
+[sub_resource type="Resource" id="Challenge_3"]
+script = ExtResource("2_challenge")
+mode = "Act"
+instruction = "Compare the badge with zero. Act out the passing condition, Run, and Check."
+expected = {"gate":1}
+
+[sub_resource type="Resource" id="Challenge_4"]
+script = ExtResource("2_challenge")
+mode = "Explain"
+instruction = "Trace the comparison, Run, and Check. Explain why the conditional body does not run."
+expected = {"gate":0}
+
+[resource]
+script = ExtResource("1_floor")
+floor_id = 9
+room_name = "Badge Gate"
+objective = "Open the gate for a valid badge."
+concept = "Conditional tests. Comparisons are introduced as part of if."
+challenges = Array[ExtResource("2_challenge")]([SubResource("Challenge_1"), SubResource("Challenge_2"), SubResource("Challenge_3"), SubResource("Challenge_4")])
+python = ExtResource("python")
+javascript = ExtResource("javascript")
+typescript = ExtResource("typescript")

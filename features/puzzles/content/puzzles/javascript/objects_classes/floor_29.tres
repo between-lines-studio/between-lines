@@ -1,0 +1,10 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://features/puzzles/scripts/puzzles/floor_snippets.gd" id="1_source"]
+
+[resource]
+script = ExtResource("1_source")
+snippets = PackedStringArray("class SupplyBin {\n    constructor(items) {\n        this.items = items;\n    }\n}\n\nlet forms = new SupplyBin(4);\nlet count = forms.items;",
+"class SupplyBin {\n    constructor(items) {\n        this.items = items;\n    }\n}\n\nlet forms = new SupplyBin(4);\nlet badges = new SupplyBin(2);\nlet total = forms.items + badges.items;",
+"class SupplyBin {\n    constructor(items) {\n        this.items = items;\n    }\n\n    add_items(amount) {\n        this.items = this.items + amount;\n    }\n}\n\nlet forms = new SupplyBin(3);\nforms.add_items(2);\nlet count = forms.items;",
+"class SupplyBin {\n    constructor(items) {\n        this.items = items;\n    }\n\n    add_items(amount) {\n        this.items = this.items + amount;\n    }\n}\n\nlet forms = new SupplyBin(3);\nlet badges = new SupplyBin(1);\nforms.add_items(2);\nlet total = forms.items + badges.items;")

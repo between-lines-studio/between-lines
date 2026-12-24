@@ -1,0 +1,42 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://features/puzzles/scripts/puzzles/floor_data.gd" id="1_floor"]
+[ext_resource type="Script" path="res://features/puzzles/scripts/puzzles/challenge_data.gd" id="2_challenge"]
+[ext_resource type="Resource" path="res://features/puzzles/content/puzzles/python/loops/floor_23.tres" id="python"]
+[ext_resource type="Resource" path="res://features/puzzles/content/puzzles/javascript/loops/floor_23.tres" id="javascript"]
+[ext_resource type="Resource" path="res://features/puzzles/content/puzzles/typescript/loops/floor_23.tres" id="typescript"]
+
+[sub_resource type="Resource" id="Challenge_1"]
+script = ExtResource("2_challenge")
+mode = "Guided"
+instruction = "The guide points to the first stock card. Visit every card in order and add its value to the running total. Run and Check."
+expected = {"total":7}
+
+[sub_resource type="Resource" id="Challenge_2"]
+script = ExtResource("2_challenge")
+mode = "Act"
+instruction = "At each stock card, add its value to the total and one to the count on the running-total board. Run and Check."
+expected = {"total":8,"count":3}
+
+[sub_resource type="Resource" id="Challenge_3"]
+script = ExtResource("2_challenge")
+mode = "Act"
+instruction = "Visit every stock card in order, but add it to the running total only if it holds more than one. Run and Check."
+expected = {"total":11}
+
+[sub_resource type="Resource" id="Challenge_4"]
+script = ExtResource("2_challenge")
+mode = "Explain"
+instruction = "Keep the biggest value seen so far on the running-total board. At each card, replace it only if the card holds more. Run and Check. Explain why biggest stays at 6 after the 3 and the 5."
+expected = {"biggest":6}
+
+[resource]
+script = ExtResource("1_floor")
+floor_id = 23
+room_name = "Records Sweep"
+objective = "Visit every record and calculate the total quantity."
+concept = "Looping over a list and accumulating a total."
+challenges = Array[ExtResource("2_challenge")]([SubResource("Challenge_1"), SubResource("Challenge_2"), SubResource("Challenge_3"), SubResource("Challenge_4")])
+python = ExtResource("python")
+javascript = ExtResource("javascript")
+typescript = ExtResource("typescript")

@@ -1,0 +1,42 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://features/puzzles/scripts/puzzles/floor_data.gd" id="1_floor"]
+[ext_resource type="Script" path="res://features/puzzles/scripts/puzzles/challenge_data.gd" id="2_challenge"]
+[ext_resource type="Resource" path="res://features/puzzles/content/puzzles/python/variables/floor_03.tres" id="python"]
+[ext_resource type="Resource" path="res://features/puzzles/content/puzzles/javascript/variables/floor_03.tres" id="javascript"]
+[ext_resource type="Resource" path="res://features/puzzles/content/puzzles/typescript/variables/floor_03.tres" id="typescript"]
+
+[sub_resource type="Resource" id="Challenge_1"]
+script = ExtResource("2_challenge")
+mode = "Act"
+instruction = "Set the live count to four. Copy it to the intake counter. Update the live count to six. Run and compare both counters."
+expected = {"copy":4,"signed":6}
+
+[sub_resource type="Resource" id="Challenge_2"]
+script = ExtResource("2_challenge")
+mode = "Act"
+instruction = "Record the original stock, copy it to the saved counter, then update stock. Run and check both."
+expected = {"saved":3,"stock":5}
+
+[sub_resource type="Resource" id="Challenge_3"]
+script = ExtResource("2_challenge")
+mode = "Act"
+instruction = "Set the queue, take its snapshot, then change the queue. Run and check."
+expected = {"snapshot":2,"queue":1}
+
+[sub_resource type="Resource" id="Challenge_4"]
+script = ExtResource("2_challenge")
+mode = "Explain"
+instruction = "Act out all three lines. Run and compare the counters. Explain why the intake value stayed at seven."
+expected = {"intake":7,"visitors":9}
+
+[resource]
+script = ExtResource("1_floor")
+floor_id = 3
+room_name = "Visitor Log Nook"
+objective = "Save an intake snapshot while the live visitor count changes."
+concept = "Assigning a value from another variable."
+challenges = Array[ExtResource("2_challenge")]([SubResource("Challenge_1"), SubResource("Challenge_2"), SubResource("Challenge_3"), SubResource("Challenge_4")])
+python = ExtResource("python")
+javascript = ExtResource("javascript")
+typescript = ExtResource("typescript")
