@@ -19,6 +19,9 @@ pre-commit:
 commit-msg:
   commands:
     commit-lint:
+      # Keep git's default "Merge branch ..." message on merge commits.
+      skip:
+        - merge
       run: sh tools/validate-commit.sh "{1}"
 
 pre-push:
