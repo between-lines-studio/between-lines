@@ -86,7 +86,7 @@ func _resolve_anchor_position(snapshot: CameraZoomSnapshot) -> Vector3:
 	var anchor := Vector3.ZERO
 	if snapshot.zoom_mode == CameraZoomSnapshot.ZoomMode.INSPECT_OBJECT:
 		anchor = snapshot.focus_target_position
-	elif snapshot.zoom_mode == CameraZoomSnapshot.ZoomMode.OVERVIEW:
+	elif snapshot.zoom_mode == CameraZoomSnapshot.ZoomMode.OVERVIEW and not clamp_to_room_bounds:
 		anchor = room_center
 	elif follow_anchor != null and is_instance_valid(follow_anchor):
 		anchor = follow_anchor.position
