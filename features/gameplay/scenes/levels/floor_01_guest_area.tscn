@@ -24,6 +24,7 @@
 [ext_resource type="PackedScene" uid="uid://b5pgsn8den3j8" path="res://features/world/scenes/objects/visitor_token.tscn" id="22_visitor_token"]
 [ext_resource type="Script" uid="uid://dkqvrr5pfp32f" path="res://features/gameplay/scripts/floor_object_config.gd" id="23_floor_object_config"]
 [ext_resource type="PackedScene" path="res://features/world/scenes/npcs/director.tscn" id="30_director"]
+[ext_resource type="PackedScene" path="res://features/world/scenes/npcs/pip.tscn" id="31_pip"]
 
 [node name="Floor01GuestArea" type="Node3D" unique_id=7898580]
 script = ExtResource("23_floor_object_config")
@@ -57,7 +58,11 @@ transform = Transform3D(1.8, 0, 0, 0, 1.8, 0, 0, 0, 1.8, 1.5, 0, -3.3)
 [node name="OperationsManager" parent="." unique_id=1310150302 instance=ExtResource("1_7dghx")]
 transform = Transform3D(1.34, 0, 0, 0, 1.34, 0, 0, 0, 1.34, -6.2, 0, 0.5)
 walk_speed = 1.55
-walk_animation_speed = 2.9
+walk_animation_speed = 2.05
+collide_with_world = true
+
+[node name="Pip" parent="." unique_id=1310150303 instance=ExtResource("31_pip")]
+transform = Transform3D(1.34, 0, 0, 0, 1.34, 0, 0, 0, 1.34, 1.9, 0, 2.2)
 
 [node name="PreviewCamera" type="Camera3D" parent="." unique_id=116927493]
 transform = Transform3D(1, 0, 0, 0, 0.49999997, 0.86602545, 0, -0.86602545, 0.49999997, 0, 18.99, 9.9)

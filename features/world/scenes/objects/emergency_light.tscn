@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://dywskore4mtab"]
+
+[ext_resource type="PackedScene" uid="uid://bihy0fdt3d7ch" path="res://features/world/assets/objects/emergency_light.glb" id="1_emlgt"]
+
+[node name="EmergencyLight" type="Node3D" unique_id=1436060011]
+
+[node name="Model" parent="." unique_id=1436060012 instance=ExtResource("1_emlgt")]

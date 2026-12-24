@@ -194,6 +194,7 @@ Each `.glb` in `features/world/assets/objects/` that a floor places gets one reu
 | `cardboard_box_open.tscn` | OBS-01, open | flaps folded out, label panel on +Z; `cardboard_box_open_contents_anchor` at y 0.016; collision 0.71 × 0.34 × 0.63 at y 0.16. `Text` is an empty ink Fredoka letter 6 mm in front of `cardboard_box_open_label_anchor` (0.10, 0.12, 0.186). From the preview camera the front flap hides that panel, so floor 5 moves each box's `Text` onto the flap's outer face |
 | `storage_shelf.tscn` | decor | shelves open to +Z; collision 1.06 × 1.52 × 0.41 at y 0.75 |
 | `photocopier.tscn` | decor | cabinet copier, drawer and control panel on +Z; collision 1.20 × 1.25 × 0.60 at y 0.625. Not interactive, and its panel is never lit |
+| `emergency_light.tscn` | OBS-04 | a wall fixture, lamps on +Z, back at z 0 (0.37 × 0.31 × 0.13); no collision (above head height) and no `Text`. The floor adds its own `Glow` light |
 
 The props already use the warm wood, kraft and brass materials, so floor 1 needs no material override. A floor that needs a different finish sets a material override on its own instance, not in the shared scene: floor 2 turns on Editable Children for the instance and for its `Model`, and sets `surface_material_override/<n>` on the GLB's `MeshInstance3D` nodes, with the floor's own `StandardMaterial3D` sub-resources.
 
@@ -284,6 +285,24 @@ Every group is at scale 1; the prop models carry their own 1.5 (planters, piers,
 
 ```powershell
 & $godot --headless --path . -s res://features/world/tests/unit/objects/test_floor_05_props.gd
+```
+
+Floor 6 (`Props` in `floor_06_invoice_corner.tscn`, spec `docs/design/rooms/floor_06_invoice_corner.md`):
+
+| Group | Contents | Where |
+| --- | --- | --- |
+| `InvoiceBoard` | the navy-faced `Board` "INVOICE" (Editable Children), walnut `SideTableLeft` and `SideTableRight` with `InvoicesIn` and `InvoicesOut` | centre back, (0, 0, -3.85) |
+| `CheckingDesk` | walnut `DeskLeft` and `DeskRight` as one desk, the `TotalCounter` "0" on the ledge (its `Text` enlarged to font_size 76, brightened and given a light outline so the digit reads from the camera), `FeeToken1`-`3` (blank) on the left work top, the navy `BaseTile` (a `number_token` at scale 2.0, blank) on the right, a cream `DeskFolder`, and the slate `ClerkChair` behind `DeskRight` | centre, (0, 0, -1.3) |
+| `InvoiceFiles` | navy `CabinetLeft` and `CabinetRight` with `CabinetPapers` and a cream `CabinetFolder` | back left, (-5.0, 0, -4.55) |
+| `ClientCorner` | slate `Rug` turned 90°, charcoal `ChairBack` and `ChairFront` facing -X, a walnut `SideTable` with `SidePapers`, the slate `FloorLamp`, and a `Shelf` (world x 4.60, centred on the rug) with cream `ShelfFolder1`-`2` and `ShelfPapers` | right, (4.4, 0, -2.1) |
+| `Planters` | `PlanterLift` (z -0.55, clear of arrow 1), `PlanterFrontLeft`, `PlanterFrontRight`, and the slate `FrontLamp` (a `floor_lamp` at (5.20, 0, 3.90), set apart from the planter) | lift's north side and front corners, scale 1 (the lamp 1.5) |
+| `ClientQueue` | a charcoal `QueueRug` (scale 1, unturned), charcoal `QueueChairLeft` and `QueueChairRight` turned 180° to face TOTAL at x ±0.76 (the spec's ±0.55 put their boxes 0.12 m into the table), a walnut `QueueTable` with `QueuePapers`; not interactive. Clears the direct lift-to-desk route (z 0 to 1) by 0.39 m | front centre, (0, 0, 2.2) |
+| `Obstacle` | `EmergencyLight1`-`3` (OBS-04), each with a steady floor-owned `Glow` (`OmniLight3D` colour #f5a53c, energy 3.0 so the amber pool shows on the arrows at dusk, range 4.0, not in `Flicker`), and amber `RouteArrow1`-`6` north from the lift then east into the clerk's aisle | left wall and back left, scale 1 |
+
+Every group is at scale 1; the models carry their own 1.5 (the base tile 2.0; planters, lights and arrows 1). The existing `Flicker` (Lamp00 and the shell's picture light) and `decor_arched_lights` serve as ENV-04. All finishes are floor-owned `StandardMaterial3D` sub-resources: `wood_walnut` #6b4630 (`office_desk_body` 0, `office_desk_counter` 0, side-table surface 0), `kraft_walnut` #7a5638 (`office_desk_body` 3, `office_desk_counter` 2, `office_desk_drawer_1`-`3` 0), `board_navy` #2c3a4e (`display_board_face` 0, base tile surface 0), `paint_navy` #3f4f66 and `paint_navy_dark` #2f3b4d (cabinet body 2 and 3, each drawer 0 and 2), `cloth_slate` (0.31, 0.46, 0.61), tuned by render to hue 213-216° and saturation 0.34-0.39 on the client rug (#647c95 rendered grey, (0.25, 0.45, 0.64) royal, (0.37, 0.47, 0.60) grey-lavender) (chair seat 2, rug 0, both lamp shades 2), `cloth_charcoal` #4c535c (visitor chair 3, queue rug 0), `arrow_amber` #e0b04a (arrow 0) and `paper_warm` (folder covers 0 and 3). `features/world/tests/unit/objects/test_floor_06_props.gd` checks the counts, every piece's spot and the turned pieces' facing, the board, counter and token labels, the TOTAL digit's size (about 70% of the screen) and light outline, the finishes (and that no overridden instance still shows a replaced stock material on any sub-mesh), the three glows and that `Flicker` animates nothing under `Props`, the six `interactive_objects` (the queue chairs are not interactive), the glows' amber colour, and that every collision box stays inside the usable floor, clears the lift landing and the direct lift-to-desk route (x -5.2 to 2.19, z 0 to 1) and overlaps no other. Like the others, CI does not run it:
+
+```powershell
+& $godot --headless --path . -s res://features/world/tests/unit/objects/test_floor_06_props.gd
 ```
 
 ### Blender source and export
