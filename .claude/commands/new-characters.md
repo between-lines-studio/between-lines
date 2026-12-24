@@ -1,5 +1,5 @@
 ---
-description: Create or fix BETWEEN LINES 3D toon characters with the art team (SVG reference artists, then Blender 3D build, then review, then fix loop)
+description: Create or fix BETWEEN LINES layered cardboard characters like the OM and Pip with the art team (SVG reference artists, then Blender layered-card build, then review, then fix loop)
 argument-hint: <character ids, e.g. "dot ben">
 ---
 

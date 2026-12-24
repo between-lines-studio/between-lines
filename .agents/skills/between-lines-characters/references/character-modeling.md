@@ -1,6 +1,6 @@
 # Character Modeling and Framing
 
-The game represents employees as stylised chibi 3D toon models placed in the 3D office (see "3D characters" in `paper-doll-pipeline.md`): smooth rounded forms, flat colours from the SVG palette and an ink inverted-hull outline. The front and back SVGs on the 192 × 256 px canvas are the design reference sheet; the 3D figure is about 1.17–1.2 m tall with the head about 1/3 of the height. Characters not yet converted are still flat cards drawn on that canvas, about 1.32 m tall.
+The game represents employees as chibi layered cardboard cards placed in the 3D office, like the OM and Pip (see "3D characters" in `paper-doll-pipeline.md`): the SVG art printed on solid kraft-walled slabs with raised art layers. The front and back SVGs on the 192 × 256 px canvas are the design reference and the printed art, and the card keeps their proportions and dimensions. Characters not yet converted are still flat cards drawn on that canvas, about 1.32 m tall.
 
 ## Proportion guide
 
@@ -8,7 +8,7 @@ The game represents employees as stylised chibi 3D toon models placed in the 3D 
 - Use a large head and compact torso/limbs so face and hair remain legible from the overhead gameplay camera.
 - Keep hands, shoes, sleeves, hair, and accessories inside the frame in the neutral standing pose.
 - Distinguish hair shapes with broad silhouettes such as short, bob, bun, cap, spiky, or bald; do not rely on thin flyaway strands.
-- Keep limbs thick enough to survive downscaling. Favor simple jointed shapes over anatomical detail.
+- Keep limbs thick enough to survive downscaling, in depth too: as the OM and Pip, head and torso about 0.11 m deep, arms about 0.068 m centred in the torso depth, legs about 0.088 m inside the torso. Favor simple jointed shapes over anatomical detail.
 - Define the overall silhouette before adding internal details. The figure must remain identifiable from a distance and from every angle.
 
 ## Views and setup

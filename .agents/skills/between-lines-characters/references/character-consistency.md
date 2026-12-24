@@ -3,7 +3,7 @@
 Use this checklist for every new character, expression set, costume, or view:
 
 - **Identity:** Name and role match the supplied brief; signature silhouette and color cues remain stable.
-- **Style:** Chibi toon shape language, dark brown inverted-hull outline, flat fills, smooth rounded forms, and detail density match the other ByteWorks employees.
+- **Style:** Chibi shape language, dark brown outlines and flat fills from the SVG art, built as a layered cardboard card with the OM and Pip proportions, and detail density match the other ByteWorks employees.
 - **Proportions:** Head about 1/3 of the height, a height of about 1.17–1.2 m, the shared body template and joints, and the foot baseline agree across the set; the 192 × 256 SVG reference framing stays consistent.
 - **Palette:** Skin, hair, shirt, trousers, and shoes are distinct and harmonious; accessory colors reinforce rather than replace identity.
 - **Shader effects:** Contact shadow and scene lighting support the model without changing its palette, outline, face, or silhouette; any animated shader is restrained and disabled-state readability remains intact.

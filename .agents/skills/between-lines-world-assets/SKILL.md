@@ -29,7 +29,7 @@ Do not use a full-scene grade as the default look for everyday rooms; reserve dr
 
 ## Characters and props
 
-Keep characters approachable and consistent with the game's chibi 3D toon language: large readable head/face, simple body/clothing shapes, warm skin tones, distinctive hair/accessories, and clean front/side/back readability at intended camera distances. Preserve established characters' silhouettes and identity; inspect the source before making variants. Facial and clothing detail must not disappear at gameplay scale.
+Keep characters approachable and consistent with the game's chibi layered-cardboard language (like the OM and Pip): large readable head/face, simple body/clothing shapes, warm skin tones, distinctive hair/accessories, and clean front/side/back readability at intended camera distances. Preserve established characters' silhouettes and identity; inspect the source before making variants. Facial and clothing detail must not disappear at gameplay scale.
 
 Props should explain their office role through shape, placement, and a small number of details: desks hold work surfaces and office items; cabinets read as storage; signage names its destination; code concepts can appear as physical office evidence. Keep functional-looking objects consistent with the established interaction model, but do not imply new controls or mechanics in prop art alone.
 

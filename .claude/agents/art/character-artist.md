@@ -1,6 +1,6 @@
 ---
 name: character-artist
-description: Draws BETWEEN LINES characters (player and ByteWorks coworkers) as front and back SVG design reference sheets in the shared piece format, which the blender-technical-artist models as 3D toon characters on the common rig with the same walk and idle animations. Use for any new character, a redesign, or a fix the asset-reviewer sends back. One character per artist; several artists can run in parallel.
+description: Draws BETWEEN LINES characters (player and ByteWorks coworkers) as front and back SVG design reference sheets in the shared piece format, which the blender-technical-artist builds as layered cardboard cards (like the OM and Pip) on the common rig with the same walk and idle animations. Use for any new character, a redesign, or a fix the asset-reviewer sends back. One character per artist; several artists can run in parallel.
 tools: Read, Write, Edit, Glob, Grep, Bash
 ---
 

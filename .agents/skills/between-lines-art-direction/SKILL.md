@@ -9,7 +9,7 @@ Use this self-contained skill for any visual creation or adaptation for BETWEEN 
 
 ## Visual identity
 
-Between Lines is a warm, storybook office where code is made tangible through office work. The dominant scene style is a compact, readable, low-poly 3D office with simplified geometry, warm wood, terracotta and honey floors, dark walnut trim, cream paper, and soft amber light. Characters are friendly small chibi 3D toon figures with clear silhouettes, expressive faces, simple clothing, and restrained outlines. Keep props recognizable at gameplay camera distance; use purposeful wear and handcrafted details sparingly.
+Between Lines is a warm, storybook office where code is made tangible through office work. The dominant scene style is a compact, readable, low-poly 3D office with simplified geometry, warm wood, terracotta and honey floors, dark walnut trim, cream paper, and soft amber light. Characters are friendly small chibi layered cardboard figures with clear silhouettes, expressive faces, simple clothing, and restrained outlines. Keep props recognizable at gameplay camera distance; use purposeful wear and handcrafted details sparingly.
 
 The interface is a legible office workstation layered over the world: dark brown panels, cream text and paper, muted tan controls, teal information/action controls, and yellow tape highlights. It should feel tactile and administrative, not like a generic sci-fi HUD. UI and world share warm materials, dark ink outlines, soft down-right shadows, and compact rounded forms, while maintaining contrast and clear separation.
 

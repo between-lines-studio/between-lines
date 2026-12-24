@@ -1,6 +1,6 @@
 ---
 name: between-lines-characters
-description: "Create or adapt original BETWEEN LINES characters, character portraits, 3D toon figures, expressions, and visual variants in the game's established style."
+description: "Create or adapt original BETWEEN LINES characters, character portraits, layered cardboard figures, expressions, and visual variants in the game's established style."
 ---
 
 # BETWEEN LINES — Character Creation
@@ -9,7 +9,7 @@ For production and Godot handoff, also read `between-lines-asset-pipeline/refere
 
 Use this skill to design, generate, revise, or review player and non-player character visuals for BETWEEN LINES. The character standard here was distilled from the character look definitions, paper-doll artwork, and gameplay captures in the ZIP supplied for the skill's creation. The written rules are self-contained; do not require that ZIP to be present for later work.
 
-The native game look is a stylised chibi 3D toon employee with flat colours, smooth rounded forms and a dark brown ink outline, shown inside a warm 3D office. Each character is designed first as outlined front and back SVG reference sheets, then modelled in 3D; characters not yet converted are still flat cards. Create characters that read as friendly coworkers at gameplay scale, not realistic humans or generic fantasy heroes. Keep identity in a small set of distinctive, reusable traits.
+The native game look is a chibi employee built as a layered cardboard card like the OM and Pip: the flat outlined SVG art printed on solid kraft-walled slabs with raised art layers, shown inside a warm 3D office. Each character is designed first as outlined front and back SVG reference sheets, then modelled in 3D; characters not yet converted are still flat cards. Create characters that read as friendly coworkers at gameplay scale, not realistic humans or generic fantasy heroes. Keep identity in a small set of distinctive, reusable traits.
 
 ## Reference guides
 
@@ -19,7 +19,7 @@ The native game look is a stylised chibi 3D toon employee with flat colours, smo
 - [Expressions and emotions](references/expressions-and-emotions.md) — readable facial and pose acting.
 - [Character animation](references/character-animation.md) — restrained movement and acting loops.
 - [Character consistency](references/character-consistency.md) — checks for new designs and variants.
-- [Paper-doll pipeline](references/paper-doll-pipeline.md) — piece format, 3D character standard, shared rig and animations, build steps and owners, Godot import.
+- [Paper-doll pipeline](references/paper-doll-pipeline.md) — piece format, layered-card standard and proportion rule, shared rig and animations, build steps and owners, Godot import.
 - [Cast summary](references/cast-summary.md) — every fixed character's hair, main colour and accessory, plus reserved looks.
 
 ## Creation workflow
