@@ -1,0 +1,10 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://features/puzzles/scripts/puzzles/floor_snippets.gd" id="1_source"]
+
+[resource]
+script = ExtResource("1_source")
+snippets = PackedStringArray("def total_forms():\n    return 3 + 2\n\ntotal = total_forms()",
+"def prepare_batch():\n    return 4\n\nfirst = prepare_batch()\nsecond = prepare_batch()\ntotal = first + second",
+"def count_pages():\n    return 6\n\npages = count_pages()\n\nif pages > 5:\n    pages = pages + count_pages()\n\npages = pages - 2",
+"def next_batch():\n    return 2\n\ntotal = 0\n\nfor i in range(3):\n    total = total + next_batch()\n\nif total > 5:\n    total = total - next_batch()")

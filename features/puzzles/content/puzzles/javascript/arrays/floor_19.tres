@@ -1,0 +1,10 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://features/puzzles/scripts/puzzles/floor_snippets.gd" id="1_source"]
+
+[resource]
+script = ExtResource("1_source")
+snippets = PackedStringArray("let stock = [2, 4, 1];\nlet picked = stock[0];",
+"let stock = [2, 4, 1];\nlet slot = 0;\nslot = slot + 2;\nlet picked = stock[slot];",
+"let stock = [2, 4, 1];\nlet slot = 0;\n\nif (stock[0] < 3) {\n    slot = 1;\n}\n\nlet picked = stock[slot];",
+"let folders = [3, 5, 7];\nlet picked = folders[0];\n\nfor (let i = 0; i < 3; i++) {\n    if (folders[i] > picked) {\n        picked = folders[i];\n    }\n}")
