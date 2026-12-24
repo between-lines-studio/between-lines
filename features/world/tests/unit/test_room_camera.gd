@@ -9,7 +9,7 @@ var _failures: Array[String] = []
 
 func _initialize() -> void:
 	_test_rig_works_without_camera_node()
-	_test_rig_positions_camera_for_follow_and_inspect()
+	_test_rig_positions_camera_for_follow()
 	_test_rig_clamps_to_room_edges_by_zoom_level()
 	_test_rig_unbind_stops_receiving_updates()
 
@@ -46,7 +46,7 @@ func _test_rig_works_without_camera_node() -> void:
 	rig.free()
 
 
-func _test_rig_positions_camera_for_follow_and_inspect() -> void:
+func _test_rig_positions_camera_for_follow() -> void:
 	var controller := WorldCameraZoomController.new()
 	var rig := WorldCameraZoomRig.new()
 	var camera := Camera3D.new()
@@ -62,15 +62,6 @@ func _test_rig_positions_camera_for_follow_and_inspect() -> void:
 	_expect(
 		camera.position.is_equal_approx(expected_follow),
 		"camera must sit at follow_anchor + axis * distance_current"
-	)
-
-	var prop_position := Vector3(3.9, 1.0, -1.9)
-	controller.inspect_object(&"variable_board", prop_position, 6.0)
-	controller.snap_to_target()
-	var expected_inspect := Vector3(3.9, 1.0, 4.1)
-	_expect(
-		camera.position.is_equal_approx(expected_inspect),
-		"camera must re-anchor to focus_target_position in INSPECT_OBJECT mode"
 	)
 
 	rig.free()

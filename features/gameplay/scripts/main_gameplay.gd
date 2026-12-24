@@ -60,7 +60,6 @@ func _ready() -> void:
 
 func _exit_tree() -> void:
 	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
-	_zoom_controller.unbind_interaction_registry()
 
 
 func _process(_delta: float) -> void:
@@ -178,7 +177,6 @@ func load_floor_scene(scene_path: String) -> bool:
 		_proximity_focused_id = &""
 		_update_proximity_focus()
 
-	_zoom_controller.exit_inspect_mode()
 	_zoom_controller.set_overview_mode(false)
 	_zoom_controller.snap_to_target()
 	if _zoom_rig != null:
@@ -206,11 +204,8 @@ func _handle_key_input(keycode: Key) -> void:
 			_registry.select_focused_object()
 		KEY_C:
 			_zoom_controller.toggle_overview_mode()
-		KEY_F:
-			_toggle_inspect_focused_object()
 		KEY_ESCAPE:
 			_registry.clear_focus()
-			_zoom_controller.exit_inspect_mode()
 		KEY_BRACKETLEFT:
 			load_floor_index(maxi(_active_floor_index - 1, 0))
 		KEY_BRACKETRIGHT:
@@ -228,12 +223,10 @@ func _clear_active_floor() -> void:
 
 
 func _reset_registry() -> void:
-	_zoom_controller.unbind_interaction_registry()
 	_registry = WorldInteractionRegistry.new()
 	_registry.focus_changed.connect(_on_focus_changed)
 	_registry.interaction_triggered.connect(_on_interaction_triggered)
 	_registry.interaction_blocked.connect(_on_interaction_blocked)
-	_zoom_controller.bind_interaction_registry(_registry, true)
 
 
 func _disable_floor_preview_cameras(node: Node) -> void:
@@ -241,21 +234,6 @@ func _disable_floor_preview_cameras(node: Node) -> void:
 		(node as Camera3D).current = false
 	for child in node.get_children():
 		_disable_floor_preview_cameras(child)
-
-
-func _toggle_inspect_focused_object() -> void:
-	var zoom_snapshot := _zoom_controller.get_zoom_snapshot()
-	var focused_id := _registry.get_focused_object_id()
-	if (
-		zoom_snapshot.zoom_mode == ZOOM_MODE.INSPECT_OBJECT
-		and (focused_id == &"" or focused_id == zoom_snapshot.focus_object_id)
-	):
-		_zoom_controller.exit_inspect_mode()
-		return
-	if focused_id == &"" or not _slots_by_id.has(focused_id):
-		return
-	var slot := _slots_by_id[focused_id] as InteractableObjectSlot
-	_zoom_controller.inspect_object(focused_id, slot.global_position)
 
 
 func _update_proximity_focus() -> void:
@@ -406,10 +384,6 @@ func _update_status_hud() -> void:
 
 
 func _format_zoom_mode(mode: int) -> String:
-	match mode:
-		ZOOM_MODE.OVERVIEW:
-			return "OVERVIEW"
-		ZOOM_MODE.INSPECT_OBJECT:
-			return "INSPECT"
-		_:
-			return "FOLLOW"
+	if mode == ZOOM_MODE.OVERVIEW:
+		return "OVERVIEW"
+	return "FOLLOW"

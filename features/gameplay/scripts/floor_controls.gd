@@ -8,8 +8,6 @@ extends Node3D
 
 signal sidebar_visibility_changed(is_open: bool)
 
-const ZOOM_MODE := CameraZoomSnapshot.ZoomMode
-
 const LEVEL_MAP_SCENE_PATH := "res://features/ui/scenes/ui/menus/level_map.tscn"
 const PLAYER_SCENE_PATH := "res://features/player/scenes/player/operations_manager.tscn"
 const MEMO_PANEL_SCENE_PATH := "res://features/ui/scenes/ui/hud/office_memo_panel.tscn"
@@ -62,7 +60,6 @@ func _ready() -> void:
 
 	_registry.focus_changed.connect(_on_focus_changed)
 	_registry.interaction_triggered.connect(_on_interaction_triggered)
-	_zoom_controller.bind_interaction_registry(_registry, true)
 
 	_bind_floor_interactables()
 	_resolve_or_spawn_player()
@@ -73,7 +70,6 @@ func _ready() -> void:
 
 func _exit_tree() -> void:
 	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
-	_zoom_controller.unbind_interaction_registry()
 	if _zoom_rig != null and is_instance_valid(_zoom_rig):
 		_zoom_rig.unbind_from_controller()
 
@@ -266,15 +262,9 @@ func _handle_key_event(key_event: InputEventKey) -> void:
 			_registry.select_focused_object()
 		KEY_C:
 			_zoom_controller.toggle_overview_mode()
-		KEY_F:
-			_toggle_inspect_focused_object()
 		KEY_ESCAPE:
-			if (
-				_registry.get_focused_object_id() != &""
-				or _zoom_controller.get_zoom_snapshot().zoom_mode == ZOOM_MODE.INSPECT_OBJECT
-			):
+			if _registry.get_focused_object_id() != &"":
 				_registry.clear_focus()
-				_zoom_controller.exit_inspect_mode()
 				get_viewport().set_input_as_handled()
 
 
@@ -285,21 +275,6 @@ func _handle_mouse_button_event(mouse_event: InputEventMouseButton) -> void:
 		_zoom_controller.zoom_by_steps(-1.0)
 	elif mouse_event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
 		_zoom_controller.zoom_by_steps(1.0)
-
-
-func _toggle_inspect_focused_object() -> void:
-	var zoom_snapshot := _zoom_controller.get_zoom_snapshot()
-	var focused_id := _registry.get_focused_object_id()
-	if (
-		zoom_snapshot.zoom_mode == ZOOM_MODE.INSPECT_OBJECT
-		and (focused_id == &"" or focused_id == zoom_snapshot.focus_object_id)
-	):
-		_zoom_controller.exit_inspect_mode()
-		return
-	if focused_id == &"" or not _slots_by_id.has(focused_id):
-		return
-	var slot := _slots_by_id[focused_id] as InteractableObjectSlot
-	_zoom_controller.inspect_object(focused_id, slot.global_position)
 
 
 func _update_proximity_focus() -> void:
