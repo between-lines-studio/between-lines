@@ -148,12 +148,12 @@ A floor scene keeps only what is its own:
 | `Flicker` | only on floors 2, 6, 16 and 23: an `AnimationPlayer` that flickers a sign or light (see "Flickering lights"); floors 16 and 23 also add their `FlickerLight_<Pendant>` spot lights |
 | `CopierGlow` | only on floor 5: a static scan-glass glow on the photocopier (`Glass`, a `PlaneMesh` with `features/world/resources/office/copier_glow.gdshader`) and a small `Spill` omni light. It sits over `Props/FormsTable/Photocopier`, so move it with the copier |
 | `Director` | only on floor 1, as its floor manager: `features/world/scenes/npcs/director.tscn` at the floor root (not under `Props`), scale 1.8 so he stands taller than the 1.5x reception counter, at (1.5, 0, -3.3) behind the counter beside the staff chair. He stays in place (`stroll_distance` 0) and faces the camera when idle |
-| `Props` | the floor's placed object scenes (see "Object scenes"), grouped by role: so far floors 1 to 8 |
+| `Props` | the floor's placed object scenes (see "Object scenes"), grouped by role: so far floors 1 to 9 |
 
 | Editable Children is on for | Floors | Why |
 | --- | --- | --- |
 | `RoomShell<Variant>` | all 30 | each floor sets its own text |
-| `Lighting<Weather>` | the 13 that change lamp colors, plus floor 24 | they change the lamps inside it; floor 24 only sets its storm |
+| `Lighting<Weather>` | the 13 that change lamp colors, plus floors 9 and 24 | they change the lamps inside it; floor 9 switches off `Lamp03` and floor 24 only sets its storm |
 | a placed `DisplayBoard` | 1, 2, 4, 7, 8 (`InvoiceBoard`) | the floor sets the board's `Text` |
 | a placed object scene and its `Model` | 2 (`DeskLeft`, `DeskRight`, `Rug`, `FloorLamp`), 4 (the seven bins, three lamps and two piers), 5 (`Rug`, `FormsLamp`, the two piers, `Tray1`-`5`, `Folder1`-`3`, `Trolley`, `Arrow1`-`5`), 7 (the five bins, three lamps and `Cart`) and 8 (`Cart`, `Arrival/FloorLamp`, `ChairLeft`, `ChairRight`, `Waiting/FloorLamp`) | the floor sets surface material overrides on the GLB's own meshes, or hides one of them (floor 5's trolley load, the cart load on floors 7 and 8); see floors 2, 4, 5, 7 and 8 below |
 | a placed object scene and its `Model` | 3 (`LogDesk/ClerkChair`, `SignIn/ChairLeft`, `SignIn/ChairRight`, `Waiting/ChairBack`, `Waiting/ChairFront`) | the floor sets its cream seat override on the chair meshes (see floor 3 below) |
@@ -188,6 +188,8 @@ Each `.glb` in `features/world/assets/objects/` that a floor places gets one reu
 | `parcel_token.tscn` | PRP-01 | label on +Z; no collision; empty `Text` 6 mm in front of `parcel_token_label_anchor` |
 | `work_table.tscn` | FUR-03 | long side along X; collision 1.62 × 0.64 × 0.82 at y 0.32 |
 | `pallet.tscn` | OBS-01 base | long side along X; collision 1.01 × 0.14 × 0.81 at y 0.07 |
+| `job_card.tscn` | PRP-01 | face +Z; no collision; two empty Fredoka `Label3D`s in ink #5a3217, `outline_size` 0: `Title` 6 mm in front of `job_card_title_anchor` (`font_size` 26) and `Text` 6 mm in front of `job_card_label_anchor` (`font_size` 44), both `pixel_size` 0.0011 |
+| `office_cart.tscn` | OBS-02 | handle on -Z; collision 0.51 × 0.90 × 0.79 at (0, 0.445, -0.037); `office_cart_load` visible in the shared scene (floors hide it on their own instance) |
 | `open_rack.tscn` | STO-02 | shelves open to +Z; collision 1.23 × 1.43 × 0.47 at y 0.715 |
 | `filing_cabinet.tscn`, `file_folder.tscn` | STO-01, decor | drawers and folder face on +Z; the cabinet has collision, the folder none |
 | `floor_planter.tscn` | decor | square pot, the planter for the arched-shell floors, which have no shell planters; collision 0.50 × 1.00 × 0.50 at y 0.50 |
@@ -196,11 +198,13 @@ Each `.glb` in `features/world/assets/objects/` that a floor places gets one reu
 | `storage_shelf.tscn` | decor | shelves open to +Z; collision 1.06 × 1.52 × 0.41 at y 0.75 |
 | `photocopier.tscn` | decor | cabinet copier, drawer and control panel on +Z; collision 1.20 × 1.25 × 0.60 at y 0.625. Not interactive, and its panel is never lit |
 | `emergency_light.tscn` | OBS-04 | a wall fixture, lamps on +Z, back at z 0 (0.37 × 0.31 × 0.13); no collision (above head height) and no `Text`. The floor adds its own `Glow` light |
+| `gate_section.tscn` | SEC-02 | arm along +X, label anchors ±Z, `next_section_anchor` at +1.20. `Body` has two boxes rather than one, so an open gate leaves the lane free: `PostCollision` 0.23 × 0.89 × 0.38 at (-0.595, 0.445, 0), always on, and `ArmCollision` 1.00 × 0.36 × 0.06 at (-0.01, 0.51, 0), which puzzle code disables while the gate is open. The arm is the GLB's own `gate_section_arm` node with its origin on the hinge (local x -0.51): turn it +90° about Y to open it toward -Z. No `Text` yet |
+| `gate_end_post.tscn` | SEC-02 | the arm's catch post, placed at the next section's post spot (+0.60 native); collision 0.22 × 0.89 × 0.38 at y 0.445; no `Text` |
+| `barrier_panel.tscn` | decor | a 1.90 × 1.10 × 0.12 waist-high panel, origin at the base centre, chainable through `barrier_panel_next_panel_anchor` (+1.90, 0, 0); collision 1.90 × 1.10 × 0.12 at y 0.55. Its `Office_ThemeTrim` stripe is baked into the GLB: never override that surface |
+| `security_door.tscn` | decor | a reinforced door, not interactive; 1.20 × 2.20 × 0.15, origin at the bottom centre of the back face, front +Z; collision 1.20 × 2.20 × 0.15 at (0, 1.10, 0.075). Its `Office_ThemeTrim` band is baked into the GLB: never override that surface |
 | `record_card.tscn` | PRP-01 | a stock card, face +Z, origin at the bottom edge (turn it -90° about X to lay it face up); no collision; an empty ink Fredoka `Text` 6 mm in front of `record_card_label_anchor` (0, 0.125, 0.007), `font_size` 56, `pixel_size` 0.0011 |
 | `floor_spill.tscn` | OBS-03 | a flat puddle 1.09 × 0.01 × 0.61, long side along X; a low blocking collision 1.0 × 0.2 × 0.55 at (0.02, 0.1, 0) over the puddle's core so the player walks round it. No `Text` |
 | `wet_floor_sign.tscn` | OBS-03, decor | a yellow A-frame caution sign 0.30 × 0.55 × 0.30, pictogram panel on +Z, pivot at the bottom centre; collision 0.30 × 0.55 × 0.30 at (0, 0.275, 0). No `Text` |
-| `job_card.tscn` | PRP-01 | face +Z; no collision; two empty Fredoka `Label3D`s in ink #5a3217, `outline_size` 0: `Title` 6 mm in front of `job_card_title_anchor` (`font_size` 26) and `Text` 6 mm in front of `job_card_label_anchor` (`font_size` 44), both `pixel_size` 0.0011 |
-| `office_cart.tscn` | OBS-02 | handle on -Z; collision 0.51 × 0.90 × 0.79 at (0, 0.445, -0.037); `office_cart_load` visible in the shared scene (floors hide it on their own instance) |
 | `toolbox.tscn` | decor | an open tool tote, 0.40 × 0.295 × 0.21, long side along X, the rag on +Z, origin at the bottom centre; `Model` only, no collision (it sits on the cart) |
 
 The props already use the warm wood, kraft and brass materials, so floor 1 needs no material override. A floor that needs a different finish sets a material override on its own instance, not in the shared scene: floor 2 turns on Editable Children for the instance and for its `Model`, and sets `surface_material_override/<n>` on the GLB's `MeshInstance3D` nodes, with the floor's own `StandardMaterial3D` sub-resources.
@@ -379,6 +383,24 @@ Every group is at scale 1; the models carry their own 1.5 (the work order 2.0; p
 
 ```powershell
 & $godot --headless --path . -s res://features/world/tests/unit/objects/test_floor_08_props.gd
+```
+
+Floor 9 (`Props` in `floor_09_badge_gate.tscn`, spec `docs/design/rooms/floor_09_badge_gate.md`):
+
+| Group | Contents | Where |
+| --- | --- | --- |
+| `GateLine` | the `Gate` (a `gate_section`) on the centre line with its `GateEnd` post, leaving a 1.46 m lane; `BarrierL1`-`L3` and `BarrierR1`-`R3` (`barrier_panel`, scale 1) close the line to both walls, so the gate is the only way through | across the room, (0, 0, -1.50) |
+| `BadgeCheck` | a walnut `BadgeTable` with `BadgeToken0`-`2` ("0", "1", "2", each with a flat cream floor-owned `Caption`), the `BadgeReader` at the lane mouth, and a `Planter` | in front of the left barrier, (-2.45, 0, -0.75) |
+| `GuardDesk` | the guard's `Desk`, the `GateIndicator` (a `numeric_counter` "0" with a flat `Caption` "GATE", `pixel_size` 0.0026) on the ledge beside the lane, `Papers` and a `Chair` | behind the right barrier, (2.05, 0, -2.50) |
+| `SecureSide` | the `SecurityDoor` in the back wall under the banner, a `DoorPlanter`, `LampLeft` and `LampRight` framing the video wall, and steel `Cabinet1`-`2` (-90°) | back wall |
+| `Waiting` | a slate `Rug` (scale 1.0, 1.5, 1.5, sized to the group), `Chair1` and `Chair2` (-90°, accent seats), a `SideTable`, a `LowTable` (90°) with `Papers`, and a `Lamp`; not interactive | front right, (5.40, 0, 2.60) |
+| `Arrival` | a `Planter` (scale 1.25) in front of the left front window | (-6.35, 0, 3.25) |
+| `Obstacle` | `RouteArrow1`-`6` (emissive `arrow_amber_lit`) from the lift east along z 0.90, then north into the lane; `EmergencyLight1` on the `Left00` pilaster with its steady amber `Glow` | arrival hall |
+
+The floor also switches off `LightingNight/Lamps/Lamp03` (`visible = false`, on its own instance only): that is the "corridor light is out". Every group is at scale 1. Most props are placed at the kit scale 1.5 (the `Rug` at 1.0, 1.5, 1.5); the planters, route arrows, emergency light, barrier panels and security door are placed at scale 1, except `Arrival/Planter` at 1.25. The root's `FloorObjectConfig.interactive_objects` lists the gate, the three badges, the reader and the GATE indicator. `features/world/tests/unit/objects/test_floor_09_props.gd` checks the counts (three badges, one reader, one indicator, six barrier panels, six arrows), the labels, the puzzle and obstacle positions, Lamp03 off, the arrows' direction and lit fill, the glow, that the barrier and door keep their baked theme trim, that the gate line has no gap when shut and only the lane when open, and that no collision box leaves the room, stands on the lift landing, clips a pilaster foot or overlaps another. Run it by hand after changing floor 9's `Props`:
+
+```powershell
+& $godot --headless --path . -s res://features/world/tests/unit/objects/test_floor_09_props.gd
 ```
 
 ### Blender source and export

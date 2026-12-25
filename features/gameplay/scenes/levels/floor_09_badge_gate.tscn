@@ -4,8 +4,79 @@
 [ext_resource type="Resource" uid="uid://bm6vmw1sh3b3m" path="res://features/world/resources/office/themes/floor_09_badge_gate.tres" id="2_floor_09_badge_gate"]
 [ext_resource type="PackedScene" uid="uid://lmpfccxvy3q6" path="res://features/world/assets/environments/office/modules/decor/decor_emblem_security.glb" id="3_decor_emblem_security"]
 [ext_resource type="PackedScene" uid="uid://bqwg1px74gifp" path="res://features/world/scenes/office/lighting_night.tscn" id="4_lighting_night"]
+[ext_resource type="Script" uid="uid://dkqvrr5pfp32f" path="res://features/gameplay/scripts/floor_object_config.gd" id="5_floor_object_config"]
+[ext_resource type="PackedScene" uid="uid://d4onqrvx8yxi" path="res://features/world/scenes/objects/gate_section.tscn" id="10_gate_section"]
+[ext_resource type="PackedScene" uid="uid://jdgvn654slkg" path="res://features/world/scenes/objects/gate_end_post.tscn" id="11_gate_end_post"]
+[ext_resource type="PackedScene" uid="uid://x4w5ybg0yuaj" path="res://features/world/scenes/objects/barrier_panel.tscn" id="12_barrier_panel"]
+[ext_resource type="PackedScene" uid="uid://bhda4i03m2o0m" path="res://features/world/scenes/objects/security_door.tscn" id="13_security_door"]
+[ext_resource type="PackedScene" uid="uid://b8ob658txrpiq" path="res://features/world/scenes/objects/low_table.tscn" id="14_low_table"]
+[ext_resource type="PackedScene" uid="uid://btq63h8f77rie" path="res://features/world/scenes/objects/badge_token.tscn" id="15_badge_token"]
+[ext_resource type="PackedScene" uid="uid://dm74ik2g6fikw" path="res://features/world/scenes/objects/badge_reader.tscn" id="16_badge_reader"]
+[ext_resource type="PackedScene" uid="uid://dmmo7pibuuyjd" path="res://features/world/scenes/objects/floor_planter.tscn" id="17_floor_planter"]
+[ext_resource type="PackedScene" uid="uid://cytvqjodu0dij" path="res://features/world/scenes/objects/office_desk.tscn" id="18_office_desk"]
+[ext_resource type="PackedScene" uid="uid://bhesktxnd3r2h" path="res://features/world/scenes/objects/numeric_counter.tscn" id="19_numeric_counter"]
+[ext_resource type="PackedScene" uid="uid://c1hguomcdq8cm" path="res://features/world/scenes/objects/paper_stack.tscn" id="20_paper_stack"]
+[ext_resource type="PackedScene" uid="uid://db1opy57oufaf" path="res://features/world/scenes/objects/office_chair.tscn" id="21_office_chair"]
+[ext_resource type="PackedScene" uid="uid://ddsdwt0x6i3kl" path="res://features/world/scenes/objects/floor_lamp.tscn" id="22_floor_lamp"]
+[ext_resource type="PackedScene" uid="uid://dj6arldcnl6gp" path="res://features/world/scenes/objects/filing_cabinet.tscn" id="23_filing_cabinet"]
+[ext_resource type="PackedScene" uid="uid://cmj5bpkmcme8s" path="res://features/world/scenes/objects/rug.tscn" id="24_rug"]
+[ext_resource type="PackedScene" uid="uid://dsa4ragpwpae1" path="res://features/world/scenes/objects/visitor_chair.tscn" id="25_visitor_chair"]
+[ext_resource type="PackedScene" uid="uid://boknxfo653ymx" path="res://features/world/scenes/objects/side_table.tscn" id="26_side_table"]
+[ext_resource type="PackedScene" uid="uid://v3aqs3w7xlur" path="res://features/world/scenes/objects/floor_arrow.tscn" id="27_floor_arrow"]
+[ext_resource type="PackedScene" uid="uid://dywskore4mtab" path="res://features/world/scenes/objects/emergency_light.tscn" id="28_emergency_light"]
+[ext_resource type="FontFile" uid="uid://dp60b7s3umfia" path="res://features/ui/assets/fonts/fredoka.ttf" id="29_fredoka"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_paint_steel"]
+resource_name = "paint_steel"
+albedo_color = Color(0.56, 0.6, 0.64, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_paint_steel_dark"]
+resource_name = "paint_steel_dark"
+albedo_color = Color(0.42, 0.46, 0.5, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_paint_navy"]
+resource_name = "paint_navy"
+albedo_color = Color(0.247, 0.31, 0.4, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wood_walnut"]
+resource_name = "wood_walnut"
+albedo_color = Color(0.42, 0.275, 0.188, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kraft_walnut"]
+resource_name = "kraft_walnut"
+albedo_color = Color(0.478, 0.337, 0.22, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cloth_accent"]
+resource_name = "cloth_accent"
+albedo_color = Color(0.329, 0.549, 0.851, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cloth_slate"]
+resource_name = "cloth_slate"
+albedo_color = Color(0.298, 0.325, 0.361, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_paper_warm"]
+resource_name = "paper_warm"
+albedo_color = Color(0.957, 0.925, 0.847, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_arrow_amber_lit"]
+resource_name = "arrow_amber_lit"
+albedo_color = Color(0.878, 0.69, 0.29, 1)
+roughness = 1.0
+emission_enabled = true
+emission = Color(0.878, 0.69, 0.29, 1)
+emission_energy_multiplier = 1.5
 
 [node name="Floor09BadgeGate" type="Node3D" unique_id=1851186849]
+script = ExtResource("5_floor_object_config")
+interactive_objects = Array[NodePath]([NodePath("Props/GateLine/Gate"), NodePath("Props/BadgeCheck/BadgeToken0"), NodePath("Props/BadgeCheck/BadgeToken1"), NodePath("Props/BadgeCheck/BadgeToken2"), NodePath("Props/BadgeCheck/BadgeReader"), NodePath("Props/GuardDesk/GateIndicator")])
 
 [node name="RoomShellSecurity" parent="." unique_id=1127896398 instance=ExtResource("1_room_shell_security")]
 room_theme = ExtResource("2_floor_09_badge_gate")
@@ -27,9 +98,370 @@ transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, -4.8, 5.1, -5.07)
 
 [node name="LightingNight" parent="." unique_id=1327672078 instance=ExtResource("4_lighting_night")]
 
+[node name="Lamp03" parent="LightingNight/Lamps" parent_id_path=PackedInt32Array(1327672078, 2115773929) index="3" unique_id=1122494463]
+visible = false
+
 [node name="PreviewCamera" type="Camera3D" parent="." unique_id=2084660362]
 transform = Transform3D(1, 0, 0, 0, 0.49999997, 0.86602545, 0, -0.86602545, 0.49999997, 0, 18.99, 9.9)
 current = true
 fov = 40.0
 
+[node name="Props" type="Node3D" parent="." unique_id=1909000204]
+
+[node name="GateLine" type="Node3D" parent="Props" unique_id=1909000206]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.5)
+
+[node name="Gate" parent="Props/GateLine" unique_id=1909000209 instance=ExtResource("10_gate_section")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0, 0)
+
+[node name="gate_section_post" parent="Props/GateLine/Gate/Model" index="1"]
+surface_material_override/2 = SubResource("StandardMaterial3D_paint_navy")
+surface_material_override/3 = SubResource("StandardMaterial3D_paint_steel")
+
+[node name="GateEnd" parent="Props/GateLine" unique_id=1909000216 instance=ExtResource("11_gate_end_post")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0.9, 0, 0)
+
+[node name="gate_end_post_post" parent="Props/GateLine/GateEnd/Model" index="0"]
+surface_material_override/2 = SubResource("StandardMaterial3D_paint_navy")
+surface_material_override/3 = SubResource("StandardMaterial3D_paint_steel")
+
+[node name="BarrierL1" parent="Props/GateLine" unique_id=1909000223 instance=ExtResource("12_barrier_panel")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.015, 0, 0)
+
+[node name="BarrierL2" parent="Props/GateLine" unique_id=1909000226 instance=ExtResource("12_barrier_panel")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.915, 0, 0)
+
+[node name="BarrierL3" parent="Props/GateLine" unique_id=1909000229 instance=ExtResource("12_barrier_panel")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.815, 0, 0)
+
+[node name="BarrierR1" parent="Props/GateLine" unique_id=1909000232 instance=ExtResource("12_barrier_panel")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.05, 0, 0)
+
+[node name="BarrierR2" parent="Props/GateLine" unique_id=1909000235 instance=ExtResource("12_barrier_panel")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.95, 0, 0)
+
+[node name="BarrierR3" parent="Props/GateLine" unique_id=1909000238 instance=ExtResource("12_barrier_panel")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.85, 0, 0)
+
+[node name="BadgeCheck" type="Node3D" parent="Props" unique_id=1909000241]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.45, 0, -0.75)
+
+[node name="BadgeTable" parent="Props/BadgeCheck" unique_id=1909000244 instance=ExtResource("14_low_table")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0, 0)
+
+[node name="low_table_body" parent="Props/BadgeCheck/BadgeTable/Model" index="0"]
+surface_material_override/0 = SubResource("StandardMaterial3D_wood_walnut")
+surface_material_override/2 = SubResource("StandardMaterial3D_kraft_walnut")
+
+[node name="BadgeToken0" parent="Props/BadgeCheck" unique_id=1909000251 instance=ExtResource("15_badge_token")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -0.45, 0.45, 0)
+
+[node name="Text" parent="Props/BadgeCheck/BadgeToken0"]
+text = "0"
+
+[node name="Caption" type="Label3D" parent="Props/BadgeCheck/BadgeToken0" unique_id=1909000257]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0.004, 0.18)
+pixel_size = 0.002
+modulate = Color(0.957, 0.925, 0.847, 1)
+outline_modulate = Color(0.957, 0.925, 0.847, 1)
+text = "0"
+font = ExtResource("29_fredoka")
+font_size = 64
+outline_size = 14
+
+[node name="BadgeToken1" parent="Props/BadgeCheck" unique_id=1909000267 instance=ExtResource("15_badge_token")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0.45, 0)
+
+[node name="Text" parent="Props/BadgeCheck/BadgeToken1"]
+text = "1"
+
+[node name="Caption" type="Label3D" parent="Props/BadgeCheck/BadgeToken1" unique_id=1909000273]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0.004, 0.18)
+pixel_size = 0.002
+modulate = Color(0.957, 0.925, 0.847, 1)
+outline_modulate = Color(0.957, 0.925, 0.847, 1)
+text = "1"
+font = ExtResource("29_fredoka")
+font_size = 64
+outline_size = 14
+
+[node name="BadgeToken2" parent="Props/BadgeCheck" unique_id=1909000283 instance=ExtResource("15_badge_token")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0.45, 0.45, 0)
+
+[node name="Text" parent="Props/BadgeCheck/BadgeToken2"]
+text = "2"
+
+[node name="Caption" type="Label3D" parent="Props/BadgeCheck/BadgeToken2" unique_id=1909000289]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0.004, 0.18)
+pixel_size = 0.002
+modulate = Color(0.957, 0.925, 0.847, 1)
+outline_modulate = Color(0.957, 0.925, 0.847, 1)
+text = "2"
+font = ExtResource("29_fredoka")
+font_size = 64
+outline_size = 14
+
+[node name="BadgeReader" parent="Props/BadgeCheck" unique_id=1909000299 instance=ExtResource("16_badge_reader")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 1.15, 0, 0)
+
+[node name="badge_reader_reader" parent="Props/BadgeCheck/BadgeReader/Model" index="1"]
+surface_material_override/2 = SubResource("StandardMaterial3D_paint_steel")
+
+[node name="Planter" parent="Props/BadgeCheck" unique_id=1909000305 instance=ExtResource("17_floor_planter")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3, 0, 0)
+
+[node name="GuardDesk" type="Node3D" parent="Props" unique_id=1909000308]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.05, 0, -2.5)
+
+[node name="Desk" parent="Props/GuardDesk" unique_id=1909000311 instance=ExtResource("18_office_desk")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0, 0)
+
+[node name="office_desk_body" parent="Props/GuardDesk/Desk/Model" index="0"]
+surface_material_override/0 = SubResource("StandardMaterial3D_wood_walnut")
+surface_material_override/3 = SubResource("StandardMaterial3D_paint_steel")
+
+[node name="office_desk_drawer_1" parent="Props/GuardDesk/Desk/Model/office_desk_body" index="0"]
+surface_material_override/0 = SubResource("StandardMaterial3D_paint_steel")
+
+[node name="office_desk_drawer_2" parent="Props/GuardDesk/Desk/Model/office_desk_body" index="1"]
+surface_material_override/0 = SubResource("StandardMaterial3D_paint_steel")
+
+[node name="office_desk_drawer_3" parent="Props/GuardDesk/Desk/Model/office_desk_body" index="2"]
+surface_material_override/0 = SubResource("StandardMaterial3D_paint_steel")
+
+[node name="office_desk_counter" parent="Props/GuardDesk/Desk/Model" index="1"]
+surface_material_override/0 = SubResource("StandardMaterial3D_wood_walnut")
+surface_material_override/2 = SubResource("StandardMaterial3D_paint_steel")
+
+[node name="GateIndicator" parent="Props/GuardDesk" unique_id=1909000331 instance=ExtResource("19_numeric_counter")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -0.55, 1.32, 0.375)
+
+[node name="Text" parent="Props/GuardDesk/GateIndicator"]
+text = "0"
+pixel_size = 0.0035
+
+[node name="Caption" type="Label3D" parent="Props/GuardDesk/GateIndicator" unique_id=1909000337]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0.385, 0)
+pixel_size = 0.0026
+modulate = Color(0.353, 0.196, 0.09, 1)
+outline_modulate = Color(0.353, 0.196, 0.09, 1)
+text = "GATE"
+font = ExtResource("29_fredoka")
+font_size = 48
+outline_size = 10
+
+[node name="Papers" parent="Props/GuardDesk" unique_id=1909000347 instance=ExtResource("20_paper_stack")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0.55, 0.93, -0.075)
+
+[node name="Chair" parent="Props/GuardDesk" unique_id=1909000350 instance=ExtResource("21_office_chair")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0, -1)
+
+[node name="office_chair_seat" parent="Props/GuardDesk/Chair/Model/office_chair_base" index="0"]
+surface_material_override/2 = SubResource("StandardMaterial3D_cloth_accent")
+
+[node name="SecureSide" type="Node3D" parent="Props" unique_id=1909000356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="SecurityDoor" parent="Props/SecureSide" unique_id=1909000359 instance=ExtResource("13_security_door")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, -5.07)
+
+[node name="DoorPlanter" parent="Props/SecureSide" unique_id=1909000362 instance=ExtResource("17_floor_planter")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.35, 0, -4.55)
+
+[node name="LampLeft" parent="Props/SecureSide" unique_id=1909000365 instance=ExtResource("22_floor_lamp")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -3.1, 0, -4.65)
+
+[node name="floor_lamp_body" parent="Props/SecureSide/LampLeft/Model" index="0"]
+surface_material_override/2 = SubResource("StandardMaterial3D_paper_warm")
+
+[node name="LampRight" parent="Props/SecureSide" unique_id=1909000371 instance=ExtResource("22_floor_lamp")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 3.1, 0, -4.65)
+
+[node name="floor_lamp_body" parent="Props/SecureSide/LampRight/Model" index="0"]
+surface_material_override/2 = SubResource("StandardMaterial3D_paper_warm")
+
+[node name="Cabinet1" parent="Props/SecureSide" unique_id=1909000377 instance=ExtResource("23_filing_cabinet")]
+transform = Transform3D(0, 0, -1.5, 0, 1.5, 0, 1.5, 0, 0, 6.3, 0, -4.4)
+
+[node name="filing_cabinet_body" parent="Props/SecureSide/Cabinet1/Model" index="0"]
+surface_material_override/2 = SubResource("StandardMaterial3D_paint_steel")
+surface_material_override/3 = SubResource("StandardMaterial3D_paint_steel_dark")
+
+[node name="filing_cabinet_drawer_1" parent="Props/SecureSide/Cabinet1/Model/filing_cabinet_body" index="0"]
+surface_material_override/0 = SubResource("StandardMaterial3D_paint_steel")
+surface_material_override/2 = SubResource("StandardMaterial3D_paint_steel_dark")
+
+[node name="filing_cabinet_drawer_2" parent="Props/SecureSide/Cabinet1/Model/filing_cabinet_body" index="1"]
+surface_material_override/0 = SubResource("StandardMaterial3D_paint_steel")
+surface_material_override/2 = SubResource("StandardMaterial3D_paint_steel_dark")
+
+[node name="filing_cabinet_drawer_3" parent="Props/SecureSide/Cabinet1/Model/filing_cabinet_body" index="2"]
+surface_material_override/0 = SubResource("StandardMaterial3D_paint_steel")
+surface_material_override/2 = SubResource("StandardMaterial3D_paint_steel_dark")
+
+[node name="Cabinet2" parent="Props/SecureSide" unique_id=1909000396 instance=ExtResource("23_filing_cabinet")]
+transform = Transform3D(0, 0, -1.5, 0, 1.5, 0, 1.5, 0, 0, 6.3, 0, -3.6)
+
+[node name="filing_cabinet_body" parent="Props/SecureSide/Cabinet2/Model" index="0"]
+surface_material_override/2 = SubResource("StandardMaterial3D_paint_steel")
+surface_material_override/3 = SubResource("StandardMaterial3D_paint_steel_dark")
+
+[node name="filing_cabinet_drawer_1" parent="Props/SecureSide/Cabinet2/Model/filing_cabinet_body" index="0"]
+surface_material_override/0 = SubResource("StandardMaterial3D_paint_steel")
+surface_material_override/2 = SubResource("StandardMaterial3D_paint_steel_dark")
+
+[node name="filing_cabinet_drawer_2" parent="Props/SecureSide/Cabinet2/Model/filing_cabinet_body" index="1"]
+surface_material_override/0 = SubResource("StandardMaterial3D_paint_steel")
+surface_material_override/2 = SubResource("StandardMaterial3D_paint_steel_dark")
+
+[node name="filing_cabinet_drawer_3" parent="Props/SecureSide/Cabinet2/Model/filing_cabinet_body" index="2"]
+surface_material_override/0 = SubResource("StandardMaterial3D_paint_steel")
+surface_material_override/2 = SubResource("StandardMaterial3D_paint_steel_dark")
+
+[node name="Waiting" type="Node3D" parent="Props" unique_id=1909000415]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.4, 0, 2.6)
+
+[node name="Rug" parent="Props/Waiting" unique_id=1909000418 instance=ExtResource("24_rug")]
+transform = Transform3D(1, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0, 0)
+
+[node name="rug_body" parent="Props/Waiting/Rug/Model" index="0"]
+surface_material_override/0 = SubResource("StandardMaterial3D_cloth_slate")
+
+[node name="Chair1" parent="Props/Waiting" unique_id=1909000424 instance=ExtResource("25_visitor_chair")]
+transform = Transform3D(0, 0, -1.5, 0, 1.5, 0, 1.5, 0, 0, 0.6, 0, -0.7)
+
+[node name="visitor_chair_body" parent="Props/Waiting/Chair1/Model" index="0"]
+surface_material_override/3 = SubResource("StandardMaterial3D_cloth_accent")
+
+[node name="Chair2" parent="Props/Waiting" unique_id=1909000430 instance=ExtResource("25_visitor_chair")]
+transform = Transform3D(0, 0, -1.5, 0, 1.5, 0, 1.5, 0, 0, 0.6, 0, 0.7)
+
+[node name="visitor_chair_body" parent="Props/Waiting/Chair2/Model" index="0"]
+surface_material_override/3 = SubResource("StandardMaterial3D_cloth_accent")
+
+[node name="SideTable" parent="Props/Waiting" unique_id=1909000436 instance=ExtResource("26_side_table")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0.65, 0, 0)
+
+[node name="side_table_body" parent="Props/Waiting/SideTable/Model" index="0"]
+surface_material_override/0 = SubResource("StandardMaterial3D_paint_steel")
+
+[node name="LowTable" parent="Props/Waiting" unique_id=1909000442 instance=ExtResource("14_low_table")]
+transform = Transform3D(0, 0, 1.5, 0, 1.5, 0, -1.5, 0, 0, -0.6, 0, 0)
+
+[node name="low_table_body" parent="Props/Waiting/LowTable/Model" index="0"]
+surface_material_override/0 = SubResource("StandardMaterial3D_wood_walnut")
+surface_material_override/2 = SubResource("StandardMaterial3D_kraft_walnut")
+
+[node name="Papers" parent="Props/Waiting" unique_id=1909000449 instance=ExtResource("20_paper_stack")]
+transform = Transform3D(0, 0, 1.5, 0, 1.5, 0, -1.5, 0, 0, -0.6, 0.45, 0)
+
+[node name="Lamp" parent="Props/Waiting" unique_id=1909000452 instance=ExtResource("22_floor_lamp")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 1.1, 0, -1.65)
+
+[node name="floor_lamp_body" parent="Props/Waiting/Lamp/Model" index="0"]
+surface_material_override/2 = SubResource("StandardMaterial3D_paper_warm")
+
+[node name="Arrival" type="Node3D" parent="Props" unique_id=1909000458]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="Planter" parent="Props/Arrival" unique_id=1909000461 instance=ExtResource("17_floor_planter")]
+transform = Transform3D(1.25, 0, 0, 0, 1.25, 0, 0, 0, 1.25, -6.35, 0, 3.25)
+
+[node name="Obstacle" type="Node3D" parent="Props" unique_id=1909000464]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="RouteArrow1" parent="Props/Obstacle" unique_id=1909000467 instance=ExtResource("27_floor_arrow")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -5, 0.01, 0.9)
+
+[node name="RouteArrow2" parent="Props/Obstacle" unique_id=1909000470 instance=ExtResource("27_floor_arrow")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -3.75, 0.01, 0.9)
+
+[node name="RouteArrow3" parent="Props/Obstacle" unique_id=1909000473 instance=ExtResource("27_floor_arrow")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -2.5, 0.01, 0.9)
+
+[node name="RouteArrow4" parent="Props/Obstacle" unique_id=1909000476 instance=ExtResource("27_floor_arrow")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -1.25, 0.01, 0.9)
+
+[node name="RouteArrow5" parent="Props/Obstacle" unique_id=1909000479 instance=ExtResource("27_floor_arrow")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, 0.9)
+
+[node name="RouteArrow6" parent="Props/Obstacle" unique_id=1909000482 instance=ExtResource("27_floor_arrow")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, -0.35)
+
+[node name="floor_arrow_body" parent="Props/Obstacle/RouteArrow1/Model" index="0"]
+surface_material_override/0 = SubResource("StandardMaterial3D_arrow_amber_lit")
+
+[node name="floor_arrow_body" parent="Props/Obstacle/RouteArrow2/Model" index="0"]
+surface_material_override/0 = SubResource("StandardMaterial3D_arrow_amber_lit")
+
+[node name="floor_arrow_body" parent="Props/Obstacle/RouteArrow3/Model" index="0"]
+surface_material_override/0 = SubResource("StandardMaterial3D_arrow_amber_lit")
+
+[node name="floor_arrow_body" parent="Props/Obstacle/RouteArrow4/Model" index="0"]
+surface_material_override/0 = SubResource("StandardMaterial3D_arrow_amber_lit")
+
+[node name="floor_arrow_body" parent="Props/Obstacle/RouteArrow5/Model" index="0"]
+surface_material_override/0 = SubResource("StandardMaterial3D_arrow_amber_lit")
+
+[node name="floor_arrow_body" parent="Props/Obstacle/RouteArrow6/Model" index="0"]
+surface_material_override/0 = SubResource("StandardMaterial3D_arrow_amber_lit")
+
+[node name="EmergencyLight1" parent="Props/Obstacle" unique_id=1909000503 instance=ExtResource("28_emergency_light")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -6.82, 2, -1.6)
+
+[node name="Glow" type="OmniLight3D" parent="Props/Obstacle/EmergencyLight1" unique_id=1909000506]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, 0.25)
+light_color = Color(0.96, 0.65, 0.24, 1)
+light_energy = 3.0
+omni_range = 4.0
+
 [editable path="RoomShellSecurity"]
+[editable path="LightingNight"]
+[editable path="Props/GateLine/Gate"]
+[editable path="Props/GateLine/Gate/Model"]
+[editable path="Props/GateLine/GateEnd"]
+[editable path="Props/GateLine/GateEnd/Model"]
+[editable path="Props/BadgeCheck/BadgeTable"]
+[editable path="Props/BadgeCheck/BadgeTable/Model"]
+[editable path="Props/BadgeCheck/BadgeReader"]
+[editable path="Props/BadgeCheck/BadgeReader/Model"]
+[editable path="Props/GuardDesk/Desk"]
+[editable path="Props/GuardDesk/Desk/Model"]
+[editable path="Props/GuardDesk/Chair"]
+[editable path="Props/GuardDesk/Chair/Model"]
+[editable path="Props/SecureSide/LampLeft"]
+[editable path="Props/SecureSide/LampLeft/Model"]
+[editable path="Props/SecureSide/LampRight"]
+[editable path="Props/SecureSide/LampRight/Model"]
+[editable path="Props/SecureSide/Cabinet1"]
+[editable path="Props/SecureSide/Cabinet1/Model"]
+[editable path="Props/SecureSide/Cabinet2"]
+[editable path="Props/SecureSide/Cabinet2/Model"]
+[editable path="Props/Waiting/Rug"]
+[editable path="Props/Waiting/Rug/Model"]
+[editable path="Props/Waiting/Chair1"]
+[editable path="Props/Waiting/Chair1/Model"]
+[editable path="Props/Waiting/Chair2"]
+[editable path="Props/Waiting/Chair2/Model"]
+[editable path="Props/Waiting/SideTable"]
+[editable path="Props/Waiting/SideTable/Model"]
+[editable path="Props/Waiting/LowTable"]
+[editable path="Props/Waiting/LowTable/Model"]
+[editable path="Props/Waiting/Lamp"]
+[editable path="Props/Waiting/Lamp/Model"]
+[editable path="Props/Obstacle/RouteArrow1"]
+[editable path="Props/Obstacle/RouteArrow1/Model"]
+[editable path="Props/Obstacle/RouteArrow2"]
+[editable path="Props/Obstacle/RouteArrow2/Model"]
+[editable path="Props/Obstacle/RouteArrow3"]
+[editable path="Props/Obstacle/RouteArrow3/Model"]
+[editable path="Props/Obstacle/RouteArrow4"]
+[editable path="Props/Obstacle/RouteArrow4/Model"]
+[editable path="Props/Obstacle/RouteArrow5"]
+[editable path="Props/Obstacle/RouteArrow5/Model"]
+[editable path="Props/Obstacle/RouteArrow6"]
+[editable path="Props/Obstacle/RouteArrow6/Model"]
+[editable path="Props/BadgeCheck/BadgeToken0"]
+[editable path="Props/BadgeCheck/BadgeToken1"]
+[editable path="Props/BadgeCheck/BadgeToken2"]
+[editable path="Props/GuardDesk/GateIndicator"]
