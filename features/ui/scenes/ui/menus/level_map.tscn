@@ -8,7 +8,7 @@
 [ext_resource type="Script" uid="uid://lf1klfrdp3fs" path="res://features/ui/scripts/ui/components/office_floor_card.gd" id="5"]
 [ext_resource type="Script" uid="uid://dmchewggdpksa" path="res://features/ui/scripts/ui/components/office_paper_button.gd" id="6"]
 [ext_resource type="Script" uid="uid://cyxgyupe2jh57" path="res://features/ui/scripts/ui/components/office_control_hints.gd" id="7"]
-[ext_resource type="Script" uid="uid://dmd2t3sosj2de" path="res://features/ui/scripts/ui/components/office_status_note.gd" id="8"]
+[ext_resource type="PackedScene" path="res://features/ui/scenes/ui/components/office_status_note.tscn" id="8"]
 [ext_resource type="Script" uid="uid://bg5rsjroq5pia" path="res://features/ui/scripts/ui/components/office_floor_map.gd" id="9"]
 [ext_resource type="Script" uid="uid://opuc4cmwdp45" path="res://features/ui/scripts/ui/components/office_map_key.gd" id="10"]
 [ext_resource type="Script" uid="uid://bma060q8ca43u" path="res://features/ui/scripts/ui/components/office_lift_ride_host.gd" id="11"]
@@ -415,12 +415,10 @@ script = ExtResource("6")
 action_id = &"back"
 icon_id = &"back"
 
-[node name="StatusNote" type="Control" parent="." unique_id=185204635]
+[node name="StatusNote" parent="." unique_id=185204635 instance=ExtResource("8")]
 visible = false
 z_index = 5
-anchors_preset = 0
-mouse_filter = 2
-script = ExtResource("8")
+layout_mode = 0
 
 [node name="LiftRideHost" type="Control" parent="." unique_id=1306179676]
 unique_name_in_owner = true

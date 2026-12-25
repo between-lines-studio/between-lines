@@ -1,0 +1,62 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://features/ui/scripts/ui/components/office_keycap.gd" id="1"]
+[ext_resource type="Script" path="res://features/ui/scripts/ui/components/office_icon_view.gd" id="2"]
+[ext_resource type="Script" path="res://features/ui/scripts/ui/components/office_label.gd" id="3"]
+
+[sub_resource type="StyleBoxFlat" id="key"]
+content_margin_left = 6.0
+content_margin_top = 2.0
+content_margin_right = 6.0
+content_margin_bottom = 2.0
+bg_color = Color(0.8901961, 0.78431374, 0.5882353, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.16862746, 0.11372549, 0.0627451, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="round"]
+content_margin_left = 6.0
+content_margin_top = 2.0
+content_margin_right = 6.0
+content_margin_bottom = 2.0
+bg_color = Color(0.8901961, 0.78431374, 0.5882353, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.16862746, 0.11372549, 0.0627451, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[node name="OfficeKeycap" type="PanelContainer"]
+custom_minimum_size = Vector2(28, 28)
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_styles/panel = SubResource("key")
+script = ExtResource("1")
+key_style = SubResource("key")
+round_style = SubResource("round")
+
+[node name="Icon" type="Control" parent="."]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+mouse_filter = 2
+script = ExtResource("2")
+
+[node name="Letter" type="Label" parent="."]
+layout_mode = 2
+text = "W"
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("3")
+caps = true

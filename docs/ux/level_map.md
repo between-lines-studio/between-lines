@@ -779,7 +779,7 @@ the parked floor into a ride with no travel.
 
 Detecting where the map opened from needs a new flag, because `last_entered_floor` stays set for the
 whole session. **Needed (`ui-engineer`, `features/ui`):** `static var open_reason: LevelMap.OpenReason`
-(`MAIN_MENU`, `FROM_FLOOR`) on `level_map.gd`. `main_menu.gd` sets it before its scene change, and
+(`MAIN_MENU`, `FROM_FLOOR`) on `level_map.gd`. `menu_scene_exit.gd` sets it before its scene change, and
 the `FloorEntry` watcher sets it on return. Also add `static var intro_played := false` on
 `level_map.gd`, set when the full intro starts or is skipped.
 
@@ -1098,7 +1098,7 @@ It reads `FloorDirectory.title_for` for the floor-name plate. It emits `ride_fin
 **Needed for the lift backdrop (see "Lift backdrop and arrival intro", API additions):**
 
 - `features/ui`, `level_map.gd`: `enum OpenReason { MAIN_MENU, FROM_FLOOR }`, `static var
-  open_reason`, `static var intro_played`. `main_menu.gd` sets `MAIN_MENU`. The `FloorEntry`
+  open_reason`, `static var intro_played`. `menu_scene_exit.gd` sets `MAIN_MENU`. The `FloorEntry`
   watcher (`features/progression`) sets `FROM_FLOOR` when it returns to the map.
 - `features/world`, `lift_ride.gd`: `signal intro_finished`, `play_intro()`, `finish_intro()`,
   `set_idle()`, `set_backdrop_framing()`, `set_paused()`, `play(..., from_floor := -1)`,

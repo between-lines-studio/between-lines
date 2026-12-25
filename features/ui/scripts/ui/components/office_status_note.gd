@@ -1,3 +1,4 @@
+@tool
 class_name OfficeStatusNote
 extends Control
 
@@ -13,15 +14,7 @@ extends Control
 
 const WIDTH := 300.0
 const LARGE_TEXT_WIDTH := 340.0
-const TEXT_SIZE := 14
 const MAX_LINES := 3
-const BORDER := 2
-const RADIUS := 10
-const PADDING := Vector2(12.0, 10.0)
-const TAPE_SIZE := Vector2(40.0, 14.0)
-const TAPE_DEGREES := -6.0
-## The tape's centre sits on the card's top edge, this far from the left.
-const TAPE_LEFT := 24.0
 const FLAP_SECONDS := 0.2
 const FLAP_DEGREES := -4.0
 ## The note never comes closer than this to the top or bottom of the screen.
@@ -47,6 +40,8 @@ const STRIP_PADDING := Vector2(12.0, 8.0)
 @export var beside_left := 396.0
 ## Top of the note when it hangs under an anchor right of beside_left (the profile chip).
 @export var under_top := 58.0
+@export var card_style: StyleBoxFlat
+@export var strip_style: StyleBoxFlat
 
 var _anchor: Control
 var _large_text := false
@@ -67,39 +62,17 @@ var _strip_area: Control
 var _make_room := Callable()
 var _room_requested := false
 var _room_scroll_pending := false
-var _card: PanelContainer
-var _label: Label
-var _tape: Panel
+
+@onready var _card: PanelContainer = $Card
+@onready var _label: OfficeLabel = $Card/Message
+@onready var _tape: Panel = $Tape
 
 
 func _ready() -> void:
-	mouse_filter = Control.MOUSE_FILTER_IGNORE
-	focus_mode = Control.FOCUS_NONE
+	if Engine.is_editor_hint():
+		return
 	visible = false
-	_card = PanelContainer.new()
-	_card.name = "Card"
-	_card.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_card.add_theme_stylebox_override(&"panel", _card_style())
-	add_child(_card)
-	_label = OfficeUiStyle.make_label("", OfficeUiStyle.INK, OfficeUiStyle.BODY_FONT, TEXT_SIZE)
-	_label.name = "Message"
-	_label.max_lines_visible = MAX_LINES
-	# Each message is announced without interrupting and without moving focus.
-	_label.accessibility_live = AccessibilityServer.LIVE_POLITE
-	_card.add_child(_label)
-	_tape = Panel.new()
-	_tape.name = "Tape"
-	_tape.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_tape.size = TAPE_SIZE
-	_tape.position = Vector2(TAPE_LEFT, 0.0) - TAPE_SIZE * 0.5
-	_tape.pivot_offset = TAPE_SIZE * 0.5
-	_tape.rotation = deg_to_rad(TAPE_DEGREES)
-	var tape_style := StyleBoxFlat.new()
-	tape_style.bg_color = OfficeUiStyle.TAPE
-	_tape.add_theme_stylebox_override(&"panel", tape_style)
-	add_child(_tape)
-	# The flap hangs from the tape.
-	pivot_offset = Vector2(TAPE_LEFT, 0.0)
+	_label.text = ""
 	get_viewport().gui_focus_changed.connect(_on_focus_changed)
 	get_viewport().size_changed.connect(_queue_place)
 	# Wrapped text settles a frame after it changes; refit when it does.
@@ -109,6 +82,8 @@ func _ready() -> void:
 
 
 func _input(event: InputEvent) -> void:
+	if Engine.is_editor_hint():
+		return
 	if not visible:
 		return
 	if _is_dismissing_press(event):
@@ -261,7 +236,7 @@ func _place() -> void:
 		global_position = Vector2(area_rect.position.x, area_rect.end.y - strip_size.y).round()
 		return
 	var width := note_width()
-	var inner := width - 2.0 * (PADDING.x + BORDER)
+	var inner := width - 2.0 * card_style.content_margin_left
 	_label.size = Vector2(inner, _label.size.y)
 	_card.custom_minimum_size.x = width
 	var card_size := Vector2(width, _card.get_combined_minimum_size().y)
@@ -366,7 +341,7 @@ func _set_strip(area: Control) -> void:
 	var strip := _strip_valid()
 	if strip == was_strip or not is_node_ready():
 		return
-	_card.add_theme_stylebox_override(&"panel", _strip_style() if strip else _card_style())
+	_card.add_theme_stylebox_override(&"panel", strip_style if strip else card_style)
 	_label.add_theme_color_override(
 		&"font_color", OfficeUiStyle.CREAM if strip else OfficeUiStyle.INK
 	)
@@ -460,33 +435,3 @@ func _stop_motion() -> void:
 func _on_focus_changed(control: Control) -> void:
 	if visible and control != _anchor:
 		hide_note()
-
-
-## sidebar_edge with a 1 px paper_edge rule along its top, square like the hint band below it.
-func _strip_style() -> StyleBoxFlat:
-	var style := StyleBoxFlat.new()
-	style.bg_color = OfficeUiStyle.SIDEBAR_EDGE
-	style.border_color = OfficeUiStyle.PAPER_EDGE
-	style.border_width_top = 1
-	style.content_margin_left = STRIP_PADDING.x
-	style.content_margin_right = STRIP_PADDING.x
-	style.content_margin_top = STRIP_PADDING.y
-	style.content_margin_bottom = STRIP_PADDING.y
-	return style
-
-
-func _card_style() -> StyleBoxFlat:
-	var style := StyleBoxFlat.new()
-	style.bg_color = OfficeUiStyle.CREAM
-	style.border_color = OfficeUiStyle.INK
-	style.set_border_width_all(BORDER)
-	style.set_corner_radius_all(RADIUS)
-	style.anti_aliasing = true
-	style.shadow_color = OfficeUiStyle.SHADOW
-	style.shadow_size = 2
-	style.shadow_offset = Vector2(0, 3)
-	style.content_margin_left = PADDING.x + BORDER
-	style.content_margin_right = PADDING.x + BORDER
-	style.content_margin_top = PADDING.y + BORDER
-	style.content_margin_bottom = PADDING.y + BORDER
-	return style

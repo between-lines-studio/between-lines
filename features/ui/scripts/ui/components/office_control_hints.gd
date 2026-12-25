@@ -19,25 +19,18 @@ enum InputDevice { NONE, KEYBOARD_MOUSE, JOYPAD }
 ## On the dark rail the labels are HINT_TEXT; on a paper memo they are ink.
 enum Surface { SIDEBAR, PAPER }
 
+const KEYCAP_SCENE := preload("res://features/ui/scenes/ui/components/office_keycap.tscn")
+const KEYS_SCENE := preload("res://features/ui/scenes/ui/components/office_hint_keys.tscn")
+const TEXT_SCENE := preload("res://features/ui/scenes/ui/components/office_hint_text.tscn")
 const PHYSICAL_PREFIX := "physical:"
+## Stick pushes past this count as joypad use; smaller ones are drift.
+const AXIS_THRESHOLD := 0.5
 const H_SEPARATION := 10
 const V_SEPARATION := 6
-## Hint labels, keycap letters and keycap icons: 19 with large text.
-const TEXT_SIZE := 16
-## The version at the end of the last row.
-const TRAILING_TEXT_SIZE := 14
-## No vertical padding, so 16 / 19 px letters keep the keycaps at 28 / 32.
-const KEYCAP_PADDING := Vector2(4.0, 0.0)
-const KEYCAP_BORDER := 2
-const KEYCAP_RADIUS := 6
-const KEYCAP_GAP := 4
 ## Keycaps size to their content but never shrink below this (see keycap_min_side).
 const KEYCAP_MIN_SIDE := 28
 const LARGE_TEXT_KEYCAP_MIN_SIDE := 32
-const LABEL_GAP := 8
-## single_row: keys to their label, and the extra room after each label before the next keys.
 const ROW_KEY_GAP := 8
-const ROW_GAP := 20
 ## The physical keys the Operations Manager walks with, in the order the hint shows them.
 const WALK_KEYS: Array[StringName] = [&"physical:W", &"physical:A", &"physical:S", &"physical:D"]
 ## What a screen reader calls each icon keycap.
@@ -55,8 +48,7 @@ const ICON_KEY_NAMES: Dictionary[StringName, String] = {
 static var last_device := InputDevice.KEYBOARD_MOUSE
 
 @export var surface := Surface.SIDEBAR
-## One horizontal row (the floor directory's hint band): every hint side by side, ROW_GAP
-## apart, instead of two columns of keys and labels.
+## Every hint side by side in one row, instead of two columns of keys and labels.
 @export var single_row := false
 
 var _rows: Array[Dictionary] = []
@@ -70,6 +62,8 @@ func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_theme_constant_override(&"h_separation", H_SEPARATION)
 	add_theme_constant_override(&"v_separation", V_SEPARATION)
+	if Engine.is_editor_hint() and _rows.is_empty():
+		_rows = menu_rows()
 	_rebuild()
 
 
@@ -93,6 +87,29 @@ static func menu_rows() -> Array[Dictionary]:
 		{"keys": ["ESC"], "joypad_keys": ["(B)"], "label": "Back"},
 		{"keys": WALK_KEYS.duplicate(), "joypad_keys": [], "label": "Walk"},
 	]
+
+
+## The settings memo's CONTROLS rows for the main menu.
+static func settings_rows() -> Array[Dictionary]:
+	var rows := menu_rows()
+	var labels := ["Move and adjust", "Select", "Back", "Walk the office"]
+	for index: int in rows.size():
+		rows[index]["label"] = labels[index]
+	return rows
+
+
+## The device the player is using, or NONE for releases and stick drift.
+static func device_of(event: InputEvent) -> InputDevice:
+	if event is InputEventJoypadButton:
+		return InputDevice.JOYPAD if event.is_pressed() else InputDevice.NONE
+	if event is InputEventJoypadMotion:
+		var push := absf((event as InputEventJoypadMotion).axis_value)
+		return InputDevice.JOYPAD if push > AXIS_THRESHOLD else InputDevice.NONE
+	if event is InputEventMouseMotion:
+		return InputDevice.KEYBOARD_MOUSE
+	if event is InputEventKey or event is InputEventMouseButton:
+		return InputDevice.KEYBOARD_MOUSE if event.is_pressed() else InputDevice.NONE
+	return InputDevice.NONE
 
 
 ## The letter on a physical key in the current keyboard layout (Z for W on AZERTY).
@@ -170,121 +187,33 @@ func _add_row(index: int, row: Dictionary, last: bool) -> void:
 	var keyboard_keys: Array = row.get("keys", [])
 	var joypad := _device == InputDevice.JOYPAD
 	var hidden := joypad and joypad_keys.is_empty()
-	var keys_holder := MarginContainer.new()
-	keys_holder.name = "Keys%d" % index
-	keys_holder.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(keys_holder)
-	var cluster := HBoxContainer.new()
-	cluster.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	cluster.add_theme_constant_override(&"separation", KEYCAP_GAP)
-	keys_holder.add_child(cluster)
+	var keys: MarginContainer = KEYS_SCENE.instantiate()
+	keys.name = "Keys%d" % index
+	add_child(keys)
+	var cluster: HBoxContainer = keys.get_node(^"Cluster")
 	# A hidden row still builds its keyboard cluster, so the holder can keep its size.
 	for key: Variant in joypad_keys if joypad and not hidden else keyboard_keys:
-		cluster.add_child(_make_key(key))
-	var label_cell := HBoxContainer.new()
-	label_cell.name = "Text%d" % index
-	label_cell.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	label_cell.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	label_cell.add_theme_constant_override(&"separation", LABEL_GAP)
+		var keycap: OfficeKeycap = KEYCAP_SCENE.instantiate()
+		cluster.add_child(keycap)
+		keycap.show_key(key, _large_text)
+	var text: HBoxContainer = TEXT_SCENE.instantiate()
+	text.name = "Text%d" % index
+	add_child(text)
+	var on_sidebar := surface == Surface.SIDEBAR
+	var label: OfficeLabel = text.get_node(^"Label")
+	label.text = str(row.get("label", ""))
+	label.tone = OfficeLabel.Tone.HINT if on_sidebar else OfficeLabel.Tone.INK
 	if single_row:
-		label_cell.size_flags_horizontal = Control.SIZE_FILL
-	add_child(label_cell)
-	var label := _make_label(str(row.get("label", "")), _label_color())
-	label.name = "Label%d" % index
-	label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	label_cell.add_child(label)
-	if single_row:
+		text.size_flags_horizontal = Control.SIZE_FILL
 		label.size_flags_horizontal = Control.SIZE_FILL
-		if not last:
-			var spacer := Control.new()
-			spacer.name = "RowGap%d" % index
-			spacer.mouse_filter = Control.MOUSE_FILTER_IGNORE
-			spacer.custom_minimum_size.x = ROW_GAP - LABEL_GAP - ROW_KEY_GAP
-			label_cell.add_child(spacer)
-	if last and not _trailing_text.is_empty():
-		var trailing := _make_label(_trailing_text, _trailing_color(), TRAILING_TEXT_SIZE)
-		trailing.name = "Trailing"
-		trailing.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-		# Fills the cell too, so it stays right-aligned when the label beside it hides.
-		trailing.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		label_cell.add_child(trailing)
+		(text.get_node(^"RowGap") as Control).visible = not last
+	var trailing: OfficeLabel = text.get_node(^"Trailing")
+	trailing.text = _trailing_text
+	trailing.visible = last and not _trailing_text.is_empty()
+	trailing.tone = OfficeLabel.Tone.QUIET if on_sidebar else OfficeLabel.Tone.KRAFT_DARK
+	OfficeUiStyle.apply_large_text(text, _large_text)
 	if hidden:
-		keys_holder.custom_minimum_size = keys_holder.get_combined_minimum_size()
-		label_cell.custom_minimum_size.y = keys_holder.custom_minimum_size.y
+		keys.custom_minimum_size = keys.get_combined_minimum_size()
+		text.custom_minimum_size.y = keys.custom_minimum_size.y
 		cluster.visible = false
 		label.visible = false
-
-
-func _make_key(key: Variant) -> Control:
-	var min_side := float(keycap_min_side(_large_text))
-	if key is StringName and String(key).begins_with(PHYSICAL_PREFIX):
-		var letter := physical_key_label(String(key).trim_prefix(PHYSICAL_PREFIX))
-		var physical := _keycap(min_side, false)
-		physical.name = "Key%s" % String(key).trim_prefix(PHYSICAL_PREFIX)
-		physical.add_child(_key_label(letter))
-		return physical
-	if key is StringName:
-		var icon_cap := _keycap(min_side, false)
-		icon_cap.accessibility_name = ICON_KEY_NAMES.get(key, String(key).capitalize())
-		var side := float(OfficeUiStyle.text_size(TEXT_SIZE, _large_text))
-		var icon := OfficeIconView.create(key, side, maxf(2.0, side * 0.14))
-		icon.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-		icon_cap.add_child(icon)
-		return icon_cap
-	var word := str(key)
-	if word.begins_with("(") and word.ends_with(")"):
-		var face := _keycap(min_side, true)
-		face.add_child(_key_label(word.trim_prefix("(").trim_suffix(")")))
-		return face
-	var keycap := _keycap(min_side, false)
-	keycap.add_child(_key_label(word))
-	return keycap
-
-
-## kraft_light with a 2 px ink border; round for a joypad face button.
-func _keycap(min_side: float, round_button: bool) -> PanelContainer:
-	var keycap := PanelContainer.new()
-	keycap.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	keycap.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	keycap.custom_minimum_size = Vector2(min_side, min_side)
-	var style := StyleBoxFlat.new()
-	style.bg_color = OfficeUiStyle.KRAFT_LIGHT
-	style.border_color = OfficeUiStyle.INK
-	style.set_border_width_all(KEYCAP_BORDER)
-	style.set_corner_radius_all(roundi(min_side * 0.5) if round_button else KEYCAP_RADIUS)
-	style.anti_aliasing = true
-	style.content_margin_left = KEYCAP_PADDING.x + KEYCAP_BORDER
-	style.content_margin_right = KEYCAP_PADDING.x + KEYCAP_BORDER
-	style.content_margin_top = KEYCAP_PADDING.y + KEYCAP_BORDER
-	style.content_margin_bottom = KEYCAP_PADDING.y + KEYCAP_BORDER
-	keycap.add_theme_stylebox_override(&"panel", style)
-	return keycap
-
-
-func _key_label(text: String) -> Label:
-	var label := OfficeUiStyle.make_label(
-		text, OfficeUiStyle.INK, OfficeUiStyle.BODY_FONT, TEXT_SIZE, true
-	)
-	OfficeUiStyle.apply_large_text(label, _large_text)
-	label.autowrap_mode = TextServer.AUTOWRAP_OFF
-	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	return label
-
-
-func _make_label(text: String, color: Color, text_size: int = TEXT_SIZE) -> Label:
-	var label := OfficeUiStyle.make_label(text, color, OfficeUiStyle.BODY_FONT, text_size)
-	OfficeUiStyle.apply_large_text(label, _large_text)
-	# Short and fixed; a wrapping label in a grid has no width to wrap to.
-	label.autowrap_mode = TextServer.AUTOWRAP_OFF
-	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	label.size_flags_vertical = Control.SIZE_FILL
-	return label
-
-
-func _label_color() -> Color:
-	return OfficeUiStyle.HINT_TEXT if surface == Surface.SIDEBAR else OfficeUiStyle.INK
-
-
-func _trailing_color() -> Color:
-	return OfficeUiStyle.QUIET_TEXT if surface == Surface.SIDEBAR else OfficeUiStyle.KRAFT_DARK

@@ -1,0 +1,11 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://features/ui/scripts/ui/components/office_paper_button.gd" id="1"]
+
+[node name="OfficeListButton" type="Button"]
+custom_minimum_size = Vector2(150, 44)
+size_flags_horizontal = 3
+text = "E01 · PYTHON"
+script = ExtResource("1")
+surface = 1
+icon_id = &"person"

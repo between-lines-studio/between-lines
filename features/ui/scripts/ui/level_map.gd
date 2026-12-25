@@ -62,7 +62,7 @@ const CANCELLED_TEXT := "Lift cancelled."
 const OVERVIEW_ON_TEXT := "Overview on."
 const OVERVIEW_OFF_TEXT := "Overview off."
 
-## Set by main_menu.gd before it opens the map, and by FloorEntry when a floor returns here.
+## Set by menu_scene_exit.gd before it opens the map, and by FloorEntry when a floor returns here.
 static var open_reason := OpenReason.MAIN_MENU
 ## The full intro has started (or been skipped) this session.
 static var intro_played := false
@@ -172,7 +172,7 @@ func _input(event: InputEvent) -> void:
 		return
 	var was_pointer := OfficeUiStyle.pointer_mode()
 	OfficeUiStyle.track_focus_ring(event, get_tree())
-	var device := MainMenuScript.input_device_of(event)
+	var device := OfficeControlHints.device_of(event)
 	if device != OfficeControlHints.InputDevice.NONE:
 		OfficeControlHints.last_device = device
 		_hints.set_input_device(device)

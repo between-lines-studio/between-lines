@@ -1,34 +1,12 @@
+@tool
 class_name OfficeConfirmMemo
 extends Control
-
-## A taped cream memo that asks the player to confirm a leave action (quit here; restart or
-## quit from the pause screen later). A 40% dim covers and blocks everything behind it.
-## Focus starts on the cancel button and stays on the two buttons. Esc, B and a click on
-## the dim all cancel; only the confirm button confirms.
 
 signal confirmed
 signal cancelled
 ## Any button-like answer, so the owner can play its click.
 signal click_requested
 
-const CARD_WIDTH := 400.0
-const CARD_BORDER := 2
-const CARD_RADIUS := 12
-const CARD_PADDING := 24.0
-const DIM_ALPHA := 0.4
-const TITLE_TEXT_SIZE := 24
-const BODY_TEXT_SIZE := 16
-const BUTTON_TEXT_SIZE := 17
-const BUTTON_SIZE := Vector2(150.0, 44.0)
-const BUTTON_GAP := 12
-const TITLE_GAP := 8.0
-const BODY_GAP := 24.0
-const TAPE_SIZE := Vector2(96.0, 24.0)
-const TAPE_ALPHA := 0.85
-const TAPE_TILT_DEGREES := -3.0
-## Fixed, so the torn ends are the same every time and never shimmer.
-const TAPE_SEED := 4127
-const TAPE_TEETH := 6
 const OPEN_SECONDS := 0.18
 const OPEN_DROP := 12.0
 
@@ -42,45 +20,41 @@ const OPEN_DROP := 12.0
 
 var _reduced_motion := false
 var _open_tween: Tween
-## How far above its resting place the memo is drawn while it slides in.
 var _drop := 0.0
-var _tape_outline := PackedVector2Array()
-var _dim: ColorRect
-var _holder: Control
-var _card: PanelContainer
-var _tape: Control
-var _title_label: Label
-var _body_label: Label
-var _cancel_button: OfficePaperButton
-var _confirm_button: OfficePaperButton
+
+@onready var _dim: ColorRect = $Dim
+@onready var _holder: Control = $Memo
+@onready var _card: PanelContainer = $Memo/Card
+@onready var _tape: OfficeTornTape = $Memo/Tape
+@onready var _title_label: OfficeLabel = $Memo/Card/Content/Title
+@onready var _body_label: OfficeLabel = $Memo/Card/Content/Body
+@onready var _cancel_button: OfficePaperButton = $Memo/Card/Content/Buttons/Cancel
+@onready var _confirm_button: OfficePaperButton = $Memo/Card/Content/Buttons/Confirm
 
 
 func _ready() -> void:
-	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	mouse_filter = Control.MOUSE_FILTER_IGNORE
-	visible = false
-	_dim = ColorRect.new()
-	_dim.name = "Dim"
-	_dim.color = Color(OfficeUiStyle.SIDEBAR, DIM_ALPHA)
-	_dim.mouse_filter = Control.MOUSE_FILTER_STOP
-	_dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	_dim.gui_input.connect(_on_dim_input)
-	add_child(_dim)
-	# Containers reset position and rotation, so the card and its tilted tape sit in a plain
-	# holder that is centred and slid by hand.
-	_holder = Control.new()
-	_holder.name = "Memo"
-	_holder.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(_holder)
-	_build_card()
-	_build_tape()
-	_link_focus()
+	_title_label.text = title_text
+	_body_label.text = body_text
+	_cancel_button.text = cancel_text
+	_cancel_button.icon_id = cancel_icon
+	_confirm_button.text = confirm_text
+	_confirm_button.icon_id = confirm_icon
 	resized.connect(_layout_card)
 	_card.minimum_size_changed.connect(_layout_card)
 	_layout_card()
+	if Engine.is_editor_hint():
+		return
+	visible = false
+	_dim.gui_input.connect(_on_dim_input)
+	for button: OfficePaperButton in [_cancel_button, _confirm_button]:
+		button.activated.connect(_on_button_activated)
+		button.click_requested.connect(click_requested.emit)
+	_link_focus()
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if Engine.is_editor_hint():
+		return
 	if visible and event.is_action_pressed(&"ui_cancel", false, true):
 		get_viewport().set_input_as_handled()
 		_cancel()
@@ -100,8 +74,7 @@ func open() -> void:
 	_dim.modulate.a = 0.0
 	_open_tween = create_tween().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	_open_tween.set_parallel()
-	# The offset, not the position, is tweened: the card's wrapped text can still change
-	# its height, and _layout_card must keep centring it.
+	# Tweens the offset because wrapped text can still change the card's height mid-slide.
 	_open_tween.tween_method(_set_drop, -OPEN_DROP, 0.0, OPEN_SECONDS)
 	_open_tween.tween_property(_holder, "modulate:a", 1.0, OPEN_SECONDS)
 	_open_tween.tween_property(_dim, "modulate:a", 1.0, OPEN_SECONDS)
@@ -178,13 +151,11 @@ func _set_drop(drop: float) -> void:
 
 
 func _layout_card() -> void:
-	if _card == null:
-		return
 	var card_size := _card.get_combined_minimum_size()
 	_card.size = card_size
 	_holder.size = card_size
 	_holder.position = ((size - card_size) * 0.5).round() + Vector2(0.0, _drop)
-	_tape.position = Vector2((card_size.x - TAPE_SIZE.x) * 0.5, -TAPE_SIZE.y * 0.5)
+	_tape.position = Vector2((card_size.x - _tape.size.x) * 0.5, -_tape.size.y * 0.5)
 
 
 ## Left/Right and Tab/Shift+Tab swap between the two buttons; Up/Down stay put.
@@ -199,103 +170,3 @@ func _link_focus() -> void:
 		button.focus_previous = other
 		button.focus_neighbor_top = own
 		button.focus_neighbor_bottom = own
-
-
-func _build_card() -> void:
-	_card = PanelContainer.new()
-	_card.name = "Card"
-	_card.custom_minimum_size.x = CARD_WIDTH
-	_card.add_theme_stylebox_override(&"panel", _card_style())
-	_holder.add_child(_card)
-	var content := VBoxContainer.new()
-	content.name = "Content"
-	content.add_theme_constant_override(&"separation", 0)
-	_card.add_child(content)
-	_title_label = OfficeUiStyle.make_label(
-		title_text, OfficeUiStyle.INK, OfficeUiStyle.DISPLAY_FONT, TITLE_TEXT_SIZE, true
-	)
-	_title_label.name = "Title"
-	content.add_child(_title_label)
-	content.add_child(_gap(TITLE_GAP))
-	_body_label = OfficeUiStyle.make_label(
-		body_text, OfficeUiStyle.INK, OfficeUiStyle.BODY_FONT, BODY_TEXT_SIZE
-	)
-	_body_label.name = "Body"
-	content.add_child(_body_label)
-	content.add_child(_gap(BODY_GAP))
-	var buttons := HBoxContainer.new()
-	buttons.name = "Buttons"
-	buttons.alignment = BoxContainer.ALIGNMENT_END
-	buttons.add_theme_constant_override(&"separation", BUTTON_GAP)
-	content.add_child(buttons)
-	_cancel_button = _make_button(cancel_text, &"cancel", false, cancel_icon)
-	buttons.add_child(_cancel_button)
-	_confirm_button = _make_button(confirm_text, &"confirm", true, confirm_icon)
-	buttons.add_child(_confirm_button)
-
-
-func _make_button(
-	caption: String, action: StringName, primary: bool, icon: StringName
-) -> OfficePaperButton:
-	var button := OfficePaperButton.new()
-	button.name = String(action).to_pascal_case()
-	button.text = caption
-	button.action_id = action
-	button.primary = primary
-	button.icon_id = icon
-	button.surface = OfficePaperButton.Surface.PAPER
-	button.text_size = BUTTON_TEXT_SIZE
-	button.custom_minimum_size = BUTTON_SIZE
-	button.activated.connect(_on_button_activated)
-	button.click_requested.connect(click_requested.emit)
-	return button
-
-
-func _build_tape() -> void:
-	_tape_outline = torn_tape_outline(TAPE_SIZE, TAPE_SEED, TAPE_TEETH)
-	_tape = Control.new()
-	_tape.name = "Tape"
-	_tape.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_tape.size = TAPE_SIZE
-	_tape.pivot_offset = TAPE_SIZE * 0.5
-	_tape.rotation = deg_to_rad(TAPE_TILT_DEGREES)
-	_tape.draw.connect(_draw_tape)
-	_holder.add_child(_tape)
-
-
-func _draw_tape() -> void:
-	_tape.draw_colored_polygon(_tape_outline, Color(OfficeUiStyle.TAPE, TAPE_ALPHA))
-
-
-## A strip of tape_size with straight long edges and torn short ends, the same for a seed.
-static func torn_tape_outline(tape_size: Vector2, tape_seed: int, teeth: int) -> PackedVector2Array:
-	var rng := RandomNumberGenerator.new()
-	rng.seed = tape_seed
-	var outline := PackedVector2Array()
-	for index: int in teeth + 1:
-		var depth := rng.randf_range(2.0, 5.0) if index % 2 == 1 else rng.randf_range(0.0, 1.5)
-		outline.append(Vector2(tape_size.x - depth, tape_size.y * index / teeth))
-	for index: int in range(teeth, -1, -1):
-		var depth := rng.randf_range(2.0, 5.0) if index % 2 == 1 else rng.randf_range(0.0, 1.5)
-		outline.append(Vector2(depth, tape_size.y * index / teeth))
-	return outline
-
-
-func _card_style() -> StyleBoxFlat:
-	var style := StyleBoxFlat.new()
-	style.bg_color = OfficeUiStyle.CREAM
-	style.border_color = OfficeUiStyle.INK
-	style.set_border_width_all(CARD_BORDER)
-	style.set_corner_radius_all(CARD_RADIUS)
-	style.shadow_color = OfficeUiStyle.SHADOW
-	style.shadow_size = 2
-	style.shadow_offset = Vector2(0, 3)
-	style.set_content_margin_all(CARD_PADDING + CARD_BORDER)
-	return style
-
-
-func _gap(height: float) -> Control:
-	var gap := Control.new()
-	gap.custom_minimum_size.y = height
-	gap.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	return gap

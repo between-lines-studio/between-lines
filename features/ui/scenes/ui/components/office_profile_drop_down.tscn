@@ -1,0 +1,180 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="PackedScene" path="res://features/ui/scenes/ui/components/office_drop_panel.tscn" id="1"]
+[ext_resource type="Script" path="res://features/ui/scripts/ui/components/office_profile_drop_down.gd" id="2"]
+[ext_resource type="Script" path="res://features/ui/scripts/ui/components/office_paper_button.gd" id="3"]
+[ext_resource type="Script" path="res://features/ui/scripts/ui/components/office_label.gd" id="4"]
+[ext_resource type="Script" path="res://features/ui/scripts/ui/components/office_avatar.gd" id="5"]
+[ext_resource type="PackedScene" path="res://features/ui/scenes/ui/components/office_tag.tscn" id="6"]
+[ext_resource type="PackedScene" path="res://features/ui/scenes/ui/components/office_profile_row.tscn" id="7"]
+
+[sub_resource type="StyleBoxFlat" id="on_shift"]
+content_margin_left = 10.0
+content_margin_top = 10.0
+content_margin_right = 10.0
+content_margin_bottom = 10.0
+bg_color = Color(0.8901961, 0.78431374, 0.5882353, 1)
+corner_radius_top_left = 9
+corner_radius_top_right = 9
+corner_radius_bottom_right = 9
+corner_radius_bottom_left = 9
+
+[node name="OfficeProfileDropDown" instance=ExtResource("1")]
+script = ExtResource("2")
+
+[node name="OnShift" type="PanelContainer" parent="Holder/Card/Content"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("on_shift")
+
+[node name="Nobody" type="Label" parent="Holder/Card/Content/OnShift"]
+visible = false
+layout_mode = 2
+text = "Nobody is clocked in."
+autowrap_mode = 3
+script = ExtResource("4")
+base_size = 14
+
+[node name="Row" type="HBoxContainer" parent="Holder/Card/Content/OnShift"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="Avatar" type="Control" parent="Holder/Card/Content/OnShift/Row"]
+custom_minimum_size = Vector2(28, 28)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+script = ExtResource("5")
+
+[node name="Lines" type="VBoxContainer" parent="Holder/Card/Content/OnShift/Row"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/separation = 2
+
+[node name="Top" type="HBoxContainer" parent="Holder/Card/Content/OnShift/Row/Lines"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="Code" type="Label" parent="Holder/Card/Content/OnShift/Row/Lines/Top"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "E01 · PYTHON"
+autowrap_mode = 0
+clip_text = true
+text_overrun_behavior = 3
+script = ExtResource("4")
+caps = true
+
+[node name="OnShiftTag" parent="Holder/Card/Content/OnShift/Row/Lines/Top" instance=ExtResource("6")]
+layout_mode = 2
+caption = "ON SHIFT"
+icon_id = &"check"
+
+[node name="Record" type="Label" parent="Holder/Card/Content/OnShift/Row/Lines"]
+layout_mode = 2
+text = "No floors yet"
+autowrap_mode = 3
+script = ExtResource("4")
+base_size = 14
+
+[node name="Others" type="VBoxContainer" parent="Holder/Card/Content"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="TopGap" type="Control" parent="Holder/Card/Content/Others"]
+custom_minimum_size = Vector2(0, 12)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="ListLabel" type="Label" parent="Holder/Card/Content/Others"]
+layout_mode = 2
+text = "SWITCH TO"
+script = ExtResource("4")
+tone = 2
+display_font = true
+base_size = 14
+caps = true
+
+[node name="LabelGap" type="Control" parent="Holder/Card/Content/Others"]
+custom_minimum_size = Vector2(0, 8)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Profiles" type="VBoxContainer" parent="Holder/Card/Content/Others"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="SampleRow1" parent="Holder/Card/Content/Others/Profiles" instance=ExtResource("7")]
+layout_mode = 2
+
+[node name="SampleRow2" parent="Holder/Card/Content/Others/Profiles" instance=ExtResource("7")]
+layout_mode = 2
+
+[node name="ProfileScroll" type="ScrollContainer" parent="Holder/Card/Content/Others"]
+visible = false
+layout_mode = 2
+focus_mode = 0
+follow_focus = true
+horizontal_scroll_mode = 0
+
+[node name="Margin" type="MarginContainer" parent="Holder/Card/Content/Others/ProfileScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 5
+
+[node name="Profiles" type="VBoxContainer" parent="Holder/Card/Content/Others/ProfileScroll/Margin"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="RuleGapTop" type="Control" parent="Holder/Card/Content"]
+custom_minimum_size = Vector2(0, 12)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Rule" type="ColorRect" parent="Holder/Card/Content"]
+custom_minimum_size = Vector2(0, 2)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.7882353, 0.65882355, 0.41568628, 1)
+
+[node name="RuleGapBottom" type="Control" parent="Holder/Card/Content"]
+custom_minimum_size = Vector2(0, 12)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="ViewFile" type="Button" parent="Holder/Card/Content"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "VIEW PERSONNEL FILE"
+script = ExtResource("3")
+action_id = &"view_file"
+surface = 1
+icon_id = &"profile"
+icon_at_left = true
+icon_box = 20.0
+
+[node name="ViewFileGap" type="Control" parent="Holder/Card/Content"]
+custom_minimum_size = Vector2(0, 8)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="NewProfile" type="Button" parent="Holder/Card/Content"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "NEW PROFILE"
+script = ExtResource("3")
+action_id = &"new_profile"
+surface = 1
+icon_id = &"plus"
+icon_at_left = true
+icon_box = 20.0

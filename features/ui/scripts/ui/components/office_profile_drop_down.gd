@@ -1,34 +1,47 @@
+@tool
 class_name OfficeProfileDropDown
 extends OfficeDropPanel
-
-## The profile drop-down under the chip: who is on shift (information, not a control), the
-## other profiles to switch to, VIEW PERSONNEL FILE and NEW PROFILE. It shows the profiles it
-## is given and emits what the player picked; the main menu does the switching.
 
 signal switch_requested(profile_id: String)
 signal view_file_requested
 signal new_profile_requested
 
+const ROW_SCENE := preload("res://features/ui/scenes/ui/components/office_profile_row.tscn")
 const VIEW_FILE_ACTION := &"view_file"
 const NEW_PROFILE_ACTION := &"new_profile"
 const PROFILE_ACTION_PREFIX := "profile:"
-const SECTION_GAP := 12.0
-const LIST_LABEL_GAP := 8.0
 const ROW_GAP := 8
-const ROW_HEIGHT := 52.0
-const LARGE_TEXT_ROW_HEIGHT := 61.0
-const ROW_PADDING := Vector2(10.0, 5.0)
-const AVATAR_GAP := 10
-const CODE_TEXT_SIZE := 16
-const RECORD_TEXT_SIZE := 14
 ## Lists longer than this scroll.
 const MAX_VISIBLE_ROWS := 4
-const SCROLL_BAR_GAP := 14
-const ON_SHIFT_PADDING := 10.0
-const ON_SHIFT_RADIUS := 9
+## The scroll area's top and bottom margins, which leave room for a row's focus ring.
+const SCROLL_INSET := 10.0
 
 var _active: PlayerProfile
 var _profiles: Array[PlayerProfile] = []
+
+@onready var _nobody: OfficeLabel = $Holder/Card/Content/OnShift/Nobody
+@onready var _on_shift_row: HBoxContainer = $Holder/Card/Content/OnShift/Row
+@onready var _avatar: OfficeAvatar = $Holder/Card/Content/OnShift/Row/Avatar
+@onready var _code: OfficeLabel = $Holder/Card/Content/OnShift/Row/Lines/Top/Code
+@onready var _on_shift_tag: OfficeTag = $Holder/Card/Content/OnShift/Row/Lines/Top/OnShiftTag
+@onready var _record: OfficeLabel = $Holder/Card/Content/OnShift/Row/Lines/Record
+@onready var _others: VBoxContainer = $Holder/Card/Content/Others
+@onready var _list_label: OfficeLabel = $Holder/Card/Content/Others/ListLabel
+@onready var _short_list: VBoxContainer = $Holder/Card/Content/Others/Profiles
+@onready var _scroll: ScrollContainer = $Holder/Card/Content/Others/ProfileScroll
+@onready var _long_list: VBoxContainer = $Holder/Card/Content/Others/ProfileScroll/Margin/Profiles
+@onready var _view_file: OfficePaperButton = $Holder/Card/Content/ViewFile
+@onready var _view_file_gap: Control = $Holder/Card/Content/ViewFileGap
+@onready var _new_profile: OfficePaperButton = $Holder/Card/Content/NewProfile
+
+
+func _ready() -> void:
+	super()
+	if Engine.is_editor_hint():
+		return
+	for button: OfficePaperButton in [_view_file, _new_profile]:
+		button.activated.connect(_on_activated)
+		button.click_requested.connect(click_requested.emit)
 
 
 ## "E01 · PYTHON", "NO CODE · JS / TS".
@@ -62,160 +75,62 @@ func other_profiles() -> Array[PlayerProfile]:
 	return others
 
 
-func _build_content(parent: VBoxContainer) -> Control:
-	parent.add_child(_build_on_shift())
-	var others := other_profiles()
-	var first_focus: Control
-	if not others.is_empty():
-		parent.add_child(_gap(SECTION_GAP))
-		var label := _heading("SWITCH TO" if _active != null else "PICK YOUR PROFILE")
-		label.name = "ListLabel"
-		parent.add_child(label)
-		parent.add_child(_gap(LIST_LABEL_GAP))
-		var list := VBoxContainer.new()
-		list.name = "Profiles"
-		list.add_theme_constant_override(&"separation", ROW_GAP)
-		for profile: PlayerProfile in others:
-			var row := _profile_row(profile)
-			list.add_child(row)
-			if first_focus == null:
-				first_focus = row
-		parent.add_child(_list_area(list, others.size()))
-	parent.add_child(_gap(SECTION_GAP))
-	parent.add_child(_rule())
-	parent.add_child(_gap(SECTION_GAP))
-	if _active != null:
-		var view_file := _button("VIEW PERSONNEL FILE", VIEW_FILE_ACTION, OfficeIcons.PROFILE)
-		view_file.activated.connect(_on_activated)
-		parent.add_child(view_file)
-		parent.add_child(_gap(ROW_GAP))
-		if first_focus == null:
-			first_focus = view_file
-	var new_profile := _button("NEW PROFILE", NEW_PROFILE_ACTION, OfficeIcons.PLUS)
-	new_profile.activated.connect(_on_activated)
-	parent.add_child(new_profile)
-	return first_focus if first_focus != null else new_profile
+func _fill_content() -> Control:
+	_show_on_shift()
+	var first_row := _show_others(other_profiles())
+	_view_file.visible = _active != null
+	_view_file_gap.visible = _active != null
+	if first_row != null:
+		return first_row
+	return _view_file if _active != null else _new_profile
 
 
-## Who is on shift, on kraft card stock. Not focusable: the chip's accessible description
-## carries the same words.
-func _build_on_shift() -> PanelContainer:
-	var card := PanelContainer.new()
-	card.name = "OnShift"
-	card.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var style := StyleBoxFlat.new()
-	style.bg_color = OfficeUiStyle.KRAFT_LIGHT
-	style.set_corner_radius_all(ON_SHIFT_RADIUS)
-	style.set_content_margin_all(ON_SHIFT_PADDING)
-	card.add_theme_stylebox_override(&"panel", style)
+func _show_on_shift() -> void:
+	_nobody.visible = _active == null
+	_on_shift_row.visible = _active != null
 	if _active == null:
-		var nobody := _label("Nobody is clocked in.", OfficeUiStyle.INK, RECORD_TEXT_SIZE)
-		nobody.name = "Nobody"
-		card.add_child(nobody)
-		return card
-	var row := HBoxContainer.new()
-	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	row.add_theme_constant_override(&"separation", AVATAR_GAP)
-	card.add_child(row)
-	row.add_child(OfficeAvatar.create(OfficeIcons.PERSON, _large_text))
-	var lines := VBoxContainer.new()
-	lines.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	lines.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	lines.add_theme_constant_override(&"separation", 2)
-	row.add_child(lines)
-	var top := HBoxContainer.new()
-	top.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	top.add_theme_constant_override(&"separation", 8)
-	lines.add_child(top)
-	var code := _one_line(profile_caption(_active), CODE_TEXT_SIZE, true)
-	code.name = "Code"
-	code.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	top.add_child(code)
-	top.add_child(_tag("ON SHIFT", OfficeIcons.CHECK))
-	var record := _label(record_line(_active), OfficeUiStyle.INK, RECORD_TEXT_SIZE)
-	record.name = "Record"
-	lines.add_child(record)
-	return card
+		return
+	_code.text = profile_caption(_active)
+	_record.text = record_line(_active)
+	_avatar.set_large_text(_large_text)
+	_on_shift_tag.set_large_text(_large_text)
 
 
-## A two-line paper button: the avatar, then the code and language over the record line.
-func _profile_row(profile: PlayerProfile) -> OfficePaperButton:
-	var row := OfficePaperButton.new()
+## Returns the first row, or null when there is nobody to switch to.
+func _show_others(others: Array[PlayerProfile]) -> OfficeProfileRow:
+	_clear(_short_list)
+	_clear(_long_list)
+	_others.visible = not others.is_empty()
+	_list_label.text = "SWITCH TO" if _active != null else "PICK YOUR PROFILE"
+	var scrolls := others.size() > MAX_VISIBLE_ROWS
+	_short_list.visible = not scrolls
+	_scroll.visible = scrolls
+	_scroll.scroll_vertical = 0
+	var row_height := OfficeProfileRow.height_for(_large_text)
+	_scroll.custom_minimum_size.y = (
+		MAX_VISIBLE_ROWS * (row_height + ROW_GAP) - ROW_GAP + SCROLL_INSET
+	)
+	var first_row: OfficeProfileRow
+	for profile: PlayerProfile in others:
+		var row := _add_row(profile, _long_list if scrolls else _short_list)
+		if first_row == null:
+			first_row = row
+	return first_row
+
+
+func _add_row(profile: PlayerProfile, list: VBoxContainer) -> OfficeProfileRow:
+	var row: OfficeProfileRow = ROW_SCENE.instantiate()
 	row.name = ("Profile_" + profile.id()).validate_node_name()
 	row.action_id = StringName(PROFILE_ACTION_PREFIX + profile.id())
-	row.surface = OfficePaperButton.Surface.PAPER
-	row.text = ""
-	row.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	row.custom_minimum_size.y = LARGE_TEXT_ROW_HEIGHT if _large_text else ROW_HEIGHT
 	row.accessibility_name = (
 		"Switch to %s, %s. %s."
 		% [profile.display_code(), profile.language_name(), record_line(profile)]
 	)
 	row.activated.connect(_on_activated)
 	row.click_requested.connect(click_requested.emit)
-	var margin := MarginContainer.new()
-	margin.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	margin.add_theme_constant_override(&"margin_left", int(ROW_PADDING.x))
-	margin.add_theme_constant_override(&"margin_right", int(ROW_PADDING.x))
-	margin.add_theme_constant_override(&"margin_top", int(ROW_PADDING.y))
-	margin.add_theme_constant_override(&"margin_bottom", int(ROW_PADDING.y))
-	row.add_child(margin)
-	var content := HBoxContainer.new()
-	content.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	content.add_theme_constant_override(&"separation", AVATAR_GAP)
-	margin.add_child(content)
-	content.add_child(OfficeAvatar.create(OfficeIcons.PERSON, _large_text))
-	var lines := VBoxContainer.new()
-	lines.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	lines.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	lines.alignment = BoxContainer.ALIGNMENT_CENTER
-	lines.add_theme_constant_override(&"separation", 0)
-	content.add_child(lines)
-	lines.add_child(_one_line(profile_caption(profile), CODE_TEXT_SIZE, true))
-	lines.add_child(_one_line(record_line(profile), RECORD_TEXT_SIZE, false))
-	# A button can't size itself to children, so the row takes the height of its lines.
-	margin.minimum_size_changed.connect(_fit_row.bind(row, margin))
+	list.add_child(row)
+	row.show_profile(profile_caption(profile), record_line(profile), _large_text)
 	return row
-
-
-func _fit_row(row: OfficePaperButton, margin: MarginContainer) -> void:
-	var least := LARGE_TEXT_ROW_HEIGHT if _large_text else ROW_HEIGHT
-	row.custom_minimum_size.y = maxf(least, margin.get_combined_minimum_size().y)
-
-
-## The list, scrolling inside MAX_VISIBLE_ROWS rows when it is longer.
-func _list_area(list: VBoxContainer, count: int) -> Control:
-	if count <= MAX_VISIBLE_ROWS:
-		return list
-	var row_height := LARGE_TEXT_ROW_HEIGHT if _large_text else ROW_HEIGHT
-	var scroll := ScrollContainer.new()
-	scroll.name = "ProfileScroll"
-	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	scroll.follow_focus = true
-	scroll.focus_mode = Control.FOCUS_NONE
-	scroll.custom_minimum_size.y = MAX_VISIBLE_ROWS * (row_height + ROW_GAP) - ROW_GAP
-	var margin := MarginContainer.new()
-	margin.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	# The focus ring reaches 5 px past a row; the bar sits beyond it.
-	margin.add_theme_constant_override(&"margin_left", 5)
-	margin.add_theme_constant_override(&"margin_top", 5)
-	margin.add_theme_constant_override(&"margin_bottom", 5)
-	margin.add_theme_constant_override(&"margin_right", SCROLL_BAR_GAP)
-	scroll.add_child(margin)
-	list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	margin.add_child(list)
-	scroll.custom_minimum_size.y += 10.0
-	return scroll
-
-
-## One line that ends in an ellipsis rather than wrapping.
-func _one_line(caption: String, base_size: int, caps: bool) -> Label:
-	var label := _label(caption, OfficeUiStyle.INK, base_size, caps)
-	label.autowrap_mode = TextServer.AUTOWRAP_OFF
-	label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	label.clip_text = true
-	return label
 
 
 func _on_activated(action: StringName) -> void:

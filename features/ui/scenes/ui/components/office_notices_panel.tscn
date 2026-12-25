@@ -1,0 +1,90 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="PackedScene" path="res://features/ui/scenes/ui/components/office_drop_panel.tscn" id="1"]
+[ext_resource type="Script" path="res://features/ui/scripts/ui/components/office_notices_panel.gd" id="2"]
+[ext_resource type="Script" path="res://features/ui/scripts/ui/components/office_paper_button.gd" id="3"]
+[ext_resource type="Script" path="res://features/ui/scripts/ui/components/office_label.gd" id="4"]
+[ext_resource type="PackedScene" path="res://features/ui/scenes/ui/components/office_notice_card.tscn" id="5"]
+[ext_resource type="PackedScene" path="res://features/ui/scenes/ui/components/office_divider.tscn" id="6"]
+
+[node name="OfficeNoticesPanel" instance=ExtResource("1")]
+script = ExtResource("2")
+
+[node name="Heading" type="Label" parent="Holder/Card/Content"]
+layout_mode = 2
+text = "NOTICES"
+script = ExtResource("4")
+tone = 2
+display_font = true
+base_size = 14
+caps = true
+
+[node name="HeadingGap" type="Control" parent="Holder/Card/Content"]
+custom_minimum_size = Vector2(0, 12)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Empty" type="Label" parent="Holder/Card/Content"]
+visible = false
+layout_mode = 2
+text = "Nothing in your inbox tray yet."
+autowrap_mode = 3
+script = ExtResource("4")
+base_size = 14
+
+[node name="ListFrame" type="MarginContainer" parent="Holder/Card/Content"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="List" type="ScrollContainer" parent="Holder/Card/Content/ListFrame"]
+custom_minimum_size = Vector2(0, 170)
+layout_mode = 2
+focus_mode = 2
+accessibility_name = "Notices list"
+horizontal_scroll_mode = 0
+
+[node name="Margin" type="MarginContainer" parent="Holder/Card/Content/ListFrame/List"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="Cards" type="VBoxContainer" parent="Holder/Card/Content/ListFrame/List/Margin"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="SampleCard1" parent="Holder/Card/Content/ListFrame/List/Margin/Cards" instance=ExtResource("5")]
+layout_mode = 2
+
+[node name="SampleDivider" parent="Holder/Card/Content/ListFrame/List/Margin/Cards" instance=ExtResource("6")]
+layout_mode = 2
+
+[node name="SampleCard2" parent="Holder/Card/Content/ListFrame/List/Margin/Cards" instance=ExtResource("5")]
+layout_mode = 2
+
+[node name="CloseGap" type="Control" parent="Holder/Card/Content"]
+custom_minimum_size = Vector2(0, 16)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="CloseRow" type="HBoxContainer" parent="Holder/Card/Content"]
+layout_mode = 2
+mouse_filter = 2
+alignment = 2
+
+[node name="Close" type="Button" parent="Holder/Card/Content/CloseRow"]
+custom_minimum_size = Vector2(150, 44)
+layout_mode = 2
+size_flags_horizontal = 8
+text = "CLOSE"
+script = ExtResource("3")
+action_id = &"close"
+surface = 1
+icon_id = &"close"
+icon_at_left = true
+icon_box = 20.0

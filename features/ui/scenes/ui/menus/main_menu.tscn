@@ -11,11 +11,14 @@
 [ext_resource type="PackedScene" path="res://features/ui/scenes/ui/dialogs/office_confirm_memo.tscn" id="11"]
 [ext_resource type="PackedScene" path="res://features/ui/scenes/ui/dialogs/office_profile_file.tscn" id="12"]
 [ext_resource type="PackedScene" path="res://features/ui/scenes/ui/components/office_menu_top_bar.tscn" id="13"]
-[ext_resource type="Script" path="res://features/ui/scripts/ui/components/office_profile_drop_down.gd" id="14"]
-[ext_resource type="Script" path="res://features/ui/scripts/ui/components/office_notices_panel.gd" id="15"]
+[ext_resource type="PackedScene" path="res://features/ui/scenes/ui/components/office_profile_drop_down.tscn" id="14"]
+[ext_resource type="PackedScene" path="res://features/ui/scenes/ui/components/office_notices_panel.tscn" id="15"]
 [ext_resource type="PackedScene" path="res://features/ui/scenes/ui/dialogs/office_settings_memo.tscn" id="16"]
-[ext_resource type="Script" path="res://features/ui/scripts/ui/components/office_status_note.gd" id="17"]
+[ext_resource type="PackedScene" path="res://features/ui/scenes/ui/components/office_status_note.tscn" id="17"]
 [ext_resource type="FontFile" path="res://features/ui/assets/fonts/fredoka.ttf" id="18"]
+[ext_resource type="Script" path="res://features/ui/scripts/ui/components/menu_overlays.gd" id="30"]
+[ext_resource type="Script" path="res://features/ui/scripts/ui/components/menu_profile_flow.gd" id="31"]
+[ext_resource type="Script" path="res://features/ui/scripts/ui/components/menu_scene_exit.gd" id="32"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_desk_left"]
 atlas = ExtResource("6")
@@ -177,50 +180,70 @@ offset_left = 40.0
 offset_right = 400.0
 grow_vertical = 2
 
-[node name="ProfileDropDown" type="Control" parent="."]
+[node name="ProfileDropDown" parent="." instance=ExtResource("14")]
 visible = false
 z_index = 3
 layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-script = ExtResource("14")
 
-[node name="NoticesPanel" type="Control" parent="."]
+[node name="NoticesPanel" parent="." instance=ExtResource("15")]
 visible = false
 z_index = 3
 layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-script = ExtResource("15")
 
 [node name="TopBar" parent="." instance=ExtResource("13")]
 z_index = 3
 layout_mode = 1
 
-[node name="StatusNote" type="Control" parent="."]
+[node name="StatusNote" parent="." instance=ExtResource("17")]
+visible = false
 z_index = 3
 layout_mode = 0
-offset_right = 300.0
-offset_bottom = 67.0
-mouse_filter = 2
-script = ExtResource("17")
 
 [node name="ExitMemo" parent="." instance=ExtResource("11")]
+visible = false
 z_index = 4
 layout_mode = 1
 
 [node name="ProfileFile" parent="." instance=ExtResource("12")]
+visible = false
 z_index = 4
 layout_mode = 1
 
 [node name="SettingsMemo" parent="." instance=ExtResource("16")]
+visible = false
 z_index = 4
 layout_mode = 1
+
+[node name="SceneExit" type="ColorRect" parent="."]
+visible = false
+z_index = 10
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.07, 0.06, 0.05, 1)
+script = ExtResource("32")
+
+[node name="Overlays" type="Node" parent="." node_paths=PackedStringArray("menu", "menu_rail", "top_bar", "status_note", "profile_drop_down", "notices_panel", "exit_memo", "profile_file", "settings_memo")]
+script = ExtResource("30")
+menu = NodePath("..")
+menu_rail = NodePath("../MenuRail")
+top_bar = NodePath("../TopBar")
+status_note = NodePath("../StatusNote")
+profile_drop_down = NodePath("../ProfileDropDown")
+notices_panel = NodePath("../NoticesPanel")
+exit_memo = NodePath("../ExitMemo")
+profile_file = NodePath("../ProfileFile")
+settings_memo = NodePath("../SettingsMemo")
+
+[node name="ProfileFlow" type="Node" parent="." node_paths=PackedStringArray("overlays", "menu_rail", "top_bar", "profile_card", "profile_drop_down", "profile_file", "notices_panel")]
+script = ExtResource("31")
+overlays = NodePath("../Overlays")
+menu_rail = NodePath("../MenuRail")
+top_bar = NodePath("../TopBar")
+profile_card = NodePath("../ProfileCard")
+profile_drop_down = NodePath("../ProfileDropDown")
+profile_file = NodePath("../ProfileFile")
+notices_panel = NodePath("../NoticesPanel")

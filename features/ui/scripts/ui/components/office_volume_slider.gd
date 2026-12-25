@@ -1,3 +1,4 @@
+@tool
 class_name OfficeVolumeSlider
 extends HSlider
 
@@ -24,6 +25,12 @@ const STEP := 10.0
 ## Keeps the caption and value clear of the focus ring; the value only takes what its column
 ## has left, so it never comes closer than VALUE_GAP to the track.
 const TEXT_INSET := 6.0
+const _DEFAULT_ICONS: Array[StringName] = [
+	&"grabber", &"grabber_highlight", &"grabber_disabled", &"tick"
+]
+const _DEFAULT_STYLES: Array[StringName] = [
+	&"slider", &"grabber_area", &"grabber_area_highlight", &"focus"
+]
 
 @export var caption := "MUSIC":
 	set(value):
@@ -49,14 +56,7 @@ func _init() -> void:
 	focus_mode = Control.FOCUS_ALL
 	custom_minimum_size.y = ROW_HEIGHT
 	mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	# Everything is drawn in _draw; the default slider art is switched off.
-	var empty_texture := ImageTexture.create_from_image(
-		Image.create_empty(1, 1, false, Image.FORMAT_RGBA8)
-	)
-	for icon: StringName in [&"grabber", &"grabber_highlight", &"grabber_disabled", &"tick"]:
-		add_theme_icon_override(icon, empty_texture)
-	for style: StringName in [&"slider", &"grabber_area", &"grabber_area_highlight", &"focus"]:
-		add_theme_stylebox_override(style, StyleBoxEmpty.new())
+	_hide_default_art()
 	mouse_entered.connect(_set_hovered.bind(true))
 	mouse_exited.connect(_set_hovered.bind(false))
 	value_changed.connect(_on_value_changed)
@@ -74,6 +74,32 @@ func _ready() -> void:
 	)
 	_track_style = _bar_style(OfficeUiStyle.KRAFT_LIGHT, TRACK_BORDER)
 	_fill_style = _bar_style(OfficeUiStyle.KRAFT_DARK, TRACK_BORDER)
+
+
+func _notification(what: int) -> void:
+	# Screen readers hear the same words as the screen: "Off" at 0, otherwise "N%".
+	if what == NOTIFICATION_ACCESSIBILITY_UPDATE:
+		var element := get_accessibility_element()
+		if element.is_valid():
+			AccessibilityServer.update_set_value(element, value_text(value))
+	if what == NOTIFICATION_EDITOR_PRE_SAVE:
+		for icon: StringName in _DEFAULT_ICONS:
+			remove_theme_icon_override(icon)
+		for style: StringName in _DEFAULT_STYLES:
+			remove_theme_stylebox_override(style)
+	elif what == NOTIFICATION_EDITOR_POST_SAVE:
+		_hide_default_art()
+
+
+## Everything is drawn in _draw.
+func _hide_default_art() -> void:
+	var empty_texture := ImageTexture.create_from_image(
+		Image.create_empty(1, 1, false, Image.FORMAT_RGBA8)
+	)
+	for icon: StringName in _DEFAULT_ICONS:
+		add_theme_icon_override(icon, empty_texture)
+	for style: StringName in _DEFAULT_STYLES:
+		add_theme_stylebox_override(style, StyleBoxEmpty.new())
 
 
 ## "Off" at 0, otherwise "N%".
@@ -202,14 +228,6 @@ func _set_value_at(x: float) -> void:
 func _set_hovered(hovered: bool) -> void:
 	_hovered = hovered
 	queue_redraw()
-
-
-func _notification(what: int) -> void:
-	# Screen readers hear the same words as the screen: "Off" at 0, otherwise "N%".
-	if what == NOTIFICATION_ACCESSIBILITY_UPDATE:
-		var element := get_accessibility_element()
-		if element.is_valid():
-			AccessibilityServer.update_set_value(element, value_text(value))
 
 
 func _on_value_changed(_new_value: float) -> void:
