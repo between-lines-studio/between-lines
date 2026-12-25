@@ -604,7 +604,7 @@ func _setup_floor_predictions() -> void:
 		if concept_snap.concept_key != &"":
 			key_map[concept_snap.concept_key] = concept_snap.object_id
 			if not label_map.has(concept_snap.object_id):
-				label_map[concept_snap.object_id] = concept_snap.object_label
+				label_map[concept_snap.object_id] = concept_snap.display_label
 
 	var built := PuzzlePredictionBuilder.build_from_assignment_lines(code_text, key_map, label_map)
 	var targets: Array[PredictionTarget] = built["targets"]
