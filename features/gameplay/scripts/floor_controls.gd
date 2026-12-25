@@ -580,9 +580,9 @@ func _resolve_or_spawn_pip() -> void:
 		return
 	if _player != null:
 		_pip_actor.scale = _player.scale
-	_floor_root.add_child(_pip_actor)
+	add_child(_pip_actor)
 	var pip_home := DEFAULT_PIP_HOME_POSITION
-	var console_slot := _slots_by_id.get(RUN_CONSOLE_OBJECT_ID) as InteractableObjectSlot
+	var console_slot := _find_run_console_slot(_floor_root)
 	if console_slot != null and is_instance_valid(console_slot):
 		pip_home = console_slot.global_position + PIP_RUN_CONSOLE_OFFSET
 	_pip_actor.set_home_position(pip_home)
