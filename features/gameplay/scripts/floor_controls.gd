@@ -45,6 +45,7 @@ var _proximity_focused_id: StringName = &""
 var _sidebar_layer: CanvasLayer = null
 var _backdrop_catcher: Control = null
 var _memo_panel: Control = null
+var _order_sidebar: ActionOrderSidebar = null
 var _held_item_label: Label = null
 var _sidebar_open: bool = false
 
@@ -64,6 +65,7 @@ func _ready() -> void:
 	_registry.focus_changed.connect(_on_focus_changed)
 	_registry.interaction_triggered.connect(_on_interaction_triggered)
 	_concept_actions.held_item_changed.connect(_on_held_item_changed)
+	_concept_actions.recorded_steps_changed.connect(_on_recorded_steps_changed)
 
 	_bind_floor_interactables()
 	_resolve_or_spawn_player()
@@ -262,10 +264,20 @@ func _setup_held_item_hud() -> void:
 	_sidebar_layer.add_child(hud_panel)
 	_on_held_item_changed(_concept_actions.get_held_item_label())
 
+	_order_sidebar = ActionOrderSidebar.new()
+	_sidebar_layer.add_child(_order_sidebar)
+	_order_sidebar.set_panel_visible(_sidebar_open)
+	_order_sidebar.set_steps(_concept_actions.get_recorded_steps())
+
 
 func _on_held_item_changed(item_label: String) -> void:
 	if _held_item_label != null:
 		_held_item_label.text = "Current item in hand: %s" % item_label
+
+
+func _on_recorded_steps_changed(steps: Array[Dictionary]) -> void:
+	if _order_sidebar != null:
+		_order_sidebar.set_steps(steps)
 
 
 func _poll_memo_panel_collapse_state() -> void:
@@ -280,6 +292,8 @@ func _sync_sidebar_state(is_open: bool) -> void:
 	_sidebar_open = is_open
 	if _backdrop_catcher != null:
 		_backdrop_catcher.visible = is_open
+	if _order_sidebar != null:
+		_order_sidebar.set_panel_visible(is_open)
 	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE if is_open else Input.MOUSE_MODE_HIDDEN)
 	sidebar_visibility_changed.emit(is_open)
 

@@ -34,6 +34,7 @@ var _slots_by_id: Dictionary = {}
 var _last_player_position: Vector3 = Vector3.INF
 var _player_facing_direction: Vector2 = Vector2(0.0, -1.0)
 var _proximity_focused_id: StringName = &""
+var _order_sidebar: ActionOrderSidebar = null
 var _held_item_label: Label = null
 var _sidebar_open: bool = false
 
@@ -121,6 +122,8 @@ func mount_sidebar(sidebar_control: Control) -> void:
 
 func set_sidebar_open(is_open: bool) -> void:
 	_sidebar_open = is_open
+	if _order_sidebar != null:
+		_order_sidebar.set_panel_visible(is_open)
 	if _sidebar_overlay != null:
 		_sidebar_overlay.visible = is_open
 	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE if is_open else Input.MOUSE_MODE_HIDDEN)
@@ -235,7 +238,9 @@ func _reset_registry() -> void:
 	_registry.interaction_triggered.connect(_on_interaction_triggered)
 	_registry.interaction_blocked.connect(_on_interaction_blocked)
 	_concept_actions.held_item_changed.connect(_on_held_item_changed)
+	_concept_actions.recorded_steps_changed.connect(_on_recorded_steps_changed)
 	_on_held_item_changed(_concept_actions.get_held_item_label())
+	_on_recorded_steps_changed(_concept_actions.get_recorded_steps())
 
 
 func _disable_floor_preview_cameras(node: Node) -> void:
@@ -441,7 +446,17 @@ func _setup_held_item_hud() -> void:
 	hud_layer.add_child(hud_panel)
 	_on_held_item_changed(_concept_actions.get_held_item_label())
 
+	_order_sidebar = ActionOrderSidebar.new()
+	hud_layer.add_child(_order_sidebar)
+	_order_sidebar.set_panel_visible(_sidebar_open)
+	_order_sidebar.set_steps(_concept_actions.get_recorded_steps())
+
 
 func _on_held_item_changed(item_label: String) -> void:
 	if _held_item_label != null:
 		_held_item_label.text = "Current item in hand: %s" % item_label
+
+
+func _on_recorded_steps_changed(steps: Array[Dictionary]) -> void:
+	if _order_sidebar != null:
+		_order_sidebar.set_steps(steps)

@@ -76,11 +76,7 @@ func _test_floor_1_discovery_and_behaviors() -> void:
 	_expect(actions.get_held_token_id() == &"badge_token_1", "must hold badge_token_1")
 	_expect(
 		actions.get_object_order_number(&"badge_token_1") == 2,
-		"picking up first token after tray check must receive circled order number 2"
-	)
-	_expect(
-		actions.has_ghost_marker(&"badge_token_1"),
-		"taking token must leave invisible ghost order marker at home spot"
+		"picking up first token after tray check must receive order number 2"
 	)
 	_expect(not badge_model_1.visible, "taken token mesh must be hidden while carried")
 	_expect(
@@ -109,10 +105,6 @@ func _test_floor_1_discovery_and_behaviors() -> void:
 			and tray_entries[1]["text"] == "Badge Tray: 1"
 		),
 		"FIFO rows must retain each step's snapshot text in order"
-	)
-	_expect(
-		actions.has_ghost_marker(&"badge_token_1"),
-		"ghost order marker must remain at supply spot after token is placed on tray"
 	)
 	_expect(
 		concept_registry.get_concept_snapshot_by_key(&"badges").value_current == 1,
@@ -204,13 +196,27 @@ func _test_floor_1_discovery_and_behaviors() -> void:
 	)
 	_expect(counter_text.text == "1", "NumericCounter must display 1")
 
-	# Non-token objects (board, counter, empty tray) also receive sequential order numbers.
+	# Single active blue highlight: selecting numeric_counter clears display_board's blue highlight.
+	interaction_registry.focus_object(&"display_board")
+	interaction_registry.select_focused_object()
 	_expect(actions.use_object(&"display_board"), "using display_board must succeed")
 	_expect(
-		actions.get_object_order_number(&"display_board") > 1,
-		"display_board must receive sequential order number"
+		(
+			interaction_registry.get_indicator_snapshot(&"display_board").indicator_state
+			== INDICATOR_STATE.SELECTED
+		),
+		"display_board must be SELECTED after press"
 	)
+	interaction_registry.focus_object(&"numeric_counter")
+	interaction_registry.select_focused_object()
 	_expect(actions.use_object(&"numeric_counter"), "using numeric_counter must succeed")
+	_expect(
+		(
+			interaction_registry.get_indicator_snapshot(&"display_board").indicator_state
+			== INDICATOR_STATE.IDLE
+		),
+		"previous blue highlight must clear when newer object is interacted"
+	)
 	_expect(
 		(
 			actions.get_object_order_number(&"numeric_counter")
@@ -221,7 +227,7 @@ func _test_floor_1_discovery_and_behaviors() -> void:
 
 	# Reset restores all trays, chairs, tokens, and counter.
 	actions.reset_room_objects()
-	_expect(not actions.has_ghost_marker(&"badge_token_1"), "reset must clear ghost order markers")
+	_expect(actions.get_recorded_steps().is_empty(), "reset must clear recorded sidebar steps")
 	_expect(actions.get_tray_token_count(&"badge_tray") == 0, "reset must clear badge_tray")
 	_expect(actions.get_tray_token_count(&"visitor_tray") == 0, "reset must clear visitor_tray")
 	_expect(
