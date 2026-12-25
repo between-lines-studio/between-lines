@@ -96,7 +96,7 @@ func begin_step_action(object_position: Vector3, step: TraceExecutionStep, is_ma
 		if not step.action_description.is_empty()
 		else step.expected_state_label
 	)
-	_active_status_text = ("OK: %s" % action_text if is_match else "Mismatch: %s" % action_text)
+	_active_status_text = (action_text if is_match else "Mismatch: %s" % action_text)
 	_set_status_badge("L%d Checking..." % step.line_number, COLOR_CHECKING)
 
 

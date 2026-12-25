@@ -54,7 +54,7 @@ func _test_pip_actor_walks_checks_and_emits_completion() -> void:
 		pip.step_actor(0.05)
 
 	_expect(completed_steps == [0], "Pip must emit step_animation_completed after check hold")
-	_expect(pip.get_status_text().contains("OK:"), "Pip badge must show OK status on match")
+	_expect(pip.get_status_text() == "guests = 3", "Pip badge must show matched value without OK")
 	_expect(not pip.is_busy(), "Pip must be idle after completing step")
 	root.remove_child(pip)
 	pip.free()
@@ -78,6 +78,12 @@ func _test_state_visual_display_shows_changes_and_hides_when_idle() -> void:
 	visualizer.apply_step_update(&"numeric_counter", 7, 3, VISUAL_STATE.CHANGED, "count = 7")
 	_expect(display.is_badge_visible(), "updated object badge must become visible")
 	_expect(display.get_displayed_text() == "count = 7", "badge must display updated value")
+
+	visualizer.complete_execution()
+	_expect(
+		display.get_displayed_text() == "count = 7",
+		"completed badge must show value without OK prefix"
+	)
 
 	visualizer.mark_object_error(&"numeric_counter", "Got 2 (expected 7)", 3)
 	_expect(display.get_displayed_text().begins_with("! "), "error badge must prefix warning")

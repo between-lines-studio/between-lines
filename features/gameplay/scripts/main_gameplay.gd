@@ -489,20 +489,22 @@ func _on_interaction_triggered(snapshot: InteractionIndicatorSnapshot) -> void:
 		_update_status_hud()
 		return
 
-	var target_id := _prediction_session.resolve_target_id_for_object(snapshot.object_id)
-	var holding_token := _concept_actions.get_held_token_id() != &""
-	if target_id != &"" and not _prediction_session.is_locked() and not holding_token:
-		_open_prediction_dialog(snapshot.object_id, snapshot.object_label, target_id)
-		_update_status_hud()
-		return
-
-	_concept_actions.use_object(snapshot.object_id)
-	if target_id != &"" and not _prediction_session.is_locked():
+	var handled := _concept_actions.use_object(snapshot.object_id)
+	if handled and not _prediction_session.is_locked():
 		var concept_snap := _concept_registry.get_concept_snapshot(snapshot.object_id)
 		if concept_snap != null:
 			_prediction_session.record_prediction_by_object(
 				snapshot.object_id, concept_snap.value_current
 			)
+		elif (
+			_concept_actions.get_prop_role(snapshot.object_id)
+			== RoomConceptActions.PropRole.COUNTABLE
+		):
+			var chairs_snap := _concept_registry.get_concept_snapshot_by_key(&"chairs")
+			if chairs_snap != null:
+				_prediction_session.record_prediction_by_object(
+					chairs_snap.object_id, chairs_snap.value_current
+				)
 	if _player != null and is_instance_valid(_player):
 		_update_proximity_focus()
 	if _event_label != null:
@@ -548,7 +550,7 @@ func _on_trace_execution_finished(all_matched: bool, first_mismatch_step: int) -
 	if not all_matched:
 		_prediction_session.reopen_for_revision()
 	if _pip_actor != null:
-		var summary := "Trace OK!" if all_matched else "Mismatch @ step %d" % first_mismatch_step
+		var summary := "All matched!" if all_matched else "Mismatch @ step %d" % first_mismatch_step
 		_pip_actor.return_home(summary, all_matched)
 	if _event_label != null:
 		_event_label.text = (

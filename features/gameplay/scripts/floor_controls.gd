@@ -17,8 +17,8 @@ const RUN_CONSOLE_OBJECT_ID := &"run_console"
 const MEMO_PANEL_SCENE_PATH := "res://features/ui/scenes/ui/hud/office_memo_panel.tscn"
 const ORDER_SIDEBAR_SCENE_PATH := "res://features/ui/scenes/ui/hud/action_order_sidebar.tscn"
 const HELD_ITEM_BANNER_SCENE_PATH := "res://features/ui/scenes/ui/hud/held_item_banner.tscn"
-const DEFAULT_PIP_HOME_POSITION := Vector3(-2.4, 0.0, 3.2)
-const DEFAULT_RUN_CONSOLE_POSITION := Vector3(-1.4, 0.0, 2.2)
+const DEFAULT_PIP_HOME_POSITION := Vector3(-4.2, 0.0, 1.2)
+const DEFAULT_RUN_CONSOLE_POSITION := Vector3(-3.2, 0.0, 1.4)
 const INTERACTION_RANGE_METERS := 0.5
 const FALLBACK_OBJECT_RADIUS := 0.55
 const FORWARD_RAY_LENGTH := 1.6
@@ -62,8 +62,6 @@ var _backdrop_catcher: Control = null
 var _memo_panel: Control = null
 var _order_sidebar: ActionOrderSidebar = null
 var _held_item_banner: HeldItemBanner = null
-var _prediction_overlay: CanvasLayer = null
-var _prediction_dialog: PredictionInputDialog = null
 var _sidebar_open: bool = false
 
 
@@ -94,7 +92,6 @@ func _ready() -> void:
 	_setup_camera_zoom_rig()
 	_setup_sidebar_overlay()
 	_setup_held_item_hud()
-	_setup_prediction_overlay()
 	_setup_floor_predictions()
 	_sync_sidebar_state(false)
 
@@ -359,11 +356,6 @@ func _on_memo_action_requested(action: StringName) -> void:
 func _handle_key_event(key_event: InputEventKey) -> void:
 	if not key_event.pressed or key_event.echo:
 		return
-	if _is_prediction_dialog_open():
-		if key_event.keycode == KEY_ESCAPE:
-			_close_prediction_dialog()
-			get_viewport().set_input_as_handled()
-		return
 	if key_event.keycode == KEY_TAB:
 		set_sidebar_open(not _sidebar_open)
 		get_viewport().set_input_as_handled()
@@ -385,7 +377,7 @@ func _handle_key_event(key_event: InputEventKey) -> void:
 
 
 func _handle_mouse_button_event(mouse_event: InputEventMouseButton) -> void:
-	if not mouse_event.pressed or _sidebar_open or _is_prediction_dialog_open():
+	if not mouse_event.pressed or _sidebar_open:
 		return
 	if mouse_event.button_index == MOUSE_BUTTON_WHEEL_UP:
 		_zoom_controller.zoom_by_steps(-1.0)
@@ -530,21 +522,26 @@ func _on_interaction_triggered(snapshot: InteractionIndicatorSnapshot) -> void:
 		activate_run_console()
 		return
 
-	var target_id := _prediction_session.resolve_target_id_for_object(snapshot.object_id)
-	var holding_token := _concept_actions.get_held_token_id() != &""
-	if target_id != &"" and not _prediction_session.is_locked() and not holding_token:
-		_open_prediction_dialog(snapshot.object_id, snapshot.object_label, target_id)
-		return
-
-	_concept_actions.use_object(snapshot.object_id)
-	if target_id != &"" and not _prediction_session.is_locked():
-		var concept_snap := _concept_registry.get_concept_snapshot(snapshot.object_id)
-		if concept_snap != null:
-			_prediction_session.record_prediction_by_object(
-				snapshot.object_id, concept_snap.value_current
-			)
+	# Physical interactions (placing tokens in trays, checking empty trays for 0,
+	# counting chairs, stepping counters) directly record the player's prediction.
+	var handled := _concept_actions.use_object(snapshot.object_id)
+	if handled and not _prediction_session.is_locked():
+		_record_prediction_from_interaction(snapshot.object_id)
 	if _player != null and is_instance_valid(_player):
 		_update_proximity_focus()
+
+
+func _record_prediction_from_interaction(object_id: StringName) -> void:
+	var concept_snap := _concept_registry.get_concept_snapshot(object_id)
+	if concept_snap != null:
+		_prediction_session.record_prediction_by_object(object_id, concept_snap.value_current)
+		return
+	if _concept_actions.get_prop_role(object_id) == RoomConceptActions.PropRole.COUNTABLE:
+		var chairs_snap := _concept_registry.get_concept_snapshot_by_key(&"chairs")
+		if chairs_snap != null:
+			_prediction_session.record_prediction_by_object(
+				chairs_snap.object_id, chairs_snap.value_current
+			)
 
 
 func _ensure_run_console() -> void:
@@ -580,31 +577,14 @@ func _resolve_or_spawn_pip() -> void:
 	_pip_actor = packed.instantiate() as PipExecutionActor
 	if _pip_actor == null:
 		return
+	if _player != null:
+		_pip_actor.scale = _player.scale
 	_floor_root.add_child(_pip_actor)
 	_pip_actor.set_home_position(DEFAULT_PIP_HOME_POSITION)
 	_pip_actor.step_animation_completed.connect(_on_pip_step_animation_completed)
 	if _player != null:
 		_pip_actor.set_other_characters([_player])
 		_player.set_other_characters([_pip_actor])
-
-
-func _setup_prediction_overlay() -> void:
-	_prediction_overlay = CanvasLayer.new()
-	_prediction_overlay.name = "PredictionOverlay"
-	_prediction_overlay.layer = 15
-	add_child(_prediction_overlay)
-
-	var center := CenterContainer.new()
-	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	center.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_prediction_overlay.add_child(center)
-
-	_prediction_dialog = PredictionInputDialog.new()
-	_prediction_dialog.name = "PredictionInputDialog"
-	_prediction_dialog.prediction_confirmed.connect(_on_prediction_confirmed)
-	_prediction_dialog.prediction_cleared.connect(_on_prediction_cleared)
-	_prediction_dialog.dialog_cancelled.connect(_on_prediction_dialog_cancelled)
-	center.add_child(_prediction_dialog)
 
 
 func _setup_floor_predictions() -> void:
@@ -618,9 +598,13 @@ func _setup_floor_predictions() -> void:
 		var slot := _slots_by_id[obj_id] as InteractableObjectSlot
 		if slot != null and is_instance_valid(slot):
 			label_map[obj_id] = slot.object_label
-		var concept_snap := _concept_registry.get_concept_snapshot(obj_id)
-		if concept_snap != null and concept_snap.concept_key != &"":
-			key_map[concept_snap.concept_key] = obj_id
+	for concept_snap: ConceptObjectSnapshot in _concept_registry.get_all_snapshots():
+		if concept_snap == null or concept_snap.object_id == RUN_CONSOLE_OBJECT_ID:
+			continue
+		if concept_snap.concept_key != &"":
+			key_map[concept_snap.concept_key] = concept_snap.object_id
+			if not label_map.has(concept_snap.object_id):
+				label_map[concept_snap.object_id] = concept_snap.object_label
 
 	var built := PuzzlePredictionBuilder.build_from_assignment_lines(code_text, key_map, label_map)
 	var targets: Array[PredictionTarget] = built["targets"]
@@ -680,71 +664,12 @@ func _collect_object_positions() -> Dictionary:
 		var slot := _slots_by_id[obj_id] as InteractableObjectSlot
 		if is_instance_valid(slot):
 			positions[obj_id] = slot.global_position
+			if (
+				not positions.has(&"group_chairs")
+				and _concept_actions.get_prop_role(obj_id) == RoomConceptActions.PropRole.COUNTABLE
+			):
+				positions[&"group_chairs"] = slot.global_position
 	return positions
-
-
-func _is_prediction_dialog_open() -> bool:
-	return _prediction_dialog != null and _prediction_dialog.visible
-
-
-func _open_prediction_dialog(
-	object_id: StringName, object_label: String, target_id: StringName
-) -> void:
-	if _prediction_dialog == null:
-		return
-	var target := _prediction_session.get_target(target_id)
-	var existing_entry := _prediction_session.get_entry(target_id)
-	var existing_text := str(existing_entry.predicted_value) if existing_entry != null else ""
-	var type_hint := target.value_type_hint if target != null else ""
-	if _player != null:
-		_player.set_input_enabled(false)
-	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
-	_prediction_dialog.open_for_target(object_id, object_label, existing_text, type_hint)
-
-
-func _close_prediction_dialog() -> void:
-	if _prediction_dialog != null:
-		_prediction_dialog.close_dialog()
-	if not _sidebar_open:
-		Input.set_mouse_mode(Input.MOUSE_MODE_HIDDEN)
-		if _player != null:
-			_player.set_input_enabled(true)
-
-
-func _on_prediction_confirmed(object_id: StringName, raw_value: String) -> void:
-	var target_id := _prediction_session.resolve_target_id_for_object(object_id)
-	var target := _prediction_session.get_target(target_id)
-	var type_hint := target.value_type_hint if target != null else ""
-	var parsed_value: Variant = PredictionExecutionBridge.parse_predicted_value(
-		raw_value, type_hint
-	)
-	if _prediction_session.record_prediction_by_object(object_id, parsed_value):
-		if _state_visualizer.has_object(object_id):
-			var line_num := target.line_number if target != null else 0
-			_state_visualizer.apply_step_update(
-				object_id,
-				parsed_value,
-				line_num,
-				ObjectStateSnapshot.VisualState.CHANGED,
-				"Predicted: %s" % str(parsed_value)
-			)
-		_concept_actions.show_custom_operation(object_id, "Predicted: %s" % str(parsed_value))
-	_close_prediction_dialog()
-
-
-func _on_prediction_cleared(object_id: StringName) -> void:
-	var target_id := _prediction_session.resolve_target_id_for_object(object_id)
-	if target_id != &"":
-		_prediction_session.clear_prediction(target_id)
-	if _state_visualizer.has_object(object_id):
-		_state_visualizer.apply_step_update(
-			object_id, 0, 0, ObjectStateSnapshot.VisualState.IDLE, ""
-		)
-	_close_prediction_dialog()
-
-
-func _on_prediction_dialog_cancelled() -> void:
-	_close_prediction_dialog()
 
 
 func _on_trace_active_line_changed(line_number: int, _step_index: int) -> void:
@@ -756,7 +681,10 @@ func _on_trace_pip_action_requested(step: TraceExecutionStep, is_match: bool) ->
 	if _pip_actor == null:
 		return
 	var target_pos := DEFAULT_PIP_HOME_POSITION
-	if _state_slots_by_id.has(step.object_id):
+	var positions := _collect_object_positions()
+	if positions.has(step.object_id):
+		target_pos = positions[step.object_id]
+	elif _state_slots_by_id.has(step.object_id):
 		var state_slot := _state_slots_by_id[step.object_id] as ObjectStateVisualSlot
 		if is_instance_valid(state_slot):
 			target_pos = state_slot.global_position
@@ -777,5 +705,5 @@ func _on_trace_execution_finished(all_matched: bool, first_mismatch_step: int) -
 	if not all_matched:
 		_prediction_session.reopen_for_revision()
 	if _pip_actor != null:
-		var summary := "Trace OK!" if all_matched else "Mismatch @ step %d" % first_mismatch_step
+		var summary := "All matched!" if all_matched else "Mismatch @ step %d" % first_mismatch_step
 		_pip_actor.return_home(summary, all_matched)
