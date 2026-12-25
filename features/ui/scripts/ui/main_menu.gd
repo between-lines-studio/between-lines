@@ -71,6 +71,7 @@ var _can_continue := false
 
 
 func _ready() -> void:
+	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 	resized.connect(_layout_stage)
 	resized.connect(_anchor_panels)
 	_play_menu_music()
