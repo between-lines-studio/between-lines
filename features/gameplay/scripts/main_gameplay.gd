@@ -448,7 +448,7 @@ func _setup_held_item_hud() -> void:
 
 	_order_sidebar = ActionOrderSidebar.new()
 	hud_layer.add_child(_order_sidebar)
-	_order_sidebar.set_panel_visible(_sidebar_open)
+	_order_sidebar.set_panel_visible(_sidebar_open, false)
 	_order_sidebar.set_steps(_concept_actions.get_recorded_steps())
 
 

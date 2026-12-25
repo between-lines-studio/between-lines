@@ -13,8 +13,13 @@ const TEXT_INK := Color(0.22, 0.13, 0.07, 1.0)
 const TEXT_MUTED := Color(0.45, 0.36, 0.28, 1.0)
 const TEXT_LIGHT := Color(0.98, 0.94, 0.86, 1.0)
 
+const SLIDE_DURATION := 0.22
+const RIGHT_MARGIN := 16.0
+
 var _steps_container: VBoxContainer = null
 var _empty_label: Label = null
+var _slide_tween: Tween = null
+var _is_open: bool = false
 
 
 func _ready() -> void:
@@ -24,15 +29,45 @@ func _ready() -> void:
 	anchor_right = 1.0
 	anchor_bottom = 1.0
 	offset_top = 64.0
-	offset_right = -16.0
+	offset_right = -RIGHT_MARGIN
 	offset_bottom = -16.0
-	mouse_filter = Control.MOUSE_FILTER_STOP
+	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_build_layout()
 	set_steps([])
+	resized.connect(_snap_to_slide_state)
+	call_deferred(&"_snap_to_slide_state")
 
 
-func set_panel_visible(is_open: bool) -> void:
-	visible = is_open
+func set_panel_visible(is_open: bool, animate: bool = true) -> void:
+	_is_open = is_open
+	mouse_filter = Control.MOUSE_FILTER_STOP if is_open else Control.MOUSE_FILTER_IGNORE
+	if not is_inside_tree():
+		return
+	var target_x := _target_x_for_state(is_open)
+	if not animate:
+		if _slide_tween != null:
+			_slide_tween.kill()
+		position.x = target_x
+		return
+	if _slide_tween != null:
+		_slide_tween.kill()
+	_slide_tween = create_tween().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	_slide_tween.tween_property(self, "position:x", target_x, SLIDE_DURATION)
+
+
+func _snap_to_slide_state() -> void:
+	if _slide_tween != null and _slide_tween.is_running():
+		return
+	position.x = _target_x_for_state(_is_open)
+
+
+func _target_x_for_state(is_open: bool) -> float:
+	var viewport_width := get_viewport_rect().size.x
+	if viewport_width <= 0.0:
+		return position.x
+	if is_open:
+		return viewport_width - size.x - RIGHT_MARGIN
+	return viewport_width + RIGHT_MARGIN
 
 
 func set_steps(steps: Array[Dictionary]) -> void:
@@ -86,12 +121,6 @@ func _build_layout() -> void:
 	title.add_theme_color_override("font_color", TEXT_LIGHT)
 	title.add_theme_font_size_override("font_size", 20)
 	header_row.add_child(title)
-
-	var shortcut_hint := Label.new()
-	shortcut_hint.text = "[TAB]"
-	shortcut_hint.add_theme_color_override("font_color", Color(0.86, 0.78, 0.66, 0.9))
-	shortcut_hint.add_theme_font_size_override("font_size", 14)
-	header_row.add_child(shortcut_hint)
 
 	var body_margin := MarginContainer.new()
 	body_margin.size_flags_vertical = Control.SIZE_EXPAND_FILL

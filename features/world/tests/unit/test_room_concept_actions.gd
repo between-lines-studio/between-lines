@@ -101,10 +101,10 @@ func _test_floor_1_discovery_and_behaviors() -> void:
 	_expect(
 		(
 			tray_entries.size() == 2
-			and tray_entries[0]["text"] == "Badge Tray: 0"
-			and tray_entries[1]["text"] == "Badge Tray: 1"
+			and tray_entries[0]["text"] == "Badge Tray checked (badge_tray = 0)"
+			and tray_entries[1]["text"] == "Badge Token 1 placed (badge_tray = 1)"
 		),
-		"FIFO rows must retain each step's snapshot text in order"
+		"FIFO rows must retain each step's action description and value in order"
 	)
 	_expect(
 		concept_registry.get_concept_snapshot_by_key(&"badges").value_current == 1,

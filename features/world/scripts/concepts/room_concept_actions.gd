@@ -195,20 +195,24 @@ func use_object(object_id: StringName) -> bool:
 			var was_open := bool(before_gate.value_current) if before_gate != null else false
 			handled = _concept_registry.perform_player_action(object_id, ACTION.TOGGLE_GATE)
 			if handled:
-				_record_interaction_order(object_id, &"toggle_gate")
 				var gate_label := _get_object_label(object_id)
 				var state_verb := "closed" if was_open else "opened"
-				show_custom_operation(object_id, "%s %s" % [gate_label, state_verb])
+				var detail := "%s %s" % [gate_label, state_verb]
+				_record_interaction_order(object_id, &"toggle_gate", detail)
+				show_custom_operation(object_id, detail)
 		PropRole.INFO_BOARD:
 			handled = _concept_registry.perform_player_action(object_id, ACTION.INSPECT)
 			if handled:
-				_record_interaction_order(object_id, &"check_board")
 				var board_label := _get_object_label(object_id)
-				show_custom_operation(object_id, "%s checked" % board_label)
-				action_message_emitted.emit(object_id, "%s checked" % board_label, false)
+				var detail := "%s checked" % board_label
+				_record_interaction_order(object_id, &"check_board", detail)
+				show_custom_operation(object_id, detail)
+				action_message_emitted.emit(object_id, detail, false)
 		_:
 			handled = true
-			_record_interaction_order(object_id, &"interact")
+			_record_interaction_order(
+				object_id, &"interact", "%s used" % _get_object_label(object_id)
+			)
 
 	if handled and role != PropRole.TOKEN:
 		_last_selected_object_id = object_id
@@ -401,10 +405,11 @@ func _use_token(token_id: StringName) -> bool:
 	if _held_token_id == token_id:
 		_restore_token_home(token_id)
 		_held_token_id = &""
-		_record_interaction_order(token_id, &"return_token")
+		var return_detail := "%s returned" % _get_object_label(token_id)
+		_record_interaction_order(token_id, &"return_token", return_detail)
 		held_item_changed.emit(get_held_item_label())
-		show_custom_operation(token_id, "%s returned" % _get_object_label(token_id))
-		action_message_emitted.emit(token_id, "Returned token", false)
+		show_custom_operation(token_id, return_detail)
+		action_message_emitted.emit(token_id, return_detail, false)
 		return true
 
 	if _token_tray_by_id.has(token_id):
@@ -416,13 +421,14 @@ func _use_token(token_id: StringName) -> bool:
 
 	_held_token_id = token_id
 	_set_token_mesh_visible(token_id, false)
-	_record_interaction_order(token_id, &"pick_token")
+	var obtain_detail := "%s obtained" % _get_object_label(token_id)
+	_record_interaction_order(token_id, &"pick_token", obtain_detail)
 	_reset_object_indicator_idle(token_id)
 	var kind := String(_token_kinds_by_id.get(token_id, ""))
 	token_picked_up.emit(token_id, kind)
 	held_item_changed.emit(get_held_item_label())
-	show_custom_operation(token_id, "%s obtained" % _get_object_label(token_id))
-	action_message_emitted.emit(token_id, "Picked up %s token" % kind, false)
+	show_custom_operation(token_id, obtain_detail)
+	action_message_emitted.emit(token_id, obtain_detail, false)
 	return true
 
 
@@ -434,17 +440,23 @@ func _use_tray(tray_id: StringName) -> bool:
 			var current := _concept_registry.get_concept_snapshot_by_key(variable_key)
 			var count := int(current.value_current) if current != null else 0
 			_update_display_counters(count)
-			_record_interaction_order(tray_id, &"check_tray")
 			var tray_label := _get_object_label(tray_id)
+			var check_detail := "%s checked (%s = %d)" % [tray_label, String(tray_id), count]
+			_record_interaction_order(tray_id, &"check_tray", check_detail)
 			show_custom_operation(tray_id, "%s checked" % tray_label)
-			action_message_emitted.emit(tray_id, "%s = %d" % [String(variable_key), count], false)
+			action_message_emitted.emit(tray_id, check_detail, false)
 			return true
 		var last_token_id := placed_list[placed_list.size() - 1] as StringName
 		_remove_token_from_tray(last_token_id, tray_id)
 		_held_token_id = last_token_id
 		_set_token_mesh_visible(last_token_id, false)
 		_reset_object_indicator_idle(last_token_id)
-		_record_interaction_order(tray_id, &"remove_token")
+		var remove_count := get_tray_token_count(tray_id)
+		var remove_detail := (
+			"%s obtained (%s = %d)"
+			% [_get_object_label(last_token_id), String(tray_id), remove_count]
+		)
+		_record_interaction_order(tray_id, &"remove_token", remove_detail)
 		token_picked_up.emit(last_token_id, String(_token_kinds_by_id.get(last_token_id, "")))
 		held_item_changed.emit(get_held_item_label())
 		show_custom_operation(tray_id, "%s obtained" % _get_object_label(last_token_id))
@@ -471,7 +483,10 @@ func _use_tray(tray_id: StringName) -> bool:
 	_reset_object_indicator_idle(token_id)
 	_apply_value_display(tray_id, str(next_count))
 	_update_display_counters(next_count)
-	_record_interaction_order(tray_id, &"place_token")
+	var place_detail := (
+		"%s placed (%s = %d)" % [_get_object_label(token_id), String(tray_id), next_count]
+	)
+	_record_interaction_order(tray_id, &"place_token", place_detail)
 	var variable_name := String(_tray_variable_keys_by_id[tray_id])
 	show_custom_operation(tray_id, "%s placed" % _get_object_label(token_id))
 	token_placed.emit(token_id, tray_id, next_count)
@@ -497,7 +512,10 @@ func _use_countable_prop(prop_id: StringName) -> bool:
 	var updated := _concept_registry.get_concept_snapshot_by_key(group_key)
 	var new_count := int(updated.value_current)
 	_update_display_counters(new_count)
-	_record_interaction_order(prop_id, &"count_prop")
+	var count_detail := (
+		"%s counted (%s = %d)" % [_get_object_label(prop_id), String(group_key), new_count]
+	)
+	_record_interaction_order(prop_id, &"count_prop", count_detail)
 	show_custom_operation(prop_id, "%s counted" % _get_object_label(prop_id))
 	prop_counted.emit(prop_id, group_key, new_count)
 	action_message_emitted.emit(prop_id, "%s = %d" % [String(group_key), new_count], false)
@@ -512,9 +530,10 @@ func _use_counter_display(counter_id: StringName) -> bool:
 	# shared NumericCounter inspects its current value.
 	if String(counter_id).to_lower() == "numeric_counter":
 		_concept_registry.perform_player_action(counter_id, ACTION.INSPECT)
-		_record_interaction_order(counter_id, &"check_counter")
-		show_custom_operation(counter_id, "%s checked" % _get_object_label(counter_id))
-		action_message_emitted.emit(counter_id, "Checked counter", false)
+		var inspect_detail := "%s checked" % _get_object_label(counter_id)
+		_record_interaction_order(counter_id, &"check_counter", inspect_detail)
+		show_custom_operation(counter_id, inspect_detail)
+		action_message_emitted.emit(counter_id, inspect_detail, false)
 		return true
 
 	if not _concept_registry.perform_player_action(counter_id, ACTION.INCREMENT):
@@ -524,7 +543,11 @@ func _use_counter_display(counter_id: StringName) -> bool:
 	var counter_node := _get_visual_node(counter_id)
 	_set_counter_label_text(counter_node, str(next_value))
 	_apply_value_display(counter_id, str(next_value))
-	_record_interaction_order(counter_id, &"step_counter")
+	var step_detail := (
+		"%s updated (%s = %d)"
+		% [_get_object_label(counter_id), String(snapshot.concept_key), next_value]
+	)
+	_record_interaction_order(counter_id, &"step_counter", step_detail)
 	show_custom_operation(counter_id, "%s updated" % _get_object_label(counter_id))
 	return true
 
@@ -598,7 +621,13 @@ func _clear_previous_selected_highlight(next_object_id: StringName) -> void:
 	_last_selected_object_id = &""
 
 
-func _record_interaction_order(object_id: StringName, action_key: StringName) -> int:
+func record_custom_step(object_id: StringName, action_key: StringName, detail_text: String) -> int:
+	return _record_interaction_order(object_id, action_key, detail_text)
+
+
+func _record_interaction_order(
+	object_id: StringName, action_key: StringName, detail_text: String = ""
+) -> int:
 	if object_id == _last_recorded_object_id and action_key == _last_recorded_action_key:
 		return get_object_order_number(object_id)
 
@@ -610,7 +639,7 @@ func _record_interaction_order(object_id: StringName, action_key: StringName) ->
 	if not _order_history_by_id.has(object_id):
 		_order_history_by_id[object_id] = []
 	var entries: Array = _order_history_by_id[object_id]
-	var row_text := _format_order_row_text(object_id)
+	var row_text := detail_text if not detail_text.is_empty() else _format_order_row_text(object_id)
 	entries.append({"step": assigned, "text": row_text})
 	_recorded_steps.append(
 		{"step": assigned, "object_id": object_id, "action": action_key, "text": row_text}

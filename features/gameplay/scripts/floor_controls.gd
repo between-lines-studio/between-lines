@@ -266,7 +266,7 @@ func _setup_held_item_hud() -> void:
 
 	_order_sidebar = ActionOrderSidebar.new()
 	_sidebar_layer.add_child(_order_sidebar)
-	_order_sidebar.set_panel_visible(_sidebar_open)
+	_order_sidebar.set_panel_visible(_sidebar_open, false)
 	_order_sidebar.set_steps(_concept_actions.get_recorded_steps())
 
 
@@ -337,7 +337,7 @@ func _handle_key_event(key_event: InputEventKey) -> void:
 
 
 func _handle_mouse_button_event(mouse_event: InputEventMouseButton) -> void:
-	if not mouse_event.pressed:
+	if not mouse_event.pressed or _sidebar_open:
 		return
 	if mouse_event.button_index == MOUSE_BUTTON_WHEEL_UP:
 		_zoom_controller.zoom_by_steps(-1.0)
