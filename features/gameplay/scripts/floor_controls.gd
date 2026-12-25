@@ -55,6 +55,7 @@ var _slots_by_id: Dictionary = {}
 var _state_slots_by_id: Dictionary = {}
 var _expected_steps: Array[TraceExecutionStep] = []
 var _active_retrace_step: TraceExecutionStep = null
+var _pending_execution_finish: Dictionary = {}
 var _last_player_position: Vector3 = Vector3.INF
 var _player_facing_direction: Vector2 = Vector2(0.0, -1.0)
 var _proximity_focused_id: StringName = &""
@@ -174,11 +175,11 @@ func activate_run_console() -> bool:
 	# Return all objects and stored data to their original state so Pip can retrace.
 	_concept_actions.reset_room_objects()
 	_active_retrace_step = null
+	_pending_execution_finish.clear()
 	_registry.set_execution_lock(true, "Pip is running your prediction")
 	_concept_actions.show_custom_operation(RUN_CONSOLE_OBJECT_ID, "Running prediction...")
 	if _memo_panel != null and _memo_panel.has_method(&"set_phase"):
 		_memo_panel.call(&"set_phase", "RUN")
-	set_sidebar_open(true)
 	_trace_runner.advance_step()
 	return true
 
@@ -747,9 +748,26 @@ func _on_pip_arrived_at_target(_target_position: Vector3) -> void:
 func _on_pip_step_animation_completed(_step_index: int) -> void:
 	if _trace_runner.is_running():
 		_trace_runner.advance_step()
+		return
+	if not _pending_execution_finish.is_empty():
+		var finish_data := _pending_execution_finish.duplicate()
+		_pending_execution_finish.clear()
+		_finalize_trace_execution(
+			bool(finish_data["all_matched"]), int(finish_data["first_mismatch_step"])
+		)
 
 
 func _on_trace_execution_finished(all_matched: bool, first_mismatch_step: int) -> void:
+	if _pip_actor != null and _pip_actor.is_busy():
+		_pending_execution_finish = {
+			"all_matched": all_matched,
+			"first_mismatch_step": first_mismatch_step,
+		}
+		return
+	_finalize_trace_execution(all_matched, first_mismatch_step)
+
+
+func _finalize_trace_execution(all_matched: bool, first_mismatch_step: int) -> void:
 	_registry.set_execution_lock(false)
 	if _memo_panel != null and _memo_panel.has_method(&"highlight_line"):
 		_memo_panel.call(&"highlight_line", 0)
