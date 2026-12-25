@@ -60,14 +60,23 @@ func _test_floor_1_discovery_and_behaviors() -> void:
 
 	var counter_text := floor_root.get_node(^"Props/Reception/NumericCounter/Text") as Label3D
 
+	# Empty tray (1), repeat same action (stays 1), pick badge (2), place (stacks 3).
+	_expect(actions.use_object(&"badge_tray"), "checking empty badge_tray must succeed")
+	_expect(actions.get_object_order_numbers(&"badge_tray") == [1], "empty tray check is step 1")
+	_expect(actions.use_object(&"badge_tray"), "second empty tray check still succeeds")
+	_expect(
+		actions.get_object_order_numbers(&"badge_tray") == [1],
+		"consecutive identical action on same object must not add duplicate step"
+	)
+
 	# C2: Pick up two badge tokens and place in BadgeTray -> badges == 2.
 	var badge_node_1 := floor_root.get_node(^"Props/TokenSupply/BadgeToken1") as Node3D
 	var badge_model_1 := badge_node_1.get_node(^"Model") as Node3D
 	_expect(actions.use_object(&"badge_token_1"), "pick up badge_token_1 must succeed")
 	_expect(actions.get_held_token_id() == &"badge_token_1", "must hold badge_token_1")
 	_expect(
-		actions.get_object_order_number(&"badge_token_1") == 1,
-		"picking up first token must receive circled order number 1"
+		actions.get_object_order_number(&"badge_token_1") == 2,
+		"picking up first token after tray check must receive circled order number 2"
 	)
 	_expect(
 		actions.has_ghost_marker(&"badge_token_1"),
@@ -89,8 +98,8 @@ func _test_floor_1_discovery_and_behaviors() -> void:
 	)
 	_expect(actions.get_held_token_id() == &"", "hand must empty after placement")
 	_expect(
-		actions.get_object_order_number(&"badge_tray") == 2,
-		"placing into tray after token pick must receive circled order number 2"
+		actions.get_object_order_numbers(&"badge_tray") == [1, 3],
+		"placing into previously checked tray must stack step 3 onto [1, 3]"
 	)
 	_expect(
 		actions.has_ghost_marker(&"badge_token_1"),

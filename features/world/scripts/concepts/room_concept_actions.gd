@@ -66,8 +66,11 @@ var _countable_group_by_id: Dictionary = {}
 var _counted_prop_ids: Dictionary = {}
 var _display_counters: Array[Node3D] = []
 var _held_token_id: StringName = &""
-var _order_by_id: Dictionary = {}
+var _order_history_by_id: Dictionary = {}
 var _next_order_number: int = 1
+var _last_recorded_object_id: StringName = &""
+var _last_recorded_action_key: StringName = &""
+var _recorded_steps: Array[Dictionary] = []
 var _ghost_markers_by_token_id: Dictionary = {}
 
 
@@ -118,7 +121,23 @@ func get_tray_token_count(tray_object_id: StringName) -> int:
 
 
 func get_object_order_number(object_id: StringName) -> int:
-	return int(_order_by_id.get(object_id, 0))
+	var numbers := get_object_order_numbers(object_id)
+	if numbers.is_empty():
+		return 0
+	return numbers[numbers.size() - 1]
+
+
+func get_object_order_numbers(object_id: StringName) -> Array[int]:
+	var result: Array[int] = []
+	if not _order_history_by_id.has(object_id):
+		return result
+	for num in _order_history_by_id[object_id]:
+		result.append(int(num))
+	return result
+
+
+func get_recorded_steps() -> Array[Dictionary]:
+	return _recorded_steps.duplicate(true)
 
 
 func has_ghost_marker(token_id: StringName) -> bool:
@@ -171,20 +190,21 @@ func use_object(object_id: StringName) -> bool:
 			var was_open := bool(before_gate.value_current) if before_gate != null else false
 			handled = _concept_registry.perform_player_action(object_id, ACTION.TOGGLE_GATE)
 			if handled:
+				_record_interaction_order(object_id, &"toggle_gate")
 				var gate_label := _get_object_label(object_id)
 				var state_verb := "closed" if was_open else "opened"
 				show_custom_operation(object_id, "%s %s" % [gate_label, state_verb])
 		PropRole.INFO_BOARD:
 			handled = _concept_registry.perform_player_action(object_id, ACTION.INSPECT)
 			if handled:
+				_record_interaction_order(object_id, &"check_board")
 				var board_label := _get_object_label(object_id)
 				show_custom_operation(object_id, "%s checked" % board_label)
 				action_message_emitted.emit(object_id, "%s checked" % board_label, false)
 		_:
 			handled = true
+			_record_interaction_order(object_id, &"interact")
 
-	if handled:
-		_record_interaction_order(object_id)
 	return handled
 
 
@@ -211,10 +231,13 @@ func reset_room_objects() -> void:
 			_interaction_registry.set_object_state(prop_id, INDICATOR_STATE.IDLE)
 	_counted_prop_ids.clear()
 
-	for ordered_id_variant in _order_by_id.keys():
-		_apply_order_badge(ordered_id_variant as StringName, 0)
-	_order_by_id.clear()
+	for ordered_id_variant in _order_history_by_id.keys():
+		_apply_order_badges(ordered_id_variant as StringName, [])
+	_order_history_by_id.clear()
 	_next_order_number = 1
+	_last_recorded_object_id = &""
+	_last_recorded_action_key = &""
+	_recorded_steps.clear()
 	_clear_ghost_markers()
 
 	_concept_registry.reset_all_concepts()
@@ -236,8 +259,11 @@ func _clear_bindings() -> void:
 	_counted_prop_ids.clear()
 	_display_counters.clear()
 	_held_token_id = &""
-	_order_by_id.clear()
+	_order_history_by_id.clear()
 	_next_order_number = 1
+	_last_recorded_object_id = &""
+	_last_recorded_action_key = &""
+	_recorded_steps.clear()
 	_clear_ghost_markers()
 
 
@@ -364,6 +390,7 @@ func _use_token(token_id: StringName) -> bool:
 	if _held_token_id == token_id:
 		_restore_token_home(token_id)
 		_held_token_id = &""
+		_record_interaction_order(token_id, &"return_token")
 		held_item_changed.emit(get_held_item_label())
 		show_custom_operation(token_id, "%s returned" % _get_object_label(token_id))
 		action_message_emitted.emit(token_id, "Returned token", false)
@@ -378,9 +405,9 @@ func _use_token(token_id: StringName) -> bool:
 
 	_held_token_id = token_id
 	_set_token_mesh_visible(token_id, false)
-	var order_num := _record_interaction_order(token_id)
-	_spawn_or_update_ghost_marker(token_id, order_num)
-	_apply_order_badge(token_id, 0)
+	_record_interaction_order(token_id, &"pick_token")
+	_spawn_or_update_ghost_marker(token_id, get_object_order_numbers(token_id))
+	_apply_order_badges(token_id, [])
 	_reset_object_indicator_idle(token_id)
 	var kind := String(_token_kinds_by_id.get(token_id, ""))
 	token_picked_up.emit(token_id, kind)
@@ -398,6 +425,7 @@ func _use_tray(tray_id: StringName) -> bool:
 			var current := _concept_registry.get_concept_snapshot_by_key(variable_key)
 			var count := int(current.value_current) if current != null else 0
 			_update_display_counters(count)
+			_record_interaction_order(tray_id, &"check_tray")
 			var tray_label := _get_object_label(tray_id)
 			show_custom_operation(tray_id, "%s checked" % tray_label)
 			action_message_emitted.emit(tray_id, "%s = %d" % [String(variable_key), count], false)
@@ -407,6 +435,7 @@ func _use_tray(tray_id: StringName) -> bool:
 		_held_token_id = last_token_id
 		_set_token_mesh_visible(last_token_id, false)
 		_reset_object_indicator_idle(last_token_id)
+		_record_interaction_order(tray_id, &"remove_token")
 		token_picked_up.emit(last_token_id, String(_token_kinds_by_id.get(last_token_id, "")))
 		held_item_changed.emit(get_held_item_label())
 		show_custom_operation(tray_id, "%s obtained" % _get_object_label(last_token_id))
@@ -430,10 +459,11 @@ func _use_tray(tray_id: StringName) -> bool:
 	_token_tray_by_id[token_id] = tray_id
 	_held_token_id = &""
 	_snap_token_into_tray(token_id, tray_id, placed_list.size() - 1, expected_kind)
-	_apply_order_badge(token_id, 0)
+	_apply_order_badges(token_id, [])
 	_reset_object_indicator_idle(token_id)
 	_apply_value_display(tray_id, str(next_count))
 	_update_display_counters(next_count)
+	_record_interaction_order(tray_id, &"place_token")
 	var variable_name := String(_tray_variable_keys_by_id[tray_id])
 	show_custom_operation(tray_id, "%s placed" % _get_object_label(token_id))
 	token_placed.emit(token_id, tray_id, next_count)
@@ -459,6 +489,7 @@ func _use_countable_prop(prop_id: StringName) -> bool:
 	var updated := _concept_registry.get_concept_snapshot_by_key(group_key)
 	var new_count := int(updated.value_current)
 	_update_display_counters(new_count)
+	_record_interaction_order(prop_id, &"count_prop")
 	show_custom_operation(prop_id, "%s counted" % _get_object_label(prop_id))
 	prop_counted.emit(prop_id, group_key, new_count)
 	action_message_emitted.emit(prop_id, "%s = %d" % [String(group_key), new_count], false)
@@ -473,6 +504,7 @@ func _use_counter_display(counter_id: StringName) -> bool:
 	# shared NumericCounter inspects its current value.
 	if String(counter_id).to_lower() == "numeric_counter":
 		_concept_registry.perform_player_action(counter_id, ACTION.INSPECT)
+		_record_interaction_order(counter_id, &"check_counter")
 		show_custom_operation(counter_id, "%s checked" % _get_object_label(counter_id))
 		action_message_emitted.emit(counter_id, "Checked counter", false)
 		return true
@@ -484,6 +516,7 @@ func _use_counter_display(counter_id: StringName) -> bool:
 	var counter_node := _get_visual_node(counter_id)
 	_set_counter_label_text(counter_node, str(next_value))
 	_apply_value_display(counter_id, str(next_value))
+	_record_interaction_order(counter_id, &"step_counter")
 	show_custom_operation(counter_id, "%s updated" % _get_object_label(counter_id))
 	return true
 
@@ -542,24 +575,34 @@ func _reset_object_indicator_idle(object_id: StringName) -> void:
 		_interaction_registry.set_object_state(object_id, INDICATOR_STATE.IDLE)
 
 
-func _record_interaction_order(object_id: StringName) -> int:
-	if _order_by_id.has(object_id):
-		return int(_order_by_id[object_id])
+func _record_interaction_order(object_id: StringName, action_key: StringName) -> int:
+	if object_id == _last_recorded_object_id and action_key == _last_recorded_action_key:
+		return get_object_order_number(object_id)
+
 	var assigned := _next_order_number
 	_next_order_number += 1
-	_order_by_id[object_id] = assigned
+	_last_recorded_object_id = object_id
+	_last_recorded_action_key = action_key
+
+	if not _order_history_by_id.has(object_id):
+		_order_history_by_id[object_id] = []
+	var numbers: Array = _order_history_by_id[object_id]
+	numbers.append(assigned)
+	_recorded_steps.append({"step": assigned, "object_id": object_id, "action": action_key})
+
+	var typed_numbers := get_object_order_numbers(object_id)
 	if not _ghost_markers_by_token_id.has(object_id):
-		_apply_order_badge(object_id, assigned)
+		_apply_order_badges(object_id, typed_numbers)
 	return assigned
 
 
-func _spawn_or_update_ghost_marker(token_id: StringName, order_number: int) -> void:
+func _spawn_or_update_ghost_marker(token_id: StringName, order_numbers: Array[int]) -> void:
 	if _ghost_markers_by_token_id.has(token_id):
 		var existing: Node = _ghost_markers_by_token_id[token_id]
 		if existing != null and is_instance_valid(existing):
 			var existing_visual := existing.get_node_or_null(^"IndicatorVisual")
 			if existing_visual is InteractionIndicatorVisual:
-				(existing_visual as InteractionIndicatorVisual).set_order_number(order_number)
+				(existing_visual as InteractionIndicatorVisual).set_order_numbers(order_numbers)
 			return
 	if not _token_home_parents.has(token_id) or not _token_home_transforms.has(token_id):
 		return
@@ -584,7 +627,7 @@ func _spawn_or_update_ghost_marker(token_id: StringName, order_number: int) -> v
 		token_id, ghost_slot.object_label, "Inspect", "", INDICATOR_STATE.SELECTED
 	)
 	ghost_slot.apply_indicator_snapshot(ghost_snapshot)
-	ghost_visual.set_order_number(order_number)
+	ghost_visual.set_order_numbers(order_numbers)
 	_ghost_markers_by_token_id[token_id] = ghost_slot
 
 
@@ -596,7 +639,7 @@ func _clear_ghost_markers() -> void:
 	_ghost_markers_by_token_id.clear()
 
 
-func _apply_order_badge(object_id: StringName, order_number: int) -> void:
+func _apply_order_badges(object_id: StringName, order_numbers: Array[int]) -> void:
 	if not _slots_by_id.has(object_id):
 		return
 	var slot := _slots_by_id[object_id] as InteractableObjectSlot
@@ -604,7 +647,7 @@ func _apply_order_badge(object_id: StringName, order_number: int) -> void:
 		return
 	for child in slot.get_children():
 		if child is InteractionIndicatorVisual:
-			(child as InteractionIndicatorVisual).set_order_number(order_number)
+			(child as InteractionIndicatorVisual).set_order_numbers(order_numbers)
 
 
 func show_custom_operation(
