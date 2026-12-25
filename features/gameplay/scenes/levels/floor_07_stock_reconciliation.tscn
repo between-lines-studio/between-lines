@@ -4,8 +4,37 @@
 [ext_resource type="Resource" uid="uid://siewalcjrl06" path="res://features/world/resources/office/themes/floor_07_stock_reconciliation.tres" id="2_floor_07_stock_reconciliation"]
 [ext_resource type="PackedScene" uid="uid://c1o8wq31tkjh3" path="res://features/world/assets/environments/office/modules/decor/decor_emblem_lobby.glb" id="3_decor_emblem_lobby"]
 [ext_resource type="PackedScene" uid="uid://c8sd7dur14pao" path="res://features/world/scenes/office/lighting_cloudy.tscn" id="4_lighting_cloudy"]
+[ext_resource type="Script" uid="uid://dkqvrr5pfp32f" path="res://features/gameplay/scripts/floor_object_config.gd" id="5_floor_object_config"]
+[ext_resource type="PackedScene" uid="uid://cjyvo8uxj86jr" path="res://features/world/scenes/objects/display_board.tscn" id="10_display_board"]
+[ext_resource type="PackedScene" uid="uid://ddsdwt0x6i3kl" path="res://features/world/scenes/objects/floor_lamp.tscn" id="11_floor_lamp"]
+[ext_resource type="PackedScene" uid="uid://crco8xmgwtkel" path="res://features/world/scenes/objects/file_folder.tscn" id="12_file_folder"]
+[ext_resource type="PackedScene" uid="uid://d3egjt2sgu5vm" path="res://features/world/scenes/objects/work_table.tscn" id="13_work_table"]
+[ext_resource type="PackedScene" uid="uid://y2kntrw5s1qn" path="res://features/world/scenes/objects/record_card.tscn" id="14_record_card"]
+[ext_resource type="PackedScene" uid="uid://bylc0xestn5vd" path="res://features/world/scenes/objects/number_token.tscn" id="15_number_token"]
+[ext_resource type="PackedScene" uid="uid://kycklqqh2jb6" path="res://features/world/scenes/objects/office_cart.tscn" id="16_office_cart"]
+[ext_resource type="PackedScene" uid="uid://bmydnux681iyl" path="res://features/world/scenes/objects/toolbox.tscn" id="17_toolbox"]
+[ext_resource type="PackedScene" uid="uid://bhesktxnd3r2h" path="res://features/world/scenes/objects/numeric_counter.tscn" id="18_numeric_counter"]
+[ext_resource type="PackedScene" uid="uid://yr1wh1xlngmb" path="res://features/world/scenes/objects/paper_tray.tscn" id="19_paper_tray"]
+[ext_resource type="PackedScene" uid="uid://c2eijfy6gietu" path="res://features/world/scenes/objects/storage_bin.tscn" id="20_storage_bin"]
+[ext_resource type="PackedScene" uid="uid://cmj5bpkmcme8s" path="res://features/world/scenes/objects/rug.tscn" id="21_rug"]
+[ext_resource type="PackedScene" uid="uid://dmmo7pibuuyjd" path="res://features/world/scenes/objects/floor_planter.tscn" id="22_floor_planter"]
+[ext_resource type="PackedScene" uid="uid://bilt47vvtfjjj" path="res://features/world/scenes/objects/open_rack.tscn" id="23_open_rack"]
+[ext_resource type="PackedScene" uid="uid://dj6arldcnl6gp" path="res://features/world/scenes/objects/filing_cabinet.tscn" id="24_filing_cabinet"]
+[ext_resource type="Material" uid="uid://cqdc7i3ab44gx" path="res://features/world/resources/office/materials/bin_sky.tres" id="bin_sky"]
+[ext_resource type="Material" uid="uid://b4c2bsa1176ip" path="res://features/world/resources/office/materials/bin_plum.tres" id="bin_plum"]
+[ext_resource type="Material" uid="uid://u03jtylbrpwi" path="res://features/world/resources/office/materials/bin_terracotta.tres" id="bin_terracotta"]
+[ext_resource type="Material" uid="uid://cynrfmkw1udhg" path="res://features/world/resources/office/materials/bin_brass.tres" id="bin_brass"]
+[ext_resource type="Material" uid="uid://xc5a8kb4fl4e" path="res://features/world/resources/office/materials/bin_stone.tres" id="bin_stone"]
+[ext_resource type="FontFile" uid="uid://dp60b7s3umfia" path="res://features/ui/assets/fonts/fredoka.ttf" id="fredoka"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_paper_warm"]
+resource_name = "paper_warm"
+albedo_color = Color(0.957, 0.925, 0.847, 1)
+roughness = 0.9
 
 [node name="Floor07StockReconciliation" type="Node3D" unique_id=1721316785]
+script = ExtResource("5_floor_object_config")
+interactive_objects = Array[NodePath]([NodePath("Props/RunningTotal/DisplayBoard"), NodePath("Props/ReconTable/TotalCounter"), NodePath("Props/ReconTable/DeliveryTray1"), NodePath("Props/ReconTable/DeliveryTray2"), NodePath("Props/ReconTable/BaseBin"), NodePath("Props/ReconTable/CopiesBin"), NodePath("Props/ReconTable/UsedBin"), NodePath("Props/ReconTable/StockBin"), NodePath("Props/ReconTable/ExtraBin"), NodePath("Props/RecordsTable/StockCard1"), NodePath("Props/RecordsTable/StockCard2"), NodePath("Props/RecordsTable/StockCard3"), NodePath("Props/RecordsTable/StockCard4"), NodePath("Props/RecordsTable/StockCard5"), NodePath("Props/RecordsTable/StockCard6"), NodePath("Props/RecordsTable/StockCard7"), NodePath("Props/RecordsTable/StockCard8"), NodePath("Props/RecordsTable/StockCard9"), NodePath("Props/RecordsTable/StockCard10"), NodePath("Props/RecordsTable/NumberToken1"), NodePath("Props/RecordsTable/NumberToken2"), NodePath("Props/RecordsTable/NumberToken3")])
 
 [node name="RoomShellArched" parent="." unique_id=464078620 instance=ExtResource("1_room_shell_arched")]
 room_theme = ExtResource("2_floor_07_stock_reconciliation")
@@ -37,4 +66,311 @@ transform = Transform3D(1, 0, 0, 0, 0.49999997, 0.86602545, 0, -0.86602545, 0.49
 current = true
 fov = 40.0
 
+[node name="Props" type="Node3D" parent="." unique_id=1370700001]
+
+[node name="RunningTotal" type="Node3D" parent="Props" unique_id=1370700002]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, -4.5)
+
+[node name="DisplayBoard" parent="Props/RunningTotal" unique_id=1370700003 instance=ExtResource("10_display_board")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0, 0)
+
+[node name="Text" parent="Props/RunningTotal/DisplayBoard"]
+text = "RUNNING\nTOTAL"
+
+[node name="FloorLamp" parent="Props/RunningTotal" unique_id=1370700004 instance=ExtResource("11_floor_lamp")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -1.3, 0, 0)
+
+[node name="floor_lamp_body" parent="Props/RunningTotal/FloorLamp/Model" index="0"]
+surface_material_override/2 = SubResource("StandardMaterial3D_paper_warm")
+
+[node name="FileFolder" parent="Props/RunningTotal" unique_id=1370700005 instance=ExtResource("12_file_folder")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0.55, 0, 0.45)
+
+[node name="RecordsTable" type="Node3D" parent="Props" unique_id=1370700006]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.7, 0, -0.8)
+
+[node name="WorkTable" parent="Props/RecordsTable" unique_id=1370700007 instance=ExtResource("13_work_table")]
+transform = Transform3D(0, 0, 1.5, 0, 1.5, 0, -1.5, 0, 0, 0, 0, 0)
+
+[node name="StockCard1" parent="Props/RecordsTable" unique_id=1370700008 instance=ExtResource("14_record_card")]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, -0.15, 0.94, -0.845)
+
+[node name="StockCard2" parent="Props/RecordsTable" unique_id=1370700009 instance=ExtResource("14_record_card")]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0.15, 0.94, -0.845)
+
+[node name="StockCard3" parent="Props/RecordsTable" unique_id=1370700010 instance=ExtResource("14_record_card")]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, -0.15, 0.94, -0.485)
+
+[node name="StockCard4" parent="Props/RecordsTable" unique_id=1370700011 instance=ExtResource("14_record_card")]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0.15, 0.94, -0.485)
+
+[node name="StockCard5" parent="Props/RecordsTable" unique_id=1370700012 instance=ExtResource("14_record_card")]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, -0.15, 0.94, -0.125)
+
+[node name="StockCard6" parent="Props/RecordsTable" unique_id=1370700013 instance=ExtResource("14_record_card")]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0.15, 0.94, -0.125)
+
+[node name="StockCard7" parent="Props/RecordsTable" unique_id=1370700014 instance=ExtResource("14_record_card")]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, -0.15, 0.94, 0.235)
+
+[node name="StockCard8" parent="Props/RecordsTable" unique_id=1370700015 instance=ExtResource("14_record_card")]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0.15, 0.94, 0.235)
+
+[node name="StockCard9" parent="Props/RecordsTable" unique_id=1370700016 instance=ExtResource("14_record_card")]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, -0.15, 0.94, 0.595)
+
+[node name="StockCard10" parent="Props/RecordsTable" unique_id=1370700017 instance=ExtResource("14_record_card")]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0.15, 0.94, 0.595)
+
+[node name="NumberToken1" parent="Props/RecordsTable" unique_id=1370700018 instance=ExtResource("15_number_token")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -0.32, 0.93, 0.9)
+
+[node name="Text" parent="Props/RecordsTable/NumberToken1"]
+text = "5"
+
+[node name="NumberToken2" parent="Props/RecordsTable" unique_id=1370700019 instance=ExtResource("15_number_token")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0.93, 0.9)
+
+[node name="Text" parent="Props/RecordsTable/NumberToken2"]
+text = "2"
+
+[node name="NumberToken3" parent="Props/RecordsTable" unique_id=1370700020 instance=ExtResource("15_number_token")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0.32, 0.93, 0.9)
+
+[node name="Text" parent="Props/RecordsTable/NumberToken3"]
+text = "3"
+
+[node name="Obstacle" type="Node3D" parent="Props" unique_id=1370700021]
+transform = Transform3D(0.990268, 0, 0.139173, 0, 1, 0, -0.139173, 0, 0.990268, -5.85, 0, -1.3)
+
+[node name="Cart" parent="Props/Obstacle" unique_id=1370700022 instance=ExtResource("16_office_cart")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0, 0)
+
+[node name="office_cart_load" parent="Props/Obstacle/Cart/Model" index="1"]
+visible = false
+
+[node name="Toolbox" parent="Props/Obstacle" unique_id=1370700023 instance=ExtResource("17_toolbox")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.88, -0.05)
+
+[node name="ReconTable" type="Node3D" parent="Props" unique_id=1370700024]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2.1)
+
+[node name="TableLeft" parent="Props/ReconTable" unique_id=1370700025 instance=ExtResource("13_work_table")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -1.215, 0, 0)
+
+[node name="TableRight" parent="Props/ReconTable" unique_id=1370700026 instance=ExtResource("13_work_table")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 1.215, 0, 0)
+
+[node name="TotalCounter" parent="Props/ReconTable" unique_id=1370700027 instance=ExtResource("18_numeric_counter")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0.93, -0.3)
+
+[node name="Text" parent="Props/ReconTable/TotalCounter"]
+text = "0"
+modulate = Color(0.56, 0.82, 0.46, 1)
+
+[node name="Caption" type="Label3D" parent="Props/ReconTable/TotalCounter" unique_id=1370700028]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0.39, 0)
+pixel_size = 0.003
+modulate = Color(0.353, 0.196, 0.09, 1)
+outline_modulate = Color(0.353, 0.196, 0.09, 1)
+text = "TOTAL"
+font = ExtResource("fredoka")
+font_size = 64
+outline_size = 14
+
+[node name="DeliveryTray1" parent="Props/ReconTable" unique_id=1370700029 instance=ExtResource("19_paper_tray")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -1.35, 0.93, -0.3)
+
+[node name="DeliveryTray2" parent="Props/ReconTable" unique_id=1370700030 instance=ExtResource("19_paper_tray")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 1.35, 0.93, -0.3)
+
+[node name="Tray1Label" type="Label3D" parent="Props/ReconTable" unique_id=1370700031]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, -1.35, 0.932, -0.02)
+pixel_size = 0.0026
+modulate = Color(0.353, 0.196, 0.09, 1)
+outline_modulate = Color(0.353, 0.196, 0.09, 1)
+text = "D1"
+font = ExtResource("fredoka")
+font_size = 64
+outline_size = 14
+
+[node name="Tray2Label" type="Label3D" parent="Props/ReconTable" unique_id=1370700032]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 1.35, 0.932, -0.02)
+pixel_size = 0.0026
+modulate = Color(0.353, 0.196, 0.09, 1)
+outline_modulate = Color(0.353, 0.196, 0.09, 1)
+text = "D2"
+font = ExtResource("fredoka")
+font_size = 64
+outline_size = 14
+
+[node name="BaseBin" parent="Props/ReconTable" unique_id=1370700033 instance=ExtResource("20_storage_bin")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -1.8, 0.94, 0.3)
+
+[node name="Text" parent="Props/ReconTable/BaseBin"]
+text = "B"
+
+[node name="storage_bin_body" parent="Props/ReconTable/BaseBin/Model" index="0"]
+surface_material_override/0 = ExtResource("bin_sky")
+
+[node name="Caption" type="Label3D" parent="Props/ReconTable/BaseBin" unique_id=1370700034]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0.26, 0)
+pixel_size = 0.003
+modulate = Color(0.353, 0.196, 0.09, 1)
+outline_modulate = Color(0.353, 0.196, 0.09, 1)
+text = "B"
+font = ExtResource("fredoka")
+font_size = 64
+outline_size = 14
+
+[node name="CopiesBin" parent="Props/ReconTable" unique_id=1370700035 instance=ExtResource("20_storage_bin")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -0.9, 0.94, 0.3)
+
+[node name="Text" parent="Props/ReconTable/CopiesBin"]
+text = "C"
+
+[node name="storage_bin_body" parent="Props/ReconTable/CopiesBin/Model" index="0"]
+surface_material_override/0 = ExtResource("bin_plum")
+
+[node name="Caption" type="Label3D" parent="Props/ReconTable/CopiesBin" unique_id=1370700036]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0.26, 0)
+pixel_size = 0.003
+modulate = Color(0.353, 0.196, 0.09, 1)
+outline_modulate = Color(0.353, 0.196, 0.09, 1)
+text = "C"
+font = ExtResource("fredoka")
+font_size = 64
+outline_size = 14
+
+[node name="UsedBin" parent="Props/ReconTable" unique_id=1370700037 instance=ExtResource("20_storage_bin")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0.94, 0.3)
+
+[node name="Text" parent="Props/ReconTable/UsedBin"]
+text = "U"
+
+[node name="storage_bin_body" parent="Props/ReconTable/UsedBin/Model" index="0"]
+surface_material_override/0 = ExtResource("bin_terracotta")
+
+[node name="Caption" type="Label3D" parent="Props/ReconTable/UsedBin" unique_id=1370700038]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0.26, 0)
+pixel_size = 0.003
+modulate = Color(0.353, 0.196, 0.09, 1)
+outline_modulate = Color(0.353, 0.196, 0.09, 1)
+text = "U"
+font = ExtResource("fredoka")
+font_size = 64
+outline_size = 14
+
+[node name="StockBin" parent="Props/ReconTable" unique_id=1370700039 instance=ExtResource("20_storage_bin")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0.9, 0.94, 0.3)
+
+[node name="Text" parent="Props/ReconTable/StockBin"]
+text = "S"
+
+[node name="storage_bin_body" parent="Props/ReconTable/StockBin/Model" index="0"]
+surface_material_override/0 = ExtResource("bin_brass")
+
+[node name="Caption" type="Label3D" parent="Props/ReconTable/StockBin" unique_id=1370700040]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0.26, 0)
+pixel_size = 0.003
+modulate = Color(0.353, 0.196, 0.09, 1)
+outline_modulate = Color(0.353, 0.196, 0.09, 1)
+text = "S"
+font = ExtResource("fredoka")
+font_size = 64
+outline_size = 14
+
+[node name="ExtraBin" parent="Props/ReconTable" unique_id=1370700041 instance=ExtResource("20_storage_bin")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 1.8, 0.94, 0.3)
+
+[node name="Text" parent="Props/ReconTable/ExtraBin"]
+text = "E"
+
+[node name="storage_bin_body" parent="Props/ReconTable/ExtraBin/Model" index="0"]
+surface_material_override/0 = ExtResource("bin_stone")
+
+[node name="Caption" type="Label3D" parent="Props/ReconTable/ExtraBin" unique_id=1370700042]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0.26, 0)
+pixel_size = 0.003
+modulate = Color(0.353, 0.196, 0.09, 1)
+outline_modulate = Color(0.353, 0.196, 0.09, 1)
+text = "E"
+font = ExtResource("fredoka")
+font_size = 64
+outline_size = 14
+
+[node name="Rug" parent="Props/ReconTable" unique_id=1370700043 instance=ExtResource("21_rug")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0, 2.05)
+
+[node name="Planters" type="Node3D" parent="Props" unique_id=1370700044]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="PlanterBackLeft" parent="Props/Planters" unique_id=1370700045 instance=ExtResource("22_floor_planter")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.1, 0, -4.55)
+
+[node name="PlanterBackRight" parent="Props/Planters" unique_id=1370700046 instance=ExtResource("22_floor_planter")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.1, 0, -4.55)
+
+[node name="PlanterFrontLeft" parent="Props/Planters" unique_id=1370700047 instance=ExtResource("22_floor_planter")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.2, 0, 3.85)
+
+[node name="PlanterFrontRight" parent="Props/Planters" unique_id=1370700048 instance=ExtResource("22_floor_planter")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.2, 0, 3.85)
+
+[node name="StockStore" type="Node3D" parent="Props" unique_id=1370700049]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.9, 0, -4.65)
+
+[node name="OpenRack" parent="Props/StockStore" unique_id=1370700050 instance=ExtResource("23_open_rack")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0, 0)
+
+[node name="RackFolder1" parent="Props/StockStore" unique_id=1370700051 instance=ExtResource("12_file_folder")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -0.41, 0.87, 0)
+
+[node name="RackFolder2" parent="Props/StockStore" unique_id=1370700052 instance=ExtResource("12_file_folder")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0.41, 0.87, 0)
+
+[node name="RecordCabinet" type="Node3D" parent="Props" unique_id=1370700053]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.25, 0, -2.1)
+
+[node name="FilingCabinet" parent="Props/RecordCabinet" unique_id=1370700054 instance=ExtResource("24_filing_cabinet")]
+transform = Transform3D(0, 0, -1.5, 0, 1.5, 0, 1.5, 0, 0, 0, 0, 0)
+
+[node name="FloorLamp" parent="Props/RecordCabinet" unique_id=1370700055 instance=ExtResource("11_floor_lamp")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0, 0.9)
+
+[node name="floor_lamp_body" parent="Props/RecordCabinet/FloorLamp/Model" index="0"]
+surface_material_override/2 = SubResource("StandardMaterial3D_paper_warm")
+
+[node name="ArrivalCorner" type="Node3D" parent="Props" unique_id=1370700056]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.25, 0, 2.95)
+
+[node name="FloorLamp" parent="Props/ArrivalCorner" unique_id=1370700057 instance=ExtResource("11_floor_lamp")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0, 0)
+
+[node name="floor_lamp_body" parent="Props/ArrivalCorner/FloorLamp/Model" index="0"]
+surface_material_override/2 = SubResource("StandardMaterial3D_paper_warm")
+
 [editable path="RoomShellArched"]
+[editable path="Props/RunningTotal/DisplayBoard"]
+[editable path="Props/RunningTotal/FloorLamp"]
+[editable path="Props/RunningTotal/FloorLamp/Model"]
+[editable path="Props/RecordsTable/NumberToken1"]
+[editable path="Props/RecordsTable/NumberToken2"]
+[editable path="Props/RecordsTable/NumberToken3"]
+[editable path="Props/Obstacle/Cart"]
+[editable path="Props/Obstacle/Cart/Model"]
+[editable path="Props/ReconTable/TotalCounter"]
+[editable path="Props/ReconTable/BaseBin"]
+[editable path="Props/ReconTable/BaseBin/Model"]
+[editable path="Props/ReconTable/CopiesBin"]
+[editable path="Props/ReconTable/CopiesBin/Model"]
+[editable path="Props/ReconTable/UsedBin"]
+[editable path="Props/ReconTable/UsedBin/Model"]
+[editable path="Props/ReconTable/StockBin"]
+[editable path="Props/ReconTable/StockBin/Model"]
+[editable path="Props/ReconTable/ExtraBin"]
+[editable path="Props/ReconTable/ExtraBin/Model"]
+[editable path="Props/RecordCabinet/FloorLamp"]
+[editable path="Props/RecordCabinet/FloorLamp/Model"]
+[editable path="Props/ArrivalCorner/FloorLamp"]
+[editable path="Props/ArrivalCorner/FloorLamp/Model"]

@@ -2,12 +2,11 @@
 
 | | |
 | --- | --- |
-| Scene | `features/gameplay/scenes/levels/floor_07_stock_reconciliation.tscn` (today: shell, theme, lighting and camera only; no `Props` node) |
+| Scene | `features/gameplay/scenes/levels/floor_07_stock_reconciliation.tscn` (built: shell, theme, lighting, camera and the `Props` node with all the groups in Layout) |
 | Room shell and lighting | `room_shell_arched.tscn` (`RoomShellArched`, `HeaterCovers` hidden on this floor), `lighting_cloudy.tscn` (`LightingCloudy`: flat grey daylight, warm lamps), `PreviewCamera` (keep as is). No `Flicker` on this floor |
 | Theme | `features/world/resources/office/themes/floor_07_stock_reconciliation.tres` (walls pale grey #d9ddd8, grey tiles #858985 / #727672, grout #494b49, trim green #769269) |
 | Concept | "A stock reconciliation desk": stock cards wait on the records table beside the lift. They are counted into colour-coded bins and two delivery trays at the central reconciliation table, which reuses Floor 4's bins. The table's green TOTAL display and the running-total board on the back-left wall have to agree. A maintenance cart parked in the wall aisle narrows the short way round the records table |
-| Status | Proposed |
-| Test | `features/world/tests/unit/objects/test_floor_07_props.gd` (to be written by the set-dresser, like floors 1, 2, 4 and 5) |
+| Status | Approved and built |
 
 ## Story
 
@@ -155,7 +154,7 @@ One character is 0.25 m. Character i is centred on x = -7.0 + 0.25 i, so the cen
 # :PPP         :                           :         PPP: #  z  3.75
 # :PPP         :                           :         PPP: #  z  4.00
 # :            :                           :            : #  z  4.25
-                     (open front edge, camera side)          z  4.45
+					 (open front edge, camera side)          z  4.45
 ```
 
 | Char | Piece | Char | Piece |
@@ -273,7 +272,7 @@ Build each like the existing ones (`Model`, plus `Body/Collision` with one `BoxS
 
 | Model | Who | Brief |
 | --- | --- | --- |
-| `toolbox.glb` | `environment-artist` | **Purpose:** turns the plain two-deck cart into a *maintenance* cart (R9), so the obstacle reads as a cart someone left mid-job. It sits on the cart's upper deck. Optional: without it, the bare cart still works as the obstacle. **Size:** built at scale 1, a 0.40 × 0.16 × 0.20 m open-top tote, with a centre handle rising to 0.30 m in total. Origin at the bottom centre. **Materials:** a `wood_warm` tote with `wood_ink_trim` edges and a `brass` dowel handle. A screwdriver with a `rubber_dark` grip and a `brass` spanner stand up inside, plus a folded `paper_warm` rag over one end; `ink_outline`. No red, yellow or teal (those colours carry meaning). **Silhouette:** a long low box with an arched centre handle and a few tool tips poking up, so it reads as tools even from the overview camera; low-poly, office-retro like the other props. Scene `toolbox.tscn`: `Model` only, no collision (it sits inside the cart's box) |
+| `toolbox.glb` | `environment-artist` | **Purpose:** turns the plain two-deck cart into a *maintenance* cart (R9), so the obstacle reads as a cart someone left mid-job. It sits on the cart's upper deck. Optional: without it, the bare cart still works as the obstacle. **Size:** built at scale 1, a 0.40 × 0.16 × 0.20 m open-top tote, with a centre handle rising to 0.30 m in total. Built at 0.40 × 0.295 × 0.21 m: the ink outline and the rag add 0.01 m of depth, and it still fits on the cart's upper deck clear of the handle. Origin at the bottom centre. **Materials:** a `wood_warm` tote with `wood_ink_trim` edges and a `brass` dowel handle. A screwdriver with a `rubber_dark` grip and a `brass` spanner stand up inside, plus a folded `paper_warm` rag over one end; `ink_outline`. No red, yellow or teal (those colours carry meaning). **Silhouette:** a long low box with an arched centre handle and a few tool tips poking up, so it reads as tools even from the overview camera; low-poly, office-retro like the other props. Scene `toolbox.tscn`: `Model` only, no collision (it sits inside the cart's box) |
 
 ## Decisions and open questions
 
