@@ -1,17 +1,12 @@
 extends Control
 
-## The title screen: the menu rail on the left, the top bar on the right and the illustrated
-## office with its staff between them. It turns rail actions into placeholder messages or
-## the exit memo, opens the profile drop-down, the notices panel, the personnel file and the
-## settings memo, keeps focus moving between the rail and the bar, follows the player's
-## motion and text-size settings, and passes profile choices to ProfileSession. It never
-## decides game state.
+## The title screen: the sign and menu buttons on the left, the welcome card and top bar on
+## the right, and the office staff behind the desk between them. It turns rail actions into
+## placeholder messages or the exit memo, opens the profile drop-down, the notices panel,
+## the personnel file and the settings memo, keeps focus moving between the rail and the
+## bar, follows the player's motion and text-size settings, and passes profile choices to
+## ProfileSession. It never decides game state.
 
-const RAIL_WIDTH := 380.0
-## The office art's own size; it covers the stage at this aspect ratio.
-const BACKDROP_SIZE := Vector2(920.0, 720.0)
-## Where the coffee mug's steam rises, in the office art's pixels.
-const STEAM_ORIGIN := Vector2(356.0, 434.0)
 ## Stick pushes past this count as joypad use; smaller ones are drift.
 const AXIS_THRESHOLD := 0.5
 ## Drop-down panels hang this far below the tray and never reach left of the rail plus this.
@@ -61,9 +56,8 @@ var _can_continue := false
 @onready var _top_bar: OfficeMenuTopBar = $TopBar
 @onready var _profile_drop_down: OfficeProfileDropDown = $ProfileDropDown
 @onready var _notices_panel: OfficeNoticesPanel = $NoticesPanel
-@onready var _office_dressing: TextureRect = $OfficeDressing
-@onready var _coffee_steam: MenuCoffeeSteam = $CoffeeSteam
-@onready var _manager_stage: MenuManagerStage = $ManagerStage
+@onready var _coffee_steam: MenuCoffeeSteam = $Stage/Desk/CoffeeSteam
+@onready var _profile_card: OfficeProfileCard = $ProfileCard
 @onready var _exit_memo: OfficeConfirmMemo = $ExitMemo
 @onready var _profile_file: OfficeProfileFile = $ProfileFile
 @onready var _settings_memo: OfficeSettingsMemo = $SettingsMemo
@@ -71,7 +65,6 @@ var _can_continue := false
 
 
 func _ready() -> void:
-	resized.connect(_layout_stage)
 	resized.connect(_anchor_panels)
 	_play_menu_music()
 	_menu_rail.action_selected.connect(_activate_menu_action)
@@ -101,7 +94,6 @@ func _ready() -> void:
 	_settings_memo.set_control_rows(settings_control_rows())
 	_follow_user_settings()
 	_follow_profile_session()
-	_layout_stage()
 	_link_focus()
 	_menu_rail.focus_first_action()
 	if not focus_on_open.is_empty():
@@ -325,13 +317,12 @@ func _is_overlay_open() -> bool:
 	)
 
 
-## While false nothing on the rail or the bar takes focus, the label pill hides and the
-## manager stops walking: a panel or memo has the player's attention.
+## While false nothing on the rail or the bar takes focus, and the label pill
+## hides: a panel or memo has the player's attention.
 func _set_menu_interactive(enabled: bool) -> void:
 	_menu_rail.set_actions_focusable(enabled)
 	_top_bar.set_focusable(enabled)
 	_top_bar.set_pill_suppressed(not enabled)
-	_manager_stage.set_player_input_enabled(enabled)
 
 
 ## Before a memo opens: the status note hides (one UI animation at a time), any panel closes
@@ -539,7 +530,8 @@ func _refresh_profile() -> void:
 	_can_continue = false
 	if _profile_session.has_method(&"can_continue"):
 		_can_continue = _profile_session.can_continue()
-	_menu_rail.set_continue_available(_can_continue)
+	_menu_rail.set_continue_available(_can_continue, LevelProgress.next_floor(profile))
+	_profile_card.set_profile(profile)
 	_link_focus()
 	_anchor_panels.call_deferred()
 
@@ -578,7 +570,7 @@ func _on_rail_focused(action: StringName) -> void:
 func _anchor_panels() -> void:
 	var tray := _top_bar.tray_rect()
 	var top := tray.end.y + PANEL_GAP
-	var min_left := RAIL_WIDTH + PANEL_RAIL_CLEARANCE
+	var min_left := _menu_rail.get_rect().end.x + PANEL_RAIL_CLEARANCE
 	var chip := _top_bar.item_rect(OfficeMenuTopBar.PROFILE_ITEM)
 	var bell := _top_bar.item_rect(OfficeMenuTopBar.NOTICES_ITEM)
 	_status_note.beside_left = min_left
@@ -620,6 +612,7 @@ func _apply_large_text() -> void:
 	var enabled: bool = _settings.get(&"large_text")
 	_menu_rail.set_large_text(enabled)
 	_top_bar.set_large_text(enabled)
+	_profile_card.set_large_text(enabled)
 	_exit_memo.set_large_text(enabled)
 	_profile_file.set_large_text(enabled)
 	_settings_memo.set_large_text(enabled)
@@ -628,22 +621,6 @@ func _apply_large_text() -> void:
 	_status_note.set_large_text(enabled)
 	# The bar's width settles after layout; the panels follow it.
 	_anchor_panels.call_deferred()
-
-
-## The office art covers the stage without stretching: scaled to fill it, centred across
-## and aligned to the bottom so the floor stays in view on wide screens. The staff stand on
-## the art's floor, so their stage spans the art's height and the visible width.
-func _layout_stage() -> void:
-	var stage_width := maxf(size.x - RAIL_WIDTH, 1.0)
-	var art_scale := maxf(stage_width / BACKDROP_SIZE.x, size.y / BACKDROP_SIZE.y)
-	var art_size := BACKDROP_SIZE * art_scale
-	var art_position := Vector2(RAIL_WIDTH + (stage_width - art_size.x) * 0.5, size.y - art_size.y)
-	_office_dressing.position = art_position
-	_office_dressing.size = art_size
-	_manager_stage.position = Vector2(RAIL_WIDTH, art_position.y)
-	_manager_stage.size = Vector2(stage_width, art_size.y)
-	_coffee_steam.scale = Vector2.ONE * art_scale
-	_coffee_steam.position = art_position + STEAM_ORIGIN * art_scale
 
 
 func _play_menu_music() -> void:

@@ -40,6 +40,8 @@ Each character folder holds:
 
 No PNG renders are kept here. The only PNG is `shared/paper_doll/contact_shadow.png`, which the build uses for every character's floor shadow. Preview renders and contact sheets are made for each review in a temporary folder outside the repository and thrown away afterwards; they can always be regenerated from the `.blend` and `.svg` files.
 
+`ui/main_menu/` holds the title screen scenes. Render `menu_backdrop.blend` to `features/ui/assets/environments/menu_backdrop.png` and `menu_desk.blend` (transparent) to `menu_desk.png` beside it.
+
 When environment or prop sources are added, they go in `world/environments/` and `world/objects/`.
 
 ## Working here

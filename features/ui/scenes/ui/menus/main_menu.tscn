@@ -3,10 +3,11 @@
 [ext_resource type="Script" uid="uid://t22u5kp8kdfb" path="res://features/ui/scripts/ui/main_menu.gd" id="1"]
 [ext_resource type="AudioStream" uid="uid://cmqpi08wdix15" path="res://shared/assets/audio/music/menu_theme.wav" id="2"]
 [ext_resource type="AudioStream" path="res://shared/assets/audio/sfx/ui_click.wav" id="4"]
-[ext_resource type="Texture2D" path="res://features/ui/assets/environments/menu_office_dressing.svg" id="5"]
+[ext_resource type="Texture2D" path="res://features/ui/assets/environments/menu_backdrop.png" id="5"]
+[ext_resource type="Texture2D" path="res://features/ui/assets/environments/menu_desk.png" id="6"]
+[ext_resource type="PackedScene" path="res://features/ui/scenes/ui/components/office_profile_card.tscn" id="8"]
 [ext_resource type="PackedScene" path="res://features/ui/scenes/ui/components/office_menu_rail.tscn" id="7"]
 [ext_resource type="Script" path="res://features/ui/scripts/ui/components/menu_coffee_steam.gd" id="9"]
-[ext_resource type="PackedScene" path="res://features/ui/scenes/ui/components/menu_manager_stage.tscn" id="10"]
 [ext_resource type="PackedScene" path="res://features/ui/scenes/ui/dialogs/office_confirm_memo.tscn" id="11"]
 [ext_resource type="PackedScene" path="res://features/ui/scenes/ui/dialogs/office_profile_file.tscn" id="12"]
 [ext_resource type="PackedScene" path="res://features/ui/scenes/ui/components/office_menu_top_bar.tscn" id="13"]
@@ -14,6 +15,41 @@
 [ext_resource type="Script" path="res://features/ui/scripts/ui/components/office_notices_panel.gd" id="15"]
 [ext_resource type="PackedScene" path="res://features/ui/scenes/ui/dialogs/office_settings_memo.tscn" id="16"]
 [ext_resource type="Script" path="res://features/ui/scripts/ui/components/office_status_note.gd" id="17"]
+[ext_resource type="FontFile" path="res://features/ui/assets/fonts/fredoka.ttf" id="18"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_desk_left"]
+atlas = ExtResource("6")
+region = Rect2(0, 0, 1570, 600)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_desk_middle"]
+atlas = ExtResource("6")
+region = Rect2(1562, 0, 8, 600)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_desk_right"]
+atlas = ExtResource("6")
+region = Rect2(1570, 0, 990, 600)
+
+[sub_resource type="FontVariation" id="FontVariation_sticky"]
+base_font = ExtResource("18")
+variation_opentype = {
+2003265652: 600
+}
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sticky"]
+content_margin_left = 12.0
+content_margin_top = 14.0
+content_margin_right = 12.0
+content_margin_bottom = 10.0
+bg_color = Color(0.95686275, 0.8509804, 0.5058824, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.2901961, 0.18039216, 0.101960786, 1)
+corner_radius_bottom_right = 12
+shadow_color = Color(0.101960786, 0.07058824, 0.043137256, 0.42)
+shadow_size = 3
+shadow_offset = Vector2(2, 4)
 
 [node name="MainMenu" type="Control" unique_id=1707397241]
 layout_mode = 3
@@ -34,26 +70,111 @@ stream = ExtResource("4")
 volume_db = -7.0
 bus = &"SFX"
 
-[node name="OfficeDressing" type="TextureRect" parent="." unique_id=1412284738]
-layout_mode = 0
-expand_mode = 1
-stretch_mode = 0
+[node name="Stage" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Backdrop" type="TextureRect" parent="Stage"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 mouse_filter = 2
 texture = ExtResource("5")
+expand_mode = 1
+stretch_mode = 6
 
-[node name="CoffeeSteam" type="Node2D" parent="."]
+[node name="Desk" type="Control" parent="Stage"]
+z_index = 2
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -300.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="Middle" type="TextureRect" parent="Stage/Desk"]
+layout_mode = 1
+anchor_left = 0.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 784.0
+offset_right = -494.0
+mouse_filter = 2
+texture = SubResource("AtlasTexture_desk_middle")
+expand_mode = 1
+
+[node name="Left" type="TextureRect" parent="Stage/Desk"]
+layout_mode = 1
+anchor_left = 0.0
+anchor_right = 0.0
+anchor_bottom = 1.0
+offset_left = 0.0
+offset_right = 785.0
+mouse_filter = 2
+texture = SubResource("AtlasTexture_desk_left")
+expand_mode = 1
+
+[node name="Right" type="TextureRect" parent="Stage/Desk"]
+layout_mode = 1
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -495.0
+offset_right = 0.0
+mouse_filter = 2
+texture = SubResource("AtlasTexture_desk_right")
+expand_mode = 1
+
+[node name="CoffeeSteam" type="Node2D" parent="Stage/Desk"]
+position = Vector2(712, 146)
 script = ExtResource("9")
 
-[node name="ManagerStage" parent="." instance=ExtResource("10")]
-z_index = 1
+[node name="StickyNote" type="Label" parent="Stage"]
 layout_mode = 0
+offset_left = 436.0
+offset_top = 84.0
+offset_right = 540.0
+offset_bottom = 182.0
+rotation = 0.07
+theme_override_colors/font_color = Color(0.16862746, 0.11372549, 0.0627451, 1)
+theme_override_constants/line_spacing = -2
+theme_override_fonts/font = SubResource("FontVariation_sticky")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_sticky")
+text = "Think.
+Trace.
+Solve."
+
+[node name="ProfileCard" parent="." instance=ExtResource("8")]
+z_index = 2
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -404.0
+offset_top = 62.0
+offset_right = -24.0
+offset_bottom = 62.0
+grow_horizontal = 0
 
 [node name="MenuRail" parent="." instance=ExtResource("7")]
 z_index = 3
 layout_mode = 1
 anchors_preset = 9
 anchor_bottom = 1.0
-offset_right = 380.0
+offset_left = 40.0
+offset_right = 400.0
 grow_vertical = 2
 
 [node name="ProfileDropDown" type="Control" parent="."]

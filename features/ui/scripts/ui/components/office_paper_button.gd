@@ -145,6 +145,10 @@ func _notification(what: int) -> void:
 		_apply_look()
 
 
+func caption_font() -> Font:
+	return OfficeUiStyle.BODY_FONT
+
+
 ## The fill of each state, for the button's role. Hover and pressed fills are fixed tokens.
 func state_fill(state: StringName) -> Color:
 	match state:
@@ -316,7 +320,7 @@ func _badge_text_size() -> int:
 
 
 func _apply_look() -> void:
-	OfficeUiStyle.style_text(self, OfficeUiStyle.BODY_FONT, text_size, true)
+	OfficeUiStyle.style_text(self, caption_font(), text_size, true)
 	_apply_styles()
 
 
