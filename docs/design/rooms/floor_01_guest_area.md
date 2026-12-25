@@ -4,7 +4,7 @@
 | --- | --- |
 | Scene | `features/gameplay/scenes/levels/floor_01_guest_area.tscn` |
 | Room shell and lighting | `room_shell_lounge.tscn` (`RoomShellLounge`), `lighting_golden.tscn` (`LightingGolden`), `PreviewCamera` |
-| Floor manager | the Director (`director.tscn`, node `Director` at the floor root, scale 1.8) stands behind the reception counter at (1.5, 0, -3.3), right of the staff chair, facing the camera. He has no collision and no part in the challenges |
+| Floor manager | the Director (`director.tscn`, node `Director` at the floor root, scale 1.34 like Pip and the player, `seated` and `using_computer` on) types at a laptop in their own cubicle at (4.1, 0.12, -3.45), facing the camera. The player cannot walk through the Director, who has no part in the challenges. The cubicle is `Props/DirectorCubicle` at (4.1, 0, -2.75), scale 1.5: `Desk`, `Chair`, `PartitionBack`, `PartitionSide` (window side; the reception side is open), `FileFolder` and `Laptop` |
 | Player | the Operations Manager (`operations_manager.tscn`, node `OperationsManager` at the floor root) starts at the lift landing (-6.2, 0, 0.5), scale 1.34, `walk_speed` 1.55 and `collide_with_world` on, the same as floor 2, so the shell walls, the lounge planters and the props stop it |
 | Coworker | Pip (`pip.tscn`, node `Pip` at the floor root) waits on the open floor between the counter and the lounge rug at (1.9, 0, 2.2), scale 1.34 like the player, facing the camera with the scene's small 0.1 m stroll. No collision and no part in the challenges |
 | Theme | `features/world/resources/office/themes/floor_01_guest_area.tres` (walls cream #e8ddc8, tiles warm terracotta, trim sage #789278) |
