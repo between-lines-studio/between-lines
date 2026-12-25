@@ -23,6 +23,8 @@ const PLAYABLE_FLOOR_SCENES: Array[String] = [
 
 var _binder: WorldFloorInteractableBinder = WorldFloorInteractableBinder.new()
 var _registry: WorldInteractionRegistry = WorldInteractionRegistry.new()
+var _concept_registry: ConceptInteractionRegistry = ConceptInteractionRegistry.new(_registry)
+var _concept_actions: RoomConceptActions = RoomConceptActions.new(_concept_registry, _registry)
 var _zoom_controller: WorldCameraZoomController = WorldCameraZoomController.new()
 
 var _active_floor_node: Node = null
@@ -32,6 +34,7 @@ var _slots_by_id: Dictionary = {}
 var _last_player_position: Vector3 = Vector3.INF
 var _player_facing_direction: Vector2 = Vector2(0.0, -1.0)
 var _proximity_focused_id: StringName = &""
+var _held_item_label: Label = null
 var _sidebar_open: bool = false
 
 @onready var _floor_container: Node3D = $FloorContainer
@@ -55,6 +58,7 @@ func _ready() -> void:
 		_zoom_camera.make_current()
 	if _zoom_rig != null:
 		_zoom_rig.bind_to_controller(_zoom_controller)
+	_setup_held_item_hud()
 	load_floor_index(0)
 
 
@@ -169,6 +173,7 @@ func load_floor_scene(scene_path: String) -> bool:
 	_slots_by_id.clear()
 	for slot in _slots_bound:
 		_slots_by_id[slot.object_id] = slot
+	_concept_actions.bind_room_slots(_slots_bound)
 
 	if _player != null:
 		_player.position = DEFAULT_SPAWN_POSITION
@@ -224,9 +229,13 @@ func _clear_active_floor() -> void:
 
 func _reset_registry() -> void:
 	_registry = WorldInteractionRegistry.new()
+	_concept_registry = ConceptInteractionRegistry.new(_registry)
+	_concept_actions = RoomConceptActions.new(_concept_registry, _registry)
 	_registry.focus_changed.connect(_on_focus_changed)
 	_registry.interaction_triggered.connect(_on_interaction_triggered)
 	_registry.interaction_blocked.connect(_on_interaction_blocked)
+	_concept_actions.held_item_changed.connect(_on_held_item_changed)
+	_on_held_item_changed(_concept_actions.get_held_item_label())
 
 
 func _disable_floor_preview_cameras(node: Node) -> void:
@@ -256,6 +265,8 @@ func _find_nearest_slot_id(origin: Vector3) -> StringName:
 	var best_score := INF
 	for slot in _slots_bound:
 		if not is_instance_valid(slot):
+			continue
+		if not _concept_actions.is_object_focusable(slot.object_id):
 			continue
 		var clearance := _measure_horizontal_clearance(slot, origin)
 		if clearance > INTERACTION_RANGE_METERS:
@@ -294,6 +305,7 @@ func _raycast_front_slot_id(origin: Vector3) -> StringName:
 		var slot := _find_bound_slot_for_node(collider)
 		if (
 			slot != null
+			and _concept_actions.is_object_focusable(slot.object_id)
 			and _measure_horizontal_clearance(slot, origin) <= INTERACTION_RANGE_METERS + 0.35
 		):
 			return slot.object_id
@@ -347,7 +359,11 @@ func _on_focus_changed(
 
 
 func _on_interaction_triggered(snapshot: InteractionIndicatorSnapshot) -> void:
-	if _event_label != null:
+	if snapshot != null:
+		_concept_actions.use_object(snapshot.object_id)
+		if _player != null and is_instance_valid(_player):
+			_update_proximity_focus()
+	if _event_label != null and snapshot != null:
 		_event_label.text = "Interacted: %s" % snapshot.object_label
 	_update_status_hud()
 
@@ -387,3 +403,45 @@ func _format_zoom_mode(mode: int) -> String:
 	if mode == ZOOM_MODE.OVERVIEW:
 		return "OVERVIEW"
 	return "FOLLOW"
+
+
+func _setup_held_item_hud() -> void:
+	var hud_layer := CanvasLayer.new()
+	hud_layer.name = "HeldItemHudLayer"
+	hud_layer.layer = 10
+	add_child(hud_layer)
+
+	var hud_panel := PanelContainer.new()
+	hud_panel.name = "HeldItemHud"
+	hud_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	hud_panel.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+	hud_panel.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	hud_panel.offset_top = 18.0
+	hud_panel.offset_right = -20.0
+	hud_panel.offset_left = -20.0
+
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color(0.96, 0.93, 0.85, 0.94)
+	style.border_color = Color(0.35, 0.20, 0.09, 0.90)
+	style.set_border_width_all(2)
+	style.set_corner_radius_all(8)
+	style.content_margin_left = 14.0
+	style.content_margin_right = 14.0
+	style.content_margin_top = 8.0
+	style.content_margin_bottom = 8.0
+	hud_panel.add_theme_stylebox_override("panel", style)
+
+	_held_item_label = Label.new()
+	_held_item_label.name = "HeldItemLabel"
+	_held_item_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_held_item_label.add_theme_color_override("font_color", Color(0.24, 0.14, 0.07, 1.0))
+	_held_item_label.add_theme_font_size_override("font_size", 18)
+	hud_panel.add_child(_held_item_label)
+
+	hud_layer.add_child(hud_panel)
+	_on_held_item_changed(_concept_actions.get_held_item_label())
+
+
+func _on_held_item_changed(item_label: String) -> void:
+	if _held_item_label != null:
+		_held_item_label.text = "Current item in hand: %s" % item_label

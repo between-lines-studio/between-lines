@@ -26,6 +26,8 @@ var language_id: String = "python"
 
 var _binder: WorldFloorInteractableBinder = WorldFloorInteractableBinder.new()
 var _registry: WorldInteractionRegistry = WorldInteractionRegistry.new()
+var _concept_registry: ConceptInteractionRegistry = ConceptInteractionRegistry.new(_registry)
+var _concept_actions: RoomConceptActions = RoomConceptActions.new(_concept_registry, _registry)
 var _zoom_controller: WorldCameraZoomController = WorldCameraZoomController.new(
 	WorldCameraZoomController.DEFAULT_DISTANCE_MIN, ROOM_ZOOM_MAX_DISTANCE
 )
@@ -43,6 +45,7 @@ var _proximity_focused_id: StringName = &""
 var _sidebar_layer: CanvasLayer = null
 var _backdrop_catcher: Control = null
 var _memo_panel: Control = null
+var _held_item_label: Label = null
 var _sidebar_open: bool = false
 
 
@@ -60,11 +63,13 @@ func _ready() -> void:
 
 	_registry.focus_changed.connect(_on_focus_changed)
 	_registry.interaction_triggered.connect(_on_interaction_triggered)
+	_concept_actions.held_item_changed.connect(_on_held_item_changed)
 
 	_bind_floor_interactables()
 	_resolve_or_spawn_player()
 	_setup_camera_zoom_rig()
 	_setup_sidebar_overlay()
+	_setup_held_item_hud()
 	_sync_sidebar_state(false)
 
 
@@ -78,6 +83,7 @@ func _process(_delta: float) -> void:
 	_poll_memo_panel_collapse_state()
 	if _player == null or not is_instance_valid(_player):
 		return
+	_concept_actions.update_carried_token_visual(_player)
 	var moved_delta := _player.global_position - _last_player_position
 	var horizontal_move := Vector2(moved_delta.x, moved_delta.z)
 	if horizontal_move.length_squared() > 0.0001:
@@ -98,6 +104,14 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func get_registry() -> WorldInteractionRegistry:
 	return _registry
+
+
+func get_concept_registry() -> ConceptInteractionRegistry:
+	return _concept_registry
+
+
+func get_concept_actions() -> RoomConceptActions:
+	return _concept_actions
 
 
 func get_zoom_controller() -> WorldCameraZoomController:
@@ -123,6 +137,7 @@ func _bind_floor_interactables() -> void:
 	_slots_by_id.clear()
 	for slot in _slots_bound:
 		_slots_by_id[slot.object_id] = slot
+	_concept_actions.bind_room_slots(_slots_bound)
 
 
 func _resolve_or_spawn_player() -> void:
@@ -214,6 +229,45 @@ func _setup_sidebar_overlay() -> void:
 		_memo_panel.call(&"toggle_panel")
 
 
+func _setup_held_item_hud() -> void:
+	if _sidebar_layer == null:
+		return
+	var hud_panel := PanelContainer.new()
+	hud_panel.name = "HeldItemHud"
+	hud_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	hud_panel.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+	hud_panel.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	hud_panel.offset_top = 18.0
+	hud_panel.offset_right = -20.0
+	hud_panel.offset_left = -20.0
+
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color(0.96, 0.93, 0.85, 0.94)
+	style.border_color = Color(0.35, 0.20, 0.09, 0.90)
+	style.set_border_width_all(2)
+	style.set_corner_radius_all(8)
+	style.content_margin_left = 14.0
+	style.content_margin_right = 14.0
+	style.content_margin_top = 8.0
+	style.content_margin_bottom = 8.0
+	hud_panel.add_theme_stylebox_override("panel", style)
+
+	_held_item_label = Label.new()
+	_held_item_label.name = "HeldItemLabel"
+	_held_item_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_held_item_label.add_theme_color_override("font_color", Color(0.24, 0.14, 0.07, 1.0))
+	_held_item_label.add_theme_font_size_override("font_size", 18)
+	hud_panel.add_child(_held_item_label)
+
+	_sidebar_layer.add_child(hud_panel)
+	_on_held_item_changed(_concept_actions.get_held_item_label())
+
+
+func _on_held_item_changed(item_label: String) -> void:
+	if _held_item_label != null:
+		_held_item_label.text = "Current item in hand: %s" % item_label
+
+
 func _poll_memo_panel_collapse_state() -> void:
 	if _memo_panel == null:
 		return
@@ -298,6 +352,8 @@ func _find_nearest_slot_id(origin: Vector3) -> StringName:
 	for slot in _slots_bound:
 		if not is_instance_valid(slot):
 			continue
+		if not _concept_actions.is_object_focusable(slot.object_id):
+			continue
 		var clearance := _measure_horizontal_clearance(slot, origin)
 		if clearance > INTERACTION_RANGE_METERS:
 			continue
@@ -335,6 +391,7 @@ func _raycast_front_slot_id(origin: Vector3) -> StringName:
 		var slot := _find_bound_slot_for_node(collider)
 		if (
 			slot != null
+			and _concept_actions.is_object_focusable(slot.object_id)
 			and _measure_horizontal_clearance(slot, origin) <= INTERACTION_RANGE_METERS + 0.35
 		):
 			return slot.object_id
@@ -404,5 +461,9 @@ func _on_focus_changed(
 	pass
 
 
-func _on_interaction_triggered(_snapshot: InteractionIndicatorSnapshot) -> void:
-	pass
+func _on_interaction_triggered(snapshot: InteractionIndicatorSnapshot) -> void:
+	if snapshot == null:
+		return
+	_concept_actions.use_object(snapshot.object_id)
+	if _player != null and is_instance_valid(_player):
+		_update_proximity_focus()
