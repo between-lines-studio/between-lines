@@ -20,6 +20,7 @@ const STATE_COLORS := {
 const OPERATION_READOUT_DURATION := 1.45
 const OPERATION_READOUT_RISE := 0.36
 const OPERATION_READOUT_OFFSET_Y := 0.34
+const ORDER_ROW_SPACING := 0.22
 
 @export var object_slot: InteractableObjectSlot
 @export var outline_thickness: float = 0.045
@@ -40,6 +41,7 @@ var _operation_active: bool = false
 var _operation_base_color: Color = Color(1.0, 0.96, 0.78, 1.0)
 var _operation_last_text: String = ""
 var _order_numbers: Array[int] = []
+var _order_entries: Array[Dictionary] = []
 var _value_display: String = ""
 var _fade_time: float = 0.0
 var _is_fading: bool = false
@@ -148,19 +150,36 @@ func _build_operation_label() -> void:
 
 func set_order_number(order_number: int) -> void:
 	if order_number <= 0:
-		set_order_numbers([])
+		set_order_entries([])
 		return
-	set_order_numbers([order_number])
+	var fallback_text := _prompt_label.text if _prompt_label != null else ""
+	set_order_entries([{"step": order_number, "text": fallback_text}])
 
 
 func set_order_numbers(numbers: Array[int]) -> void:
-	_order_numbers.clear()
+	var entries: Array[Dictionary] = []
+	var fallback_text := _prompt_label.text if _prompt_label != null else ""
 	for num in numbers:
 		if num > 0:
-			_order_numbers.append(num)
-	if _prompt_label != null and not _order_numbers.is_empty():
-		_prompt_label.visible = true
+			entries.append({"step": num, "text": fallback_text})
+	set_order_entries(entries)
+
+
+func set_order_entries(entries: Array[Dictionary]) -> void:
+	_order_entries.clear()
+	_order_numbers.clear()
+	for entry in entries:
+		var step_num := int(entry.get("step", 0))
+		if step_num <= 0:
+			continue
+		var label_text := String(entry.get("text", ""))
+		_order_entries.append({"step": step_num, "text": label_text})
+		_order_numbers.append(step_num)
 	_refresh_order_badge()
+
+
+func get_order_entries() -> Array[Dictionary]:
+	return _order_entries.duplicate(true)
 
 
 func get_order_number() -> int:
@@ -217,21 +236,42 @@ func _refresh_order_badge() -> void:
 	for child in _order_badge_container.get_children():
 		child.queue_free()
 
-	var show_badges := not _order_numbers.is_empty()
-	_order_badge_container.visible = show_badges
-	if not show_badges:
+	var show_rows := not _order_entries.is_empty()
+	_order_badge_container.visible = show_rows
+	if _prompt_label != null and show_rows:
+		_prompt_label.visible = false
+	if not show_rows:
 		return
 
-	var half_width := 0.28
-	if _prompt_label != null and not _prompt_label.text.is_empty():
-		half_width = maxf(0.24, _prompt_label.text.length() * 0.036 + 0.14)
-	var badge_spacing := 0.21
-	var count := _order_numbers.size()
+	var count := _order_entries.size()
 	for i in range(count):
-		var offset_from_right := (count - 1 - i) * badge_spacing
-		var badge_node := _create_single_order_badge(_order_numbers[i])
-		badge_node.position = Vector3(-half_width - offset_from_right, 0.0, 0.0)
-		_order_badge_container.add_child(badge_node)
+		var entry := _order_entries[i]
+		var step_num := int(entry.get("step", 0))
+		var row_text := String(entry.get("text", ""))
+		var row_y := (count - 1 - i) * ORDER_ROW_SPACING
+		var row_node := _create_order_row(step_num, row_text)
+		row_node.position = Vector3(0.0, row_y, 0.0)
+		_order_badge_container.add_child(row_node)
+
+
+func _create_order_row(order_value: int, row_text: String) -> Node3D:
+	var row_root := Node3D.new()
+	var row_label := Label3D.new()
+	row_label.text = row_text
+	row_label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	row_label.font_size = 22
+	row_label.outline_size = 5
+	row_label.modulate = _outline_base_color
+	row_label.outline_modulate = Color(0.12, 0.10, 0.09, 0.95)
+	row_label.no_depth_test = true
+	row_label.render_priority = 1
+	row_root.add_child(row_label)
+
+	var half_width := maxf(0.24, row_text.length() * 0.036 + 0.14)
+	var badge_node := _create_single_order_badge(order_value)
+	badge_node.position = Vector3(-half_width, 0.0, 0.0)
+	row_root.add_child(badge_node)
+	return row_root
 
 
 func _create_single_order_badge(order_value: int) -> Node3D:
@@ -271,9 +311,7 @@ func _on_indicator_visual_updated(snapshot: InteractionIndicatorSnapshot) -> voi
 	if _prompt_label != null:
 		_prompt_label.text = _format_world_prompt(snapshot)
 		_prompt_label.modulate = Color(1.0, 0.97, 0.90) if is_idle else color
-		_prompt_label.visible = (
-			show_prompt_when_idle or not is_idle or not _order_numbers.is_empty()
-		)
+		_prompt_label.visible = (show_prompt_when_idle or not is_idle) and _order_entries.is_empty()
 	_refresh_order_badge()
 
 	_apply_visual_root_outline(color, not is_idle)

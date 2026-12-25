@@ -101,6 +101,15 @@ func _test_floor_1_discovery_and_behaviors() -> void:
 		actions.get_object_order_numbers(&"badge_tray") == [1, 3],
 		"placing into previously checked tray must stack step 3 onto [1, 3]"
 	)
+	var tray_entries := actions.get_object_order_entries(&"badge_tray")
+	_expect(
+		(
+			tray_entries.size() == 2
+			and tray_entries[0]["text"] == "Badge Tray: 0"
+			and tray_entries[1]["text"] == "Badge Tray: 1"
+		),
+		"FIFO rows must retain each step's snapshot text in order"
+	)
 	_expect(
 		actions.has_ghost_marker(&"badge_token_1"),
 		"ghost order marker must remain at supply spot after token is placed on tray"

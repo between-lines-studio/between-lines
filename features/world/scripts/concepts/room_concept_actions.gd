@@ -131,8 +131,17 @@ func get_object_order_numbers(object_id: StringName) -> Array[int]:
 	var result: Array[int] = []
 	if not _order_history_by_id.has(object_id):
 		return result
-	for num in _order_history_by_id[object_id]:
-		result.append(int(num))
+	for entry in _order_history_by_id[object_id]:
+		result.append(int((entry as Dictionary).get("step", 0)))
+	return result
+
+
+func get_object_order_entries(object_id: StringName) -> Array[Dictionary]:
+	var result: Array[Dictionary] = []
+	if not _order_history_by_id.has(object_id):
+		return result
+	for entry in _order_history_by_id[object_id]:
+		result.append((entry as Dictionary).duplicate(true))
 	return result
 
 
@@ -232,7 +241,7 @@ func reset_room_objects() -> void:
 	_counted_prop_ids.clear()
 
 	for ordered_id_variant in _order_history_by_id.keys():
-		_apply_order_badges(ordered_id_variant as StringName, [])
+		_apply_order_entries(ordered_id_variant as StringName, [])
 	_order_history_by_id.clear()
 	_next_order_number = 1
 	_last_recorded_object_id = &""
@@ -406,8 +415,8 @@ func _use_token(token_id: StringName) -> bool:
 	_held_token_id = token_id
 	_set_token_mesh_visible(token_id, false)
 	_record_interaction_order(token_id, &"pick_token")
-	_spawn_or_update_ghost_marker(token_id, get_object_order_numbers(token_id))
-	_apply_order_badges(token_id, [])
+	_spawn_or_update_ghost_marker(token_id, get_object_order_entries(token_id))
+	_apply_order_entries(token_id, [])
 	_reset_object_indicator_idle(token_id)
 	var kind := String(_token_kinds_by_id.get(token_id, ""))
 	token_picked_up.emit(token_id, kind)
@@ -459,7 +468,7 @@ func _use_tray(tray_id: StringName) -> bool:
 	_token_tray_by_id[token_id] = tray_id
 	_held_token_id = &""
 	_snap_token_into_tray(token_id, tray_id, placed_list.size() - 1, expected_kind)
-	_apply_order_badges(token_id, [])
+	_apply_order_entries(token_id, [])
 	_reset_object_indicator_idle(token_id)
 	_apply_value_display(tray_id, str(next_count))
 	_update_display_counters(next_count)
@@ -586,23 +595,40 @@ func _record_interaction_order(object_id: StringName, action_key: StringName) ->
 
 	if not _order_history_by_id.has(object_id):
 		_order_history_by_id[object_id] = []
-	var numbers: Array = _order_history_by_id[object_id]
-	numbers.append(assigned)
-	_recorded_steps.append({"step": assigned, "object_id": object_id, "action": action_key})
+	var entries: Array = _order_history_by_id[object_id]
+	var row_text := _format_order_row_text(object_id)
+	entries.append({"step": assigned, "text": row_text})
+	_recorded_steps.append(
+		{"step": assigned, "object_id": object_id, "action": action_key, "text": row_text}
+	)
 
-	var typed_numbers := get_object_order_numbers(object_id)
-	if not _ghost_markers_by_token_id.has(object_id):
-		_apply_order_badges(object_id, typed_numbers)
+	var typed_entries := get_object_order_entries(object_id)
+	if _ghost_markers_by_token_id.has(object_id):
+		_spawn_or_update_ghost_marker(object_id, typed_entries)
+	else:
+		_apply_order_entries(object_id, typed_entries)
 	return assigned
 
 
-func _spawn_or_update_ghost_marker(token_id: StringName, order_numbers: Array[int]) -> void:
+func _format_order_row_text(object_id: StringName) -> String:
+	var label := _get_object_label(object_id)
+	var role := int(_roles_by_id.get(object_id, PropRole.NONE))
+	if role == PropRole.TRAY:
+		return "%s: %d" % [label, get_tray_token_count(object_id)]
+	if role == PropRole.COUNTER_DISPLAY and String(object_id).to_lower() != "numeric_counter":
+		var snap := _concept_registry.get_concept_snapshot(object_id)
+		if snap != null:
+			return "%s: %s" % [label, str(snap.value_current)]
+	return label
+
+
+func _spawn_or_update_ghost_marker(token_id: StringName, order_entries: Array[Dictionary]) -> void:
 	if _ghost_markers_by_token_id.has(token_id):
 		var existing: Node = _ghost_markers_by_token_id[token_id]
 		if existing != null and is_instance_valid(existing):
 			var existing_visual := existing.get_node_or_null(^"IndicatorVisual")
 			if existing_visual is InteractionIndicatorVisual:
-				(existing_visual as InteractionIndicatorVisual).set_order_numbers(order_numbers)
+				(existing_visual as InteractionIndicatorVisual).set_order_entries(order_entries)
 			return
 	if not _token_home_parents.has(token_id) or not _token_home_transforms.has(token_id):
 		return
@@ -627,7 +653,7 @@ func _spawn_or_update_ghost_marker(token_id: StringName, order_numbers: Array[in
 		token_id, ghost_slot.object_label, "Inspect", "", INDICATOR_STATE.SELECTED
 	)
 	ghost_slot.apply_indicator_snapshot(ghost_snapshot)
-	ghost_visual.set_order_numbers(order_numbers)
+	ghost_visual.set_order_entries(order_entries)
 	_ghost_markers_by_token_id[token_id] = ghost_slot
 
 
@@ -639,7 +665,7 @@ func _clear_ghost_markers() -> void:
 	_ghost_markers_by_token_id.clear()
 
 
-func _apply_order_badges(object_id: StringName, order_numbers: Array[int]) -> void:
+func _apply_order_entries(object_id: StringName, order_entries: Array[Dictionary]) -> void:
 	if not _slots_by_id.has(object_id):
 		return
 	var slot := _slots_by_id[object_id] as InteractableObjectSlot
@@ -647,7 +673,7 @@ func _apply_order_badges(object_id: StringName, order_numbers: Array[int]) -> vo
 		return
 	for child in slot.get_children():
 		if child is InteractionIndicatorVisual:
-			(child as InteractionIndicatorVisual).set_order_numbers(order_numbers)
+			(child as InteractionIndicatorVisual).set_order_entries(order_entries)
 
 
 func show_custom_operation(
