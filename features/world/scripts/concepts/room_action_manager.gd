@@ -260,6 +260,57 @@ func reset_room_objects() -> void:
 	recorded_steps_changed.emit(get_recorded_steps())
 
 
+## Replays an expected object value during Pip's execution retrace after
+## `reset_room_objects()` returned all items and stored data to their initial state.
+func retrace_object_value(object_id: StringName, target_value: Variant) -> void:
+	if object_id == &"group_chairs":
+		var target_count := maxi(int(target_value), 0)
+		var marked := 0
+		for prop_id_variant in _countable_group_by_id.keys():
+			if marked >= target_count:
+				break
+			var prop_id := prop_id_variant as StringName
+			_counted_prop_ids[prop_id] = true
+			if _interaction_registry != null and _interaction_registry.has_object(prop_id):
+				_interaction_registry.set_object_state(prop_id, INDICATOR_STATE.COMPLETE)
+			marked += 1
+		_concept_registry.apply_runtime_value(&"chairs", marked, true)
+		_update_display_counters(marked)
+		return
+
+	var role := int(_roles_by_id.get(object_id, PropRole.NONE))
+	if role == PropRole.TRAY:
+		var expected_kind := String(_tray_kinds_by_id.get(object_id, ""))
+		var desired_count := maxi(int(target_value), 0)
+		var placed_list := _tray_tokens_by_id[object_id] as Array
+		for token_id_variant in _token_kinds_by_id.keys():
+			if placed_list.size() >= desired_count:
+				break
+			var token_id := token_id_variant as StringName
+			if _token_tray_by_id.has(token_id):
+				continue
+			if (
+				not expected_kind.is_empty()
+				and String(_token_kinds_by_id[token_id]) != expected_kind
+			):
+				continue
+			placed_list.append(token_id)
+			_token_tray_by_id[token_id] = object_id
+			_snap_token_into_tray(token_id, object_id, placed_list.size() - 1, expected_kind)
+		var variable_key := _tray_variable_keys_by_id.get(object_id, object_id) as StringName
+		_concept_registry.apply_runtime_value(variable_key, placed_list.size(), true)
+		_apply_value_display(object_id, str(placed_list.size()))
+		_update_display_counters(placed_list.size())
+		return
+
+	if role == PropRole.COUNTER_DISPLAY:
+		var counter_snap := _concept_registry.get_concept_snapshot(object_id)
+		var counter_key := counter_snap.concept_key if counter_snap != null else object_id
+		_concept_registry.apply_runtime_value(counter_key, target_value, true)
+		_set_counter_label_text(_get_visual_node(object_id), str(target_value))
+		_apply_value_display(object_id, str(target_value))
+
+
 func _clear_bindings() -> void:
 	_slots_by_id.clear()
 	_roles_by_id.clear()

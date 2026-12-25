@@ -45,6 +45,7 @@ var _slots_bound: Array[InteractableObjectSlot] = []
 var _slots_by_id: Dictionary = {}
 var _state_slots_by_id: Dictionary = {}
 var _expected_floor_steps: Array[TraceExecutionStep] = []
+var _active_retrace_step: TraceExecutionStep = null
 var _active_snippet_viewer: CodeSnippetViewer = null
 var _prediction_overlay: CanvasLayer = null
 var _prediction_dialog: PredictionInputDialog = null
@@ -79,6 +80,7 @@ func _ready() -> void:
 	if _zoom_rig != null:
 		_zoom_rig.bind_to_controller(_zoom_controller)
 	if _pip_actor != null:
+		_pip_actor.arrived_at_target.connect(_on_pip_arrived_at_target)
 		_pip_actor.step_animation_completed.connect(_on_pip_step_animation_completed)
 	_setup_held_item_hud()
 	load_floor_index(0)
@@ -332,6 +334,8 @@ func activate_run_console() -> bool:
 					% missing.size()
 				)
 		return false
+	_concept_actions.reset_room_objects()
+	_active_retrace_step = null
 	_registry.set_execution_lock(true, "Pip is running your prediction")
 	_trace_runner.advance_step()
 	return true
@@ -537,12 +541,23 @@ func _on_trace_active_line_changed(line_number: int, _step_index: int) -> void:
 func _on_trace_pip_action_requested(step: TraceExecutionStep, is_match: bool) -> void:
 	if _pip_actor == null:
 		return
+	_active_retrace_step = step
 	var target_pos := DEFAULT_PIP_HOME_POSITION
 	if _state_slots_by_id.has(step.object_id):
 		var state_slot := _state_slots_by_id[step.object_id] as ObjectStateVisualSlot
 		if is_instance_valid(state_slot):
 			target_pos = state_slot.global_position
 	_pip_actor.begin_step_action(target_pos, step, is_match)
+
+
+func _on_pip_arrived_at_target(_target_position: Vector3) -> void:
+	if _active_retrace_step == null:
+		return
+	if _active_retrace_step.expected_value != null:
+		_concept_actions.retrace_object_value(
+			_active_retrace_step.object_id, _active_retrace_step.expected_value
+		)
+	_active_retrace_step = null
 
 
 func _on_pip_step_animation_completed(_step_index: int) -> void:

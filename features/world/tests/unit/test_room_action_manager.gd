@@ -243,4 +243,20 @@ func _test_floor_1_discovery_and_behaviors() -> void:
 	)
 	_expect(counter_text.text == "0", "reset must restore NumericCounter to 0")
 
+	# Retrace on RUN: Pip replays expected values after reset returns all items home.
+	actions.retrace_object_value(&"badge_tray", 2)
+	_expect(
+		actions.get_tray_token_count(&"badge_tray") == 2,
+		"retrace_object_value must place 2 badge tokens back into badge_tray"
+	)
+	_expect(
+		concept_registry.get_concept_snapshot_by_key(&"badges").value_current == 2,
+		"retrace_object_value must update badges concept value to 2"
+	)
+	actions.retrace_object_value(&"group_chairs", 4)
+	_expect(
+		concept_registry.get_concept_snapshot_by_key(&"chairs").value_current == 4,
+		"retrace_object_value must restore 4 counted chairs"
+	)
+
 	floor_root.queue_free()

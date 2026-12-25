@@ -54,6 +54,7 @@ var _slots_bound: Array[InteractableObjectSlot] = []
 var _slots_by_id: Dictionary = {}
 var _state_slots_by_id: Dictionary = {}
 var _expected_steps: Array[TraceExecutionStep] = []
+var _active_retrace_step: TraceExecutionStep = null
 var _last_player_position: Vector3 = Vector3.INF
 var _player_facing_direction: Vector2 = Vector2(0.0, -1.0)
 var _proximity_focused_id: StringName = &""
@@ -157,9 +158,11 @@ func get_state_visualizer() -> ObjectStateVisualizer:
 func activate_run_console() -> bool:
 	if _trace_runner.is_running() or _expected_steps.is_empty():
 		return false
+	var recorded_steps := _concept_actions.get_recorded_steps()
+	var retrace_steps := _build_retrace_steps(recorded_steps)
 	var pip_start := _pip_actor.global_position if _pip_actor != null else DEFAULT_PIP_HOME_POSITION
 	var result := PredictionExecutionBridge.try_run_predictions(
-		_prediction_session, _trace_runner, _expected_steps, _collect_object_positions(), pip_start
+		_prediction_session, _trace_runner, retrace_steps, _collect_object_positions(), pip_start
 	)
 	if not bool(result["started"]):
 		if String(result["reason"]) == "missing_predictions":
@@ -168,10 +171,14 @@ func activate_run_console() -> bool:
 				RUN_CONSOLE_OBJECT_ID, "Set predictions first (%d left)" % missing.size(), true
 			)
 		return false
+	# Return all objects and stored data to their original state so Pip can retrace.
+	_concept_actions.reset_room_objects()
+	_active_retrace_step = null
 	_registry.set_execution_lock(true, "Pip is running your prediction")
 	_concept_actions.show_custom_operation(RUN_CONSOLE_OBJECT_ID, "Running prediction...")
 	if _memo_panel != null and _memo_panel.has_method(&"set_phase"):
 		_memo_panel.call(&"set_phase", "RUN")
+	set_sidebar_open(true)
 	_trace_runner.advance_step()
 	return true
 
@@ -586,6 +593,7 @@ func _resolve_or_spawn_pip() -> void:
 	if console_slot != null and is_instance_valid(console_slot):
 		pip_home = console_slot.global_position + PIP_RUN_CONSOLE_OFFSET
 	_pip_actor.set_home_position(pip_home)
+	_pip_actor.arrived_at_target.connect(_on_pip_arrived_at_target)
 	_pip_actor.step_animation_completed.connect(_on_pip_step_animation_completed)
 	if _player != null:
 		_pip_actor.set_other_characters([_player])
@@ -677,6 +685,35 @@ func _collect_object_positions() -> Dictionary:
 	return positions
 
 
+func _build_retrace_steps(recorded_steps: Array[Dictionary]) -> Array[TraceExecutionStep]:
+	var steps: Array[TraceExecutionStep] = _expected_steps.duplicate()
+	var covered_ids: Dictionary = {}
+	for step in steps:
+		covered_ids[step.object_id] = true
+
+	for entry in recorded_steps:
+		var obj_id := entry.get("object_id", &"") as StringName
+		if obj_id == &"" or obj_id == RUN_CONSOLE_OBJECT_ID or covered_ids.has(obj_id):
+			continue
+		if not _slots_by_id.has(obj_id):
+			continue
+		covered_ids[obj_id] = true
+		var slot := _slots_by_id[obj_id] as InteractableObjectSlot
+		var obj_label := slot.object_label if slot != null else String(obj_id)
+		steps.append(
+			TraceExecutionStep.new(
+				steps.size(),
+				0,
+				obj_id,
+				null,
+				"",
+				ObjectStateSnapshot.VisualState.ACTIVE,
+				"Visit %s" % obj_label
+			)
+		)
+	return steps
+
+
 func _on_trace_active_line_changed(line_number: int, _step_index: int) -> void:
 	if _memo_panel != null and _memo_panel.has_method(&"highlight_line"):
 		_memo_panel.call(&"highlight_line", line_number)
@@ -685,6 +722,7 @@ func _on_trace_active_line_changed(line_number: int, _step_index: int) -> void:
 func _on_trace_pip_action_requested(step: TraceExecutionStep, is_match: bool) -> void:
 	if _pip_actor == null:
 		return
+	_active_retrace_step = step
 	var target_pos := DEFAULT_PIP_HOME_POSITION
 	var positions := _collect_object_positions()
 	if positions.has(step.object_id):
@@ -694,6 +732,16 @@ func _on_trace_pip_action_requested(step: TraceExecutionStep, is_match: bool) ->
 		if is_instance_valid(state_slot):
 			target_pos = state_slot.global_position
 	_pip_actor.begin_step_action(target_pos, step, is_match)
+
+
+func _on_pip_arrived_at_target(_target_position: Vector3) -> void:
+	if _active_retrace_step == null:
+		return
+	if _active_retrace_step.expected_value != null:
+		_concept_actions.retrace_object_value(
+			_active_retrace_step.object_id, _active_retrace_step.expected_value
+		)
+	_active_retrace_step = null
 
 
 func _on_pip_step_animation_completed(_step_index: int) -> void:
