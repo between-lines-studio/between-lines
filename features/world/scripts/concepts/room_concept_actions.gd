@@ -163,16 +163,15 @@ func use_object(object_id: StringName) -> bool:
 			var was_open := bool(before_gate.value_current) if before_gate != null else false
 			handled = _concept_registry.perform_player_action(object_id, ACTION.TOGGLE_GATE)
 			if handled:
-				var from_text := "OPEN" if was_open else "CLOSED"
-				var to_text := "CLOSED" if was_open else "OPEN"
-				show_custom_operation(
-					object_id, "%s: %s -> %s" % [String(object_id), from_text, to_text]
-				)
+				var gate_label := _get_object_label(object_id)
+				var state_verb := "closed" if was_open else "opened"
+				show_custom_operation(object_id, "%s %s" % [gate_label, state_verb])
 		PropRole.INFO_BOARD:
 			handled = _concept_registry.perform_player_action(object_id, ACTION.INSPECT)
 			if handled:
-				show_custom_operation(object_id, "Checked %s" % String(object_id))
-				action_message_emitted.emit(object_id, "Checked %s" % String(object_id), false)
+				var board_label := _get_object_label(object_id)
+				show_custom_operation(object_id, "%s checked" % board_label)
+				action_message_emitted.emit(object_id, "%s checked" % board_label, false)
 		_:
 			handled = true
 
@@ -356,6 +355,7 @@ func _use_token(token_id: StringName) -> bool:
 		_restore_token_home(token_id)
 		_held_token_id = &""
 		held_item_changed.emit(get_held_item_label())
+		show_custom_operation(token_id, "%s returned" % _get_object_label(token_id))
 		action_message_emitted.emit(token_id, "Returned token", false)
 		return true
 
@@ -371,7 +371,7 @@ func _use_token(token_id: StringName) -> bool:
 	var kind := String(_token_kinds_by_id.get(token_id, ""))
 	token_picked_up.emit(token_id, kind)
 	held_item_changed.emit(get_held_item_label())
-	show_custom_operation(token_id, "Take %s" % kind)
+	show_custom_operation(token_id, "%s obtained" % _get_object_label(token_id))
 	action_message_emitted.emit(token_id, "Picked up %s token" % kind, false)
 	return true
 
@@ -384,9 +384,9 @@ func _use_tray(tray_id: StringName) -> bool:
 			var current := _concept_registry.get_concept_snapshot_by_key(variable_key)
 			var count := int(current.value_current) if current != null else 0
 			_update_display_counters(count)
-			var eq_text := "%s = %d" % [String(variable_key), count]
-			show_custom_operation(tray_id, eq_text)
-			action_message_emitted.emit(tray_id, eq_text, false)
+			var tray_label := _get_object_label(tray_id)
+			show_custom_operation(tray_id, "%s checked" % tray_label)
+			action_message_emitted.emit(tray_id, "%s = %d" % [String(variable_key), count], false)
 			return true
 		var last_token_id := placed_list[placed_list.size() - 1] as StringName
 		_remove_token_from_tray(last_token_id, tray_id)
@@ -395,6 +395,7 @@ func _use_tray(tray_id: StringName) -> bool:
 		_reset_object_indicator_idle(last_token_id)
 		token_picked_up.emit(last_token_id, String(_token_kinds_by_id.get(last_token_id, "")))
 		held_item_changed.emit(get_held_item_label())
+		show_custom_operation(tray_id, "%s obtained" % _get_object_label(last_token_id))
 		return true
 
 	var expected_kind := String(_tray_kinds_by_id.get(tray_id, ""))
@@ -407,8 +408,7 @@ func _use_tray(tray_id: StringName) -> bool:
 		return false
 
 	var token_id := _held_token_id
-	var prev_count := placed_list.size()
-	var next_count := prev_count + 1
+	var next_count := placed_list.size() + 1
 	if not _concept_registry.perform_player_action(tray_id, ACTION.SET_VALUE, next_count):
 		return false
 
@@ -421,7 +421,7 @@ func _use_tray(tray_id: StringName) -> bool:
 	_apply_value_display(tray_id, str(next_count))
 	_update_display_counters(next_count)
 	var variable_name := String(_tray_variable_keys_by_id[tray_id])
-	show_custom_operation(tray_id, "%s: %d + 1 -> %d" % [variable_name, prev_count, next_count])
+	show_custom_operation(tray_id, "%s placed" % _get_object_label(token_id))
 	token_placed.emit(token_id, tray_id, next_count)
 	held_item_changed.emit(get_held_item_label())
 	action_message_emitted.emit(tray_id, "%s = %d" % [variable_name, next_count], false)
@@ -436,7 +436,6 @@ func _use_countable_prop(prop_id: StringName) -> bool:
 	if _counted_prop_ids.has(prop_id):
 		action_message_emitted.emit(prop_id, "Already counted", false)
 		return false
-	var prev_count := int(group_snapshot.value_current)
 	if not _concept_registry.perform_player_action(group_snapshot.object_id, ACTION.INCREMENT):
 		return false
 
@@ -446,7 +445,7 @@ func _use_countable_prop(prop_id: StringName) -> bool:
 	var updated := _concept_registry.get_concept_snapshot_by_key(group_key)
 	var new_count := int(updated.value_current)
 	_update_display_counters(new_count)
-	show_custom_operation(prop_id, "%s: %d + 1 -> %d" % [String(group_key), prev_count, new_count])
+	show_custom_operation(prop_id, "%s counted" % _get_object_label(prop_id))
 	prop_counted.emit(prop_id, group_key, new_count)
 	action_message_emitted.emit(prop_id, "%s = %d" % [String(group_key), new_count], false)
 	return true
@@ -460,11 +459,10 @@ func _use_counter_display(counter_id: StringName) -> bool:
 	# shared NumericCounter inspects its current value.
 	if String(counter_id).to_lower() == "numeric_counter":
 		_concept_registry.perform_player_action(counter_id, ACTION.INSPECT)
-		show_custom_operation(counter_id, "Checked counter")
+		show_custom_operation(counter_id, "%s checked" % _get_object_label(counter_id))
 		action_message_emitted.emit(counter_id, "Checked counter", false)
 		return true
 
-	var prev_value := int(snapshot.value_current)
 	if not _concept_registry.perform_player_action(counter_id, ACTION.INCREMENT):
 		return false
 	var updated := _concept_registry.get_concept_snapshot(counter_id)
@@ -472,23 +470,18 @@ func _use_counter_display(counter_id: StringName) -> bool:
 	var counter_node := _get_visual_node(counter_id)
 	_set_counter_label_text(counter_node, str(next_value))
 	_apply_value_display(counter_id, str(next_value))
-	show_custom_operation(
-		counter_id, "%s: %d + 1 -> %d" % [String(snapshot.concept_key), prev_value, next_value]
-	)
+	show_custom_operation(counter_id, "%s updated" % _get_object_label(counter_id))
 	return true
 
 
 func _remove_token_from_tray(token_id: StringName, tray_id: StringName) -> void:
 	var placed_list := _tray_tokens_by_id[tray_id] as Array
-	var prev_count := placed_list.size()
 	placed_list.erase(token_id)
 	_token_tray_by_id.erase(token_id)
 	var next_count := placed_list.size()
 	_concept_registry.perform_player_action(tray_id, ACTION.SET_VALUE, next_count)
 	_apply_value_display(tray_id, str(next_count))
 	_update_display_counters(next_count)
-	var variable_name := String(_tray_variable_keys_by_id[tray_id])
-	show_custom_operation(tray_id, "%s: %d - 1 -> %d" % [variable_name, prev_count, next_count])
 	token_removed.emit(token_id, tray_id, next_count)
 
 
@@ -604,6 +597,14 @@ func _get_visual_node(object_id: StringName) -> Node3D:
 	if slot == null or not is_instance_valid(slot):
 		return null
 	return slot.visual_root
+
+
+func _get_object_label(object_id: StringName) -> String:
+	if _slots_by_id.has(object_id):
+		var slot := _slots_by_id[object_id] as InteractableObjectSlot
+		if slot != null and is_instance_valid(slot) and not slot.object_label.is_empty():
+			return slot.object_label
+	return String(object_id)
 
 
 func _extract_kind_prefix(object_id: StringName, suffix_keyword: String) -> String:

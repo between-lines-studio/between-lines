@@ -101,8 +101,8 @@ func _test_floor_1_discovery_and_behaviors() -> void:
 		"BadgeTray floating label must display stored value 1"
 	)
 	_expect(
-		badge_tray_visual.get_last_operation_text() == "badges: 0 + 1 -> 1",
-		"BadgeTray must show operation execution readout"
+		badge_tray_visual.get_last_operation_text() == "Badge Token 1 placed",
+		"BadgeTray must show placed readout"
 	)
 	_expect(counter_text.text == "1", "NumericCounter must display 1")
 
