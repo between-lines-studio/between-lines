@@ -101,10 +101,10 @@ func _test_floor_1_discovery_and_behaviors() -> void:
 	_expect(
 		(
 			tray_entries.size() == 2
-			and tray_entries[0]["text"] == "Badge Tray checked (badge_tray = 0)"
-			and tray_entries[1]["text"] == "Badge Token 1 placed (badge_tray = 1)"
+			and tray_entries[0]["text"] == "Badge Tray checked\n └── badges = 0"
+			and tray_entries[1]["text"] == "Badge Token 1 placed\n └── badges = 1"
 		),
-		"FIFO rows must retain each step's action description and value in order"
+		"FIFO rows must mirror snippet variable names with sub-line values"
 	)
 	_expect(
 		concept_registry.get_concept_snapshot_by_key(&"badges").value_current == 1,
@@ -150,8 +150,15 @@ func _test_floor_1_discovery_and_behaviors() -> void:
 		concept_registry.get_concept_snapshot_by_key(&"badges").value_current == 2,
 		"badges must remain 2 after rejected placement"
 	)
+	# Swapping held token records "Swapped to ..."
+	_expect(actions.use_object(&"guest_token_2"), "swapping to guest_token_2 must succeed")
+	var swap_entries := actions.get_object_order_entries(&"guest_token_2")
+	_expect(
+		swap_entries.size() == 1 and swap_entries[0]["text"] == "Swapped to Guest Token 2",
+		"swapping while holding another token must log Swapped to ..."
+	)
 	# Return guest token to supply.
-	_expect(actions.use_object(&"guest_token_1"), "using held token again must return it")
+	_expect(actions.use_object(&"guest_token_2"), "using held token again must return it")
 	_expect(actions.get_held_token_id() == &"", "hand must be empty after return")
 
 	# Empty hand on filled tray picks up last badge and decrements count.

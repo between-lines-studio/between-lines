@@ -416,13 +416,18 @@ func _use_token(token_id: StringName) -> bool:
 		var tray_id := _token_tray_by_id[token_id] as StringName
 		_remove_token_from_tray(token_id, tray_id)
 
-	if _held_token_id != &"":
+	var was_holding := _held_token_id != &""
+	if was_holding:
 		_restore_token_home(_held_token_id)
 
 	_held_token_id = token_id
 	_set_token_mesh_visible(token_id, false)
-	var obtain_detail := "%s obtained" % _get_object_label(token_id)
-	_record_interaction_order(token_id, &"pick_token", obtain_detail)
+	var token_label := _get_object_label(token_id)
+	var obtain_detail := (
+		"Swapped to %s" % token_label if was_holding else "%s obtained" % token_label
+	)
+	var action_key := &"swap_token" if was_holding else &"pick_token"
+	_record_interaction_order(token_id, action_key, obtain_detail)
 	_reset_object_indicator_idle(token_id)
 	var kind := String(_token_kinds_by_id.get(token_id, ""))
 	token_picked_up.emit(token_id, kind)
@@ -441,7 +446,9 @@ func _use_tray(tray_id: StringName) -> bool:
 			var count := int(current.value_current) if current != null else 0
 			_update_display_counters(count)
 			var tray_label := _get_object_label(tray_id)
-			var check_detail := "%s checked (%s = %d)" % [tray_label, String(tray_id), count]
+			var check_detail := (
+				"%s checked\n └── %s = %d" % [tray_label, String(variable_key), count]
+			)
 			_record_interaction_order(tray_id, &"check_tray", check_detail)
 			show_custom_operation(tray_id, "%s checked" % tray_label)
 			action_message_emitted.emit(tray_id, check_detail, false)
@@ -452,9 +459,10 @@ func _use_tray(tray_id: StringName) -> bool:
 		_set_token_mesh_visible(last_token_id, false)
 		_reset_object_indicator_idle(last_token_id)
 		var remove_count := get_tray_token_count(tray_id)
+		var remove_var := String(_tray_variable_keys_by_id[tray_id])
 		var remove_detail := (
-			"%s obtained (%s = %d)"
-			% [_get_object_label(last_token_id), String(tray_id), remove_count]
+			"%s obtained\n └── %s = %d"
+			% [_get_object_label(last_token_id), remove_var, remove_count]
 		)
 		_record_interaction_order(tray_id, &"remove_token", remove_detail)
 		token_picked_up.emit(last_token_id, String(_token_kinds_by_id.get(last_token_id, "")))
@@ -483,11 +491,11 @@ func _use_tray(tray_id: StringName) -> bool:
 	_reset_object_indicator_idle(token_id)
 	_apply_value_display(tray_id, str(next_count))
 	_update_display_counters(next_count)
+	var variable_name := String(_tray_variable_keys_by_id[tray_id])
 	var place_detail := (
-		"%s placed (%s = %d)" % [_get_object_label(token_id), String(tray_id), next_count]
+		"%s placed\n └── %s = %d" % [_get_object_label(token_id), variable_name, next_count]
 	)
 	_record_interaction_order(tray_id, &"place_token", place_detail)
-	var variable_name := String(_tray_variable_keys_by_id[tray_id])
 	show_custom_operation(tray_id, "%s placed" % _get_object_label(token_id))
 	token_placed.emit(token_id, tray_id, next_count)
 	held_item_changed.emit(get_held_item_label())
@@ -513,7 +521,7 @@ func _use_countable_prop(prop_id: StringName) -> bool:
 	var new_count := int(updated.value_current)
 	_update_display_counters(new_count)
 	var count_detail := (
-		"%s counted (%s = %d)" % [_get_object_label(prop_id), String(group_key), new_count]
+		"%s counted\n └── %s = %d" % [_get_object_label(prop_id), String(group_key), new_count]
 	)
 	_record_interaction_order(prop_id, &"count_prop", count_detail)
 	show_custom_operation(prop_id, "%s counted" % _get_object_label(prop_id))
@@ -544,7 +552,7 @@ func _use_counter_display(counter_id: StringName) -> bool:
 	_set_counter_label_text(counter_node, str(next_value))
 	_apply_value_display(counter_id, str(next_value))
 	var step_detail := (
-		"%s updated (%s = %d)"
+		"%s updated\n └── %s = %d"
 		% [_get_object_label(counter_id), String(snapshot.concept_key), next_value]
 	)
 	_record_interaction_order(counter_id, &"step_counter", step_detail)
