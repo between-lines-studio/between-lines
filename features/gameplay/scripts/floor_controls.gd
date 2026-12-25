@@ -83,6 +83,7 @@ func _ready() -> void:
 	_registry.interaction_triggered.connect(_on_interaction_triggered)
 	_concept_actions.held_item_changed.connect(_on_held_item_changed)
 	_concept_actions.recorded_steps_changed.connect(_on_recorded_steps_changed)
+	_trace_runner.active_line_changed.connect(_on_trace_active_line_changed)
 	_trace_runner.pip_action_requested.connect(_on_trace_pip_action_requested)
 	_trace_runner.execution_finished.connect(_on_trace_execution_finished)
 
@@ -170,6 +171,8 @@ func activate_run_console() -> bool:
 			)
 		return false
 	_registry.set_execution_lock(true, "Pip is running your prediction")
+	if _memo_panel != null and is_instance_valid(_memo_panel):
+		_memo_panel.call(&"set_phase", "RUN")
 	_concept_actions.show_custom_operation(RUN_CONSOLE_OBJECT_ID, "Running prediction...")
 	_trace_runner.advance_step()
 	return true
@@ -744,6 +747,11 @@ func _on_prediction_dialog_cancelled() -> void:
 	_close_prediction_dialog()
 
 
+func _on_trace_active_line_changed(line_number: int, _step_index: int) -> void:
+	if _memo_panel != null and is_instance_valid(_memo_panel):
+		_memo_panel.call(&"highlight_line", line_number)
+
+
 func _on_trace_pip_action_requested(step: TraceExecutionStep, is_match: bool) -> void:
 	if _pip_actor == null:
 		return
@@ -762,6 +770,9 @@ func _on_pip_step_animation_completed(_step_index: int) -> void:
 
 func _on_trace_execution_finished(all_matched: bool, first_mismatch_step: int) -> void:
 	_registry.set_execution_lock(false)
+	if _memo_panel != null and is_instance_valid(_memo_panel):
+		_memo_panel.call(&"highlight_line", 0)
+		_memo_panel.call(&"set_phase", "CHECK")
 	if not all_matched:
 		_prediction_session.reopen_for_revision()
 	if _pip_actor != null:
