@@ -67,3 +67,102 @@ static func _resolve_object_binding(
 	if object_bindings.has(variable_name):
 		return StringName(object_bindings[variable_name])
 	return &""
+
+
+## Parses simple assignment lines (e.g. `badges = 2`, `let guests = 0;`) into
+## paired `PredictionTarget` and `TraceExecutionStep` arrays bound to matching
+## concept objects in `concept_keys_to_object_ids` (concept_key -> object_id).
+static func build_from_assignment_lines(
+	snippet_text: String, concept_keys_to_object_ids: Dictionary, object_labels: Dictionary = {}
+) -> Dictionary:
+	var targets: Array[PredictionTarget] = []
+	var steps: Array[TraceExecutionStep] = []
+	var seen_targets: Dictionary = {}
+	var raw_lines := snippet_text.split("\n")
+
+	for line_idx in raw_lines.size():
+		var parsed := _parse_simple_assignment(raw_lines[line_idx])
+		if parsed.is_empty():
+			continue
+		var var_name := String(parsed["name"])
+		var key := StringName(var_name)
+		if not concept_keys_to_object_ids.has(key):
+			continue
+		var object_id := StringName(concept_keys_to_object_ids[key])
+		if object_id == &"" or seen_targets.has(key):
+			continue
+		seen_targets[key] = true
+
+		var expected_val: Variant = parsed["value"]
+		var type_hint := String(parsed["type_hint"])
+		var label := String(object_labels.get(object_id, var_name))
+		var line_num := line_idx + 1
+		var step_idx := steps.size()
+
+		targets.append(
+			PredictionTarget.new(
+				key,
+				label,
+				PredictionTarget.TargetKind.VARIABLE_VALUE,
+				object_id,
+				PredictionTarget.FINAL_STEP_INDEX,
+				line_num,
+				type_hint,
+				true
+			)
+		)
+		steps.append(
+			TraceExecutionStep.new(
+				step_idx,
+				line_num,
+				object_id,
+				expected_val,
+				"%s = %s" % [var_name, str(expected_val)],
+				ObjectStateSnapshot.VisualState.CHANGED,
+				"Check %s" % var_name
+			)
+		)
+
+	return {"targets": targets, "steps": steps}
+
+
+static func _parse_simple_assignment(raw_line: String) -> Dictionary:
+	var line := raw_line.strip_edges()
+	if line.is_empty() or line.begins_with("#") or line.begins_with("//"):
+		return {}
+	if line.ends_with(";"):
+		line = line.substr(0, line.length() - 1).strip_edges()
+	var eq_idx := line.find("=")
+	if eq_idx <= 0 or line.find("==") == eq_idx:
+		return {}
+
+	var lhs := line.substr(0, eq_idx).strip_edges()
+	var rhs := line.substr(eq_idx + 1).strip_edges()
+	if lhs.is_empty() or rhs.is_empty():
+		return {}
+
+	for prefix in ["let ", "const ", "var "]:
+		if lhs.begins_with(prefix):
+			lhs = lhs.substr(prefix.length()).strip_edges()
+			break
+	var colon_idx := lhs.find(":")
+	if colon_idx > 0:
+		lhs = lhs.substr(0, colon_idx).strip_edges()
+	if lhs.is_empty() or lhs.contains(" "):
+		return {}
+
+	var type_hint := "String"
+	var parsed_val: Variant = rhs
+	if rhs.is_valid_int():
+		type_hint = "int"
+		parsed_val = int(rhs)
+	elif rhs.is_valid_float():
+		type_hint = "float"
+		parsed_val = float(rhs)
+	elif rhs.to_lower() == "true" or rhs.to_lower() == "false":
+		type_hint = "bool"
+		parsed_val = rhs.to_lower() == "true"
+	else:
+		parsed_val = rhs.trim_prefix('"').trim_suffix('"').trim_prefix("'").trim_suffix("'")
+
+	return {"name": lhs, "value": parsed_val, "type_hint": type_hint}

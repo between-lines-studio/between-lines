@@ -8,11 +8,17 @@ extends Node3D
 
 signal sidebar_visibility_changed(is_open: bool)
 
+const CHALLENGE_LOADER = preload("res://features/puzzles/scripts/puzzles/challenge_loader.gd")
 const LEVEL_MAP_SCENE_PATH := "res://features/ui/scenes/ui/menus/level_map.tscn"
 const PLAYER_SCENE_PATH := "res://features/player/scenes/player/operations_manager.tscn"
+const PIP_ACTOR_SCENE_PATH := "res://features/world/scenes/npcs/pip_execution_actor.tscn"
+const RUN_CONSOLE_SCENE_PATH := "res://features/world/scenes/objects/run_console.tscn"
+const RUN_CONSOLE_OBJECT_ID := &"run_console"
 const MEMO_PANEL_SCENE_PATH := "res://features/ui/scenes/ui/hud/office_memo_panel.tscn"
 const ORDER_SIDEBAR_SCENE_PATH := "res://features/ui/scenes/ui/hud/action_order_sidebar.tscn"
 const HELD_ITEM_BANNER_SCENE_PATH := "res://features/ui/scenes/ui/hud/held_item_banner.tscn"
+const DEFAULT_PIP_HOME_POSITION := Vector3(-2.4, 0.0, 3.2)
+const DEFAULT_RUN_CONSOLE_POSITION := Vector3(-1.4, 0.0, 2.2)
 const INTERACTION_RANGE_METERS := 0.5
 const FALLBACK_OBJECT_RADIUS := 0.55
 const FORWARD_RAY_LENGTH := 1.6
@@ -27,19 +33,26 @@ var floor_number: int = 1
 var language_id: String = "python"
 
 var _binder: WorldFloorInteractableBinder = WorldFloorInteractableBinder.new()
+var _state_binder: WorldFloorStateBinder = WorldFloorStateBinder.new()
 var _registry: WorldInteractionRegistry = WorldInteractionRegistry.new()
 var _concept_registry: ConceptInteractionRegistry = ConceptInteractionRegistry.new(_registry)
 var _concept_actions: RoomConceptActions = RoomConceptActions.new(_concept_registry, _registry)
+var _state_visualizer: ObjectStateVisualizer = ObjectStateVisualizer.new()
+var _trace_runner: TraceExecutionRunner = TraceExecutionRunner.new(_state_visualizer)
+var _prediction_session: OutcomePredictionSession = OutcomePredictionSession.new()
 var _zoom_controller: WorldCameraZoomController = WorldCameraZoomController.new(
 	WorldCameraZoomController.DEFAULT_DISTANCE_MIN, ROOM_ZOOM_MAX_DISTANCE
 )
 
 var _floor_root: Node = null
 var _player: OperationsManager = null
+var _pip_actor: PipExecutionActor = null
 var _zoom_rig: WorldCameraZoomRig = null
 var _zoom_camera: Camera3D = null
 var _slots_bound: Array[InteractableObjectSlot] = []
 var _slots_by_id: Dictionary = {}
+var _state_slots_by_id: Dictionary = {}
+var _expected_steps: Array[TraceExecutionStep] = []
 var _last_player_position: Vector3 = Vector3.INF
 var _player_facing_direction: Vector2 = Vector2(0.0, -1.0)
 var _proximity_focused_id: StringName = &""
@@ -49,6 +62,8 @@ var _backdrop_catcher: Control = null
 var _memo_panel: Control = null
 var _order_sidebar: ActionOrderSidebar = null
 var _held_item_banner: HeldItemBanner = null
+var _prediction_overlay: CanvasLayer = null
+var _prediction_dialog: PredictionInputDialog = null
 var _sidebar_open: bool = false
 
 
@@ -68,12 +83,18 @@ func _ready() -> void:
 	_registry.interaction_triggered.connect(_on_interaction_triggered)
 	_concept_actions.held_item_changed.connect(_on_held_item_changed)
 	_concept_actions.recorded_steps_changed.connect(_on_recorded_steps_changed)
+	_trace_runner.pip_action_requested.connect(_on_trace_pip_action_requested)
+	_trace_runner.execution_finished.connect(_on_trace_execution_finished)
 
+	_ensure_run_console()
 	_bind_floor_interactables()
 	_resolve_or_spawn_player()
+	_resolve_or_spawn_pip()
 	_setup_camera_zoom_rig()
 	_setup_sidebar_overlay()
 	_setup_held_item_hud()
+	_setup_prediction_overlay()
+	_setup_floor_predictions()
 	_sync_sidebar_state(false)
 
 
@@ -122,6 +143,38 @@ func get_zoom_controller() -> WorldCameraZoomController:
 	return _zoom_controller
 
 
+func get_prediction_session() -> OutcomePredictionSession:
+	return _prediction_session
+
+
+func get_trace_runner() -> TraceExecutionRunner:
+	return _trace_runner
+
+
+func get_state_visualizer() -> ObjectStateVisualizer:
+	return _state_visualizer
+
+
+func activate_run_console() -> bool:
+	if _trace_runner.is_running() or _expected_steps.is_empty():
+		return false
+	var pip_start := _pip_actor.global_position if _pip_actor != null else DEFAULT_PIP_HOME_POSITION
+	var result := PredictionExecutionBridge.try_run_predictions(
+		_prediction_session, _trace_runner, _expected_steps, _collect_object_positions(), pip_start
+	)
+	if not bool(result["started"]):
+		if String(result["reason"]) == "missing_predictions":
+			var missing: Array = result["missing_target_ids"]
+			_concept_actions.show_custom_operation(
+				RUN_CONSOLE_OBJECT_ID, "Set predictions first (%d left)" % missing.size(), true
+			)
+		return false
+	_registry.set_execution_lock(true, "Pip is running your prediction")
+	_concept_actions.show_custom_operation(RUN_CONSOLE_OBJECT_ID, "Running prediction...")
+	_trace_runner.advance_step()
+	return true
+
+
 func is_sidebar_open() -> bool:
 	return _sidebar_open
 
@@ -142,6 +195,11 @@ func _bind_floor_interactables() -> void:
 	for slot in _slots_bound:
 		_slots_by_id[slot.object_id] = slot
 	_concept_actions.bind_room_slots(_slots_bound)
+
+	_state_slots_by_id.clear()
+	var state_slots := _state_binder.bind_floor_from_interactables(_slots_bound, _state_visualizer)
+	for state_slot in state_slots:
+		_state_slots_by_id[state_slot.object_id] = state_slot
 
 
 func _resolve_or_spawn_player() -> void:
@@ -298,6 +356,11 @@ func _on_memo_action_requested(action: StringName) -> void:
 func _handle_key_event(key_event: InputEventKey) -> void:
 	if not key_event.pressed or key_event.echo:
 		return
+	if _is_prediction_dialog_open():
+		if key_event.keycode == KEY_ESCAPE:
+			_close_prediction_dialog()
+			get_viewport().set_input_as_handled()
+		return
 	if key_event.keycode == KEY_TAB:
 		set_sidebar_open(not _sidebar_open)
 		get_viewport().set_input_as_handled()
@@ -319,7 +382,7 @@ func _handle_key_event(key_event: InputEventKey) -> void:
 
 
 func _handle_mouse_button_event(mouse_event: InputEventMouseButton) -> void:
-	if not mouse_event.pressed or _sidebar_open:
+	if not mouse_event.pressed or _sidebar_open or _is_prediction_dialog_open():
 		return
 	if mouse_event.button_index == MOUSE_BUTTON_WHEEL_UP:
 		_zoom_controller.zoom_by_steps(-1.0)
@@ -460,6 +523,247 @@ func _on_focus_changed(
 func _on_interaction_triggered(snapshot: InteractionIndicatorSnapshot) -> void:
 	if snapshot == null:
 		return
+	if snapshot.object_id == RUN_CONSOLE_OBJECT_ID:
+		activate_run_console()
+		return
+
+	var target_id := _prediction_session.resolve_target_id_for_object(snapshot.object_id)
+	var holding_token := _concept_actions.get_held_token_id() != &""
+	if target_id != &"" and not _prediction_session.is_locked() and not holding_token:
+		_open_prediction_dialog(snapshot.object_id, snapshot.object_label, target_id)
+		return
+
 	_concept_actions.use_object(snapshot.object_id)
+	if target_id != &"" and not _prediction_session.is_locked():
+		var concept_snap := _concept_registry.get_concept_snapshot(snapshot.object_id)
+		if concept_snap != null:
+			_prediction_session.record_prediction_by_object(
+				snapshot.object_id, concept_snap.value_current
+			)
 	if _player != null and is_instance_valid(_player):
 		_update_proximity_focus()
+
+
+func _ensure_run_console() -> void:
+	if _find_run_console_slot(_floor_root) != null:
+		return
+	var packed := ResourceLoader.load(RUN_CONSOLE_SCENE_PATH) as PackedScene
+	if packed == null:
+		return
+	var console := packed.instantiate() as Node3D
+	if console == null:
+		return
+	console.position = DEFAULT_RUN_CONSOLE_POSITION
+	_floor_root.add_child(console)
+
+
+func _find_run_console_slot(node: Node) -> InteractableObjectSlot:
+	if (
+		node is InteractableObjectSlot
+		and (node as InteractableObjectSlot).object_id == RUN_CONSOLE_OBJECT_ID
+	):
+		return node as InteractableObjectSlot
+	for child in node.get_children():
+		var found := _find_run_console_slot(child)
+		if found != null:
+			return found
+	return null
+
+
+func _resolve_or_spawn_pip() -> void:
+	var packed := ResourceLoader.load(PIP_ACTOR_SCENE_PATH) as PackedScene
+	if packed == null:
+		return
+	_pip_actor = packed.instantiate() as PipExecutionActor
+	if _pip_actor == null:
+		return
+	_floor_root.add_child(_pip_actor)
+	_pip_actor.set_home_position(DEFAULT_PIP_HOME_POSITION)
+	_pip_actor.step_animation_completed.connect(_on_pip_step_animation_completed)
+	if _player != null:
+		_pip_actor.set_other_characters([_player])
+		_player.set_other_characters([_pip_actor])
+
+
+func _setup_prediction_overlay() -> void:
+	_prediction_overlay = CanvasLayer.new()
+	_prediction_overlay.name = "PredictionOverlay"
+	_prediction_overlay.layer = 15
+	add_child(_prediction_overlay)
+
+	var center := CenterContainer.new()
+	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	center.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_prediction_overlay.add_child(center)
+
+	_prediction_dialog = PredictionInputDialog.new()
+	_prediction_dialog.name = "PredictionInputDialog"
+	_prediction_dialog.prediction_confirmed.connect(_on_prediction_confirmed)
+	_prediction_dialog.prediction_cleared.connect(_on_prediction_cleared)
+	_prediction_dialog.dialog_cancelled.connect(_on_prediction_dialog_cancelled)
+	center.add_child(_prediction_dialog)
+
+
+func _setup_floor_predictions() -> void:
+	var data := CHALLENGE_LOADER.load_challenge(floor_number, 1, language_id)
+	var code_text := String(data.get("code", ""))
+	var key_map: Dictionary = {}
+	var label_map: Dictionary = {}
+	for obj_id: StringName in _slots_by_id.keys():
+		if obj_id == RUN_CONSOLE_OBJECT_ID:
+			continue
+		var slot := _slots_by_id[obj_id] as InteractableObjectSlot
+		if slot != null and is_instance_valid(slot):
+			label_map[obj_id] = slot.object_label
+		var concept_snap := _concept_registry.get_concept_snapshot(obj_id)
+		if concept_snap != null and concept_snap.concept_key != &"":
+			key_map[concept_snap.concept_key] = obj_id
+
+	var built := PuzzlePredictionBuilder.build_from_assignment_lines(code_text, key_map, label_map)
+	var targets: Array[PredictionTarget] = built["targets"]
+	var steps: Array[TraceExecutionStep] = built["steps"]
+
+	if targets.is_empty():
+		var fallback_ids := _pick_fallback_target_ids()
+		for idx in fallback_ids.size():
+			var obj_id := fallback_ids[idx]
+			var label := String(label_map.get(obj_id, String(obj_id)))
+			targets.append(
+				PredictionTarget.new(
+					obj_id,
+					label,
+					PredictionTarget.TargetKind.VARIABLE_VALUE,
+					obj_id,
+					PredictionTarget.FINAL_STEP_INDEX,
+					idx + 1,
+					"int",
+					true
+				)
+			)
+			steps.append(
+				TraceExecutionStep.new(
+					idx,
+					idx + 1,
+					obj_id,
+					idx + 1,
+					"%s = %d" % [label, idx + 1],
+					ObjectStateSnapshot.VisualState.CHANGED,
+					"Check %s" % label
+				)
+			)
+
+	if targets.is_empty():
+		return
+	_prediction_session.begin_session(StringName("floor_%02d" % floor_number), targets)
+	_expected_steps = steps
+
+
+func _pick_fallback_target_ids() -> Array[StringName]:
+	var ids: Array[StringName] = []
+	for obj_id: StringName in _state_slots_by_id.keys():
+		if obj_id == RUN_CONSOLE_OBJECT_ID:
+			continue
+		var snap := _state_visualizer.get_state_snapshot(obj_id)
+		if snap != null and (snap.concept_key == &"variable" or snap.concept_key == &"storage"):
+			ids.append(obj_id)
+		if ids.size() >= 3:
+			break
+	return ids
+
+
+func _collect_object_positions() -> Dictionary:
+	var positions: Dictionary = {}
+	for obj_id: StringName in _slots_by_id.keys():
+		var slot := _slots_by_id[obj_id] as InteractableObjectSlot
+		if is_instance_valid(slot):
+			positions[obj_id] = slot.global_position
+	return positions
+
+
+func _is_prediction_dialog_open() -> bool:
+	return _prediction_dialog != null and _prediction_dialog.visible
+
+
+func _open_prediction_dialog(
+	object_id: StringName, object_label: String, target_id: StringName
+) -> void:
+	if _prediction_dialog == null:
+		return
+	var target := _prediction_session.get_target(target_id)
+	var existing_entry := _prediction_session.get_entry(target_id)
+	var existing_text := str(existing_entry.predicted_value) if existing_entry != null else ""
+	var type_hint := target.value_type_hint if target != null else ""
+	if _player != null:
+		_player.set_input_enabled(false)
+	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
+	_prediction_dialog.open_for_target(object_id, object_label, existing_text, type_hint)
+
+
+func _close_prediction_dialog() -> void:
+	if _prediction_dialog != null:
+		_prediction_dialog.close_dialog()
+	if not _sidebar_open:
+		Input.set_mouse_mode(Input.MOUSE_MODE_HIDDEN)
+		if _player != null:
+			_player.set_input_enabled(true)
+
+
+func _on_prediction_confirmed(object_id: StringName, raw_value: String) -> void:
+	var target_id := _prediction_session.resolve_target_id_for_object(object_id)
+	var target := _prediction_session.get_target(target_id)
+	var type_hint := target.value_type_hint if target != null else ""
+	var parsed_value: Variant = PredictionExecutionBridge.parse_predicted_value(
+		raw_value, type_hint
+	)
+	if _prediction_session.record_prediction_by_object(object_id, parsed_value):
+		if _state_visualizer.has_object(object_id):
+			var line_num := target.line_number if target != null else 0
+			_state_visualizer.apply_step_update(
+				object_id,
+				parsed_value,
+				line_num,
+				ObjectStateSnapshot.VisualState.CHANGED,
+				"Predicted: %s" % str(parsed_value)
+			)
+		_concept_actions.show_custom_operation(object_id, "Predicted: %s" % str(parsed_value))
+	_close_prediction_dialog()
+
+
+func _on_prediction_cleared(object_id: StringName) -> void:
+	var target_id := _prediction_session.resolve_target_id_for_object(object_id)
+	if target_id != &"":
+		_prediction_session.clear_prediction(target_id)
+	if _state_visualizer.has_object(object_id):
+		_state_visualizer.apply_step_update(
+			object_id, 0, 0, ObjectStateSnapshot.VisualState.IDLE, ""
+		)
+	_close_prediction_dialog()
+
+
+func _on_prediction_dialog_cancelled() -> void:
+	_close_prediction_dialog()
+
+
+func _on_trace_pip_action_requested(step: TraceExecutionStep, is_match: bool) -> void:
+	if _pip_actor == null:
+		return
+	var target_pos := DEFAULT_PIP_HOME_POSITION
+	if _state_slots_by_id.has(step.object_id):
+		var state_slot := _state_slots_by_id[step.object_id] as ObjectStateVisualSlot
+		if is_instance_valid(state_slot):
+			target_pos = state_slot.global_position
+	_pip_actor.begin_step_action(target_pos, step, is_match)
+
+
+func _on_pip_step_animation_completed(_step_index: int) -> void:
+	if _trace_runner.is_running():
+		_trace_runner.advance_step()
+
+
+func _on_trace_execution_finished(all_matched: bool, first_mismatch_step: int) -> void:
+	_registry.set_execution_lock(false)
+	if not all_matched:
+		_prediction_session.reopen_for_revision()
+	if _pip_actor != null:
+		var summary := "Trace OK!" if all_matched else "Mismatch @ step %d" % first_mismatch_step
+		_pip_actor.return_home(summary, all_matched)

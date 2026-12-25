@@ -12,6 +12,7 @@ func _initialize() -> void:
 	_test_build_from_null_and_empty_variable()
 	_test_build_from_floor_01_resource_with_bindings_and_filter()
 	_test_session_integration_with_built_targets()
+	_test_build_from_assignment_lines()
 
 	if _failures.is_empty():
 		print("PuzzlePredictionBuilder tests: PASS")
@@ -94,3 +95,33 @@ func _test_session_integration_with_built_targets() -> void:
 		submission != null and submission.to_value_map().get(&"total_score") == 5,
 		"submission must capture total_score = 5"
 	)
+
+
+func _test_build_from_assignment_lines() -> void:
+	var code := "# Floor 1\nguests = 0\nlet badges: int = 2;\nvisitors = 1\n"
+	var key_map := {
+		&"guests": &"guest_tray",
+		&"badges": &"badge_tray",
+		&"visitors": &"visitor_tray",
+	}
+	var labels := {
+		&"guest_tray": "Guest Tray",
+		&"badge_tray": "Badge Tray",
+		&"visitor_tray": "Visitor Tray",
+	}
+
+	var built := PuzzlePredictionBuilder.build_from_assignment_lines(code, key_map, labels)
+	var targets: Array[PredictionTarget] = built["targets"]
+	var steps: Array[TraceExecutionStep] = built["steps"]
+
+	_expect(targets.size() == 3, "must build 3 targets for guests, badges, visitors")
+	_expect(steps.size() == 3, "must build 3 expected trace steps")
+	if steps.size() == 3:
+		_expect(
+			steps[1].object_id == &"badge_tray" and steps[1].expected_value == 2,
+			"badges = 2 must bind to badge_tray with expected int 2"
+		)
+		_expect(
+			targets[1].target_label == "Badge Tray" and targets[1].value_type_hint == "int",
+			"badge target must preserve label and int hint"
+		)
