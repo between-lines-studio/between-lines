@@ -17,8 +17,9 @@ const RUN_CONSOLE_OBJECT_ID := &"run_console"
 const MEMO_PANEL_SCENE_PATH := "res://features/ui/scenes/ui/hud/office_memo_panel.tscn"
 const ORDER_SIDEBAR_SCENE_PATH := "res://features/ui/scenes/ui/hud/action_order_sidebar.tscn"
 const HELD_ITEM_BANNER_SCENE_PATH := "res://features/ui/scenes/ui/hud/held_item_banner.tscn"
-const DEFAULT_PIP_HOME_POSITION := Vector3(-4.2, 0.0, 1.2)
-const DEFAULT_RUN_CONSOLE_POSITION := Vector3(-3.2, 0.0, 1.4)
+const DEFAULT_PIP_HOME_POSITION := Vector3(-1.05, 0.0, 2.1)
+const PIP_RUN_CONSOLE_OFFSET := Vector3(-1.05, 0.0, 0.0)
+const DEFAULT_RUN_CONSOLE_POSITION := Vector3(0.0, 0.0, 2.1)
 const INTERACTION_RANGE_METERS := 0.5
 const FALLBACK_OBJECT_RADIUS := 0.55
 const FORWARD_RAY_LENGTH := 1.6
@@ -580,7 +581,11 @@ func _resolve_or_spawn_pip() -> void:
 	if _player != null:
 		_pip_actor.scale = _player.scale
 	_floor_root.add_child(_pip_actor)
-	_pip_actor.set_home_position(DEFAULT_PIP_HOME_POSITION)
+	var pip_home := DEFAULT_PIP_HOME_POSITION
+	var console_slot := _slots_by_id.get(RUN_CONSOLE_OBJECT_ID) as InteractableObjectSlot
+	if console_slot != null and is_instance_valid(console_slot):
+		pip_home = console_slot.global_position + PIP_RUN_CONSOLE_OFFSET
+	_pip_actor.set_home_position(pip_home)
 	_pip_actor.step_animation_completed.connect(_on_pip_step_animation_completed)
 	if _player != null:
 		_pip_actor.set_other_characters([_player])

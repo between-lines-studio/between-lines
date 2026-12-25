@@ -20,8 +20,9 @@ const FALLBACK_OBJECT_RADIUS := 0.55
 const FORWARD_RAY_LENGTH := 1.6
 const FRONT_PRIORITY_BIAS := 0.45
 const DEFAULT_SPAWN_POSITION := Vector3(0.0, 0.0, 3.6)
-const DEFAULT_PIP_HOME_POSITION := Vector3(-2.4, 0.0, 3.2)
-const DEFAULT_RUN_CONSOLE_POSITION := Vector3(-1.4, 0.0, 2.2)
+const DEFAULT_PIP_HOME_POSITION := Vector3(-1.05, 0.0, 2.1)
+const PIP_RUN_CONSOLE_OFFSET := Vector3(-1.05, 0.0, 0.0)
+const DEFAULT_RUN_CONSOLE_POSITION := Vector3(0.0, 0.0, 2.1)
 
 const PLAYABLE_FLOOR_SCENES: Array[String] = [
 	"res://features/gameplay/scenes/levels/floor_01_guest_area.tscn",
@@ -219,7 +220,11 @@ func load_floor_scene(scene_path: String) -> bool:
 
 	if _pip_actor != null:
 		_pip_actor.set_walk_area(-3.6, 4.4, 5.2, 5.8)
-		_pip_actor.set_home_position(DEFAULT_PIP_HOME_POSITION)
+		var pip_home := DEFAULT_PIP_HOME_POSITION
+		var console_slot := _slots_by_id.get(RUN_CONSOLE_OBJECT_ID) as InteractableObjectSlot
+		if console_slot != null and is_instance_valid(console_slot):
+			pip_home = console_slot.global_position + PIP_RUN_CONSOLE_OFFSET
+		_pip_actor.set_home_position(pip_home)
 		if _player != null:
 			_pip_actor.set_other_characters([_player])
 			_player.set_other_characters([_pip_actor])
