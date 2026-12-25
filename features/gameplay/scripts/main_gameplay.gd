@@ -10,6 +10,8 @@ signal sidebar_visibility_changed(is_open: bool)
 const ZOOM_MODE := CameraZoomSnapshot.ZoomMode
 
 const MAIN_MENU_SCENE_PATH := "res://features/ui/scenes/ui/menus/main_menu.tscn"
+const ORDER_SIDEBAR_SCENE_PATH := "res://features/ui/scenes/ui/hud/action_order_sidebar.tscn"
+const HELD_ITEM_BANNER_SCENE_PATH := "res://features/ui/scenes/ui/hud/held_item_banner.tscn"
 const INTERACTION_RANGE_METERS := 0.5
 const FALLBACK_OBJECT_RADIUS := 0.55
 const FORWARD_RAY_LENGTH := 1.6
@@ -23,6 +25,8 @@ const PLAYABLE_FLOOR_SCENES: Array[String] = [
 
 var _binder: WorldFloorInteractableBinder = WorldFloorInteractableBinder.new()
 var _registry: WorldInteractionRegistry = WorldInteractionRegistry.new()
+var _concept_registry: ConceptInteractionRegistry = ConceptInteractionRegistry.new(_registry)
+var _concept_actions: RoomConceptActions = RoomConceptActions.new(_concept_registry, _registry)
 var _zoom_controller: WorldCameraZoomController = WorldCameraZoomController.new()
 
 var _active_floor_node: Node = null
@@ -32,6 +36,8 @@ var _slots_by_id: Dictionary = {}
 var _last_player_position: Vector3 = Vector3.INF
 var _player_facing_direction: Vector2 = Vector2(0.0, -1.0)
 var _proximity_focused_id: StringName = &""
+var _order_sidebar: ActionOrderSidebar = null
+var _held_item_banner: HeldItemBanner = null
 var _sidebar_open: bool = false
 
 @onready var _floor_container: Node3D = $FloorContainer
@@ -55,6 +61,7 @@ func _ready() -> void:
 		_zoom_camera.make_current()
 	if _zoom_rig != null:
 		_zoom_rig.bind_to_controller(_zoom_controller)
+	_setup_held_item_hud()
 	load_floor_index(0)
 
 
@@ -117,6 +124,8 @@ func mount_sidebar(sidebar_control: Control) -> void:
 
 func set_sidebar_open(is_open: bool) -> void:
 	_sidebar_open = is_open
+	if _order_sidebar != null:
+		_order_sidebar.set_panel_visible(is_open)
 	if _sidebar_overlay != null:
 		_sidebar_overlay.visible = is_open
 	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE if is_open else Input.MOUSE_MODE_HIDDEN)
@@ -169,6 +178,7 @@ func load_floor_scene(scene_path: String) -> bool:
 	_slots_by_id.clear()
 	for slot in _slots_bound:
 		_slots_by_id[slot.object_id] = slot
+	_concept_actions.bind_room_slots(_slots_bound)
 
 	if _player != null:
 		_player.position = DEFAULT_SPAWN_POSITION
@@ -224,9 +234,15 @@ func _clear_active_floor() -> void:
 
 func _reset_registry() -> void:
 	_registry = WorldInteractionRegistry.new()
+	_concept_registry = ConceptInteractionRegistry.new(_registry)
+	_concept_actions = RoomConceptActions.new(_concept_registry, _registry)
 	_registry.focus_changed.connect(_on_focus_changed)
 	_registry.interaction_triggered.connect(_on_interaction_triggered)
 	_registry.interaction_blocked.connect(_on_interaction_blocked)
+	_concept_actions.held_item_changed.connect(_on_held_item_changed)
+	_concept_actions.recorded_steps_changed.connect(_on_recorded_steps_changed)
+	_on_held_item_changed(_concept_actions.get_held_item_label())
+	_on_recorded_steps_changed(_concept_actions.get_recorded_steps())
 
 
 func _disable_floor_preview_cameras(node: Node) -> void:
@@ -256,6 +272,8 @@ func _find_nearest_slot_id(origin: Vector3) -> StringName:
 	var best_score := INF
 	for slot in _slots_bound:
 		if not is_instance_valid(slot):
+			continue
+		if not _concept_actions.is_object_focusable(slot.object_id):
 			continue
 		var clearance := _measure_horizontal_clearance(slot, origin)
 		if clearance > INTERACTION_RANGE_METERS:
@@ -294,6 +312,7 @@ func _raycast_front_slot_id(origin: Vector3) -> StringName:
 		var slot := _find_bound_slot_for_node(collider)
 		if (
 			slot != null
+			and _concept_actions.is_object_focusable(slot.object_id)
 			and _measure_horizontal_clearance(slot, origin) <= INTERACTION_RANGE_METERS + 0.35
 		):
 			return slot.object_id
@@ -347,7 +366,11 @@ func _on_focus_changed(
 
 
 func _on_interaction_triggered(snapshot: InteractionIndicatorSnapshot) -> void:
-	if _event_label != null:
+	if snapshot != null:
+		_concept_actions.use_object(snapshot.object_id)
+		if _player != null and is_instance_valid(_player):
+			_update_proximity_focus()
+	if _event_label != null and snapshot != null:
 		_event_label.text = "Interacted: %s" % snapshot.object_label
 	_update_status_hud()
 
@@ -387,3 +410,35 @@ func _format_zoom_mode(mode: int) -> String:
 	if mode == ZOOM_MODE.OVERVIEW:
 		return "OVERVIEW"
 	return "FOLLOW"
+
+
+func _setup_held_item_hud() -> void:
+	var hud_layer := CanvasLayer.new()
+	hud_layer.name = "HeldItemHudLayer"
+	hud_layer.layer = 10
+	add_child(hud_layer)
+
+	var packed_banner := ResourceLoader.load(HELD_ITEM_BANNER_SCENE_PATH) as PackedScene
+	if packed_banner != null:
+		_held_item_banner = packed_banner.instantiate() as HeldItemBanner
+		if _held_item_banner != null:
+			hud_layer.add_child(_held_item_banner)
+			_held_item_banner.set_held_item(_concept_actions.get_held_item_label())
+
+	var packed_sidebar := ResourceLoader.load(ORDER_SIDEBAR_SCENE_PATH) as PackedScene
+	if packed_sidebar != null:
+		_order_sidebar = packed_sidebar.instantiate() as ActionOrderSidebar
+		if _order_sidebar != null:
+			hud_layer.add_child(_order_sidebar)
+			_order_sidebar.set_panel_visible(_sidebar_open, false)
+			_order_sidebar.set_steps(_concept_actions.get_recorded_steps())
+
+
+func _on_held_item_changed(item_label: String) -> void:
+	if _held_item_banner != null:
+		_held_item_banner.set_held_item(item_label)
+
+
+func _on_recorded_steps_changed(steps: Array[Dictionary]) -> void:
+	if _order_sidebar != null:
+		_order_sidebar.set_steps(steps)
