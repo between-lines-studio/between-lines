@@ -1,4 +1,4 @@
-## Variant key
+not part of the model; the quad sits just behind the glass so the open left leaf, which slides past the car wall, never shows through it |## Variant key
 
 | Variant | Meaning |
 | --- | --- |
@@ -145,13 +145,93 @@ A floor scene keeps only what is its own:
 | `Lighting<Weather>` | lamp colors, only where the floor differs from its weather's usual tint; on rainy floors 12, 16 and 24, the storm its `Lightning` player autoplays (`storm_b`, `storm_c`, `storm_d`; floor 6 keeps the default `storm_a`) |
 | `PreviewCamera` | the floor's camera |
 | `Flicker` | only on floors 2, 6, 16 and 23: an `AnimationPlayer` that flickers a sign or light (see "Flickering lights"); floors 16 and 23 also add their `FlickerLight_<Pendant>` spot lights |
+| `Props` | the floor's placed object scenes (see "Object scenes"), grouped by role: so far floors 1 and 2 |
 
 | Editable Children is on for | Floors | Why |
 | --- | --- | --- |
 | `RoomShell<Variant>` | all 30 | each floor sets its own text |
 | `Lighting<Weather>` | the 13 that change lamp colors, plus floor 24 | they change the lamps inside it; floor 24 only sets its storm |
+| a placed `DisplayBoard` | 1, 2 | the floor sets the board's `Text` |
+| a placed object scene and its `Model` | 2 (`DeskLeft`, `DeskRight`, `Rug`, `FloorLamp`) | the floor sets surface material overrides on the GLB's own meshes (see floor 2 below) |
 
 Turning Editable Children off reverts that node's children to the shared scene, so leave it on where it is.
+
+### Object scenes
+
+Each `.glb` in `features/world/assets/objects/` that a floor places gets one reusable scene in `features/world/scenes/objects/`, named after the GLB. Floors place these scenes, never the GLB directly.
+
+| Child | What it is |
+| --- | --- |
+| `Model` | the GLB instance |
+| `Body/Collision` | a `StaticBody3D` with one `BoxShape3D` around the mesh; small props that sit on furniture (`numeric_counter`, `number_token`, `guest_token`, `badge_token`, `visitor_token`, `paper_stack`, `paper_tray`) and flat decor (`rug`) have none |
+| `Text` | a `Label3D` on the board face, counter screen or token label anchor, in Fredoka with no outline. The shared scene shows a placeholder ("BOARD", "0", or empty); the floor sets the value |
+
+| Scene | Asset ID | Faces |
+| --- | --- | --- |
+| `office_desk.tscn` | FUR-01 | the raised counter is on +Z (the visitor side); the drawers are on -Z (the staff side). `office_desk_counter_anchor` (0, 0.8825, 0.25) holds a counter display |
+| `visitor_chair.tscn`, `office_chair.tscn` | FUR-02 | +Z (backrest on -Z) |
+| `display_board.tscn` | UI-01 | +Z |
+| `numeric_counter.tscn` | UI-02 | +Z |
+| `number_token.tscn` | PRP-01 | +Z |
+| `office_trolley.tscn` | OBS-02 | handle on -Z |
+| `badge_reader.tscn` | SEC-01 | a floor-standing pedestal reader, panel on +Z; collision 0.30 × 0.95 × 0.30 at y 0.475. No `Text`: the reader's light states belong to later floors' logic |
+| `floor_arrow.tscn` | decor (a floor marking) | a flat painted chevron 0.50 × 0.004 × 0.36, tip on -Z, pivot at the bottom centre; no collision and no `Text` |
+| `cardboard_box.tscn` | OBS-01 shape, used as decor | label on +Z |
+| `rug.tscn`, `low_table.tscn`, `side_table.tscn`, `floor_lamp.tscn` | decor | long side along X; the low table's `low_table_top_anchor` is at y 0.30, the side table's `side_table_top_anchor` at y 0.40 |
+| `paper_stack.tscn`, `paper_tray.tscn` | decor | +Z; the tray's `paper_tray_contents_anchor` is at y 0.02 |
+| `guest_token.tscn`, `badge_token.tscn`, `visitor_token.tscn` | PRP-01 | guest: a standing figure whose coat leans back 30° toward +Z and up; badge (clip on -Z): flat, face up; visitor speech bubble (band on -Z, tail toward -X and +Z): flat, face up. No collision. `guest_token.tscn` and `badge_token.tscn` have an empty `Text` on the coat or card at the label anchor; `visitor_token.tscn` has no `Text`, only a fixed flat `Hello` `Label3D` reading "HI" (Fredoka, ink, `font_size` 64, `pixel_size` 0.00165, at (0, 0.008, 0.0025), -90° about X, `double_sided` off) |
+
+The props already use the warm wood, kraft and brass materials, so floor 1 needs no material override. A floor that needs a different finish sets a material override on its own instance, not in the shared scene: floor 2 turns on Editable Children for the instance and for its `Model`, and sets `surface_material_override/<n>` on the GLB's `MeshInstance3D` nodes, with the floor's own `StandardMaterial3D` sub-resources.
+
+Each floor's full layout, with its measurements, routes and open questions, is a spec in `docs/design/rooms/floor_NN_<slug>.md`. Run `/team-room <floor>` to design and build one: the `interior-designer` writes the spec following `docs/design/interior-style-guide.md`, the `set-dresser` builds it after approval, and the `room-critic` scores it. Both use the tools in `tools/world/` (`measure_room.gd`, `measure_objects.gd`, `render_floor.gd`).
+
+Floor 1 (`Props` in `floor_01_guest_area.tscn`, spec `docs/design/rooms/floor_01_guest_area.md`):
+
+Every group is scaled 1.5; positions are the group origins in world space.
+
+| Group | Contents | Position |
+| --- | --- | --- |
+| `Reception` | `OfficeDesk` on the centre line under the floor board, `OfficeChair` behind it, `NumericCounter` on the counter anchor, flanked on the ledge by the empty drop trays `BadgeTray` (C2, left) and `VisitorTray` (C4, right), each with a floor-owned `Label` (`Label3D`) lying flat on the tray floor reading "B" and "V" | centre, (0, 0, -2.0) |
+| `Register` | `DisplayBoard` reading "VISITOR REGISTER" (Editable Children), sage `SideTable` on its left holding the empty drop tray `GuestTray` (C1), whose floor-owned `Label` (`Label3D`) reads "G" | left, (-3.8, 0, -2.0) |
+| `Seating` | sage `Rug` turned 90° at y 0 (its top, 0.037, is above the lounge shell's floor tiles at y 0.008); `VisitorChair1`-`4` in one row 0.9 m apart facing -X for C3, `LowTable` with `LeafletStack1`-`2` in front of them, `FloorLamp` at the front end | right, (4.25, 0, 0) |
+| `Obstacle` | `OfficeTrolley` turned 90° (handle toward the lift) across the front half of the elevator (main entrance, left wall, z 0.1-1.7), leaving 0.93 m clear at z 0.1-1.03; `DeliveryBox` with `DeliveryNote` at the trolley's room end, world (-4.7, 0, 1.45), clear of the palm | (-5.9, 0, 1.45) |
+| `TokenSupply` | `TokenTable` (a `low_table`, named apart from the waiting zone's `LowTable`) in front of the counter, with nine tokens, each its own model and unturned: `GuestToken1`-`3` (`guest_token`, standing paper-doll figures) in a column on the left, `BadgeToken1`-`3` (`badge_token`, flat ID cards) in a row in the middle, `VisitorToken1`-`3` (`visitor_token`, flat "HI" speech-bubble stickers) in a column on the right at local x 0.355. The guests' and badges' `Text` labels stay empty and the bubbles print a fixed "HI", so no Editable Children. Every token starts here and every drop tray starts empty | centre front, (0, 0, 0) |
+
+The lounge shell has no side door yet, so the guide's "enters through the marked side door" is not built. `features/world/tests/unit/objects/test_floor_01_props.gd` checks the visitor chair count and facing, the nine supply tokens' scenes (`guest_token`, `badge_token`, `visitor_token`, no `number_token`), spots and orientation, that the three drop trays are at their spots, are the only paper trays and start empty, the counter display on the desk's counter anchor, the register board's spot and text, the trolley's spot and the 0.93 m elevator gap, and that no collision box leaves the usable area or overlaps another. It is a headless `SceneTree` script, not a GUT test, so CI does not run it: run it by hand after changing floor 1's `Props` or the object scenes it uses:
+
+```powershell
+& $godot --headless --path . -s res://features/world/tests/unit/objects/test_floor_01_props.gd
+```
+
+It prints `PASS` and exits 0, or lists each failure and exits 1.
+
+Floor 2 (`Props` in `floor_02_reception_desk.tscn`, spec `docs/design/rooms/floor_02_reception_desk.md`):
+
+Every group is scaled 1.5; positions are the group origins in world space.
+
+| Group | Contents | Position |
+| --- | --- | --- |
+| `Reception` | one long reception counter of two `office_desk`s, `DeskLeft` and `DeskRight` (local x ±0.74, a 0.02 m gap between their collision boxes), with no staff chair; `GuestCounter` (C1) on the centre line and `FormCounter` (C4) on the right half, both `numeric_counter` on the counter ledge, each with a floor-owned `Caption` (`Label3D`) lying flat on its housing reading "G" and "F"; the empty drop tray `BadgeTray` (C2, a `paper_tray` stretched to scale (2, 1, 1)) on the left half, with the floor-owned `BadgeTrayLabel` "B" as its sibling so the stretch does not widen the letter; `BadgeReader` (SEC-01, no logic) standing at the counter's left end | centre, (0, 0, -2.0) |
+| `CheckIn` | `DisplayBoard` reading "VISITOR CHECK-IN" (Editable Children); `BadgeTable` (a `low_table`) at its base with `BadgeToken1`-`5`, the whole badge supply, in one row | left, (-4.2, 0, -2.0) |
+| `Waiting` | blue `Rug` turned 90°; `VisitorChair1`-`3`, the room's only chairs, in one row 0.9 m apart facing -X; `WaitingTable` (a `low_table`) at the head of the row holding `ChairCounter` (C3, `numeric_counter`) with its `Caption` "C"; `FloorLamp` at the front end | right, (4.25, 0, 0) |
+| `FloorMarkings` | the obstacle's path, ten flat `floor_arrow`s in the floor blue, 0.8 m apart with a 1.0 m step at the corner (`Arrow7` at x -1.0 to `Arrow8` at x 0), always on (the flicker stays on the company sign): `Arrow1`-`7` along z 0.9 from x -5.8 (1.0 m inside the lift) to -1.0, turned -90° so the tips point +X; `Arrow8`-`10` up the centre line at z 0.9, 0.1 and -0.7, unturned so the tips point -Z at the counter. The last tip stops 0.5 m in front of the counter. They lie at y 0.0085, 0.5 mm above the lounge shell's tiles (top y 0.008), not the spec's 0.01, so they do not float | (0, 0, 0), scale 1 |
+
+The captions and the tray letter are Fredoka, ink #5a3217, `font_size` 64, `pixel_size` 0.003, an ink outline (`outline_size` 14, `outline_modulate` #5a3217), -90° about X. Each `Caption` sits at counter-local (0, 0.39, 0), 0.022 m above the housing's top, so the screen frame does not clip the letter; `BadgeTrayLabel` lies on the tray floor at (-0.9, 0.9135, 0.25). The floor-owned finishes are `StandardMaterial3D` sub-resources in the floor scene (roughness 0.9, except the floor blue at 1.0), set as surface material overrides on the GLB meshes:
+
+| Instance | Mesh and surface | Material |
+| --- | --- | --- |
+| `DeskLeft`, `DeskRight` | `office_desk_body` 0 and `office_desk_counter` 0 (`wood_warm`) | `counter_white` #eef1f5 |
+| | `office_desk_body` 3, `office_desk_counter` 2, `office_desk_drawer_1`-`3` 0 (`kraft_body`) | `paint_lobby_blue` #668db0 |
+| | `office_desk_body` 4 (`kraft_dark`) | `paint_lobby_blue_dark` #4d6f8f |
+| `Rug` | `rug_body` 0 (`cloth_sage`) | `paint_lobby_blue_floor` #3a5672 (roughness 1.0): a darker floor-only blue, because #668db0 washed out to pale blue on the floor in the afternoon sun |
+| `FloorLamp` | `floor_lamp_body` 2 (`cloth_sage`) | `paper_warm` #f4ecd8 |
+| `Arrow1`-`10` | `floor_arrow_body` 0 (`paint_lobby_blue`, the fill); surface 1 (`ink_outline`) keeps its own material | `paint_lobby_blue_floor` #3a5672 |
+
+`features/world/tests/unit/objects/test_floor_02_props.gd` checks that there are exactly three visitor chairs, all facing -X, and no office chair; three `numeric_counter`s, one paper tray, one badge reader and none of floor 1's guest or visitor tokens, number tokens or paper stacks; the five badges flat on their supply spots and none in the badge tray, which starts empty; the G, F, C and B letters, their outline and the captions' height; that the three counters start at "0"; the desks, counters, tray, reader, board, badge table, rug, chairs, waiting table and lamp at their spots and turns; the board text; the finishes above, including the floor blue on the rug and on every arrow's fill; and that each of the ten collision boxes stays inside the usable area (x -6.7 to 6.7, z -4.95 to 4.45), overlaps no other box and keeps the elevator front (x -6.7 to -5.45, z 0.1 to 1.7) clear. It also checks the ten arrows: each a `floor_arrow` at its spot, flat, its tip pointing the right way, inside the room and clear of the elevator opening, not under any collision box or the rug, and the last one stopping 0.5 m (±0.02) in front of the counter. Like floor 1's, it is a headless `SceneTree` script that CI does not run:
+
+```powershell
+& $godot --headless --path . -s res://features/world/tests/unit/objects/test_floor_02_props.gd
+```
 
 ### Blender source and export
 
@@ -165,6 +245,8 @@ Turning Editable Children off reverts that node's children to the shared scene, 
 
 Edit and save the shared module collections in `office_modular_library.blend`, then export the modules (commands at the end of this guide).
 
+The library's images (`office_paper_grain`, `office_corrugated`, `office_floor_tile`, `office_security_screens`) use relative paths to `features/world/assets/environments/office/textures/`.
+
 ### Elevator and wall decor
 
 | Piece | What it is |
@@ -172,6 +254,62 @@ Edit and save the shared module collections in `office_modular_library.blend`, t
 | Elevator module | the elevator, its lit car (red carpet behind glass doors), and the shaft |
 | Wall above the elevator doorway | part of each wall variant (`LeftElevatorBay` pieces) |
 | `ElevatorFloorNumber` | an amber `Label3D` above the doors, added by the room shell scenes; each floor sets its number |
+
+### Lift ride modules
+
+The level map's lift ride (`docs/ux/level_map.md`, "Lift ride") instances `elevator.glb` unchanged plus these two modules. They are not placed in floor shells.
+
+| Module | Source collection | GLB |
+| --- | --- | --- |
+| Lift car interior | `Shared_LiftCarInterior` | `modules/lift_car_interior.glb` |
+| Lift shaft landing | `Shared_LiftShaftLanding` | `modules/lift_shaft_landing.glb` |
+
+| Rule | |
+| --- | --- |
+| Placement | both are modelled in `elevator.glb`'s coordinates (car centred at x -7.695, z 0.9; doors at x -7.0), so they drop in at the origin with no offset |
+| Materials | reused existing materials only, kept inside the `.glb` like the elevator's: `Office_Elevator*` (`Frame`, `Brass`, `Indicator`, `Amber`, `Door`, `Shaft`), plus `Office_FloorTileLight`, `Office_Walls`, `Office_Trim` and `Office_UpperWalls` for the landing corridor. Their textures are embedded, so the corridor uses the Blender colours, not the room `.tres` files |
+| Edges | every piece keeps the "Soft structural edges" bevel (width 0.03 or 0.3 × its thinnest side, 3 segments) |
+| No text | the indicator number and the landing number are `Label3D`s added in Godot |
+
+`lift_car_interior.glb` (Godot axes, sizes x × y × z in metres):
+
+| Node | Size | Godot role |
+| --- | --- | --- |
+| `Header` | 0.06 × 0.30 × 1.60 at (-7.22, 2.22, 0.90) | static; the inside face over the doors, in front of the lintel, covering the top 8 cm of the leaves |
+| `Header_IndicatorWindow` | 0.012 × 0.20 × 0.36 at (-7.256, 2.22, 0.90) | static; the floor number `Label3D` goes 1 cm in front of it (x about -7.272) |
+| `Header_ArrowPlate` | 0.012 × 0.20 × 0.14 at (-7.256, 2.22, 0.59) | static dark backing (`Office_ElevatorIndicator`), so the lit amber arrows stand out |
+| `Header_ArrowUp`, `Header_ArrowDown` | 0.08 wide × 0.06 tall triangles at y 2.265 and 2.175 | material swaps on and off (`Office_ElevatorAmber` when lit) |
+| `ButtonPanel` | 0.24 × 0.60 × 0.04 at (-7.32, 1.20, 1.64) | static; on the right-hand side wall next to the doors |
+| `ButtonPanel_Button01`-`30` (no `25`), `ButtonPanel_ButtonG`, `ButtonPanel_ButtonB1` | radius 0.018, 3 columns × 11 rows, 0.07 × 0.05 apart, bottom-up and left to right as seen from inside: B1, G, 1-24, 26-30 (Floor 25 is B1) | floors `Office_ElevatorIndicator`, G and B1 `Office_ElevatorAmber`. Named by their text: `lift_ride.gd` adds each number as a `Label3D` (`ButtonText<text>`, cream on dark, ink on amber) and lights the target floor's button with the lit-arrow material from the cut-in until arrival |
+| `ButtonPanel_Upper` | 0.24 × 0.22 × 0.03 at (-7.32, 1.64, 1.645), above the floor buttons | static brass plate with `ButtonPanel_SpeakerSlot00`-`03` (grille), `ButtonPanel_ButtonAlarm` (amber) and `ButtonPanel_KeySwitch` with `ButtonPanel_KeySlot` |
+| `ButtonPanel_Lower` | 0.24 × 0.20 × 0.03 at (-7.32, 0.77, 1.645), below the floor buttons | static brass plate with `ButtonPanel_ButtonDoorOpen` / `ButtonPanel_ButtonDoorClose` and their amber `ButtonPanel_Glyph*` triangles (◀▶, ▶◀) |
+| `Handrail_Left`, `Handrail_Right` | radius 0.019 brass bars at y 0.95, 5.5 cm off each side wall, on `Handrail_*Bracket00`-`01` | static; same height as the elevator's back `Elevator_CarRail`; the right one stops before the button panel |
+| `Wall_PanelLeftLower`, `Wall_PanelRight*` | 1 cm raised panels (`Office_ElevatorDoor`), upper y 1.10-2.22 (right wall only) and lower y 0.26-0.82 | static |
+| `Window_WallBelow`, `Window_WallAbove`, `Window_WallBack`, `Window_WallFront` | the left car wall rebuilt around a 0.85 × 1.02 opening (x -8.10 to -7.25, y 1.08-2.10), `Office_ElevatorCar` | static; replace `elevator.glb`'s `Elevator_CarSide01`, which `lift_ride.gd` hides |
+| `Window_FrameTop`, `Window_FrameBack`, `Window_FrameFront`, `Window_Mullion`, `Window_Sill`, `Window_Glass` | 4 cm dark frame, centre mullion, brass sill, `Office_ElevatorGlass` pane | static; the city behind is the `OutsideView` quad and `lift_outside_view.gdshader`, not part of the model |
+| `Wall_KickPlateLeft`, `Wall_KickPlateRight` | 1.11 × 0.15 brass plates at the foot of each side wall | static |
+| `Wall_CapacityPlate`, `Wall_CapacityPlateInset` | 0.16 × 0.10 brass plate on the right wall at (-7.58, 1.62) | static; its "8 PERSONS / 630 KG" text is the `CapacityText` `Label3D` in `lift_ride.tscn` |
+| `Ceiling_CameraBase`, `Ceiling_CameraDome` | radius 0.05 base and 0.04 dome in the front-left ceiling corner | static |
+
+There are no `PocketCover` meshes: from the ride camera, fully open leaves end up entirely behind the jambs and car walls.
+
+`lift_shaft_landing.glb` is one storey: 2.10 wide (z -0.15 to 1.95) and 3.0 tall (y 0 to 3.0). The shaft wall is 0.10 deep (x -6.70 to -6.60); a shallow corridor stub runs 1.0 m behind it (x -6.60 to -5.60, z -0.44 to 2.24) so the open doors show a floor. Its landing floor is at y 0, so a band at y 0 lines up with an arrived car; two instances 3.0 m apart leapfrog during travel.
+
+| Node | Size | Godot role |
+| --- | --- | --- |
+| `Landing_Wall` | 0.04 × 2.75 × 2.10, with a doorway 1.59 wide × 2.15 tall (z 0.105 to 1.695, y 0 to 2.15) | slides with the band |
+| `Landing_SlabEdge` | 0.10 × 0.25 × 2.10, at the top of the storey | slides with the band |
+| `Landing_Sill` | 0.08 × 0.03 × 1.60 | slides with the band |
+| `Landing_DoorBackLeft`, `Landing_DoorBackRight` | 0.04 × 2.15 × 0.79 each, at z 0.50 and 1.30 | slide open with the car leaves on arrival (or hide), or the landing still looks shut |
+| `Landing_DoorTrack` | 0.06 × 0.07 × 1.80 | slides with the band |
+| `Landing_NumberPlate` | 0.04 × 0.30 × 0.44 at y 2.50 | blank; the floor number `Label3D` goes in front of it |
+| `Landing_CorridorFloor` | 1.00 × 0.04 × 2.60, top at y 0 (`Office_FloorTileLight`) | slides with the band |
+| `Landing_CorridorBackWall` | 0.04 × 2.75 × 2.60 at x -5.62 (`Office_Walls`) | slides with the band |
+| `Landing_CorridorSideLeft`, `Landing_CorridorSideRight` | 1.00 × 2.75 × 0.04 each, at z -0.42 and 2.22 (`Office_Walls`) | slide with the band |
+| `Landing_CorridorBaseboard` | 0.02 × 0.10 × 2.60 on the back wall (`Office_Trim`) | slides with the band |
+| `Landing_CorridorCeiling` | 1.00 × 0.04 × 2.68 at y 2.77 (`Office_UpperWalls`) | slides with the band |
+
+The `elevator.glb` door leaves are solid boxes with the glass on their outside face, so the band cannot be seen through closed doors from inside the car.
 
 Wall decor follows the Between Lines demo's back-wall layout. Sign text is a `Label3D` in the room shell scenes, not part of the mesh; each floor sets its own text.
 
@@ -379,17 +517,37 @@ Lightning shows only on the rainy floors (6, 12, 16 and 24, the `dusk_rain` weat
 
 ### Export commands
 
+`tools/export_office_modular_library.gd` is a headless Godot tool that runs Blender in the background on `office_modular_library.blend` and exports each module collection with the same glTF settings (the Blender code is a constant inside the `.gd`; the repository has no Python files). It finds Blender from `--blender`, then the `BLENDER` environment variable, then `PATH`.
+
+| Setting | Value |
+| --- | --- |
+| Format | GLB, images embedded (`AUTO`, PNG) |
+| Axes | +Y up |
+| Placement | the collection's own coordinates (`WORLD_ORIGIN`, no re-centring) |
+| Modifiers | applied (the bevels are baked in) |
+| Contents | every object in the collection and its child collections; no cameras or lights |
+| Animation | exported only when an object in the collection has an action (the window backdrop) |
+| Data | materials, UVs and normals |
+
+| Module name | Collection | Written to |
+| --- | --- | --- |
+| `<name>` | `Shared_<Name>` | `modules/<name>.glb` |
+| `decor_<name>` | `Decor_<Name>` | `modules/decor/decor_<name>.glb` |
+| `window_backdrop` | `Shared_WindowBackdrop` | `features/world/assets/environments/backgrounds/window_backdrop_model.glb` |
+
 Re-export all modules:
 
 ```powershell
-blender --background "features/world/assets/environments/office/source/office_modular_library.blend" --python "tools/export_office_modular_library.py"
+& $godot --headless --path . --script res://tools/export_office_modular_library.gd
 ```
 
-Export selected modules by passing their names after Blender's `--` separator:
+Export selected modules by passing their names after Godot's `--` separator:
 
 ```powershell
-blender --background "features/world/assets/environments/office/source/office_modular_library.blend" --python "tools/export_office_modular_library.py" -- --modules floor walls_arched
+& $godot --headless --path . --script res://tools/export_office_modular_library.gd -- --modules floor walls_arched
 ```
+
+Write to another folder (for example to compare against the committed GLBs) with `--out <dir>`; the window backdrop then goes to the same folder. The tool exits with 1 when Blender or the library is missing, 2 for an unknown module name (it lists the known ones) or a failed export, and Blender's own code for any other Blender failure. Export only the modules you changed, and save the `.blend` first: the tool reads the saved file.
 
 ### Summary
 

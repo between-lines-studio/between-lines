@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://c1hguomcdq8cm"]
+
+[ext_resource type="PackedScene" uid="uid://c68mpla551c7f" path="res://features/world/assets/objects/paper_stack.glb" id="1_ps2w6"]
+
+[node name="PaperStack" type="Node3D" unique_id=563661670]
+
+[node name="Model" parent="." unique_id=1963764404 instance=ExtResource("1_ps2w6")]

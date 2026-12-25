@@ -1,0 +1,42 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://features/puzzles/scripts/puzzles/floor_data.gd" id="1_floor"]
+[ext_resource type="Script" path="res://features/puzzles/scripts/puzzles/challenge_data.gd" id="2_challenge"]
+[ext_resource type="Resource" path="res://features/puzzles/content/puzzles/python/arrays/floor_18.tres" id="python"]
+[ext_resource type="Resource" path="res://features/puzzles/content/puzzles/javascript/arrays/floor_18.tres" id="javascript"]
+[ext_resource type="Resource" path="res://features/puzzles/content/puzzles/typescript/arrays/floor_18.tres" id="typescript"]
+
+[sub_resource type="Resource" id="Challenge_1"]
+script = ExtResource("2_challenge")
+mode = "Guided"
+instruction = "The guide points to the first bin. Place each value in list order, Run, and Check."
+expected = {"stock":[2,4,1]}
+
+[sub_resource type="Resource" id="Challenge_2"]
+script = ExtResource("2_challenge")
+mode = "Act"
+instruction = "Read the two values off the stock card first. Place them in the bins in the order the list names them, Run, and Check."
+expected = {"folders":[3,1]}
+
+[sub_resource type="Resource" id="Challenge_3"]
+script = ExtResource("2_challenge")
+mode = "Act"
+instruction = "Work out second before you fill any bin. Arrange the three delivery values in order, Run, and Check."
+expected = {"deliveries":[2,5,2]}
+
+[sub_resource type="Resource" id="Challenge_4"]
+script = ExtResource("2_challenge")
+mode = "Explain"
+instruction = "Arrange the first list, decide whether the check passes, and rearrange the bins if it does. Run and Check. Explain what information the new order preserves that the old one did not."
+expected = {"tickets":[4,1,3]}
+
+[resource]
+script = ExtResource("1_floor")
+floor_id = 18
+room_name = "Filing Nook"
+objective = "Organize stock records as an ordered collection."
+concept = "Lists."
+challenges = Array[ExtResource("2_challenge")]([SubResource("Challenge_1"), SubResource("Challenge_2"), SubResource("Challenge_3"), SubResource("Challenge_4")])
+python = ExtResource("python")
+javascript = ExtResource("javascript")
+typescript = ExtResource("typescript")

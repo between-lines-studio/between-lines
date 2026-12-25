@@ -1,9 +1,24 @@
 [gd_scene format=3 uid="uid://b3r6g7cq8w744"]
+[ext_resource type="Script" path="res://features/gameplay/scripts/floor_object_config.gd" id="23_floor_object_config"]
 
 [ext_resource type="PackedScene" uid="uid://vm0wmggmfen0" path="res://features/world/scenes/office/room_shell_lounge.tscn" id="1_room_shell_lounge"]
 [ext_resource type="Resource" uid="uid://bdejgnivjfug2" path="res://features/world/resources/office/themes/floor_02_reception_desk.tres" id="2_floor_02_reception_desk"]
 [ext_resource type="PackedScene" uid="uid://c1o8wq31tkjh3" path="res://features/world/assets/environments/office/modules/decor/decor_emblem_lobby.glb" id="3_decor_emblem_lobby"]
+[ext_resource type="PackedScene" path="res://features/world/scenes/office/wall_collision.tscn" id="3_xccwe"]
 [ext_resource type="PackedScene" uid="uid://dw5rlw5ojohwk" path="res://features/world/scenes/office/lighting_afternoon.tscn" id="4_lighting_afternoon"]
+[ext_resource type="PackedScene" path="res://features/player/scenes/player/operations_manager.tscn" id="4_w1coh"]
+[ext_resource type="PackedScene" uid="uid://cytvqjodu0dij" path="res://features/world/scenes/objects/office_desk.tscn" id="5_office_desk"]
+[ext_resource type="PackedScene" uid="uid://bhesktxnd3r2h" path="res://features/world/scenes/objects/numeric_counter.tscn" id="6_numeric_counter"]
+[ext_resource type="FontFile" uid="uid://dp60b7s3umfia" path="res://features/ui/assets/fonts/fredoka.ttf" id="7_fredoka"]
+[ext_resource type="PackedScene" uid="uid://yr1wh1xlngmb" path="res://features/world/scenes/objects/paper_tray.tscn" id="8_paper_tray"]
+[ext_resource type="PackedScene" uid="uid://dm74ik2g6fikw" path="res://features/world/scenes/objects/badge_reader.tscn" id="9_badge_reader"]
+[ext_resource type="PackedScene" uid="uid://cjyvo8uxj86jr" path="res://features/world/scenes/objects/display_board.tscn" id="10_display_board"]
+[ext_resource type="PackedScene" uid="uid://b8ob658txrpiq" path="res://features/world/scenes/objects/low_table.tscn" id="11_low_table"]
+[ext_resource type="PackedScene" uid="uid://btq63h8f77rie" path="res://features/world/scenes/objects/badge_token.tscn" id="12_badge_token"]
+[ext_resource type="PackedScene" uid="uid://cmj5bpkmcme8s" path="res://features/world/scenes/objects/rug.tscn" id="13_rug"]
+[ext_resource type="PackedScene" uid="uid://dsa4ragpwpae1" path="res://features/world/scenes/objects/visitor_chair.tscn" id="14_visitor_chair"]
+[ext_resource type="PackedScene" uid="uid://ddsdwt0x6i3kl" path="res://features/world/scenes/objects/floor_lamp.tscn" id="15_floor_lamp"]
+[ext_resource type="PackedScene" uid="uid://v3aqs3w7xlur" path="res://features/world/scenes/objects/floor_arrow.tscn" id="16_floor_arrow"]
 
 [sub_resource type="Animation" id="Animation_flicker"]
 resource_name = "flicker"
@@ -27,10 +42,29 @@ _data = {
 &"flicker": SubResource("Animation_flicker")
 }
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_paint_lobby_blue_floor"]
+resource_name = "paint_lobby_blue_floor"
+albedo_color = Color(0.227, 0.337, 0.447, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_paper_warm"]
+resource_name = "paper_warm"
+albedo_color = Color(0.957, 0.925, 0.847, 1)
+roughness = 0.9
+
 [node name="Floor02ReceptionDesk" type="Node3D" unique_id=332998274]
+script = ExtResource("23_floor_object_config")
+interactive_objects = Array[NodePath]([NodePath("Props/Reception/GuestCounter"), NodePath("Props/Reception/FormCounter"), NodePath("Props/Reception/BadgeReader"), NodePath("Props/CheckIn/BadgeToken1"), NodePath("Props/CheckIn/BadgeToken2"), NodePath("Props/CheckIn/BadgeToken3"), NodePath("Props/CheckIn/BadgeToken4"), NodePath("Props/CheckIn/BadgeToken5")])
 
 [node name="RoomShellLounge" parent="." unique_id=356300786 instance=ExtResource("1_room_shell_lounge")]
 room_theme = ExtResource("2_floor_02_reception_desk")
+
+[node name="WallCollision2" parent="RoomShellLounge" unique_id=1819451321 instance=ExtResource("3_xccwe")]
+
+[node name="OperationsManager" parent="RoomShellLounge/WallCollision2" unique_id=1693823154 instance=ExtResource("4_w1coh")]
+transform = Transform3D(1.34, 0, 0, 0, 1.34, 0, 0, 0, 1.34, -6.2, 0, 0.5)
+walk_speed = 1.55
+walk_animation_speed = 1.6
+collide_with_world = true
 
 [node name="Header" parent="RoomShellLounge/Decor/FloorBoard" parent_id_path=PackedInt32Array(356300786, 1384187638) index="3" unique_id=547107837]
 text = "FLOOR 2  ·  RECEPTION DESK"
@@ -75,6 +109,217 @@ fov = 40.0
 libraries/ = SubResource("AnimationLibrary_flicker")
 autoplay = &"flicker"
 
+[node name="Props" type="Node3D" parent="." unique_id=1320200101]
+
+[node name="Reception" type="Node3D" parent="Props" unique_id=1320200102]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0, -2)
+
+[node name="DeskLeft" parent="Props/Reception" unique_id=1320200103 instance=ExtResource("5_office_desk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.74, 0, 0)
+
+[node name="DeskRight" parent="Props/Reception" unique_id=1320200104 instance=ExtResource("5_office_desk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.74, 0, 0)
+
+[node name="GuestCounter" parent="Props/Reception" unique_id=1320200105 instance=ExtResource("6_numeric_counter")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8825, 0.25)
+
+[node name="Caption" type="Label3D" parent="Props/Reception/GuestCounter" unique_id=1320200106]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0.39, 0)
+pixel_size = 0.003
+modulate = Color(0.353, 0.196, 0.09, 1)
+outline_modulate = Color(0.353, 0.196, 0.09, 1)
+text = "G"
+font = ExtResource("7_fredoka")
+font_size = 64
+outline_size = 14
+
+[node name="FormCounter" parent="Props/Reception" unique_id=1320200107 instance=ExtResource("6_numeric_counter")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9, 0.8825, 0.25)
+
+[node name="Caption" type="Label3D" parent="Props/Reception/FormCounter" unique_id=1320200108]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0.39, 0)
+pixel_size = 0.003
+modulate = Color(0.353, 0.196, 0.09, 1)
+outline_modulate = Color(0.353, 0.196, 0.09, 1)
+text = "F"
+font = ExtResource("7_fredoka")
+font_size = 64
+outline_size = 14
+
+[node name="BadgeTray" parent="Props/Reception" unique_id=1320200109 instance=ExtResource("8_paper_tray")]
+transform = Transform3D(2, 0, 0, 0, 1, 0, 0, 0, 1, -0.9, 0.8915, 0.25)
+
+[node name="BadgeTrayLabel" type="Label3D" parent="Props/Reception" unique_id=1320200110]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, -0.9, 0.9135, 0.25)
+pixel_size = 0.003
+modulate = Color(0.353, 0.196, 0.09, 1)
+outline_modulate = Color(0.353, 0.196, 0.09, 1)
+text = "B"
+font = ExtResource("7_fredoka")
+font_size = 64
+outline_size = 14
+
+[node name="BadgeReader" parent="Props/Reception" unique_id=1320200111 instance=ExtResource("9_badge_reader")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.75, 0, 0.3)
+
+[node name="CheckIn" type="Node3D" parent="Props" unique_id=1320200112]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -4.2, 0, -2)
+
+[node name="DisplayBoard" parent="Props/CheckIn" unique_id=1320200113 instance=ExtResource("10_display_board")]
+
+[node name="Text" parent="Props/CheckIn/DisplayBoard" index="2" unique_id=503927803]
+text = "VISITOR
+CHECK-IN"
+
+[node name="BadgeTable" parent="Props/CheckIn" unique_id=1320200114 instance=ExtResource("11_low_table")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1)
+
+[node name="BadgeToken1" parent="Props/CheckIn" unique_id=1320200115 instance=ExtResource("12_badge_token")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3, 0.3, 1)
+
+[node name="BadgeToken2" parent="Props/CheckIn" unique_id=1320200116 instance=ExtResource("12_badge_token")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15, 0.3, 1)
+
+[node name="BadgeToken3" parent="Props/CheckIn" unique_id=1320200117 instance=ExtResource("12_badge_token")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 1)
+
+[node name="BadgeToken4" parent="Props/CheckIn" unique_id=1320200118 instance=ExtResource("12_badge_token")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15, 0.3, 1)
+
+[node name="BadgeToken5" parent="Props/CheckIn" unique_id=1320200119 instance=ExtResource("12_badge_token")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 0.3, 1)
+
+[node name="Waiting" type="Node3D" parent="Props" unique_id=1320200120]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 4.25, 0, 0)
+
+[node name="Rug" parent="Props/Waiting" unique_id=1320200121 instance=ExtResource("13_rug")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0, 0, 0)
+
+[node name="rug_body" parent="Props/Waiting/Rug/Model" parent_id_path=PackedInt32Array(1320200121, 426682380) index="0" unique_id=1713339335]
+surface_material_override/0 = SubResource("StandardMaterial3D_paint_lobby_blue_floor")
+
+[node name="VisitorChair1" parent="Props/Waiting" unique_id=1320200122 instance=ExtResource("14_visitor_chair")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 0.4, 0, -0.4)
+
+[node name="VisitorChair2" parent="Props/Waiting" unique_id=1320200123 instance=ExtResource("14_visitor_chair")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 0.4, 0, 0.2)
+
+[node name="VisitorChair3" parent="Props/Waiting" unique_id=1320200124 instance=ExtResource("14_visitor_chair")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 0.4, 0, 0.8)
+
+[node name="WaitingTable" parent="Props/Waiting" unique_id=1320200125 instance=ExtResource("11_low_table")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.1)
+
+[node name="ChairCounter" parent="Props/Waiting" unique_id=1320200126 instance=ExtResource("6_numeric_counter")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, -1.1)
+
+[node name="Caption" type="Label3D" parent="Props/Waiting/ChairCounter" unique_id=1320200127]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0.39, 0)
+pixel_size = 0.003
+modulate = Color(0.353, 0.196, 0.09, 1)
+outline_modulate = Color(0.353, 0.196, 0.09, 1)
+text = "C"
+font = ExtResource("7_fredoka")
+font_size = 64
+outline_size = 14
+
+[node name="FloorLamp" parent="Props/Waiting" unique_id=1320200128 instance=ExtResource("15_floor_lamp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 0, 1.6)
+
+[node name="floor_lamp_body" parent="Props/Waiting/FloorLamp/Model" parent_id_path=PackedInt32Array(1320200128, 337144057) index="0" unique_id=1077957906]
+surface_material_override/2 = SubResource("StandardMaterial3D_paper_warm")
+
+[node name="FloorMarkings" type="Node3D" parent="Props" unique_id=1320200129]
+
+[node name="Arrow1" parent="Props/FloorMarkings" unique_id=1320200130 instance=ExtResource("16_floor_arrow")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -5.8, 0.0085, 0.9)
+
+[node name="floor_arrow_body" parent="Props/FloorMarkings/Arrow1/Model" parent_id_path=PackedInt32Array(1320200130, 902716453) index="0" unique_id=1988305674]
+surface_material_override/0 = SubResource("StandardMaterial3D_paint_lobby_blue_floor")
+
+[node name="Arrow2" parent="Props/FloorMarkings" unique_id=1320200131 instance=ExtResource("16_floor_arrow")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -5, 0.0085, 0.9)
+
+[node name="floor_arrow_body" parent="Props/FloorMarkings/Arrow2/Model" parent_id_path=PackedInt32Array(1320200131, 902716453) index="0" unique_id=1988305674]
+surface_material_override/0 = SubResource("StandardMaterial3D_paint_lobby_blue_floor")
+
+[node name="Arrow3" parent="Props/FloorMarkings" unique_id=1320200132 instance=ExtResource("16_floor_arrow")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -4.2, 0.0085, 0.9)
+
+[node name="floor_arrow_body" parent="Props/FloorMarkings/Arrow3/Model" parent_id_path=PackedInt32Array(1320200132, 902716453) index="0" unique_id=1988305674]
+surface_material_override/0 = SubResource("StandardMaterial3D_paint_lobby_blue_floor")
+
+[node name="Arrow4" parent="Props/FloorMarkings" unique_id=1320200133 instance=ExtResource("16_floor_arrow")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -3.4, 0.0085, 0.9)
+
+[node name="floor_arrow_body" parent="Props/FloorMarkings/Arrow4/Model" parent_id_path=PackedInt32Array(1320200133, 902716453) index="0" unique_id=1988305674]
+surface_material_override/0 = SubResource("StandardMaterial3D_paint_lobby_blue_floor")
+
+[node name="Arrow5" parent="Props/FloorMarkings" unique_id=1320200134 instance=ExtResource("16_floor_arrow")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -2.6, 0.0085, 0.9)
+
+[node name="floor_arrow_body" parent="Props/FloorMarkings/Arrow5/Model" parent_id_path=PackedInt32Array(1320200134, 902716453) index="0" unique_id=1988305674]
+surface_material_override/0 = SubResource("StandardMaterial3D_paint_lobby_blue_floor")
+
+[node name="Arrow6" parent="Props/FloorMarkings" unique_id=1320200135 instance=ExtResource("16_floor_arrow")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -1.8, 0.0085, 0.9)
+
+[node name="floor_arrow_body" parent="Props/FloorMarkings/Arrow6/Model" parent_id_path=PackedInt32Array(1320200135, 902716453) index="0" unique_id=1988305674]
+surface_material_override/0 = SubResource("StandardMaterial3D_paint_lobby_blue_floor")
+
+[node name="Arrow7" parent="Props/FloorMarkings" unique_id=1320200136 instance=ExtResource("16_floor_arrow")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -1, 0.0085, 0.9)
+
+[node name="floor_arrow_body" parent="Props/FloorMarkings/Arrow7/Model" parent_id_path=PackedInt32Array(1320200136, 902716453) index="0" unique_id=1988305674]
+surface_material_override/0 = SubResource("StandardMaterial3D_paint_lobby_blue_floor")
+
+[node name="Arrow8" parent="Props/FloorMarkings" unique_id=1320200137 instance=ExtResource("16_floor_arrow")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0085, 0.9)
+
+[node name="floor_arrow_body" parent="Props/FloorMarkings/Arrow8/Model" parent_id_path=PackedInt32Array(1320200137, 902716453) index="0" unique_id=1988305674]
+surface_material_override/0 = SubResource("StandardMaterial3D_paint_lobby_blue_floor")
+
+[node name="Arrow9" parent="Props/FloorMarkings" unique_id=1320200138 instance=ExtResource("16_floor_arrow")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0085, 0.1)
+
+[node name="floor_arrow_body" parent="Props/FloorMarkings/Arrow9/Model" parent_id_path=PackedInt32Array(1320200138, 902716453) index="0" unique_id=1988305674]
+surface_material_override/0 = SubResource("StandardMaterial3D_paint_lobby_blue_floor")
+
+[node name="Arrow10" parent="Props/FloorMarkings" unique_id=1320200139 instance=ExtResource("16_floor_arrow")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0085, -0.7)
+
+[node name="floor_arrow_body" parent="Props/FloorMarkings/Arrow10/Model" parent_id_path=PackedInt32Array(1320200139, 902716453) index="0" unique_id=1988305674]
+surface_material_override/0 = SubResource("StandardMaterial3D_paint_lobby_blue_floor")
+
 [editable path="RoomShellLounge"]
 [editable path="LightingAfternoon"]
 [editable path="LightingAfternoon/WindowBackdrop"]
+[editable path="Props/Reception/DeskLeft"]
+[editable path="Props/Reception/DeskLeft/Model"]
+[editable path="Props/Reception/DeskRight"]
+[editable path="Props/Reception/DeskRight/Model"]
+[editable path="Props/CheckIn/DisplayBoard"]
+[editable path="Props/Waiting/Rug"]
+[editable path="Props/Waiting/Rug/Model"]
+[editable path="Props/Waiting/FloorLamp"]
+[editable path="Props/Waiting/FloorLamp/Model"]
+[editable path="Props/FloorMarkings/Arrow1"]
+[editable path="Props/FloorMarkings/Arrow1/Model"]
+[editable path="Props/FloorMarkings/Arrow2"]
+[editable path="Props/FloorMarkings/Arrow2/Model"]
+[editable path="Props/FloorMarkings/Arrow3"]
+[editable path="Props/FloorMarkings/Arrow3/Model"]
+[editable path="Props/FloorMarkings/Arrow4"]
+[editable path="Props/FloorMarkings/Arrow4/Model"]
+[editable path="Props/FloorMarkings/Arrow5"]
+[editable path="Props/FloorMarkings/Arrow5/Model"]
+[editable path="Props/FloorMarkings/Arrow6"]
+[editable path="Props/FloorMarkings/Arrow6/Model"]
+[editable path="Props/FloorMarkings/Arrow7"]
+[editable path="Props/FloorMarkings/Arrow7/Model"]
+[editable path="Props/FloorMarkings/Arrow8"]
+[editable path="Props/FloorMarkings/Arrow8/Model"]
+[editable path="Props/FloorMarkings/Arrow9"]
+[editable path="Props/FloorMarkings/Arrow9/Model"]
+[editable path="Props/FloorMarkings/Arrow10"]
+[editable path="Props/FloorMarkings/Arrow10/Model"]

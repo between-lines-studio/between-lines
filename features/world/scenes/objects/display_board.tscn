@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://cjyvo8uxj86jr"]
+
+[ext_resource type="PackedScene" uid="uid://bld5y83s3xmui" path="res://features/world/assets/objects/display_board.glb" id="1_0twci"]
+[ext_resource type="FontFile" uid="uid://dp60b7s3umfia" path="res://features/ui/assets/fonts/fredoka.ttf" id="2_urg5x"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wprnb"]
+size = Vector3(1.22, 1.86, 0.52)
+
+[node name="DisplayBoard" type="Node3D" unique_id=1568212931]
+
+[node name="Model" parent="." unique_id=1678959459 instance=ExtResource("1_0twci")]
+
+[node name="Body" type="StaticBody3D" parent="." unique_id=1697481801]
+
+[node name="Collision" type="CollisionShape3D" parent="Body" unique_id=471513839]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.93, -0.04)
+shape = SubResource("BoxShape3D_wprnb")
+
+[node name="Text" type="Label3D" parent="." unique_id=503927803]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.06, 0.02)
+pixel_size = 0.0045
+modulate = Color(0.91, 0.937, 0.902, 1)
+text = "BOARD"
+font = ExtResource("2_urg5x")
+font_size = 40
+outline_size = 0

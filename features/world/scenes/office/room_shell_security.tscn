@@ -19,6 +19,8 @@
 [ext_resource type="PackedScene" uid="uid://cibcgyh82s52h" path="res://features/world/assets/environments/office/modules/decor/decor_security_wainscot.glb" id="18_decor_security_wainscot"]
 [ext_resource type="PackedScene" uid="uid://bwusxa8l3qk4l" path="res://features/world/assets/environments/office/modules/decor/decor_security_cameras.glb" id="19_decor_security_cameras"]
 [ext_resource type="PackedScene" uid="uid://x00ywmfqljn4" path="res://features/world/assets/environments/office/modules/decor/decor_security_site_plan.glb" id="20_decor_security_site_plan"]
+[ext_resource type="PackedScene" path="res://features/world/scenes/office/wall_collision.tscn" id="wc_wall_collision"]
+[ext_resource type="PackedScene" path="res://features/world/scenes/objects/run_console.tscn" id="rc_run_console"]
 
 [sub_resource type="Animation" id="Animation_wind"]
 resource_name = "wind"
@@ -343,6 +345,8 @@ script = ExtResource("1_office_room_shell")
 
 [node name="Elevator" parent="." unique_id=39913712 instance=ExtResource("5_elevator")]
 
+[node name="WallCollision" parent="." instance=ExtResource("wc_wall_collision")]
+
 [node name="Decor" type="Node3D" parent="." unique_id=771275787]
 
 [node name="CompanySign" parent="Decor" unique_id=810862313 instance=ExtResource("6_decor_security_company_sign")]
@@ -445,3 +449,6 @@ libraries = {
 &"": SubResource("AnimationLibrary_camera_sweep")
 }
 autoplay = &"sweep"
+
+[node name="RunConsole" parent="." instance=ExtResource("rc_run_console")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0, 2.1)

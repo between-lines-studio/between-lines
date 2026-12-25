@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://dsa4ragpwpae1"]
+
+[ext_resource type="PackedScene" uid="uid://cwq8j02cerjkh" path="res://features/world/assets/objects/visitor_chair.glb" id="1_r1fr1"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_kr6fs"]
+size = Vector3(0.48, 0.79, 0.5)
+
+[node name="VisitorChair" type="Node3D" unique_id=1920392472]
+
+[node name="Model" parent="." unique_id=989375164 instance=ExtResource("1_r1fr1")]
+
+[node name="Body" type="StaticBody3D" parent="." unique_id=305421526]
+
+[node name="Collision" type="CollisionShape3D" parent="Body" unique_id=1328458254]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.39, -0.02)
+shape = SubResource("BoxShape3D_kr6fs")

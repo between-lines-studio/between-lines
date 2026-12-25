@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://bhesktxnd3r2h"]
+
+[ext_resource type="PackedScene" uid="uid://cdtwqo2wr3y8w" path="res://features/world/assets/objects/numeric_counter.glb" id="1_t4qyx"]
+[ext_resource type="FontFile" uid="uid://dp60b7s3umfia" path="res://features/ui/assets/fonts/fredoka.ttf" id="2_i2780"]
+
+[node name="NumericCounter" type="Node3D" unique_id=1812627186]
+
+[node name="Model" parent="." unique_id=1109047403 instance=ExtResource("1_t4qyx")]
+
+[node name="Text" type="Label3D" parent="." unique_id=107245498]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.21, 0.07)
+pixel_size = 0.0025
+modulate = Color(0.961, 0.784, 0.259, 1)
+text = "0"
+font = ExtResource("2_i2780")
+font_size = 64
+outline_size = 0

@@ -1,0 +1,42 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://features/puzzles/scripts/puzzles/floor_data.gd" id="1_floor"]
+[ext_resource type="Script" path="res://features/puzzles/scripts/puzzles/challenge_data.gd" id="2_challenge"]
+[ext_resource type="Resource" path="res://features/puzzles/content/puzzles/python/loops/floor_24.tres" id="python"]
+[ext_resource type="Resource" path="res://features/puzzles/content/puzzles/javascript/loops/floor_24.tres" id="javascript"]
+[ext_resource type="Resource" path="res://features/puzzles/content/puzzles/typescript/loops/floor_24.tres" id="typescript"]
+
+[sub_resource type="Resource" id="Challenge_1"]
+script = ExtResource("2_challenge")
+mode = "Act"
+instruction = "Inspect each queue entry. Add one to the ready counter only when the entry is positive. Run and Check."
+expected = {"ready":2}
+
+[sub_resource type="Resource" id="Challenge_2"]
+script = ExtResource("2_challenge")
+mode = "Act"
+instruction = "For each positive queue tray, add one to the ready-count display and its quantity to the load on the dispatch board. Run and Check."
+expected = {"ready":2,"load":6}
+
+[sub_resource type="Resource" id="Challenge_3"]
+script = ExtResource("2_challenge")
+mode = "Act"
+instruction = "Compare each queue tray with the limit. Count it as ready if it is above the limit, otherwise as waiting on the dispatch board. Run and Check."
+expected = {"ready":2,"waiting":2}
+
+[sub_resource type="Resource" id="Challenge_4"]
+script = ExtResource("2_challenge")
+mode = "Main request and Explain"
+instruction = "Read the full dispatch request. Trace the queue one item at a time and act out the ready count, then work out the waiting count for the dispatch board. Run and Check. Explain why the zero entry is skipped and how waiting is found without a second loop."
+expected = {"ready":3,"waiting":1}
+
+[resource]
+script = ExtResource("1_floor")
+floor_id = 24
+room_name = "Dispatch Control"
+objective = "Count queued jobs with positive quantities and prepare the report."
+concept = "Integration. No new concept."
+challenges = Array[ExtResource("2_challenge")]([SubResource("Challenge_1"), SubResource("Challenge_2"), SubResource("Challenge_3"), SubResource("Challenge_4")])
+python = ExtResource("python")
+javascript = ExtResource("javascript")
+typescript = ExtResource("typescript")

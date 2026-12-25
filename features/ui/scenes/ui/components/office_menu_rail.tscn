@@ -1,9 +1,8 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=4 format=3]
 
 [ext_resource type="Script" path="res://features/ui/scripts/ui/components/office_menu_rail.gd" id="1"]
 [ext_resource type="PackedScene" path="res://features/ui/scenes/ui/components/office_menu_branding.tscn" id="2"]
 [ext_resource type="PackedScene" path="res://features/ui/scenes/ui/components/office_menu_action_list.tscn" id="3"]
-[ext_resource type="Script" path="res://features/ui/scripts/ui/components/office_control_hints.gd" id="4"]
 
 [node name="MenuRail" type="Panel"]
 anchors_preset = 9
@@ -51,9 +50,8 @@ custom_minimum_size = Vector2(0, 24)
 layout_mode = 2
 mouse_filter = 2
 
-[node name="ControlHints" type="GridContainer" parent="Margin/Column"]
+[node name="Version" type="Label" parent="Margin/Column"]
 unique_name_in_owner = true
 layout_mode = 2
 mouse_filter = 2
-columns = 2
-script = ExtResource("4")
+horizontal_alignment = 2

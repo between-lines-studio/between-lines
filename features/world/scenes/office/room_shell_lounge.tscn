@@ -18,6 +18,8 @@
 [ext_resource type="PackedScene" uid="uid://dnwv4pguxlhng" path="res://features/world/assets/environments/office/modules/decor/decor_lounge_beam_ends.glb" id="16_decor_lounge_beam_ends"]
 [ext_resource type="PackedScene" uid="uid://dv7716mr3xdqn" path="res://features/world/assets/environments/office/modules/decor/decor_lounge_wall_vent.glb" id="17_decor_lounge_wall_vent"]
 [ext_resource type="PackedScene" uid="uid://dkabx07goa3ke" path="res://features/world/assets/environments/office/modules/decor/decor_lounge_curtains.glb" id="18_decor_lounge_curtains"]
+[ext_resource type="PackedScene" path="res://features/world/scenes/office/wall_collision.tscn" id="wc_wall_collision"]
+[ext_resource type="PackedScene" path="res://features/world/scenes/objects/run_console.tscn" id="rc_run_console"]
 
 [sub_resource type="Animation" id="Animation_wind"]
 resource_name = "wind"
@@ -599,6 +601,60 @@ _data = {
 &"flutter": SubResource("Animation_flutter")
 }
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_pot_BackRightFig"]
+size = Vector3(0.840, 1, 0.860)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pot_BackRightBush"]
+size = Vector3(0.600, 1, 0.600)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pot_RightTrail00"]
+size = Vector3(0.470, 1, 0.480)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pot_RightSnake"]
+size = Vector3(0.560, 1, 0.560)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pot_RightBush"]
+size = Vector3(0.770, 1, 0.800)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pot_RightTrail01"]
+size = Vector3(0.410, 1, 0.420)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pot_RightAngled"]
+size = Vector3(0.900, 1, 1.540)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pot_FrontRightUpright"]
+size = Vector3(0.830, 1, 0.860)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pot_FrontRightSmall"]
+size = Vector3(0.510, 1, 0.500)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pot_BackLeftBush"]
+size = Vector3(0.720, 1, 0.740)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pot_BackLeftTrail"]
+size = Vector3(0.420, 1, 0.430)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pot_BackRightSnake"]
+size = Vector3(0.520, 1, 0.510)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pot_BackLeftCornerFern"]
+size = Vector3(0.690, 1, 0.710)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pot_FrontLeftTrail"]
+size = Vector3(0.410, 1, 0.420)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pot_RightTallBush"]
+size = Vector3(0.580, 1, 0.600)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pot_BackLeftBowl"]
+size = Vector3(0.700, 1, 0.720)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pot_LeftSnake"]
+size = Vector3(0.360, 1, 0.360)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pot_FrontLeftPalm"]
+size = Vector3(0.740, 1, 0.760)
+
 [node name="RoomShellLounge" type="Node3D" unique_id=702535464]
 script = ExtResource("1_office_room_shell")
 
@@ -609,6 +665,8 @@ script = ExtResource("1_office_room_shell")
 [node name="Windows" parent="." unique_id=500680368 instance=ExtResource("4_windows_lounge")]
 
 [node name="Elevator" parent="." unique_id=1946816684 instance=ExtResource("5_elevator")]
+
+[node name="WallCollision" parent="." instance=ExtResource("wc_wall_collision")]
 
 [node name="Decor" type="Node3D" parent="." unique_id=1442581095]
 
@@ -671,6 +729,80 @@ outline_size = 0
 
 [node name="Planters" parent="Lounge" unique_id=1611232126 instance=ExtResource("11_decor_lounge_planters")]
 
+[node name="PlanterCollision" type="StaticBody3D" parent="Lounge"]
+
+[node name="BackRightFig" type="CollisionShape3D" parent="Lounge/PlanterCollision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.260, 0.5, -4.510)
+shape = SubResource("BoxShape3D_pot_BackRightFig")
+
+[node name="BackRightBush" type="CollisionShape3D" parent="Lounge/PlanterCollision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.500, 0.5, -4.670)
+shape = SubResource("BoxShape3D_pot_BackRightBush")
+
+[node name="RightTrail00" type="CollisionShape3D" parent="Lounge/PlanterCollision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.375, 0.5, -3.720)
+shape = SubResource("BoxShape3D_pot_RightTrail00")
+
+[node name="RightSnake" type="CollisionShape3D" parent="Lounge/PlanterCollision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.360, 0.5, -1.080)
+shape = SubResource("BoxShape3D_pot_RightSnake")
+
+[node name="RightBush" type="CollisionShape3D" parent="Lounge/PlanterCollision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.165, 0.5, -0.450)
+shape = SubResource("BoxShape3D_pot_RightBush")
+
+[node name="RightTrail01" type="CollisionShape3D" parent="Lounge/PlanterCollision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.415, 0.5, 0.080)
+shape = SubResource("BoxShape3D_pot_RightTrail01")
+
+[node name="RightAngled" type="CollisionShape3D" parent="Lounge/PlanterCollision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.190, 0.5, 1.950)
+shape = SubResource("BoxShape3D_pot_RightAngled")
+
+[node name="FrontRightUpright" type="CollisionShape3D" parent="Lounge/PlanterCollision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.305, 0.5, 3.600)
+shape = SubResource("BoxShape3D_pot_FrontRightUpright")
+
+[node name="FrontRightSmall" type="CollisionShape3D" parent="Lounge/PlanterCollision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.435, 0.5, 2.950)
+shape = SubResource("BoxShape3D_pot_FrontRightSmall")
+
+[node name="BackLeftBush" type="CollisionShape3D" parent="Lounge/PlanterCollision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.200, 0.5, -4.530)
+shape = SubResource("BoxShape3D_pot_BackLeftBush")
+
+[node name="BackLeftTrail" type="CollisionShape3D" parent="Lounge/PlanterCollision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.720, 0.5, -4.685)
+shape = SubResource("BoxShape3D_pot_BackLeftTrail")
+
+[node name="BackRightSnake" type="CollisionShape3D" parent="Lounge/PlanterCollision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.950, 0.5, -4.685)
+shape = SubResource("BoxShape3D_pot_BackRightSnake")
+
+[node name="BackLeftCornerFern" type="CollisionShape3D" parent="Lounge/PlanterCollision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.405, 0.5, -4.585)
+shape = SubResource("BoxShape3D_pot_BackLeftCornerFern")
+
+[node name="FrontLeftTrail" type="CollisionShape3D" parent="Lounge/PlanterCollision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.535, 0.5, 2.950)
+shape = SubResource("BoxShape3D_pot_FrontLeftTrail")
+
+[node name="RightTallBush" type="CollisionShape3D" parent="Lounge/PlanterCollision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.230, 0.5, -2.350)
+shape = SubResource("BoxShape3D_pot_RightTallBush")
+
+[node name="BackLeftBowl" type="CollisionShape3D" parent="Lounge/PlanterCollision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.750, 0.5, -4.450)
+shape = SubResource("BoxShape3D_pot_BackLeftBowl")
+
+[node name="LeftSnake" type="CollisionShape3D" parent="Lounge/PlanterCollision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.600, 0.5, -0.300)
+shape = SubResource("BoxShape3D_pot_LeftSnake")
+
+[node name="FrontLeftPalm" type="CollisionShape3D" parent="Lounge/PlanterCollision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.360, 0.5, 3.630)
+shape = SubResource("BoxShape3D_pot_FrontLeftPalm")
+
 [node name="LivingWall" parent="Lounge" unique_id=450587714 instance=ExtResource("12_decor_lounge_living_wall")]
 
 [node name="RingLights" parent="Lounge" unique_id=472600319 instance=ExtResource("13_decor_lounge_ring_lights")]
@@ -696,3 +828,6 @@ libraries = {
 &"": SubResource("AnimationLibrary_flutter")
 }
 autoplay = &"flutter"
+
+[node name="RunConsole" parent="." instance=ExtResource("rc_run_console")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0, 2.1)

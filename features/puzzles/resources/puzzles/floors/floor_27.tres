@@ -1,0 +1,42 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://features/puzzles/scripts/puzzles/floor_data.gd" id="1_floor"]
+[ext_resource type="Script" path="res://features/puzzles/scripts/puzzles/challenge_data.gd" id="2_challenge"]
+[ext_resource type="Resource" path="res://features/puzzles/content/puzzles/python/functions/floor_27.tres" id="python"]
+[ext_resource type="Resource" path="res://features/puzzles/content/puzzles/javascript/functions/floor_27.tres" id="javascript"]
+[ext_resource type="Resource" path="res://features/puzzles/content/puzzles/typescript/functions/floor_27.tres" id="typescript"]
+
+[sub_resource type="Resource" id="Challenge_1"]
+script = ExtResource("2_challenge")
+mode = "Guided"
+instruction = "The guide identifies the two parameter slots. Match each argument to its parameter, Run, and Check the result."
+expected = {"total":12}
+
+[sub_resource type="Resource" id="Challenge_2"]
+script = ExtResource("2_challenge")
+mode = "Act"
+instruction = "Fill the parameter cards for the first job ticket and record its result, then refill them for the second ticket. Add both results on the result display. Run and Check."
+expected = {"first":6,"second":8,"pages":14}
+
+[sub_resource type="Resource" id="Challenge_3"]
+script = ExtResource("2_challenge")
+mode = "Act"
+instruction = "Copy the value of stock onto the first parameter card and 1 onto the second. Inside the function, check the badge card and raise it if it is too low, then return the total. Run and Check."
+expected = {"total":6}
+
+[sub_resource type="Resource" id="Challenge_4"]
+script = ExtResource("2_challenge")
+mode = "Explain"
+instruction = "Trace each argument into its parameter card for both calls, calculate each returned value, then the difference. Run and Check. Explain why the same three numbers give different totals, and why the arguments must be in the correct order."
+expected = {"first":16,"swapped":23,"difference":7}
+
+[resource]
+script = ExtResource("1_floor")
+floor_id = 27
+room_name = "Parameter Desk"
+objective = "Reuse one procedure with different job details."
+concept = "Function parameters, arguments, and returned values."
+challenges = Array[ExtResource("2_challenge")]([SubResource("Challenge_1"), SubResource("Challenge_2"), SubResource("Challenge_3"), SubResource("Challenge_4")])
+python = ExtResource("python")
+javascript = ExtResource("javascript")
+typescript = ExtResource("typescript")
