@@ -107,6 +107,7 @@ var _first_target := OfficeMapLayout.START
 @onready var _go_button: OfficePaperButton = %GoButton
 @onready var _back_button: OfficePaperButton = %BackButton
 @onready var _click: AudioStreamPlayer = %ButtonClickSfx
+@onready var _lift_button: AudioStreamPlayer = %LiftButtonSfx
 @onready var _status_note: OfficeStatusNote = $StatusNote
 @onready var _ride_host: OfficeLiftRideHost = %LiftRideHost
 
@@ -123,6 +124,7 @@ func _ready() -> void:
 	_map.floor_selected.connect(_on_floor_selected)
 	_map.challenge_selected.connect(_on_challenge_selected)
 	_map.enter_requested.connect(_on_enter_requested)
+	_map.floor_pressed.connect(_lift_button.play)
 	_map.overview_toggled.connect(_on_overview_toggled)
 	_prev_button.pressed.connect(_on_prev_chapter_pressed)
 	_hub_button.pressed.connect(_on_hub_pressed)
@@ -463,7 +465,8 @@ func _end_ride() -> void:
 
 
 func _on_enter_requested(floor_number: int) -> void:
-	_play_click()
+	if _selected.y != 0:
+		_play_click()  # A request on the branch; floor numbers have the lift button sound.
 	activate_floor(floor_number)
 
 

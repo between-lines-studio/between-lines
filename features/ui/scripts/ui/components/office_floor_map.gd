@@ -10,6 +10,7 @@ extends Control
 ## focus is not used: arrows follow the drawn connectors.
 
 signal floor_selected(floor_number: int)
+signal floor_pressed  # Every press on a floor number, even one that is refused.
 signal challenge_selected(floor_number: int, index: int)
 signal enter_requested(floor_number: int)
 signal overview_toggled(on: bool)
@@ -672,6 +673,9 @@ func _on_node_gui_input(event: InputEvent, control: Control) -> void:
 		if to != OfficeMapLayout.NONE:
 			focus_target(to)
 		return
+	var is_floor: bool = control is OfficeFloorNode and control.kind == OfficeFloorNode.Kind.FLOOR
+	if is_floor and (OfficeUiStyle.is_left_press(event) or event.is_action_pressed(&"ui_accept")):
+		floor_pressed.emit()
 	if event.is_action_pressed(&"ui_accept") and not event.is_echo():
 		control.accept_event()
 		_request_enter(control)
@@ -680,11 +684,9 @@ func _on_node_gui_input(event: InputEvent, control: Control) -> void:
 		control.accept_event()
 		if control is OfficeFloorNode:
 			(control as OfficeFloorNode).set_pressed_look(true)
-		if control.has_focus() and control is OfficeFloorNode:
-			var node := control as OfficeFloorNode
-			if node.kind == OfficeFloorNode.Kind.FLOOR:
-				_request_enter(control)
-				return
+		if control.has_focus() and is_floor:
+			_request_enter(control)
+			return
 		control.grab_focus()
 		return
 	var button := event as InputEventMouseButton

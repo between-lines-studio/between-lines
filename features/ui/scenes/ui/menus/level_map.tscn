@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://djjpayfngqb47" path="res://features/ui/scripts/ui/level_map.gd" id="1"]
 [ext_resource type="AudioStream" uid="uid://bcx4fhigkb8k0" path="res://shared/assets/audio/sfx/ui_click.wav" id="2"]
+[ext_resource type="AudioStream" path="res://shared/assets/audio/sfx/lift_button.wav" id="lift_button"]
 [ext_resource type="Texture2D" uid="uid://bsbqu55imkto7" path="res://features/ui/assets/environments/menu_office_dressing.svg" id="3"]
 [ext_resource type="PackedScene" uid="uid://qvfmvl3aytd3" path="res://features/ui/scenes/ui/components/office_menu_branding.tscn" id="4"]
 [ext_resource type="Script" uid="uid://lf1klfrdp3fs" path="res://features/ui/scripts/ui/components/office_floor_card.gd" id="5"]
@@ -99,6 +100,12 @@ script = ExtResource("1")
 [node name="ButtonClickSfx" type="AudioStreamPlayer" parent="." unique_id=1843537781]
 unique_name_in_owner = true
 stream = ExtResource("2")
+bus = &"SFX"
+
+[node name="LiftButtonSfx" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
+stream = ExtResource("lift_button")
+volume_db = -4.0
 bus = &"SFX"
 
 [node name="LiftBackdrop" type="SubViewportContainer" parent="." unique_id=1214913108 node_paths=PackedStringArray("dim", "ink", "skip_plate")]
