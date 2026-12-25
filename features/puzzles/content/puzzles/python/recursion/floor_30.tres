@@ -1,0 +1,10 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://features/puzzles/scripts/puzzles/floor_snippets.gd" id="1_source"]
+
+[resource]
+script = ExtResource("1_source")
+snippets = PackedStringArray("def count_items(remaining):\n    if remaining == 0:\n        return 0\n    return 1 + count_items(remaining - 1)\n\ncount = count_items(2)",
+"def count_items(remaining):\n    if remaining == 0:\n        return 0\n    return 1 + count_items(remaining - 1)\n\ncount = count_items(4)",
+"def sum_stock(stock, index):\n    if index == len(stock):\n        return 0\n    return stock[index] + sum_stock(stock, index + 1)\n\nloads = [2, 4, 1]\ntotal = sum_stock(loads, 0)",
+"def count_items(remaining):\n    if remaining == 1:\n        return 0\n    return 1 + count_items(remaining - 1)\n\ncount = count_items(3)")

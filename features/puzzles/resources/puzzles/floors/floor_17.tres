@@ -1,0 +1,44 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://features/puzzles/scripts/puzzles/floor_data.gd" id="1_floor"]
+[ext_resource type="Script" path="res://features/puzzles/scripts/puzzles/challenge_data.gd" id="2_challenge"]
+[ext_resource type="Resource" path="res://features/puzzles/content/puzzles/python/loops/floor_17.tres" id="python"]
+[ext_resource type="Resource" path="res://features/puzzles/content/puzzles/javascript/loops/floor_17.tres" id="javascript"]
+[ext_resource type="Resource" path="res://features/puzzles/content/puzzles/typescript/loops/floor_17.tres" id="typescript"]
+
+[sub_resource type="Resource" id="Challenge_1"]
+script = ExtResource("2_challenge")
+mode = "Act"
+instruction = "Read the copy count from the print request and set the copy-count display. Act out one print on the output counter per pass, Run, and Check."
+expected = {"printed":2}
+
+[sub_resource type="Resource" id="Challenge_2"]
+script = ExtResource("2_challenge")
+mode = "Act"
+instruction = "Compare the output counter with the copy-count display before every pass. Keep printing while it is lower, Run, and Check."
+expected = {"printed":3}
+
+[sub_resource type="Resource" id="Challenge_3"]
+script = ExtResource("2_challenge")
+mode = "Act"
+instruction = "Each print request needs two copies. Work out the copy-count display from the requests, then act out every pass. Run and Check."
+expected = {"copies":4,"printed":4}
+
+[sub_resource type="Resource" id="Challenge_4"]
+script = ExtResource("2_challenge")
+mode = "Debug"
+instruction = "Read the print request for three copies. Observe the four-copy result. Trace where the copy count comes from, fix the calculation, Act out the corrected run, Run again, Check, and explain why the extra pass happened."
+expected = {"printed":3}
+before_fix = {"printed":4}
+correction = "Change copies = requests + 1 to copies = requests."
+
+[resource]
+script = ExtResource("1_floor")
+floor_id = 17
+room_name = "Printer Station"
+objective = "Fix a print run that repeats once too many."
+concept = "Debug a faulty loop value."
+challenges = Array[ExtResource("2_challenge")]([SubResource("Challenge_1"), SubResource("Challenge_2"), SubResource("Challenge_3"), SubResource("Challenge_4")])
+python = ExtResource("python")
+javascript = ExtResource("javascript")
+typescript = ExtResource("typescript")

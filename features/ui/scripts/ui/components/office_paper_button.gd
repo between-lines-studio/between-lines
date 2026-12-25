@@ -6,7 +6,8 @@ extends Button
 ## tape ring around it. With icon_id set, an OfficeIcons icon in the text colour sits just
 ## left of the centred caption, or in a fixed box at the left edge (icon_at_left with
 ## icon_box, so captions line up), or alone in the middle (icon_only). It sinks with the
-## text. A button can also carry a state word at its right edge (trailing_text) and an
+## text. icon_after_text puts the icon just right of the centred caption instead (a "CH ->"
+## button). A button can also carry a state word at its right edge (trailing_text) and an
 ## unread badge on its top-right corner (badge_text); focus rings draw over both.
 
 signal activated(action: StringName)
@@ -76,6 +77,19 @@ const BADGE_MAX_STRETCH := 1.5
 @export var edge_padding := BOX_PADDING
 ## No caption: the icon sits alone in the middle at ICON_ONLY_SIZE.
 @export var icon_only := false
+## Draws the icon just after the centred caption rather than before it.
+@export var icon_after_text := false:
+	set(value):
+		icon_after_text = value
+		queue_redraw()
+## Centres the icon, gap and caption as one group rather than the caption alone (the floor
+## directory's toolbar). Off everywhere else, so other buttons keep their layout.
+@export var centre_icon_group := false:
+	set(value):
+		centre_icon_group = value
+		if is_node_ready():
+			_update_content_margins()
+		queue_redraw()
 ## A state word drawn at the right edge, such as ON or OFF. It sinks with the caption.
 @export var trailing_text := "":
 	set(value):
@@ -226,7 +240,15 @@ func _draw_icon() -> void:
 	elif not icon_only:
 		var font := get_theme_font(&"font")
 		var text_width := font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, int(side)).x
-		left = (size.x - text_width) * 0.5 - ICON_GAP - side
+		var shift := 0.0
+		if centre_icon_group:
+			# Matches content_margins: the caption sits half the icon and gap off centre.
+			var font_size := get_theme_font_size(&"font_size")
+			text_width = font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x
+			shift = icon_room() * 0.5 * (-1.0 if icon_after_text else 1.0)
+		left = (size.x - text_width) * 0.5 + shift - ICON_GAP - side
+		if icon_after_text:
+			left = (size.x + text_width) * 0.5 + shift + ICON_GAP
 	var top := (size.y - side) * 0.5 + sink()
 	var width := maxf(MIN_ICON_LINE, side * ICON_LINE_SCALE)
 	OfficeIcons.draw(self, icon_id, Rect2(left, top, side, side), _text_color, width)
@@ -315,6 +337,11 @@ func content_margins() -> Vector2:
 		return Vector2(caption_left(), edge_padding)
 	if icon_only:
 		return Vector2(CONTENT_MARGIN_X, CONTENT_MARGIN_X)
+	if centre_icon_group:
+		# Room for the icon on its own side only: the caption shifts by half the icon and gap.
+		if icon_after_text:
+			return Vector2(CONTENT_MARGIN_X, CONTENT_MARGIN_X + icon_room())
+		return Vector2(CONTENT_MARGIN_X + icon_room(), CONTENT_MARGIN_X)
 	return Vector2(CONTENT_MARGIN_X + icon_room(), CONTENT_MARGIN_X + icon_room())
 
 
