@@ -1,3 +1,4 @@
+@tool
 class_name OfficeFloorMap
 extends Control
 
@@ -94,7 +95,7 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
-	if _locked or not _has_focus_inside():
+	if Engine.is_editor_hint() or _locked or not _has_focus_inside():
 		return
 	var actions: Array[StringName] = [
 		&"map_pan_left", &"map_pan_right", &"map_pan_up", &"map_pan_down"

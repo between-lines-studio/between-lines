@@ -1,16 +1,91 @@
 [gd_scene format=3 uid="uid://cvv403kmdhh5m"]
 
-[ext_resource type="Script" path="res://features/ui/scripts/ui/level_map.gd" id="1"]
+[ext_resource type="Script" uid="uid://djjpayfngqb47" path="res://features/ui/scripts/ui/level_map.gd" id="1"]
 [ext_resource type="AudioStream" uid="uid://bcx4fhigkb8k0" path="res://shared/assets/audio/sfx/ui_click.wav" id="2"]
 [ext_resource type="Texture2D" uid="uid://bsbqu55imkto7" path="res://features/ui/assets/environments/menu_office_dressing.svg" id="3"]
-[ext_resource type="PackedScene" path="res://features/ui/scenes/ui/components/office_menu_branding.tscn" id="4"]
-[ext_resource type="Script" path="res://features/ui/scripts/ui/components/office_floor_card.gd" id="5"]
+[ext_resource type="PackedScene" uid="uid://qvfmvl3aytd3" path="res://features/ui/scenes/ui/components/office_menu_branding.tscn" id="4"]
+[ext_resource type="Script" uid="uid://lf1klfrdp3fs" path="res://features/ui/scripts/ui/components/office_floor_card.gd" id="5"]
 [ext_resource type="Script" uid="uid://dmchewggdpksa" path="res://features/ui/scripts/ui/components/office_paper_button.gd" id="6"]
 [ext_resource type="Script" uid="uid://cyxgyupe2jh57" path="res://features/ui/scripts/ui/components/office_control_hints.gd" id="7"]
 [ext_resource type="Script" uid="uid://dmd2t3sosj2de" path="res://features/ui/scripts/ui/components/office_status_note.gd" id="8"]
-[ext_resource type="Script" path="res://features/ui/scripts/ui/components/office_floor_map.gd" id="9"]
-[ext_resource type="Script" path="res://features/ui/scripts/ui/components/office_map_key.gd" id="10"]
-[ext_resource type="Script" path="res://features/ui/scripts/ui/components/office_lift_ride_host.gd" id="11"]
+[ext_resource type="Script" uid="uid://bg5rsjroq5pia" path="res://features/ui/scripts/ui/components/office_floor_map.gd" id="9"]
+[ext_resource type="Script" uid="uid://opuc4cmwdp45" path="res://features/ui/scripts/ui/components/office_map_key.gd" id="10"]
+[ext_resource type="Script" uid="uid://bma060q8ca43u" path="res://features/ui/scripts/ui/components/office_lift_ride_host.gd" id="11"]
+[ext_resource type="Script" uid="uid://cs87ifblr58mf" path="res://features/ui/scripts/ui/components/office_lift_backdrop.gd" id="12"]
+[ext_resource type="PackedScene" path="res://features/world/scenes/office/lift_ride.tscn" id="13"]
+[ext_resource type="FontFile" uid="uid://dp60b7s3umfia" path="res://features/ui/assets/fonts/fredoka.ttf" id="14"]
+[ext_resource type="FontFile" uid="uid://c3kq722eqg4si" path="res://features/ui/assets/fonts/nunito.ttf" id="15"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_board"]
+bg_color = Color(0.16862746, 0.13333334, 0.09803922, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.5411765, 0.3529412, 0.20392157, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+shadow_color = Color(0.101960786, 0.07058824, 0.043137256, 0.42)
+shadow_size = 6
+shadow_offset = Vector2(0, 5)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_board_keyline"]
+draw_center = false
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.7882353, 0.65882355, 0.41568628, 1)
+corner_radius_top_left = 11
+corner_radius_top_right = 11
+corner_radius_bottom_right = 11
+corner_radius_bottom_left = 11
+expand_margin_left = 1.0
+expand_margin_top = 1.0
+expand_margin_right = 1.0
+expand_margin_bottom = 1.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_band"]
+content_margin_left = 12.0
+content_margin_right = 12.0
+bg_color = Color(0.101960786, 0.07058824, 0.043137256, 1)
+border_width_top = 1
+border_color = Color(0.7882353, 0.65882355, 0.41568628, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rail"]
+bg_color = Color(0.16862746, 0.13333334, 0.09803922, 1)
+border_width_right = 3
+border_color = Color(0.5411765, 0.3529412, 0.20392157, 1)
+shadow_color = Color(0.101960786, 0.07058824, 0.043137256, 0.42)
+shadow_size = 8
+shadow_offset = Vector2(5, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rail_keyline"]
+draw_center = false
+border_width_right = 1
+border_color = Color(0.7882353, 0.65882355, 0.41568628, 1)
+expand_margin_right = 1.0
+
+[sub_resource type="FontVariation" id="FontVariation_section"]
+base_font = ExtResource("14")
+variation_opentype = {
+2003265652: 700
+}
+spacing_glyph = 1
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_label"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+
+[sub_resource type="FontVariation" id="FontVariation_count"]
+base_font = ExtResource("15")
+variation_opentype = {
+2003265652: 700
+}
 
 [node name="LevelMap" type="Control" unique_id=1302613611]
 layout_mode = 3
@@ -26,7 +101,41 @@ unique_name_in_owner = true
 stream = ExtResource("2")
 bus = &"SFX"
 
+[node name="LiftBackdrop" type="SubViewportContainer" parent="." unique_id=1214913108 node_paths=PackedStringArray("dim", "ink", "skip_plate")]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+stretch = true
+script = ExtResource("12")
+dim = NodePath("../LiftDim")
+ink = NodePath("../LiftInk")
+skip_plate = NodePath("../IntroSkipPlate")
+
+[node name="LiftViewport" type="SubViewport" parent="LiftBackdrop" unique_id=1754689221]
+own_world_3d = true
+handle_input_locally = false
+gui_disable_input = true
+size = Vector2i(1280, 720)
+render_target_update_mode = 4
+
+[node name="LiftRide" parent="LiftBackdrop/LiftViewport" unique_id=1202855768 instance=ExtResource("13")]
+
+[node name="LiftDim" type="ColorRect" parent="." unique_id=1619042263]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.16862746, 0.11372549, 0.0627451, 0.55)
+
 [node name="OfficeDressing" type="TextureRect" parent="." unique_id=1032501232]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -41,11 +150,22 @@ stretch_mode = 6
 [node name="Board" type="Panel" parent="." unique_id=2023780490]
 unique_name_in_owner = true
 layout_mode = 0
-offset_left = 404.0
-offset_top = 24.0
-offset_right = 1256.0
+offset_left = 452.0
+offset_top = 72.0
+offset_right = 1248.0
 offset_bottom = 696.0
 mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_board")
+
+[node name="EdgeKeyline" type="Panel" parent="Board" unique_id=919942038]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_board_keyline")
 
 [node name="Viewport" type="Control" parent="Board" unique_id=1793916305]
 unique_name_in_owner = true
@@ -53,12 +173,13 @@ clip_contents = true
 anchors_preset = 0
 offset_left = 16.0
 offset_top = 16.0
-offset_right = 836.0
-offset_bottom = 600.0
+offset_right = 780.0
+offset_bottom = 552.0
 mouse_filter = 2
 
 [node name="FloorMap" type="Control" parent="Board/Viewport" unique_id=1475696134]
 unique_name_in_owner = true
+clip_contents = true
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -70,55 +191,89 @@ script = ExtResource("9")
 [node name="Toolbar" type="HBoxContainer" parent="Board/Viewport" unique_id=1174866416]
 unique_name_in_owner = true
 layout_mode = 0
+offset_left = 367.0
+offset_top = 12.0
+offset_right = 752.0
+offset_bottom = 52.0
 mouse_filter = 2
 theme_override_constants/separation = 8
 
 [node name="PrevChapterButton" type="Button" parent="Board/Viewport/Toolbar" unique_id=700901173]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(40, 40)
 layout_mode = 2
 tooltip_text = "Previous chapter"
+mouse_default_cursor_shape = 2
+accessibility_name = "Previous chapter"
 text = "CH"
 script = ExtResource("6")
 action_id = &"prev_chapter"
+text_size = 14
+icon_id = &"back"
+centre_icon_group = true
 
 [node name="HubButton" type="Button" parent="Board/Viewport/Toolbar" unique_id=1304910219]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(40, 40)
 layout_mode = 2
 tooltip_text = "Start, Lift Lobby (HOME / View)"
+mouse_default_cursor_shape = 2
+accessibility_name = "Start"
 text = "START"
 script = ExtResource("6")
 action_id = &"hub"
+text_size = 14
 
 [node name="NextChapterButton" type="Button" parent="Board/Viewport/Toolbar" unique_id=1277293115]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(40, 40)
 layout_mode = 2
 tooltip_text = "Next chapter"
+mouse_default_cursor_shape = 2
+accessibility_name = "Next chapter"
 text = "CH"
 script = ExtResource("6")
 action_id = &"next_chapter"
+text_size = 14
+icon_id = &"forward"
+icon_after_text = true
+centre_icon_group = true
 
 [node name="OverviewButton" type="Button" parent="Board/Viewport/Toolbar" unique_id=1461972761]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(40, 40)
 layout_mode = 2
 tooltip_text = "Overview"
+mouse_default_cursor_shape = 2
+accessibility_name = "Overview"
 toggle_mode = true
 text = "OVERVIEW"
 script = ExtResource("6")
 action_id = &"overview"
+text_size = 14
+icon_id = &"box_empty"
 
 [node name="Key" type="Control" parent="Board/Viewport" unique_id=549040224]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 190)
 anchors_preset = 0
+offset_left = 552.0
+offset_top = 64.0
+offset_right = 752.0
+offset_bottom = 254.0
+tooltip_text = "Requests run in order. GO TO FLOOR starts at C1."
+mouse_filter = 1
 script = ExtResource("10")
 
 [node name="HintBand" type="PanelContainer" parent="Board" unique_id=2113866160]
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 16.0
-offset_top = 608.0
-offset_right = 836.0
-offset_bottom = 656.0
+offset_top = 560.0
+offset_right = 780.0
+offset_bottom = 608.0
 mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_band")
 
 [node name="ControlHints" type="GridContainer" parent="Board/HintBand" unique_id=88901300]
 unique_name_in_owner = true
@@ -126,8 +281,11 @@ layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 mouse_filter = 2
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 6
 columns = 10
 script = ExtResource("7")
+single_row = true
 
 [node name="Rail" type="PanelContainer" parent="." unique_id=1203040148]
 unique_name_in_owner = true
@@ -137,6 +295,12 @@ anchors_preset = 9
 anchor_bottom = 1.0
 offset_right = 380.0
 grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_rail")
+
+[node name="EdgeKeyline" type="Panel" parent="Rail" unique_id=261594749]
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_rail_keyline")
 
 [node name="Margin" type="MarginContainer" parent="Rail" unique_id=1987803207]
 layout_mode = 2
@@ -171,11 +335,20 @@ mouse_filter = 2
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.9607843, 0.78431374, 0.25882354, 1)
+theme_override_fonts/font = SubResource("FontVariation_section")
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("StyleBoxEmpty_label")
 text = "SELECTED FLOOR"
 
 [node name="ApprovedCount" type="Label" parent="Rail/Margin/Column/HeadingRow" unique_id=729968408]
 unique_name_in_owner = true
 layout_mode = 2
+theme_override_colors/font_color = Color(0.65882355, 0.58431375, 0.47843137, 1)
+theme_override_fonts/font = SubResource("FontVariation_count")
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("StyleBoxEmpty_label")
+text = "0 of 30 approved"
 horizontal_alignment = 2
 
 [node name="RuleGap" type="Control" parent="Rail/Margin/Column" unique_id=866537385]
@@ -196,7 +369,9 @@ mouse_filter = 2
 
 [node name="FloorCard" type="Control" parent="Rail/Margin/Column" unique_id=504489387]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(332, 332)
 layout_mode = 2
+mouse_filter = 2
 script = ExtResource("5")
 
 [node name="Spacer" type="Control" parent="Rail/Margin/Column" unique_id=1593657459]
@@ -209,9 +384,12 @@ mouse_filter = 2
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 44)
 layout_mode = 2
+mouse_default_cursor_shape = 2
+accessibility_name = "Go To Floor"
 text = "GO TO FLOOR"
 script = ExtResource("6")
 action_id = &"go_to_floor"
+icon_id = &"forward"
 
 [node name="ButtonGap" type="Control" parent="Rail/Margin/Column" unique_id=986187651]
 unique_name_in_owner = true
@@ -223,9 +401,12 @@ mouse_filter = 2
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 44)
 layout_mode = 2
+mouse_default_cursor_shape = 2
+accessibility_name = "Back"
 text = "BACK"
 script = ExtResource("6")
 action_id = &"back"
+icon_id = &"back"
 
 [node name="StatusNote" type="Control" parent="." unique_id=185204635]
 visible = false
@@ -245,3 +426,32 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("11")
+
+[node name="LiftInk" type="ColorRect" parent="." unique_id=511566500]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.16862746, 0.11372549, 0.0627451, 1)
+
+[node name="IntroSkipPlate" type="PanelContainer" parent="." unique_id=281243658]
+visible = false
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_bottom = -24.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="Skip" type="Label" parent="IntroSkipPlate" unique_id=894040406]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.65882355, 0.58431375, 0.47843137, 1)
+horizontal_alignment = 1
