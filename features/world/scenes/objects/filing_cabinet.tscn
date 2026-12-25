@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://dj6arldcnl6gp"]
+
+[ext_resource type="PackedScene" uid="uid://fkwo6nhwud05" path="res://features/world/assets/objects/filing_cabinet.glb" id="1_fc6m4"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_fc6m4"]
+size = Vector3(0.5, 1.11, 0.57)
+
+[node name="FilingCabinet" type="Node3D" unique_id=1688420953]
+
+[node name="Model" parent="." unique_id=1032577418 instance=ExtResource("1_fc6m4")]
+
+[node name="Body" type="StaticBody3D" parent="." unique_id=745019826]
+
+[node name="Collision" type="CollisionShape3D" parent="Body" unique_id=1475283160]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.555, 0.015)
+shape = SubResource("BoxShape3D_fc6m4")

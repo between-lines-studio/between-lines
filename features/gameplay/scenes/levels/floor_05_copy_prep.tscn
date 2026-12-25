@@ -4,11 +4,62 @@
 [ext_resource type="PackedScene" uid="uid://ijcd3by8ayp5" path="res://features/world/scenes/office/room_shell_arched.tscn" id="1_room_shell_arched"]
 [ext_resource type="Resource" uid="uid://cf5a1jxumi5l0" path="res://features/world/resources/office/themes/floor_05_copy_prep.tres" id="2_floor_05_copy_prep"]
 [ext_resource type="PackedScene" uid="uid://c1o8wq31tkjh3" path="res://features/world/assets/environments/office/modules/decor/decor_emblem_lobby.glb" id="3_decor_emblem_lobby"]
-[ext_resource type="PackedScene" uid="uid://dw5rlw5ojohwk" path="res://features/world/scenes/office/lighting_afternoon.tscn" id="4_lighting_afternoon"]
+[ext_resource type="PackedScene" path="res://features/world/scenes/office/lighting_midday.tscn" id="4_lighting_midday"]
+[ext_resource type="PackedScene" uid="uid://d3egjt2sgu5vm" path="res://features/world/scenes/objects/work_table.tscn" id="5_work_table"]
+[ext_resource type="PackedScene" uid="uid://bhesktxnd3r2h" path="res://features/world/scenes/objects/numeric_counter.tscn" id="6_numeric_counter"]
+[ext_resource type="PackedScene" uid="uid://yr1wh1xlngmb" path="res://features/world/scenes/objects/paper_tray.tscn" id="7_paper_tray"]
+[ext_resource type="PackedScene" uid="uid://b8qikrr1touc2" path="res://features/world/scenes/objects/cardboard_box_open.tscn" id="8_cardboard_box_open"]
+[ext_resource type="PackedScene" uid="uid://cmj5bpkmcme8s" path="res://features/world/scenes/objects/rug.tscn" id="9_rug"]
+[ext_resource type="PackedScene" uid="uid://cj020b5mtfj85" path="res://features/world/scenes/objects/office_pier.tscn" id="10_office_pier"]
+[ext_resource type="Material" uid="uid://buxovmdio53qq" path="res://features/world/resources/office/materials/Office_Pilaster.tres" id="11_office_pilaster"]
+[ext_resource type="Material" uid="uid://c0hdms1lrncwj" path="res://features/world/resources/office/materials/Office_Trim.tres" id="12_office_trim"]
+[ext_resource type="Material" uid="uid://ceod6nbjahe7g" path="res://features/world/resources/office/materials/Office_ArchStone.tres" id="13_office_archstone"]
+[ext_resource type="PackedScene" uid="uid://c1hguomcdq8cm" path="res://features/world/scenes/objects/paper_stack.tscn" id="14_paper_stack"]
+[ext_resource type="PackedScene" uid="uid://ddsdwt0x6i3kl" path="res://features/world/scenes/objects/floor_lamp.tscn" id="15_floor_lamp"]
+[ext_resource type="PackedScene" uid="uid://twf5mir10lrp" path="res://features/world/scenes/objects/photocopier.tscn" id="16_photocopier"]
+[ext_resource type="PackedScene" uid="uid://5mx1wmmslnst" path="res://features/world/scenes/objects/parcel_token.tscn" id="17_parcel_token"]
+[ext_resource type="PackedScene" uid="uid://dpbop81q48hy3" path="res://features/world/scenes/objects/storage_shelf.tscn" id="18_storage_shelf"]
+[ext_resource type="PackedScene" uid="uid://crco8xmgwtkel" path="res://features/world/scenes/objects/file_folder.tscn" id="19_file_folder"]
+[ext_resource type="PackedScene" uid="uid://dmmo7pibuuyjd" path="res://features/world/scenes/objects/floor_planter.tscn" id="20_floor_planter"]
+[ext_resource type="PackedScene" uid="uid://b2s0v16j5x0iu" path="res://features/world/scenes/objects/office_trolley.tscn" id="21_office_trolley"]
+[ext_resource type="PackedScene" uid="uid://v3aqs3w7xlur" path="res://features/world/scenes/objects/floor_arrow.tscn" id="22_floor_arrow"]
+[ext_resource type="Shader" path="res://features/world/resources/office/copier_glow.gdshader" id="24_copier_glow"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_copier_glow"]
+render_priority = 0
+shader = ExtResource("24_copier_glow")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_copier_glow"]
+material = SubResource("ShaderMaterial_copier_glow")
+size = Vector2(0.9, 0.4)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_paint_ochre"]
+resource_name = "paint_ochre"
+albedo_color = Color(0.835, 0.718, 0.373, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cloth_ochre"]
+resource_name = "cloth_ochre"
+albedo_color = Color(0.835, 0.718, 0.373, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cloth_ochre_rug"]
+resource_name = "cloth_ochre_rug"
+albedo_color = Color(0.56, 0.46, 0.22, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_paper_warm"]
+resource_name = "paper_warm"
+albedo_color = Color(0.957, 0.925, 0.847, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kraft_body"]
+resource_name = "kraft_body"
+albedo_color = Color(0.725, 0.541, 0.322, 1)
+roughness = 0.9
 
 [node name="Floor05CopyPrep" type="Node3D" unique_id=1178740407]
 script = ExtResource("23_floor_object_config")
-interactive_objects = Array[NodePath]([])
+interactive_objects = Array[NodePath]([NodePath("Props/PackingStation/TotalCounter"), NodePath("Props/PackingStation/BoxA"), NodePath("Props/PackingStation/BoxB"), NodePath("Props/PackingStation/BoxC"), NodePath("Props/PackingStation/Tray1"), NodePath("Props/PackingStation/Tray2"), NodePath("Props/PackingStation/Tray3"), NodePath("Props/PackingStation/Tray4"), NodePath("Props/PackingStation/Tray5"), NodePath("Props/FormsTable/Form1"), NodePath("Props/FormsTable/Form2"), NodePath("Props/FormsTable/Form3"), NodePath("Props/FormsTable/Form4"), NodePath("Props/FormsTable/Form5"), NodePath("Props/FormsTable/Form6"), NodePath("Props/FormsTable/Form7"), NodePath("Props/FormsTable/Form8"), NodePath("Props/FormsTable/Form9"), NodePath("Props/FormsTable/Form10"), NodePath("Props/FormsTable/Form11"), NodePath("Props/FormsTable/Form12"), NodePath("Props/ItemsTable/Item1"), NodePath("Props/ItemsTable/Item2"), NodePath("Props/ItemsTable/Item3"), NodePath("Props/ItemsTable/Item4"), NodePath("Props/ItemsTable/Item5"), NodePath("Props/ItemsTable/Item6"), NodePath("Props/ItemsTable/Item7"), NodePath("Props/ItemsTable/Item8"), NodePath("Props/ItemsTable/Item9"), NodePath("Props/ItemsTable/Item10")])
 
 [node name="RoomShellArched" parent="." unique_id=637421330 instance=ExtResource("1_room_shell_arched")]
 room_theme = ExtResource("2_floor_05_copy_prep")
@@ -29,11 +80,330 @@ text = "5"
 [node name="ChapterEmblem" parent="RoomShellArched/Decor" parent_id_path=PackedInt32Array(637421330, 1442581095) index="5" unique_id=861044031 instance=ExtResource("3_decor_emblem_lobby")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.92, 3, -5.07)
 
-[node name="LightingAfternoon" parent="." unique_id=1414117499 instance=ExtResource("4_lighting_afternoon")]
+[node name="LightingMidday" parent="." unique_id=1414117499 instance=ExtResource("4_lighting_midday")]
+
+[node name="CopierGlow" type="Node3D" parent="." unique_id=1722050001]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, -4.7)
+
+[node name="Glass" type="MeshInstance3D" parent="CopierGlow" unique_id=1722050002]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.26, 0)
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_copier_glow")
+
+[node name="Spill" type="OmniLight3D" parent="CopierGlow" unique_id=1722050003]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.45, 0.2)
+light_color = Color(0.92, 0.97, 0.9, 1)
+light_energy = 0.35
+omni_range = 1.2
 
 [node name="PreviewCamera" type="Camera3D" parent="." unique_id=1589023869]
 transform = Transform3D(1, 0, 0, 0, 0.49999997, 0.86602545, 0, -0.86602545, 0.49999997, 0, 18.99, 9.9)
 current = true
 fov = 40.0
 
+[node name="Props" type="Node3D" parent="." unique_id=1350500101]
+
+[node name="PackingStation" type="Node3D" parent="Props" unique_id=1350500102]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2.1)
+
+[node name="TableLeft" parent="Props/PackingStation" unique_id=1350500103 instance=ExtResource("5_work_table")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -1.215, 0, 0)
+
+[node name="TableRight" parent="Props/PackingStation" unique_id=1350500104 instance=ExtResource("5_work_table")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 1.215, 0, 0)
+
+[node name="TotalCounter" parent="Props/PackingStation" unique_id=1350500105 instance=ExtResource("6_numeric_counter")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0.93, -0.3)
+
+[node name="Text" parent="Props/PackingStation/TotalCounter" parent_id_path=PackedInt32Array(1350500105) index="1" unique_id=107245498]
+text = "0"
+
+[node name="Tray1" parent="Props/PackingStation" unique_id=1350500106 instance=ExtResource("7_paper_tray")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -1.8, 0.93, 0.3)
+
+[node name="paper_tray_body" parent="Props/PackingStation/Tray1/Model" index="0"]
+surface_material_override/0 = SubResource("StandardMaterial3D_paper_warm")
+
+[node name="Tray2" parent="Props/PackingStation" unique_id=1350500107 instance=ExtResource("7_paper_tray")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -0.9, 0.93, 0.3)
+
+[node name="paper_tray_body" parent="Props/PackingStation/Tray2/Model" index="0"]
+surface_material_override/0 = SubResource("StandardMaterial3D_paper_warm")
+
+[node name="Tray3" parent="Props/PackingStation" unique_id=1350500108 instance=ExtResource("7_paper_tray")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0.93, 0.3)
+
+[node name="paper_tray_body" parent="Props/PackingStation/Tray3/Model" index="0"]
+surface_material_override/0 = SubResource("StandardMaterial3D_paper_warm")
+
+[node name="Tray4" parent="Props/PackingStation" unique_id=1350500109 instance=ExtResource("7_paper_tray")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0.9, 0.93, 0.3)
+
+[node name="paper_tray_body" parent="Props/PackingStation/Tray4/Model" index="0"]
+surface_material_override/0 = SubResource("StandardMaterial3D_paper_warm")
+
+[node name="Tray5" parent="Props/PackingStation" unique_id=1350500110 instance=ExtResource("7_paper_tray")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 1.8, 0.93, 0.3)
+
+[node name="paper_tray_body" parent="Props/PackingStation/Tray5/Model" index="0"]
+surface_material_override/0 = SubResource("StandardMaterial3D_paper_warm")
+
+[node name="BoxA" parent="Props/PackingStation" unique_id=1350500111 instance=ExtResource("8_cardboard_box_open")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -1.2, 0, 2)
+
+[node name="Text" parent="Props/PackingStation/BoxA" parent_id_path=PackedInt32Array(1350500111) index="2" unique_id=1850500115]
+transform = Transform3D(1, 0, 0, 0, 0.471, 0.882, 0, -0.882, 0.471, 0, 0.296, 0.246)
+pixel_size = 0.0026
+text = "A"
+
+[node name="BoxB" parent="Props/PackingStation" unique_id=1350500112 instance=ExtResource("8_cardboard_box_open")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0, 2)
+
+[node name="Text" parent="Props/PackingStation/BoxB" parent_id_path=PackedInt32Array(1350500112) index="2" unique_id=1850500115]
+transform = Transform3D(1, 0, 0, 0, 0.471, 0.882, 0, -0.882, 0.471, 0, 0.296, 0.246)
+pixel_size = 0.0026
+text = "B"
+
+[node name="BoxC" parent="Props/PackingStation" unique_id=1350500113 instance=ExtResource("8_cardboard_box_open")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 1.2, 0, 2)
+
+[node name="Text" parent="Props/PackingStation/BoxC" parent_id_path=PackedInt32Array(1350500113) index="2" unique_id=1850500115]
+transform = Transform3D(1, 0, 0, 0, 0.471, 0.882, 0, -0.882, 0.471, 0, 0.296, 0.246)
+pixel_size = 0.0026
+text = "C"
+
+[node name="Rug" parent="Props/PackingStation" unique_id=1350500114 instance=ExtResource("9_rug")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0, 1.65)
+
+[node name="rug_body" parent="Props/PackingStation/Rug/Model" index="0"]
+surface_material_override/0 = SubResource("StandardMaterial3D_cloth_ochre_rug")
+surface_material_override/1 = SubResource("StandardMaterial3D_kraft_body")
+
+[node name="Piers" type="Node3D" parent="Props" unique_id=1350500115]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2.1)
+
+[node name="PierLeft" parent="Props/Piers" unique_id=1350500116 instance=ExtResource("10_office_pier")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.15, 0, 0)
+
+[node name="office_pier_body" parent="Props/Piers/PierLeft/Model" index="0"]
+surface_material_override/0 = ExtResource("11_office_pilaster")
+surface_material_override/1 = ExtResource("12_office_trim")
+surface_material_override/2 = ExtResource("13_office_archstone")
+
+[node name="PierRight" parent="Props/Piers" unique_id=1350500117 instance=ExtResource("10_office_pier")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.15, 0, 0)
+
+[node name="office_pier_body" parent="Props/Piers/PierRight/Model" index="0"]
+surface_material_override/0 = ExtResource("11_office_pilaster")
+surface_material_override/1 = ExtResource("12_office_trim")
+surface_material_override/2 = ExtResource("13_office_archstone")
+
+[node name="FormsTable" type="Node3D" parent="Props" unique_id=1350500118]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.9, 0, -2.7)
+
+[node name="WorkTable" parent="Props/FormsTable" unique_id=1350500119 instance=ExtResource("5_work_table")]
+transform = Transform3D(0, 0, 1.5, 0, 1.5, 0, -1.5, 0, 0, 0, 0, 0)
+
+[node name="Form1" parent="Props/FormsTable" unique_id=1350500120 instance=ExtResource("14_paper_stack")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -0.3, 0.93, -1)
+
+[node name="Form2" parent="Props/FormsTable" unique_id=1350500121 instance=ExtResource("14_paper_stack")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -0.3, 0.93, -0.6)
+
+[node name="Form3" parent="Props/FormsTable" unique_id=1350500122 instance=ExtResource("14_paper_stack")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -0.3, 0.93, -0.2)
+
+[node name="Form4" parent="Props/FormsTable" unique_id=1350500123 instance=ExtResource("14_paper_stack")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -0.3, 0.93, 0.2)
+
+[node name="Form5" parent="Props/FormsTable" unique_id=1350500124 instance=ExtResource("14_paper_stack")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -0.3, 0.93, 0.6)
+
+[node name="Form6" parent="Props/FormsTable" unique_id=1350500125 instance=ExtResource("14_paper_stack")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -0.3, 0.93, 1)
+
+[node name="Form7" parent="Props/FormsTable" unique_id=1350500126 instance=ExtResource("14_paper_stack")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0.3, 0.93, -1)
+
+[node name="Form8" parent="Props/FormsTable" unique_id=1350500127 instance=ExtResource("14_paper_stack")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0.3, 0.93, -0.6)
+
+[node name="Form9" parent="Props/FormsTable" unique_id=1350500128 instance=ExtResource("14_paper_stack")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0.3, 0.93, -0.2)
+
+[node name="Form10" parent="Props/FormsTable" unique_id=1350500129 instance=ExtResource("14_paper_stack")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0.3, 0.93, 0.2)
+
+[node name="Form11" parent="Props/FormsTable" unique_id=1350500130 instance=ExtResource("14_paper_stack")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0.3, 0.93, 0.6)
+
+[node name="Form12" parent="Props/FormsTable" unique_id=1350500131 instance=ExtResource("14_paper_stack")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0.3, 0.93, 1)
+
+[node name="FormsLamp" parent="Props/FormsTable" unique_id=1350500132 instance=ExtResource("15_floor_lamp")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -0.3, 0, -1.7)
+
+[node name="floor_lamp_body" parent="Props/FormsTable/FormsLamp/Model" index="0"]
+surface_material_override/2 = SubResource("StandardMaterial3D_cloth_ochre")
+
+[node name="Photocopier" parent="Props/FormsTable" unique_id=1350500133 instance=ExtResource("16_photocopier")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9, 0, -2)
+
+[node name="ItemsTable" type="Node3D" parent="Props" unique_id=1350500134]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.9, 0, -2.7)
+
+[node name="WorkTable" parent="Props/ItemsTable" unique_id=1350500135 instance=ExtResource("5_work_table")]
+transform = Transform3D(0, 0, 1.5, 0, 1.5, 0, -1.5, 0, 0, 0, 0, 0)
+
+[node name="Item1" parent="Props/ItemsTable" unique_id=1350500136 instance=ExtResource("17_parcel_token")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.25, 0.93, -0.8)
+
+[node name="Item2" parent="Props/ItemsTable" unique_id=1350500137 instance=ExtResource("17_parcel_token")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.25, 0.93, -0.4)
+
+[node name="Item3" parent="Props/ItemsTable" unique_id=1350500138 instance=ExtResource("17_parcel_token")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.25, 0.93, 0)
+
+[node name="Item4" parent="Props/ItemsTable" unique_id=1350500139 instance=ExtResource("17_parcel_token")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.25, 0.93, 0.4)
+
+[node name="Item5" parent="Props/ItemsTable" unique_id=1350500140 instance=ExtResource("17_parcel_token")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.25, 0.93, 0.8)
+
+[node name="Item6" parent="Props/ItemsTable" unique_id=1350500141 instance=ExtResource("17_parcel_token")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, 0.93, -0.8)
+
+[node name="Item7" parent="Props/ItemsTable" unique_id=1350500142 instance=ExtResource("17_parcel_token")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, 0.93, -0.4)
+
+[node name="Item8" parent="Props/ItemsTable" unique_id=1350500143 instance=ExtResource("17_parcel_token")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, 0.93, 0)
+
+[node name="Item9" parent="Props/ItemsTable" unique_id=1350500144 instance=ExtResource("17_parcel_token")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, 0.93, 0.4)
+
+[node name="Item10" parent="Props/ItemsTable" unique_id=1350500145 instance=ExtResource("17_parcel_token")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, 0.93, 0.8)
+
+[node name="StorageShelf" parent="Props/ItemsTable" unique_id=1350500146 instance=ExtResource("18_storage_shelf")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -0.9, 0, -1.945)
+
+[node name="Folder1" parent="Props/ItemsTable" unique_id=1350500147 instance=ExtResource("19_file_folder")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -0.45, 0.67, -1.945)
+
+[node name="file_folder_body" parent="Props/ItemsTable/Folder1/Model" index="0"]
+surface_material_override/0 = SubResource("StandardMaterial3D_paper_warm")
+surface_material_override/3 = SubResource("StandardMaterial3D_paper_warm")
+
+[node name="Folder2" parent="Props/ItemsTable" unique_id=1350500148 instance=ExtResource("19_file_folder")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -1.05, 0.67, -1.945)
+
+[node name="file_folder_body" parent="Props/ItemsTable/Folder2/Model" index="0"]
+surface_material_override/0 = SubResource("StandardMaterial3D_paper_warm")
+surface_material_override/3 = SubResource("StandardMaterial3D_paper_warm")
+
+[node name="Folder3" parent="Props/ItemsTable" unique_id=1350500149 instance=ExtResource("19_file_folder")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -0.65, 1.17, -1.945)
+
+[node name="file_folder_body" parent="Props/ItemsTable/Folder3/Model" index="0"]
+surface_material_override/0 = SubResource("StandardMaterial3D_paper_warm")
+surface_material_override/3 = SubResource("StandardMaterial3D_paper_warm")
+
+[node name="PlanterBackRight" parent="Props/ItemsTable" unique_id=1350500150 instance=ExtResource("20_floor_planter")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 0, -1.85)
+
+[node name="Planters" type="Node3D" parent="Props" unique_id=1350500151]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="PlanterFrontLeft" parent="Props/Planters" unique_id=1350500152 instance=ExtResource("20_floor_planter")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.2, 0, 3.85)
+
+[node name="PlanterFrontRight" parent="Props/Planters" unique_id=1350500153 instance=ExtResource("20_floor_planter")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.2, 0, 3.85)
+
+[node name="PlanterMidRight" parent="Props/Planters" unique_id=1350500162 instance=ExtResource("20_floor_planter")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.2, 0, 1.75)
+
+[node name="Obstacle" type="Node3D" parent="Props" unique_id=1350500154]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.4, 0, -0.55)
+
+[node name="Trolley" parent="Props/Obstacle" unique_id=1350500155 instance=ExtResource("21_office_trolley")]
+transform = Transform3D(-0.20876, 0, 1.4854, 0, 1.5, 0, -1.4854, 0, -0.20876, 0, 0, 0)
+
+[node name="office_trolley_load" parent="Props/Obstacle/Trolley/Model" index="1"]
+visible = false
+
+[node name="FloorMarkings" type="Node3D" parent="Props" unique_id=1350500156]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="Arrow1" parent="Props/FloorMarkings" unique_id=1350500157 instance=ExtResource("22_floor_arrow")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -5.2, 0.0085, 0.9)
+
+[node name="floor_arrow_body" parent="Props/FloorMarkings/Arrow1/Model" index="0"]
+surface_material_override/0 = SubResource("StandardMaterial3D_paint_ochre")
+
+[node name="Arrow2" parent="Props/FloorMarkings" unique_id=1350500158 instance=ExtResource("22_floor_arrow")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.2, 0.0085, 0.9)
+
+[node name="floor_arrow_body" parent="Props/FloorMarkings/Arrow2/Model" index="0"]
+surface_material_override/0 = SubResource("StandardMaterial3D_paint_ochre")
+
+[node name="Arrow3" parent="Props/FloorMarkings" unique_id=1350500159 instance=ExtResource("22_floor_arrow")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.2, 0.0085, 0)
+
+[node name="floor_arrow_body" parent="Props/FloorMarkings/Arrow3/Model" index="0"]
+surface_material_override/0 = SubResource("StandardMaterial3D_paint_ochre")
+
+[node name="Arrow4" parent="Props/FloorMarkings" unique_id=1350500160 instance=ExtResource("22_floor_arrow")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.2, 0.0085, -0.9)
+
+[node name="floor_arrow_body" parent="Props/FloorMarkings/Arrow4/Model" index="0"]
+surface_material_override/0 = SubResource("StandardMaterial3D_paint_ochre")
+
+[node name="Arrow5" parent="Props/FloorMarkings" unique_id=1350500161 instance=ExtResource("22_floor_arrow")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -4.5, 0.0085, -2.1)
+
+[node name="floor_arrow_body" parent="Props/FloorMarkings/Arrow5/Model" index="0"]
+surface_material_override/0 = SubResource("StandardMaterial3D_paint_ochre")
+
 [editable path="RoomShellArched"]
+[editable path="Props/PackingStation/TotalCounter"]
+[editable path="Props/PackingStation/BoxA"]
+[editable path="Props/PackingStation/BoxB"]
+[editable path="Props/PackingStation/BoxC"]
+[editable path="Props/PackingStation/Rug"]
+[editable path="Props/PackingStation/Rug/Model"]
+[editable path="Props/Piers/PierLeft"]
+[editable path="Props/Piers/PierLeft/Model"]
+[editable path="Props/Piers/PierRight"]
+[editable path="Props/Piers/PierRight/Model"]
+[editable path="Props/FormsTable/FormsLamp"]
+[editable path="Props/FormsTable/FormsLamp/Model"]
+[editable path="Props/Obstacle/Trolley"]
+[editable path="Props/Obstacle/Trolley/Model"]
+[editable path="Props/FloorMarkings/Arrow1"]
+[editable path="Props/FloorMarkings/Arrow1/Model"]
+[editable path="Props/FloorMarkings/Arrow2"]
+[editable path="Props/FloorMarkings/Arrow2/Model"]
+[editable path="Props/FloorMarkings/Arrow3"]
+[editable path="Props/FloorMarkings/Arrow3/Model"]
+[editable path="Props/FloorMarkings/Arrow4"]
+[editable path="Props/FloorMarkings/Arrow4/Model"]
+[editable path="Props/FloorMarkings/Arrow5"]
+[editable path="Props/FloorMarkings/Arrow5/Model"]
+[editable path="Props/PackingStation/Tray1"]
+[editable path="Props/PackingStation/Tray1/Model"]
+[editable path="Props/PackingStation/Tray2"]
+[editable path="Props/PackingStation/Tray2/Model"]
+[editable path="Props/PackingStation/Tray3"]
+[editable path="Props/PackingStation/Tray3/Model"]
+[editable path="Props/PackingStation/Tray4"]
+[editable path="Props/PackingStation/Tray4/Model"]
+[editable path="Props/PackingStation/Tray5"]
+[editable path="Props/PackingStation/Tray5/Model"]
+[editable path="Props/ItemsTable/Folder1"]
+[editable path="Props/ItemsTable/Folder1/Model"]
+[editable path="Props/ItemsTable/Folder2"]
+[editable path="Props/ItemsTable/Folder2/Model"]
+[editable path="Props/ItemsTable/Folder3"]
+[editable path="Props/ItemsTable/Folder3/Model"]

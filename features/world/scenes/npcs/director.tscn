@@ -6,7 +6,9 @@
 [node name="Director" type="Node3D"]
 script = ExtResource("1")
 walk_speed = 0.6
+walk_animation_speed = 1.05
 face_camera_when_idle = true
+turn_to_heading = true
 stroll_distance = 0.0
 
 [node name="Visual" parent="." instance=ExtResource("2")]

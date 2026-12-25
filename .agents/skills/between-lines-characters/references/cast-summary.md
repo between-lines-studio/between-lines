@@ -9,7 +9,7 @@ The lead adds each character once it passes review. Hex values come from each ch
 | Id | Hair or head (silhouette) | Main clothing colour | Accessory or other cue | Skin |
 |---|---|---|---|---|
 | operations_manager (player) | short brown hair | pale green shirt, brown trousers | gold tie, employee badge | light warm `#E8B48E` |
-| pip | dark hair under an orange cap | orange polo `#F2A65E`, slate trousers | the cap | warm medium `#C98D62` |
+| pip | dark hair `#2B1D16` under a flat-topped orange guide cap `#D07A30` with a slate band `#5E6B78`, short brim `#B8641F` and a teal up-arrow badge | orange polo `#F2A65E` with cream collar and `#E8834A` placket, cuffs and hem band, slate trousers `#5E6B78` | blue clipboard `#3F6FA8` in the left hand; OM proportions and face | warm medium `#C98D62` |
 | ana | high round bun on her own left | pink-lilac blouse `#D9A0C8`, charcoal trousers | — | warm brown `#A86A45` |
 | bea | red-auburn plait `#A34A22` | forest-green dungarees `#2F5D3A` over a cream top | freckles | fair `#F6CDB8` |
 | ben | short dark curls framing the face | teal sweater vest `#1F8C8A` over a cream shirt, tan trousers `#CDA36C` | — | deep brown `#855133` |
