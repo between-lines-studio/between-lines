@@ -148,14 +148,14 @@ A floor scene keeps only what is its own:
 | `Flicker` | only on floors 2, 6, 16 and 23: an `AnimationPlayer` that flickers a sign or light (see "Flickering lights"); floors 16 and 23 also add their `FlickerLight_<Pendant>` spot lights |
 | `CopierGlow` | only on floor 5: a static scan-glass glow on the photocopier (`Glass`, a `PlaneMesh` with `features/world/resources/office/copier_glow.gdshader`) and a small `Spill` omni light. It sits over `Props/FormsTable/Photocopier`, so move it with the copier |
 | `Director` | only on floor 1, as its floor manager: `features/world/scenes/npcs/director.tscn` at the floor root (not under `Props`), scale 1.8 so he stands taller than the 1.5x reception counter, at (1.5, 0, -3.3) behind the counter beside the staff chair. He stays in place (`stroll_distance` 0) and faces the camera when idle |
-| `Props` | the floor's placed object scenes (see "Object scenes"), grouped by role: so far floors 1 to 7 |
+| `Props` | the floor's placed object scenes (see "Object scenes"), grouped by role: so far floors 1 to 8 |
 
 | Editable Children is on for | Floors | Why |
 | --- | --- | --- |
 | `RoomShell<Variant>` | all 30 | each floor sets its own text |
 | `Lighting<Weather>` | the 13 that change lamp colors, plus floor 24 | they change the lamps inside it; floor 24 only sets its storm |
-| a placed `DisplayBoard` | 1, 2, 4, 7 | the floor sets the board's `Text` |
-| a placed object scene and its `Model` | 2 (`DeskLeft`, `DeskRight`, `Rug`, `FloorLamp`), 4 (the seven bins, three lamps and two piers), 5 (`Rug`, `FormsLamp`, the two piers, `Tray1`-`5`, `Folder1`-`3`, `Trolley`, `Arrow1`-`5`) and 7 (the five bins, three lamps and `Cart`) | the floor sets surface material overrides on the GLB's own meshes, or hides one of them (floor 5's trolley load, floor 7's cart load); see floors 2, 4, 5 and 7 below |
+| a placed `DisplayBoard` | 1, 2, 4, 7, 8 (`InvoiceBoard`) | the floor sets the board's `Text` |
+| a placed object scene and its `Model` | 2 (`DeskLeft`, `DeskRight`, `Rug`, `FloorLamp`), 4 (the seven bins, three lamps and two piers), 5 (`Rug`, `FormsLamp`, the two piers, `Tray1`-`5`, `Folder1`-`3`, `Trolley`, `Arrow1`-`5`), 7 (the five bins, three lamps and `Cart`) and 8 (`Cart`, `Arrival/FloorLamp`, `ChairLeft`, `ChairRight`, `Waiting/FloorLamp`) | the floor sets surface material overrides on the GLB's own meshes, or hides one of them (floor 5's trolley load, the cart load on floors 7 and 8); see floors 2, 4, 5, 7 and 8 below |
 | a placed object scene and its `Model` | 3 (`LogDesk/ClerkChair`, `SignIn/ChairLeft`, `SignIn/ChairRight`, `Waiting/ChairBack`, `Waiting/ChairFront`) | the floor sets its cream seat override on the chair meshes (see floor 3 below) |
 
 Turning Editable Children off reverts that node's children to the shared scene, so leave it on where it is.
@@ -199,6 +199,7 @@ Each `.glb` in `features/world/assets/objects/` that a floor places gets one reu
 | `record_card.tscn` | PRP-01 | a stock card, face +Z, origin at the bottom edge (turn it -90° about X to lay it face up); no collision; an empty ink Fredoka `Text` 6 mm in front of `record_card_label_anchor` (0, 0.125, 0.007), `font_size` 56, `pixel_size` 0.0011 |
 | `floor_spill.tscn` | OBS-03 | a flat puddle 1.09 × 0.01 × 0.61, long side along X; a low blocking collision 1.0 × 0.2 × 0.55 at (0.02, 0.1, 0) over the puddle's core so the player walks round it. No `Text` |
 | `wet_floor_sign.tscn` | OBS-03, decor | a yellow A-frame caution sign 0.30 × 0.55 × 0.30, pictogram panel on +Z, pivot at the bottom centre; collision 0.30 × 0.55 × 0.30 at (0, 0.275, 0). No `Text` |
+| `job_card.tscn` | PRP-01 | face +Z; no collision; two empty Fredoka `Label3D`s in ink #5a3217, `outline_size` 0: `Title` 6 mm in front of `job_card_title_anchor` (`font_size` 26) and `Text` 6 mm in front of `job_card_label_anchor` (`font_size` 44), both `pixel_size` 0.0011 |
 | `office_cart.tscn` | OBS-02 | handle on -Z; collision 0.51 × 0.90 × 0.79 at (0, 0.445, -0.037); `office_cart_load` visible in the shared scene (floors hide it on their own instance) |
 | `toolbox.tscn` | decor | an open tool tote, 0.40 × 0.295 × 0.21, long side along X, the rag on +Z, origin at the bottom centre; `Model` only, no collision (it sits on the cart) |
 
@@ -360,6 +361,25 @@ Floor 7 (`Props` in `floor_07_stock_reconciliation.tscn`, spec `docs/design/room
 | `ArrivalCorner` | a `FloorLamp` | front left, (-6.25, 0, 2.95) |
 
 Every group is at scale 1; the models carry their own 1.5 (stock cards, planters and the toolbox 1). All three lamp shades use a floor-owned `paper_warm` override. C3 counts boxes, so the floor has no box decor. The root's `FloorObjectConfig.interactive_objects` lists the 22 puzzle props.
+
+Floor 8 (`Props` in `floor_08_accounts_checkpoint.tscn`, spec `docs/design/rooms/floor_08_accounts_checkpoint.md`):
+
+| Group | Contents | Where |
+| --- | --- | --- |
+| `Checkpoint` | the counter, `Desk1`-`Desk4` wall to wall with the ledges toward the public side; the `WorkOrder` (a `job_card` at scale 2.0 leaning back 40° at y 1.348, `Title` "WORK ORDER" at 28 and `Text` "COPIES" over "3" at 56, both with an 8 ink outline) on the ledge on the centre line; `GateCabinetWest` (90°) and `GateCabinetEast` (-90°) close the counter line, leaving the west gap (blocked) and the east side entrance (1.31 m) | across the room, (0, 0, -0.70) |
+| `Obstacle` | the `Cart` (an `office_cart` turned 12°, `office_cart_load` hidden) in the west gap beside the lift, leaving lanes of about 0.2 m | (-5.10, 0, -0.65) |
+| `Station` | `StationDeskLeft` and `StationDeskRight` turned 180°, the `CopyDial` "0" on the back ledge (`Text` `pixel_size` 0.0035, with a flat floor-owned `Caption` "COPIES"), `Tray1`-`Tray4` with flat `Tray1Label`-`Tray4Label` "1"-"4", and `Page1`-`Page12` (scale 1), six at each end | centre, (0, 0, -2.65) |
+| `InvoiceDisplay` | the `InvoiceBoard` "INVOICE" (Editable Children) | centre back, (0, 0, -3.85) |
+| `Planters` | `PlanterBackLeft` and `PlanterBackRight` at the back pilasters, `PlanterFrontLeft` and `PlanterFrontRight` in the front corners, scale 1 | (±3.10, 0, -4.55), (±6.15, 0, 3.90) |
+| `RecordsWest`, `RecordsEast` | a `Shelf`, a `Cabinet` and a kraft `Folder` each (west on shelf 2, east on shelf 3) | back corners, (±4.85, 0, -4.65) |
+| `Arrival` | a `FloorLamp` with a `cloth_red` shade | lift corner, (-6.20, 0, 3.00) |
+| `Waiting` | a sage `Rug`, `ChairLeft` and `ChairRight` (`cloth_red` seats) turned 180° to face the counter, a `SideTable` with a `Folder`, and a `paper_warm` `FloorLamp`; not interactive | centre front, (0, 0, 1.60) |
+
+Every group is at scale 1; the models carry their own 1.5 (the work order 2.0; page stacks and planters 1). The root's `FloorObjectConfig.interactive_objects` lists the 19 puzzle props. `features/world/tests/unit/objects/test_floor_08_props.gd` checks the counts (no cardboard boxes, the cart load hidden), every spot and facing, the labels and the dial's digit size, the finishes, the cart in the west gap with both lanes under 0.4 m, that nothing blocks the side entrance, and that no collision box leaves the room, overlaps another or meets a pilaster foot or heater cover. Run it by hand after changing floor 8's `Props`:
+
+```powershell
+& $godot --headless --path . -s res://features/world/tests/unit/objects/test_floor_08_props.gd
+```
 
 ### Blender source and export
 
