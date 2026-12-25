@@ -8,6 +8,7 @@ extends SceneTree
 ##   godot --headless --path . -s \
 ##     res://features/world/tests/unit/characters/test_cardboard_thickness.gd
 
+const ANA_PATH := "res://features/world/scenes/npcs/ana.tscn"
 const DIRECTOR_PATH := "res://features/world/scenes/npcs/director.tscn"
 const PLAYER_PATH := "res://features/player/scenes/player/operations_manager.tscn"
 const RANDOM_PATH := "res://features/world/scenes/npcs/random_coworker.tscn"
@@ -23,14 +24,15 @@ func _initialize() -> void:
 
 ## Runs once the tree is live, so the characters get their _ready.
 func _run() -> void:
-	var director_a := _add(DIRECTOR_PATH)
-	var director_b := _add(DIRECTOR_PATH)
-	var cutout_a := _cutout(director_a)
-	var cutout_b := _cutout(director_b)
-	_check_cast_cutout("director", cutout_a)
+	var ana_a := _add(ANA_PATH)
+	var ana_b := _add(ANA_PATH)
+	var cutout_a := _cutout(ana_a)
+	var cutout_b := _cutout(ana_b)
+	_check_cast_cutout("ana", cutout_a)
 	_check_modelled_figure("player", _add(PLAYER_PATH))
+	_check_modelled_figure("director", _add(DIRECTOR_PATH))
 	_check_modelled_thick_untouched()
-	_expect(cutout_a.mesh == cutout_b.mesh, "a second director does not reuse the thick mesh")
+	_expect(cutout_a.mesh == cutout_b.mesh, "a second Ana does not reuse the thick mesh")
 	var again := CardboardThickness.thick_cutout(cutout_a.mesh as ArrayMesh)
 	_expect(again == cutout_a.mesh, "an already thick mesh was thickened again")
 	_check_rig(_add(RANDOM_PATH).get_node(^"Visual"))
@@ -84,34 +86,34 @@ func _check_cast_cutout(label: String, cutout: MeshInstance3D) -> void:
 		_expect(not bones.is_empty(), "%s filler %d is not skinned" % [label, i])
 
 
-## A figure modelled deep in its .glb (layered card or 3D): skinned and left alone
-## by CardboardThickness.
+## A figure modelled deep in its .glb: skinned, not made any deeper, and its sides painted in
+## several colours rather than one.
 func _check_modelled_figure(label: String, character: Node3D) -> void:
 	var visual := character.get_node(^"Visual") as Node3D
-	# A plain instance of the same .glb, never passed through thicken_visual.
-	var plain := (load(visual.scene_file_path) as PackedScene).instantiate() as Node3D
-	var plain_meshes: Array[Mesh] = []
-	for node: Node in plain.find_children("*", "MeshInstance3D", true, false):
-		plain_meshes.append((node as MeshInstance3D).mesh)
-	plain.free()
 	var skinned := 0
+	var painted := false
 	var bounds := AABB()
 	for node: Node in visual.find_children("*", "MeshInstance3D", true, false):
 		var instance := node as MeshInstance3D
 		if instance.skin != null:
 			skinned += 1
-		_expect(plain_meshes.has(instance.mesh), "%s %s mesh was swapped" % [label, node.name])
 		for i: int in instance.mesh.get_surface_count():
 			var material := instance.mesh.surface_get_material(i) as ShaderMaterial
 			_expect(
 				material == null or material.shader != CardboardThickness.EDGE_SHADER,
 				"%s %s surface %d has the card edge shader" % [label, node.name, i]
 			)
+			if instance.mesh.surface_get_material(i).resource_name.ends_with("_edge"):
+				var colours := {}
+				for colour: Color in instance.mesh.surface_get_arrays(i)[Mesh.ARRAY_COLOR]:
+					colours[colour.to_html()] = true
+				painted = painted or colours.size() > 4
 		var to_visual := visual.global_transform.affine_inverse() * instance.global_transform
 		var box := to_visual * instance.get_aabb()
 		if instance.skin != null:  # The flat contact shadow is not part of the figure.
 			bounds = box if bounds.size == Vector3.ZERO else bounds.merge(box)
 	_expect(skinned > 0, "%s has no skinned mesh" % label)
+	_expect(painted, "%s has unpainted sides" % label)
 	_expect(
 		bounds.size.z >= CardboardThickness.HALF,
 		"%s is only %.3f m deep, a flat card" % [label, bounds.size.z]
@@ -180,12 +182,13 @@ func _check_filler(label: String, mesh: Mesh, surface: int) -> void:
 		_failures.append("%s has no edge material" % label)
 		return
 	_expect(material.get_shader_parameter(&"source_texture") != null, "%s has no texture" % label)
+	_expect(material.get_shader_parameter(&"paint_texture") != null, "%s has no paint" % label)
 	var z_range := _z_range(mesh, surface)
 	_expect(
 		z_range.x < -CardboardThickness.HALF * 0.8 and z_range.y > CardboardThickness.HALF * 0.8,
 		"%s does not span the card" % label
 	)
-	# Culled like the drawings, or the kraft shows past the other side.s drawing.
+	# Culled like the drawings, or the side shows past the other side.s drawing.
 	_expect(material.shader.code.contains("cull_back"), "%s edge is not culled" % label)
 
 
