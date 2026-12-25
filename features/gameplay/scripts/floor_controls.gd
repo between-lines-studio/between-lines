@@ -11,6 +11,8 @@ signal sidebar_visibility_changed(is_open: bool)
 const LEVEL_MAP_SCENE_PATH := "res://features/ui/scenes/ui/menus/level_map.tscn"
 const PLAYER_SCENE_PATH := "res://features/player/scenes/player/operations_manager.tscn"
 const MEMO_PANEL_SCENE_PATH := "res://features/ui/scenes/ui/hud/office_memo_panel.tscn"
+const ORDER_SIDEBAR_SCENE_PATH := "res://features/ui/scenes/ui/hud/action_order_sidebar.tscn"
+const HELD_ITEM_BANNER_SCENE_PATH := "res://features/ui/scenes/ui/hud/held_item_banner.tscn"
 const INTERACTION_RANGE_METERS := 0.5
 const FALLBACK_OBJECT_RADIUS := 0.55
 const FORWARD_RAY_LENGTH := 1.6
@@ -46,7 +48,7 @@ var _sidebar_layer: CanvasLayer = null
 var _backdrop_catcher: Control = null
 var _memo_panel: Control = null
 var _order_sidebar: ActionOrderSidebar = null
-var _held_item_label: Label = null
+var _held_item_banner: HeldItemBanner = null
 var _sidebar_open: bool = false
 
 
@@ -234,45 +236,25 @@ func _setup_sidebar_overlay() -> void:
 func _setup_held_item_hud() -> void:
 	if _sidebar_layer == null:
 		return
-	var hud_panel := PanelContainer.new()
-	hud_panel.name = "HeldItemHud"
-	hud_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	hud_panel.set_anchors_preset(Control.PRESET_TOP_RIGHT)
-	hud_panel.grow_horizontal = Control.GROW_DIRECTION_BEGIN
-	hud_panel.offset_top = 18.0
-	hud_panel.offset_right = -20.0
-	hud_panel.offset_left = -20.0
+	var packed_banner := ResourceLoader.load(HELD_ITEM_BANNER_SCENE_PATH) as PackedScene
+	if packed_banner != null:
+		_held_item_banner = packed_banner.instantiate() as HeldItemBanner
+		if _held_item_banner != null:
+			_sidebar_layer.add_child(_held_item_banner)
+			_held_item_banner.set_held_item(_concept_actions.get_held_item_label())
 
-	var style := StyleBoxFlat.new()
-	style.bg_color = Color(0.96, 0.93, 0.85, 0.94)
-	style.border_color = Color(0.35, 0.20, 0.09, 0.90)
-	style.set_border_width_all(2)
-	style.set_corner_radius_all(8)
-	style.content_margin_left = 14.0
-	style.content_margin_right = 14.0
-	style.content_margin_top = 8.0
-	style.content_margin_bottom = 8.0
-	hud_panel.add_theme_stylebox_override("panel", style)
-
-	_held_item_label = Label.new()
-	_held_item_label.name = "HeldItemLabel"
-	_held_item_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_held_item_label.add_theme_color_override("font_color", Color(0.24, 0.14, 0.07, 1.0))
-	_held_item_label.add_theme_font_size_override("font_size", 18)
-	hud_panel.add_child(_held_item_label)
-
-	_sidebar_layer.add_child(hud_panel)
-	_on_held_item_changed(_concept_actions.get_held_item_label())
-
-	_order_sidebar = ActionOrderSidebar.new()
-	_sidebar_layer.add_child(_order_sidebar)
-	_order_sidebar.set_panel_visible(_sidebar_open, false)
-	_order_sidebar.set_steps(_concept_actions.get_recorded_steps())
+	var packed_sidebar := ResourceLoader.load(ORDER_SIDEBAR_SCENE_PATH) as PackedScene
+	if packed_sidebar != null:
+		_order_sidebar = packed_sidebar.instantiate() as ActionOrderSidebar
+		if _order_sidebar != null:
+			_sidebar_layer.add_child(_order_sidebar)
+			_order_sidebar.set_panel_visible(_sidebar_open, false)
+			_order_sidebar.set_steps(_concept_actions.get_recorded_steps())
 
 
 func _on_held_item_changed(item_label: String) -> void:
-	if _held_item_label != null:
-		_held_item_label.text = "Current item in hand: %s" % item_label
+	if _held_item_banner != null:
+		_held_item_banner.set_held_item(item_label)
 
 
 func _on_recorded_steps_changed(steps: Array[Dictionary]) -> void:
