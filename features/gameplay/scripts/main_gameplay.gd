@@ -1,0 +1,389 @@
+class_name MainGameplay
+extends Node3D
+
+## Global gameplay host that loads any office floor scene and wires BLS-32
+## (Object Interaction Indicators) and BLS-72 (Camera Zoom & Focus Inspect)
+## uniformly across all levels without per-level hardcoding.
+
+signal sidebar_visibility_changed(is_open: bool)
+
+const ZOOM_MODE := CameraZoomSnapshot.ZoomMode
+
+const MAIN_MENU_SCENE_PATH := "res://features/ui/scenes/ui/menus/main_menu.tscn"
+const INTERACTION_RANGE_METERS := 0.5
+const FALLBACK_OBJECT_RADIUS := 0.55
+const FORWARD_RAY_LENGTH := 1.6
+const FRONT_PRIORITY_BIAS := 0.45
+const DEFAULT_SPAWN_POSITION := Vector3(0.0, 0.0, 3.6)
+
+const PLAYABLE_FLOOR_SCENES: Array[String] = [
+	"res://features/gameplay/scenes/levels/floor_01_guest_area.tscn",
+	"res://features/gameplay/scenes/levels/floor_02_reception_desk.tscn",
+]
+
+var _binder: WorldFloorInteractableBinder = WorldFloorInteractableBinder.new()
+var _registry: WorldInteractionRegistry = WorldInteractionRegistry.new()
+var _zoom_controller: WorldCameraZoomController = WorldCameraZoomController.new()
+
+var _active_floor_node: Node = null
+var _active_floor_index: int = 0
+var _slots_bound: Array[InteractableObjectSlot] = []
+var _slots_by_id: Dictionary = {}
+var _last_player_position: Vector3 = Vector3.INF
+var _player_facing_direction: Vector2 = Vector2(0.0, -1.0)
+var _proximity_focused_id: StringName = &""
+var _sidebar_open: bool = false
+
+@onready var _floor_container: Node3D = $FloorContainer
+@onready var _player: OperationsManager = $OperationsManager
+@onready var _zoom_rig: WorldCameraZoomRig = $WorldCameraZoomRig
+@onready var _zoom_camera: Camera3D = $WorldCameraZoomRig/ZoomCamera
+@onready var _floor_label: Label = $GameplayHud/Panel/Margin/VBox/FloorLabel
+@onready var _status_label: Label = $GameplayHud/Panel/Margin/VBox/StatusLabel
+@onready var _event_label: Label = $GameplayHud/Panel/Margin/VBox/EventLabel
+@onready var _sidebar_overlay: CanvasLayer = $SidebarOverlay
+@onready var _backdrop_catcher: Control = $SidebarOverlay/BackdropCatcher
+@onready var _sidebar_slot: Control = $SidebarOverlay/SidebarSlot
+
+
+func _ready() -> void:
+	if _backdrop_catcher != null:
+		_backdrop_catcher.gui_input.connect(_on_backdrop_gui_input)
+	set_sidebar_open(false)
+	_zoom_controller.zoom_snapshot_changed.connect(_on_zoom_snapshot_changed)
+	if _zoom_camera != null:
+		_zoom_camera.make_current()
+	if _zoom_rig != null:
+		_zoom_rig.bind_to_controller(_zoom_controller)
+	load_floor_index(0)
+
+
+func _exit_tree() -> void:
+	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
+
+
+func _process(_delta: float) -> void:
+	if _player == null:
+		return
+	var moved_delta := _player.global_position - _last_player_position
+	var horizontal_move := Vector2(moved_delta.x, moved_delta.z)
+	if horizontal_move.length_squared() > 0.0001:
+		_player_facing_direction = horizontal_move.normalized()
+		_last_player_position = _player.global_position
+		_update_proximity_focus()
+		if _zoom_rig != null:
+			_zoom_rig.apply_camera_zoom_snapshot(_zoom_controller.get_zoom_snapshot())
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventKey:
+		_handle_key_event(event as InputEventKey)
+		return
+	if not _sidebar_open and event is InputEventMouseButton:
+		_handle_mouse_button_event(event as InputEventMouseButton)
+
+
+func _handle_key_event(key_event: InputEventKey) -> void:
+	if not key_event.pressed or key_event.echo:
+		return
+	if key_event.keycode == KEY_TAB:
+		toggle_sidebar()
+		return
+	if _sidebar_open:
+		if key_event.keycode == KEY_ESCAPE:
+			set_sidebar_open(false)
+		return
+	_handle_key_input(key_event.keycode)
+
+
+func _handle_mouse_button_event(mouse_event: InputEventMouseButton) -> void:
+	if not mouse_event.pressed:
+		return
+	if mouse_event.button_index == MOUSE_BUTTON_WHEEL_UP:
+		_zoom_controller.zoom_by_steps(-1.0)
+	elif mouse_event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
+		_zoom_controller.zoom_by_steps(1.0)
+
+
+## Plug-in seam for the floating sidebar scene (mounts on top of BackdropCatcher).
+func mount_sidebar(sidebar_control: Control) -> void:
+	if _sidebar_slot == null or sidebar_control == null:
+		return
+	for child in _sidebar_slot.get_children():
+		child.queue_free()
+	sidebar_control.mouse_filter = Control.MOUSE_FILTER_STOP
+	_sidebar_slot.add_child(sidebar_control)
+
+
+func set_sidebar_open(is_open: bool) -> void:
+	_sidebar_open = is_open
+	if _sidebar_overlay != null:
+		_sidebar_overlay.visible = is_open
+	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE if is_open else Input.MOUSE_MODE_HIDDEN)
+	if _player != null:
+		_player.set_input_enabled(not is_open)
+	sidebar_visibility_changed.emit(is_open)
+
+
+func toggle_sidebar() -> void:
+	set_sidebar_open(not _sidebar_open)
+
+
+func is_sidebar_open() -> bool:
+	return _sidebar_open
+
+
+func _on_backdrop_gui_input(event: InputEvent) -> void:
+	if not _sidebar_open:
+		return
+	if event is InputEventMouseButton:
+		var mouse_event := event as InputEventMouseButton
+		if mouse_event.pressed and mouse_event.button_index == MOUSE_BUTTON_LEFT:
+			set_sidebar_open(false)
+
+
+func load_floor_index(index: int) -> bool:
+	if index < 0 or index >= PLAYABLE_FLOOR_SCENES.size():
+		return false
+	_active_floor_index = index
+	return load_floor_scene(PLAYABLE_FLOOR_SCENES[index])
+
+
+func load_floor_scene(scene_path: String) -> bool:
+	var packed := ResourceLoader.load(scene_path) as PackedScene
+	if packed == null:
+		return false
+
+	_clear_active_floor()
+	_reset_registry()
+
+	var floor_instance := packed.instantiate()
+	_floor_container.add_child(floor_instance)
+	_active_floor_node = floor_instance
+	_disable_floor_preview_cameras(floor_instance)
+
+	if _zoom_camera != null:
+		_zoom_camera.make_current()
+
+	_slots_bound = _binder.bind_floor_root(floor_instance, _registry)
+	_slots_by_id.clear()
+	for slot in _slots_bound:
+		_slots_by_id[slot.object_id] = slot
+
+	if _player != null:
+		_player.position = DEFAULT_SPAWN_POSITION
+		_player.set_walk_area(-3.6, 4.4, 5.2, 5.8)
+		_last_player_position = _player.global_position
+		_proximity_focused_id = &""
+		_update_proximity_focus()
+
+	_zoom_controller.set_overview_mode(false)
+	_zoom_controller.snap_to_target()
+	if _zoom_rig != null:
+		_zoom_rig.apply_camera_zoom_snapshot(_zoom_controller.get_zoom_snapshot())
+
+	if _floor_label != null:
+		_floor_label.text = (
+			"Floor %d/%d: %s (%d interactables)"
+			% [
+				_active_floor_index + 1,
+				PLAYABLE_FLOOR_SCENES.size(),
+				floor_instance.name,
+				_slots_bound.size(),
+			]
+		)
+	if _event_label != null:
+		_event_label.text = "Ready"
+	_update_status_hud()
+	return true
+
+
+func _handle_key_input(keycode: Key) -> void:
+	match keycode:
+		KEY_E:
+			_registry.select_focused_object()
+		KEY_C:
+			_zoom_controller.toggle_overview_mode()
+		KEY_ESCAPE:
+			_registry.clear_focus()
+		KEY_BRACKETLEFT:
+			load_floor_index(maxi(_active_floor_index - 1, 0))
+		KEY_BRACKETRIGHT:
+			load_floor_index(mini(_active_floor_index + 1, PLAYABLE_FLOOR_SCENES.size() - 1))
+		KEY_M:
+			get_tree().change_scene_to_file(MAIN_MENU_SCENE_PATH)
+
+
+func _clear_active_floor() -> void:
+	if _active_floor_node != null and is_instance_valid(_active_floor_node):
+		_active_floor_node.queue_free()
+	_active_floor_node = null
+	_slots_bound.clear()
+	_slots_by_id.clear()
+
+
+func _reset_registry() -> void:
+	_registry = WorldInteractionRegistry.new()
+	_registry.focus_changed.connect(_on_focus_changed)
+	_registry.interaction_triggered.connect(_on_interaction_triggered)
+	_registry.interaction_blocked.connect(_on_interaction_blocked)
+
+
+func _disable_floor_preview_cameras(node: Node) -> void:
+	if node is Camera3D:
+		(node as Camera3D).current = false
+	for child in node.get_children():
+		_disable_floor_preview_cameras(child)
+
+
+func _update_proximity_focus() -> void:
+	var nearest_id := _find_nearest_slot_id(_player.global_position)
+	if nearest_id == _proximity_focused_id:
+		return
+	_proximity_focused_id = nearest_id
+	if nearest_id == &"":
+		_registry.clear_focus()
+		return
+	_registry.focus_object(nearest_id)
+
+
+func _find_nearest_slot_id(origin: Vector3) -> StringName:
+	var front_ray_id := _raycast_front_slot_id(origin)
+	if front_ray_id != &"":
+		return front_ray_id
+
+	var best_id: StringName = &""
+	var best_score := INF
+	for slot in _slots_bound:
+		if not is_instance_valid(slot):
+			continue
+		var clearance := _measure_horizontal_clearance(slot, origin)
+		if clearance > INTERACTION_RANGE_METERS:
+			continue
+		var to_slot := Vector2(slot.global_position.x - origin.x, slot.global_position.z - origin.z)
+		var facing_dot := (
+			to_slot.normalized().dot(_player_facing_direction)
+			if to_slot.length_squared() > 0.0001
+			else 1.0
+		)
+		var score := clearance - facing_dot * FRONT_PRIORITY_BIAS
+		if score < best_score:
+			best_score = score
+			best_id = slot.object_id
+	return best_id
+
+
+func _raycast_front_slot_id(origin: Vector3) -> StringName:
+	var world_3d := get_world_3d()
+	if world_3d == null:
+		return &""
+	var forward_3d := Vector3(_player_facing_direction.x, 0.0, _player_facing_direction.y)
+	if forward_3d.length_squared() <= 0.0001:
+		return &""
+	var space_state := world_3d.direct_space_state
+	for ray_height in [0.75, 0.35]:
+		var ray_from := origin + Vector3(0.0, ray_height, 0.0)
+		var ray_to := ray_from + forward_3d * FORWARD_RAY_LENGTH
+		var query := PhysicsRayQueryParameters3D.create(ray_from, ray_to)
+		query.collide_with_bodies = true
+		query.collide_with_areas = true
+		var hit := space_state.intersect_ray(query)
+		if hit.is_empty():
+			continue
+		var collider := hit.get("collider") as Node
+		var slot := _find_bound_slot_for_node(collider)
+		if (
+			slot != null
+			and _measure_horizontal_clearance(slot, origin) <= INTERACTION_RANGE_METERS + 0.35
+		):
+			return slot.object_id
+	return &""
+
+
+func _find_bound_slot_for_node(node: Node) -> InteractableObjectSlot:
+	var current := node
+	while current != null:
+		for slot in _slots_bound:
+			if is_instance_valid(slot) and (slot == current or slot.visual_root == current):
+				return slot
+		current = current.get_parent()
+	return null
+
+
+func _measure_horizontal_clearance(slot: InteractableObjectSlot, origin: Vector3) -> float:
+	var bounds := _compute_visual_bounds(slot.visual_root)
+	if bounds.size == Vector3.ZERO:
+		var center_offset := Vector2(
+			slot.global_position.x - origin.x, slot.global_position.z - origin.z
+		)
+		return maxf(center_offset.length() - FALLBACK_OBJECT_RADIUS, 0.0)
+	var clamped_x := clampf(origin.x, bounds.position.x, bounds.end.x)
+	var clamped_z := clampf(origin.z, bounds.position.z, bounds.end.z)
+	return Vector2(origin.x - clamped_x, origin.z - clamped_z).length()
+
+
+func _compute_visual_bounds(root: Node3D) -> AABB:
+	if root == null or not is_instance_valid(root):
+		return AABB()
+	var merged := AABB()
+	var has_bounds := false
+	var stack: Array[Node] = [root]
+	while not stack.is_empty():
+		var current: Node = stack.pop_back()
+		if current is VisualInstance3D:
+			var visual := current as VisualInstance3D
+			var world_aabb := visual.global_transform * visual.get_aabb()
+			merged = world_aabb if not has_bounds else merged.merge(world_aabb)
+			has_bounds = true
+		for child in current.get_children():
+			stack.append(child)
+	return merged if has_bounds else AABB()
+
+
+func _on_focus_changed(
+	_previous_object_id: StringName, _current_snapshot: InteractionIndicatorSnapshot
+) -> void:
+	_update_status_hud()
+
+
+func _on_interaction_triggered(snapshot: InteractionIndicatorSnapshot) -> void:
+	if _event_label != null:
+		_event_label.text = "Interacted: %s" % snapshot.object_label
+	_update_status_hud()
+
+
+func _on_interaction_blocked(snapshot: InteractionIndicatorSnapshot, reason: String) -> void:
+	if _event_label != null:
+		_event_label.text = "Blocked: %s (%s)" % [snapshot.object_label, reason]
+	_update_status_hud()
+
+
+func _on_zoom_snapshot_changed(_snapshot: CameraZoomSnapshot) -> void:
+	_update_status_hud()
+
+
+func _update_status_hud() -> void:
+	if _status_label == null:
+		return
+	var zoom_snapshot := _zoom_controller.get_zoom_snapshot()
+	var zoom_mode_name := _format_zoom_mode(zoom_snapshot.zoom_mode)
+	var limit_tag := ""
+	if zoom_snapshot.is_at_max_zoom():
+		limit_tag = " MAX"
+	elif zoom_snapshot.is_at_min_zoom():
+		limit_tag = " MIN"
+	var zoom_text := "%s (%.1fm%s)" % [zoom_mode_name, zoom_snapshot.distance_current, limit_tag]
+
+	var focused_id := _registry.get_focused_object_id()
+	if focused_id == &"":
+		_status_label.text = "Focused: None | Zoom: %s" % zoom_text
+		return
+	var snapshot := _registry.get_indicator_snapshot(focused_id)
+	var focus_text := snapshot.object_label if snapshot != null else String(focused_id)
+	_status_label.text = "Focused: %s | Zoom: %s" % [focus_text, zoom_text]
+
+
+func _format_zoom_mode(mode: int) -> String:
+	if mode == ZOOM_MODE.OVERVIEW:
+		return "OVERVIEW"
+	return "FOLLOW"

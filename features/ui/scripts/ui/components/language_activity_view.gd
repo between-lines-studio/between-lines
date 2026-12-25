@@ -57,7 +57,7 @@ func show_activity(activity: Dictionary, index: int, count: int, selected_langua
 	_is_last_activity = index + 1 >= count
 	_activity_title.text = str(activity.get("title", "Code trace"))
 	_activity_counter.text = "ACTIVITY %d / %d" % [index + 1, count]
-	_language_badge.text = "%s  /  %s" % [selected_language, str(activity.example_language)]
+	_language_badge.text = str(activity.get("example_language", selected_language))
 	_question_label.text = str(activity.get("question", "What happens when this code runs?"))
 	_prediction_input.clear()
 	_prediction_input.visible = true

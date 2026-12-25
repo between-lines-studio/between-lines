@@ -1,0 +1,42 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://features/puzzles/scripts/puzzles/floor_data.gd" id="1_floor"]
+[ext_resource type="Script" path="res://features/puzzles/scripts/puzzles/challenge_data.gd" id="2_challenge"]
+[ext_resource type="Resource" path="res://features/puzzles/content/puzzles/python/arrays/floor_20.tres" id="python"]
+[ext_resource type="Resource" path="res://features/puzzles/content/puzzles/javascript/arrays/floor_20.tres" id="javascript"]
+[ext_resource type="Resource" path="res://features/puzzles/content/puzzles/typescript/arrays/floor_20.tres" id="typescript"]
+
+[sub_resource type="Resource" id="Challenge_1"]
+script = ExtResource("2_challenge")
+mode = "Guided"
+instruction = "The guide highlights index one. Replace that entry with five, Run, and Check."
+expected = {"stock":[2,5,1]}
+
+[sub_resource type="Resource" id="Challenge_2"]
+script = ExtResource("2_challenge")
+mode = "Act"
+instruction = "Read the first entry, add three to it, and put the result back in the same slot. Run and check that the other two remain unchanged."
+expected = {"stock":[5,4,1]}
+
+[sub_resource type="Resource" id="Challenge_3"]
+script = ExtResource("2_challenge")
+mode = "Act"
+instruction = "Check whether the last entry is low and replace it if so. Then double the middle entry. Run and Check."
+expected = {"stock":[2,8,6]}
+
+[sub_resource type="Resource" id="Challenge_4"]
+script = ExtResource("2_challenge")
+mode = "Explain"
+instruction = "On each pass, add one to the slot whose index matches i, then retrieve the middle entry. Run and Check. Explain which entry each pass changed and why none was changed twice."
+expected = {"stock":[3,5,2],"picked":5}
+
+[resource]
+script = ExtResource("1_floor")
+floor_id = 20
+room_name = "Records Update"
+objective = "Correct one stock entry without changing the others."
+concept = "Updating a list item."
+challenges = Array[ExtResource("2_challenge")]([SubResource("Challenge_1"), SubResource("Challenge_2"), SubResource("Challenge_3"), SubResource("Challenge_4")])
+python = ExtResource("python")
+javascript = ExtResource("javascript")
+typescript = ExtResource("typescript")

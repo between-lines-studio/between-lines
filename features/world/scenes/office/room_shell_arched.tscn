@@ -17,6 +17,8 @@
 [ext_resource type="PackedScene" uid="uid://bkn3r8tj4ydw8" path="res://features/world/assets/environments/office/modules/decor/decor_arched_brass_bands.glb" id="15_decor_arched_brass_bands"]
 [ext_resource type="PackedScene" uid="uid://bimoechywvrap" path="res://features/world/assets/environments/office/modules/decor/decor_arched_wall_vent.glb" id="16_decor_arched_wall_vent"]
 [ext_resource type="PackedScene" uid="uid://oc4pqji3x22u" path="res://features/world/assets/environments/office/modules/decor/decor_arched_curtains.glb" id="17_decor_arched_curtains"]
+[ext_resource type="PackedScene" path="res://features/world/scenes/office/wall_collision.tscn" id="wc_wall_collision"]
+[ext_resource type="PackedScene" path="res://features/world/scenes/objects/run_console.tscn" id="rc_run_console"]
 
 [sub_resource type="Animation" id="Animation_wind"]
 resource_name = "wind"
@@ -245,6 +247,8 @@ script = ExtResource("1_office_room_shell")
 
 [node name="Elevator" parent="." unique_id=1946816684 instance=ExtResource("5_elevator")]
 
+[node name="WallCollision" parent="." instance=ExtResource("wc_wall_collision")]
+
 [node name="Decor" type="Node3D" parent="." unique_id=1442581095]
 
 [node name="CompanySign" parent="Decor" unique_id=101991742 instance=ExtResource("6_decor_arched_company_sign")]
@@ -329,3 +333,6 @@ libraries = {
 &"": SubResource("AnimationLibrary_flutter")
 }
 autoplay = &"flutter"
+
+[node name="RunConsole" parent="." instance=ExtResource("rc_run_console")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0, 2.1)
