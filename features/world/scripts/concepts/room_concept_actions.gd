@@ -68,6 +68,7 @@ var _display_counters: Array[Node3D] = []
 var _held_token_id: StringName = &""
 var _order_by_id: Dictionary = {}
 var _next_order_number: int = 1
+var _ghost_markers_by_token_id: Dictionary = {}
 
 
 func _init(
@@ -118,6 +119,13 @@ func get_tray_token_count(tray_object_id: StringName) -> int:
 
 func get_object_order_number(object_id: StringName) -> int:
 	return int(_order_by_id.get(object_id, 0))
+
+
+func has_ghost_marker(token_id: StringName) -> bool:
+	if not _ghost_markers_by_token_id.has(token_id):
+		return false
+	var marker: Node = _ghost_markers_by_token_id[token_id]
+	return marker != null and is_instance_valid(marker)
 
 
 func is_object_focusable(object_id: StringName) -> bool:
@@ -207,6 +215,7 @@ func reset_room_objects() -> void:
 		_apply_order_badge(ordered_id_variant as StringName, 0)
 	_order_by_id.clear()
 	_next_order_number = 1
+	_clear_ghost_markers()
 
 	_concept_registry.reset_all_concepts()
 	_update_display_counters(0)
@@ -229,6 +238,7 @@ func _clear_bindings() -> void:
 	_held_token_id = &""
 	_order_by_id.clear()
 	_next_order_number = 1
+	_clear_ghost_markers()
 
 
 func _classify_prop(object_id: StringName, prop_node: Node3D) -> int:
@@ -368,6 +378,10 @@ func _use_token(token_id: StringName) -> bool:
 
 	_held_token_id = token_id
 	_set_token_mesh_visible(token_id, false)
+	var order_num := _record_interaction_order(token_id)
+	_spawn_or_update_ghost_marker(token_id, order_num)
+	_apply_order_badge(token_id, 0)
+	_reset_object_indicator_idle(token_id)
 	var kind := String(_token_kinds_by_id.get(token_id, ""))
 	token_picked_up.emit(token_id, kind)
 	held_item_changed.emit(get_held_item_label())
@@ -528,13 +542,58 @@ func _reset_object_indicator_idle(object_id: StringName) -> void:
 		_interaction_registry.set_object_state(object_id, INDICATOR_STATE.IDLE)
 
 
-func _record_interaction_order(object_id: StringName) -> void:
+func _record_interaction_order(object_id: StringName) -> int:
 	if _order_by_id.has(object_id):
-		return
+		return int(_order_by_id[object_id])
 	var assigned := _next_order_number
 	_next_order_number += 1
 	_order_by_id[object_id] = assigned
-	_apply_order_badge(object_id, assigned)
+	if not _ghost_markers_by_token_id.has(object_id):
+		_apply_order_badge(object_id, assigned)
+	return assigned
+
+
+func _spawn_or_update_ghost_marker(token_id: StringName, order_number: int) -> void:
+	if _ghost_markers_by_token_id.has(token_id):
+		var existing: Node = _ghost_markers_by_token_id[token_id]
+		if existing != null and is_instance_valid(existing):
+			var existing_visual := existing.get_node_or_null(^"IndicatorVisual")
+			if existing_visual is InteractionIndicatorVisual:
+				(existing_visual as InteractionIndicatorVisual).set_order_number(order_number)
+			return
+	if not _token_home_parents.has(token_id) or not _token_home_transforms.has(token_id):
+		return
+	var home_parent: Node = _token_home_parents[token_id]
+	if home_parent == null or not is_instance_valid(home_parent):
+		return
+
+	var ghost_slot := InteractableObjectSlot.new()
+	ghost_slot.name = "GhostOrderMarker_%s" % String(token_id)
+	ghost_slot.object_id = token_id
+	ghost_slot.object_label = _get_object_label(token_id)
+	ghost_slot.transform = _token_home_transforms[token_id]
+
+	var ghost_visual := InteractionIndicatorVisual.new()
+	ghost_visual.name = "IndicatorVisual"
+	ghost_visual.object_slot = ghost_slot
+	ghost_visual.prompt_height = WorldFloorInteractableBinder.DEFAULT_PROMPT_HEIGHT
+	ghost_slot.add_child(ghost_visual)
+	home_parent.add_child(ghost_slot)
+
+	var ghost_snapshot := InteractionIndicatorSnapshot.new(
+		token_id, ghost_slot.object_label, "Inspect", "", INDICATOR_STATE.SELECTED
+	)
+	ghost_slot.apply_indicator_snapshot(ghost_snapshot)
+	ghost_visual.set_order_number(order_number)
+	_ghost_markers_by_token_id[token_id] = ghost_slot
+
+
+func _clear_ghost_markers() -> void:
+	for token_id_variant in _ghost_markers_by_token_id.keys():
+		var marker: Node = _ghost_markers_by_token_id[token_id_variant]
+		if marker != null and is_instance_valid(marker):
+			marker.queue_free()
+	_ghost_markers_by_token_id.clear()
 
 
 func _apply_order_badge(object_id: StringName, order_number: int) -> void:

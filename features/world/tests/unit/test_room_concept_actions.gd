@@ -69,6 +69,10 @@ func _test_floor_1_discovery_and_behaviors() -> void:
 		actions.get_object_order_number(&"badge_token_1") == 1,
 		"picking up first token must receive circled order number 1"
 	)
+	_expect(
+		actions.has_ghost_marker(&"badge_token_1"),
+		"taking token must leave invisible ghost order marker at home spot"
+	)
 	_expect(not badge_model_1.visible, "taken token mesh must be hidden while carried")
 	_expect(
 		not actions.is_object_focusable(&"badge_token_1"),
@@ -87,6 +91,10 @@ func _test_floor_1_discovery_and_behaviors() -> void:
 	_expect(
 		actions.get_object_order_number(&"badge_tray") == 2,
 		"placing into tray after token pick must receive circled order number 2"
+	)
+	_expect(
+		actions.has_ghost_marker(&"badge_token_1"),
+		"ghost order marker must remain at supply spot after token is placed on tray"
 	)
 	_expect(
 		concept_registry.get_concept_snapshot_by_key(&"badges").value_current == 1,
@@ -195,6 +203,7 @@ func _test_floor_1_discovery_and_behaviors() -> void:
 
 	# Reset restores all trays, chairs, tokens, and counter.
 	actions.reset_room_objects()
+	_expect(not actions.has_ghost_marker(&"badge_token_1"), "reset must clear ghost order markers")
 	_expect(actions.get_tray_token_count(&"badge_tray") == 0, "reset must clear badge_tray")
 	_expect(actions.get_tray_token_count(&"visitor_tray") == 0, "reset must clear visitor_tray")
 	_expect(
