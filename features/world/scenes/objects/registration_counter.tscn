@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://bv0ciqysedmw6"]
+
+[ext_resource type="PackedScene" uid="uid://d0yj7kkwojxdf" path="res://features/world/assets/objects/registration_counter.glb" id="1_model"]
+[ext_resource type="FontFile" uid="uid://dp60b7s3umfia" path="res://features/ui/assets/fonts/fredoka.ttf" id="2_fredo"]
+
+[sub_resource type="FontVariation" id="FontVariation_bold"]
+base_font = ExtResource("2_fredo")
+variation_opentype = {
+2003265652: 700.0
+}
+
+[node name="RegistrationCounter" type="Node3D" unique_id=904518920]
+
+[node name="Model" parent="." unique_id=904518921 instance=ExtResource("1_model")]
+
+[node name="Text" type="Label3D" parent="." unique_id=904518922]
+transform = Transform3D(1, 0, 0, 0, 0.8660254, 0.5, 0, -0.5, 0.8660254, 0, 0.0095, 0.0165)
+pixel_size = 0.0025
+modulate = Color(0.961, 0.784, 0.259, 1)
+text = "0"
+font = SubResource("FontVariation_bold")
+font_size = 128
+outline_size = 0

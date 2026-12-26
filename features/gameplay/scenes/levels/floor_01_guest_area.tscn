@@ -5,21 +5,15 @@
 [ext_resource type="Resource" uid="uid://dcjyu224n62h4" path="res://features/world/resources/office/themes/floor_01_guest_area.tres" id="2_floor_01_guest_area"]
 [ext_resource type="PackedScene" uid="uid://c1o8wq31tkjh3" path="res://features/world/assets/environments/office/modules/decor/decor_emblem_lobby.glb" id="3_decor_emblem_lobby"]
 [ext_resource type="PackedScene" uid="uid://be4u4x7g3c7wf" path="res://features/world/scenes/office/lighting_golden.tscn" id="4_lighting_golden"]
-[ext_resource type="PackedScene" uid="uid://cjyvo8uxj86jr" path="res://features/world/scenes/objects/display_board.tscn" id="5_display_board"]
 [ext_resource type="PackedScene" uid="uid://cytvqjodu0dij" path="res://features/world/scenes/objects/office_desk.tscn" id="6_office_desk"]
 [ext_resource type="PackedScene" uid="uid://db1opy57oufaf" path="res://features/world/scenes/objects/office_chair.tscn" id="7_office_chair"]
-[ext_resource type="PackedScene" uid="uid://bhesktxnd3r2h" path="res://features/world/scenes/objects/numeric_counter.tscn" id="8_numeric_counter"]
 [ext_resource type="PackedScene" uid="uid://dsa4ragpwpae1" path="res://features/world/scenes/objects/visitor_chair.tscn" id="9_visitor_chair"]
 [ext_resource type="PackedScene" uid="uid://b2s0v16j5x0iu" path="res://features/world/scenes/objects/office_trolley.tscn" id="11_office_trolley"]
-[ext_resource type="PackedScene" uid="uid://yr1wh1xlngmb" path="res://features/world/scenes/objects/paper_tray.tscn" id="12_paper_tray"]
 [ext_resource type="PackedScene" uid="uid://c1hguomcdq8cm" path="res://features/world/scenes/objects/paper_stack.tscn" id="13_paper_stack"]
 [ext_resource type="PackedScene" uid="uid://boknxfo653ymx" path="res://features/world/scenes/objects/side_table.tscn" id="14_side_table"]
 [ext_resource type="PackedScene" uid="uid://cmj5bpkmcme8s" path="res://features/world/scenes/objects/rug.tscn" id="15_rug"]
-[ext_resource type="PackedScene" uid="uid://b8ob658txrpiq" path="res://features/world/scenes/objects/low_table.tscn" id="16_low_table"]
 [ext_resource type="PackedScene" uid="uid://ddsdwt0x6i3kl" path="res://features/world/scenes/objects/floor_lamp.tscn" id="17_floor_lamp"]
 [ext_resource type="PackedScene" uid="uid://bgbilmmxmvbjq" path="res://features/world/scenes/objects/cardboard_box.tscn" id="18_cardboard_box"]
-[ext_resource type="FontFile" uid="uid://dp60b7s3umfia" path="res://features/ui/assets/fonts/fredoka.ttf" id="19_fredoka"]
-[ext_resource type="PackedScene" uid="uid://c4y3vuyew030b" path="res://features/world/scenes/objects/guest_token.tscn" id="20_guest_token"]
 [ext_resource type="PackedScene" uid="uid://btq63h8f77rie" path="res://features/world/scenes/objects/badge_token.tscn" id="21_badge_token"]
 [ext_resource type="PackedScene" uid="uid://b5pgsn8den3j8" path="res://features/world/scenes/objects/visitor_token.tscn" id="22_visitor_token"]
 [ext_resource type="Script" uid="uid://dkqvrr5pfp32f" path="res://features/gameplay/scripts/floor_object_config.gd" id="23_floor_object_config"]
@@ -28,10 +22,21 @@
 [ext_resource type="PackedScene" path="res://features/world/scenes/objects/laptop.tscn" id="34_laptop"]
 [ext_resource type="PackedScene" uid="uid://crco8xmgwtkel" path="res://features/world/scenes/objects/file_folder.tscn" id="33_folder"]
 [ext_resource type="PackedScene" path="res://features/world/scenes/npcs/pip.tscn" id="31_pip"]
+[ext_resource type="PackedScene" uid="uid://ck7p1q8yxr6ym" path="res://features/world/scenes/objects/registration_desk.tscn" id="35_registration_desk"]
+[ext_resource type="PackedScene" uid="uid://bx78lahq2utxi" path="res://features/world/scenes/objects/registration_monitor.tscn" id="36_registration_monitor"]
+[ext_resource type="PackedScene" uid="uid://bv0ciqysedmw6" path="res://features/world/scenes/objects/registration_counter.tscn" id="37_registration_counter"]
+[ext_resource type="PackedScene" uid="uid://bh2j04k7jf788" path="res://features/world/scenes/objects/badge_stand.tscn" id="38_badge_stand"]
+[ext_resource type="PackedScene" uid="uid://dwbj4tit0jrq0" path="res://features/world/scenes/objects/visitor_sheet.tscn" id="39_visitor_sheet"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_tray_side"]
+size = Vector3(0.02, 0.5, 0.3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_supply_side"]
+size = Vector3(0.02, 0.5, 0.2)
 
 [node name="Floor01GuestArea" type="Node3D" unique_id=7898580]
 script = ExtResource("23_floor_object_config")
-interactive_objects = Array[NodePath]([NodePath("Props/Register/DisplayBoard"), NodePath("Props/Register/GuestTray"), NodePath("Props/Reception/NumericCounter"), NodePath("Props/Reception/BadgeTray"), NodePath("Props/Reception/VisitorTray"), NodePath("Props/TokenSupply/GuestToken1"), NodePath("Props/TokenSupply/GuestToken2"), NodePath("Props/TokenSupply/GuestToken3"), NodePath("Props/TokenSupply/BadgeToken1"), NodePath("Props/TokenSupply/BadgeToken2"), NodePath("Props/TokenSupply/BadgeToken3"), NodePath("Props/TokenSupply/VisitorToken1"), NodePath("Props/TokenSupply/VisitorToken2"), NodePath("Props/TokenSupply/VisitorToken3"), NodePath("Props/Seating/VisitorChair1"), NodePath("Props/Seating/VisitorChair2"), NodePath("Props/Seating/VisitorChair3"), NodePath("Props/Seating/VisitorChair4")])
+interactive_objects = Array[NodePath]([NodePath("Props/Register/GuestTray"), NodePath("Props/Register/NumericCounter"), NodePath("Props/Reception/BadgeTray"), NodePath("Props/Reception/VisitorTray"), NodePath("Props/TokenSupply/BadgeToken"), NodePath("Props/TokenSupply/VisitorToken"), NodePath("Props/Seating/VisitorChair1"), NodePath("Props/Seating/VisitorChair2"), NodePath("Props/Seating/VisitorChair3"), NodePath("Props/Seating/VisitorChair4"), NodePath("Props/Seating/VisitorChair5"), NodePath("Props/Seating/VisitorChair6"), NodePath("Props/Seating/VisitorChair7"), NodePath("Props/Seating/VisitorChair8")])
 
 [node name="RoomShellLounge" parent="." unique_id=2127243072 instance=ExtResource("1_room_shell_lounge")]
 room_theme = ExtResource("2_floor_01_guest_area")
@@ -53,6 +58,9 @@ text = "1"
 [node name="ChapterEmblem" parent="RoomShellLounge/Decor" parent_id_path=PackedInt32Array(2127243072, 1442581095) index="5" unique_id=1274522375 instance=ExtResource("3_decor_emblem_lobby")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.92, 3, -5.07)
 
+[node name="RunConsole" parent="RoomShellLounge" index="9"]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -0.5, 0, 2.9)
+
 [node name="LightingGolden" parent="." unique_id=1173335755 instance=ExtResource("4_lighting_golden")]
 
 [node name="Director" parent="." unique_id=1310150301 instance=ExtResource("30_director")]
@@ -67,7 +75,7 @@ walk_animation_speed = 2.45
 collide_with_world = true
 
 [node name="Pip" parent="." unique_id=1310150303 instance=ExtResource("31_pip")]
-transform = Transform3D(1.34, 0, 0, 0, 1.34, 0, 0, 0, 1.34, 1.9, 0, 2.2)
+transform = Transform3D(1.34, 0, 0, 0, 1.34, 0, 0, 0, 1.34, -5.2, 0, -1.3)
 
 [node name="PreviewCamera" type="Camera3D" parent="." unique_id=116927493]
 transform = Transform3D(1, 0, 0, 0, 0.49999997, 0.86602545, 0, -0.86602545, 0.49999997, 0, 18.99, 9.9)
@@ -76,138 +84,143 @@ fov = 40.0
 
 [node name="Props" type="Node3D" parent="." unique_id=1310150101]
 
-[node name="Reception" type="Node3D" parent="Props" unique_id=1310150104]
-transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0, -2)
-
-[node name="OfficeDesk" parent="Props/Reception" unique_id=1310150105 instance=ExtResource("6_office_desk")]
-
-[node name="OfficeChair" parent="Props/Reception" unique_id=1310150106 instance=ExtResource("7_office_chair")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.9)
-
-[node name="NumericCounter" parent="Props/Reception" unique_id=1310150107 instance=ExtResource("8_numeric_counter")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8825, 0.25)
-
-[node name="BadgeTray" parent="Props/Reception" unique_id=1310150130 instance=ExtResource("12_paper_tray")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0.8915, 0.25)
-
-[node name="Label" type="Label3D" parent="Props/Reception/BadgeTray" unique_id=1310150145]
-transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0.022, 0)
-pixel_size = 0.0022
-modulate = Color(0.353, 0.196, 0.09, 1)
-text = "B"
-font = ExtResource("19_fredoka")
-font_size = 64
-outline_size = 0
-
-[node name="VisitorTray" parent="Props/Reception" unique_id=1310150131 instance=ExtResource("12_paper_tray")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0.8915, 0.25)
-
-[node name="Label" type="Label3D" parent="Props/Reception/VisitorTray" unique_id=1310150146]
-transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0.022, 0)
-pixel_size = 0.0022
-modulate = Color(0.353, 0.196, 0.09, 1)
-text = "V"
-font = ExtResource("19_fredoka")
-font_size = 64
-outline_size = 0
-
 [node name="Register" type="Node3D" parent="Props" unique_id=1310150102]
-transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -3.8, 0, -2)
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -3.15, 0, -0.95)
 
-[node name="DisplayBoard" parent="Props/Register" unique_id=1310150103 instance=ExtResource("5_display_board")]
+[node name="RegistrationDesk" parent="Props/Register" unique_id=1310150170 instance=ExtResource("35_registration_desk")]
 
-[node name="Text" parent="Props/Register/DisplayBoard" index="2" unique_id=503927803]
-text = "VISITOR
-REGISTER"
+[node name="GuestTray" parent="Props/Register" unique_id=1310150103 instance=ExtResource("36_registration_monitor")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 0.6, 0)
+metadata/object_label = "Registration"
 
-[node name="SideTable" parent="Props/Register" unique_id=1310150121 instance=ExtResource("14_side_table")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9, 0, 0)
+[node name="NumericCounter" parent="Props/Register" unique_id=1310150107 instance=ExtResource("37_registration_counter")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0.856, 0.044)
 
-[node name="GuestTray" parent="Props/Register" unique_id=1310150132 instance=ExtResource("12_paper_tray")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9, 0.4, 0)
+[node name="Text" parent="Props/Register/NumericCounter" index="1" unique_id=904518922]
+text = "--"
 
-[node name="Label" type="Label3D" parent="Props/Register/GuestTray" unique_id=1310150144]
-transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0.022, 0)
-pixel_size = 0.0022
-modulate = Color(0.353, 0.196, 0.09, 1)
-text = "G"
-font = ExtResource("19_fredoka")
-font_size = 64
-outline_size = 0
+[node name="Reception" type="Node3D" parent="Props" unique_id=1310150104]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -1.53, 0, -0.17)
+
+[node name="OfficeDesk" parent="Props/Reception" unique_id=1310150105 instance=ExtResource("35_registration_desk")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 0, 0, 0)
+
+[node name="BadgeTray" parent="Props/Reception" unique_id=1310150130 instance=ExtResource("38_badge_stand")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.602, -0.62)
+metadata/object_label = "Badge Stand"
+
+[node name="Body" type="StaticBody3D" parent="Props/Reception/BadgeTray" unique_id=1310150171]
+
+[node name="RightCollision" type="CollisionShape3D" parent="Props/Reception/BadgeTray/Body" unique_id=1310150173]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.285, -0.32, 0)
+shape = SubResource("BoxShape3D_tray_side")
+
+[node name="VisitorTray" parent="Props/Reception" unique_id=1310150131 instance=ExtResource("39_visitor_sheet")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0.2)
+metadata/object_label = "Sign-in Sheet"
+
+[node name="Body" type="StaticBody3D" parent="Props/Reception/VisitorTray" unique_id=1310150174]
+
+[node name="LeftCollision" type="CollisionShape3D" parent="Props/Reception/VisitorTray/Body" unique_id=1310150175]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.285, -0.32, 0)
+shape = SubResource("BoxShape3D_tray_side")
+
+[node name="RightCollision" type="CollisionShape3D" parent="Props/Reception/VisitorTray/Body" unique_id=1310150176]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.285, -0.32, 0)
+shape = SubResource("BoxShape3D_tray_side")
+
+[node name="TokenSupply" type="Node3D" parent="Props" unique_id=1310150133]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -1.53, 0, -0.17)
+
+[node name="BadgeToken" parent="Props/TokenSupply" unique_id=1310150138 instance=ExtResource("21_badge_token")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, -0.285)
+metadata/endless_supply = true
+
+[node name="Body" type="StaticBody3D" parent="Props/TokenSupply/BadgeToken" unique_id=1310150180]
+
+[node name="RightCollision" type="CollisionShape3D" parent="Props/TokenSupply/BadgeToken/Body" unique_id=1310150182]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.285, -0.32, 0)
+shape = SubResource("BoxShape3D_supply_side")
+
+[node name="VisitorToken" parent="Props/TokenSupply" unique_id=1310150141 instance=ExtResource("22_visitor_token")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0.5)
+metadata/endless_supply = true
+
+[node name="Body" type="StaticBody3D" parent="Props/TokenSupply/VisitorToken" unique_id=1310150184]
+
+[node name="LeftCollision" type="CollisionShape3D" parent="Props/TokenSupply/VisitorToken/Body" unique_id=1310150185]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.285, -0.32, 0)
+shape = SubResource("BoxShape3D_supply_side")
+
+[node name="RightCollision" type="CollisionShape3D" parent="Props/TokenSupply/VisitorToken/Body" unique_id=1310150186]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.285, -0.32, 0)
+shape = SubResource("BoxShape3D_supply_side")
 
 [node name="Seating" type="Node3D" parent="Props" unique_id=1310150108]
-transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 4.25, 0, 0)
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 2.6, 0, 0.4)
 
 [node name="Rug" parent="Props/Seating" unique_id=1310150123 instance=ExtResource("15_rug")]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.18, 0, 0, 0.15)
 
 [node name="VisitorChair1" parent="Props/Seating" unique_id=1310150109 instance=ExtResource("9_visitor_chair")]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 0.4, 0, -0.9)
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -1.05, 0, -0.3)
+metadata/object_label = "Visitor Chairs"
 
 [node name="VisitorChair2" parent="Props/Seating" unique_id=1310150110 instance=ExtResource("9_visitor_chair")]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 0.4, 0, -0.3)
+visible = false
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -1.05, 0, 0.3)
+metadata/spare_prop = true
 
 [node name="VisitorChair3" parent="Props/Seating" unique_id=1310150111 instance=ExtResource("9_visitor_chair")]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 0.4, 0, 0.3)
+visible = false
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 1.05, 0, -0.3)
+metadata/spare_prop = true
 
 [node name="VisitorChair4" parent="Props/Seating" unique_id=1310150112 instance=ExtResource("9_visitor_chair")]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 0.4, 0, 0.9)
+visible = false
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 1.05, 0, 0.3)
+metadata/spare_prop = true
 
-[node name="LowTable" parent="Props/Seating" unique_id=1310150124 instance=ExtResource("16_low_table")]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -0.4, 0, 0)
+[node name="VisitorChair5" parent="Props/Seating" unique_id=1310150190 instance=ExtResource("9_visitor_chair")]
+visible = false
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -1.05, 0, 0.9)
+metadata/spare_prop = true
+
+[node name="VisitorChair6" parent="Props/Seating" unique_id=1310150191 instance=ExtResource("9_visitor_chair")]
+visible = false
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 1.05, 0, 0.9)
+metadata/spare_prop = true
+
+[node name="VisitorChair7" parent="Props/Seating" unique_id=1310150192 instance=ExtResource("9_visitor_chair")]
+visible = false
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.54, 0, -0.67)
+metadata/spare_prop = true
+
+[node name="VisitorChair8" parent="Props/Seating" unique_id=1310150193 instance=ExtResource("9_visitor_chair")]
+visible = false
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.54, 0, -0.67)
+metadata/spare_prop = true
+
+[node name="SideTable" parent="Props/Seating" unique_id=1310150121 instance=ExtResource("14_side_table")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.65)
 
 [node name="LeafletStack1" parent="Props/Seating" unique_id=1310150125 instance=ExtResource("13_paper_stack")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4, 0.3, -0.25)
-
-[node name="LeafletStack2" parent="Props/Seating" unique_id=1310150126 instance=ExtResource("13_paper_stack")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4, 0.3, 0.25)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, -0.65)
 
 [node name="FloorLamp" parent="Props/Seating" unique_id=1310150127 instance=ExtResource("17_floor_lamp")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 0, 1.6)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1, 0, -0.8)
 
 [node name="Obstacle" type="Node3D" parent="Props" unique_id=1310150117]
-transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -5.9, 0, 1.45)
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -5.9, 0, 1.4)
 
 [node name="OfficeTrolley" parent="Props/Obstacle" unique_id=1310150118 instance=ExtResource("11_office_trolley")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0, 0, 0)
 
 [node name="DeliveryBox" parent="Props/Obstacle" unique_id=1310150128 instance=ExtResource("18_cardboard_box")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 0, 0.5)
 
 [node name="DeliveryNote" parent="Props/Obstacle" unique_id=1310150129 instance=ExtResource("13_paper_stack")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 0.35, 0)
-
-[node name="TokenSupply" type="Node3D" parent="Props" unique_id=1310150133]
-transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0, 0)
-
-[node name="TokenTable" parent="Props/TokenSupply" unique_id=1310150134 instance=ExtResource("16_low_table")]
-
-[node name="GuestToken1" parent="Props/TokenSupply" unique_id=1310150135 instance=ExtResource("20_guest_token")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.35, 0.3, -0.18)
-
-[node name="GuestToken2" parent="Props/TokenSupply" unique_id=1310150136 instance=ExtResource("20_guest_token")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.35, 0.3, 0)
-
-[node name="GuestToken3" parent="Props/TokenSupply" unique_id=1310150137 instance=ExtResource("20_guest_token")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.35, 0.3, 0.18)
-
-[node name="BadgeToken1" parent="Props/TokenSupply" unique_id=1310150138 instance=ExtResource("21_badge_token")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15, 0.3, 0)
-
-[node name="BadgeToken2" parent="Props/TokenSupply" unique_id=1310150139 instance=ExtResource("21_badge_token")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
-
-[node name="BadgeToken3" parent="Props/TokenSupply" unique_id=1310150140 instance=ExtResource("21_badge_token")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15, 0.3, 0)
-
-[node name="VisitorToken1" parent="Props/TokenSupply" unique_id=1310150141 instance=ExtResource("22_visitor_token")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.355, 0.3, -0.16)
-
-[node name="VisitorToken2" parent="Props/TokenSupply" unique_id=1310150142 instance=ExtResource("22_visitor_token")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.355, 0.3, 0)
-
-[node name="VisitorToken3" parent="Props/TokenSupply" unique_id=1310150143 instance=ExtResource("22_visitor_token")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.355, 0.3, 0.16)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 0.35, 0.5)
 
 [node name="DirectorCubicle" type="Node3D" parent="Props" unique_id=1310150160]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 4.1, 0, -2.75)
@@ -231,4 +244,4 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 0.63, -0.05)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.62, -0.14)
 
 [editable path="RoomShellLounge"]
-[editable path="Props/Register/DisplayBoard"]
+[editable path="Props/Register/NumericCounter"]

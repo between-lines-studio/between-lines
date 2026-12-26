@@ -6,14 +6,20 @@ Every challenge follows Read, Act, Run, Check. Guide adds a hint about where to 
 
 ### Floor 1: Guest Area
 
-| Detail | Description |
-|---|---|
-| Objective | Open the visitor register and welcome the first guests. |
-| Concept | Variables and assignment. |
-| Props | Guest tokens, register board, reception counter. |
-| Obstacle | A delivery trolley blocks the main entrance. The player enters through the marked side door. |
+| Detail    | Description                                                                                  |
+| --------- | -------------------------------------------------------------------------------------------- |
+| Objective | Open the visitor register and welcome the first guests.                                      |
+| Concept   | Variables and assignment.                                                                    |
+| Props     | Registration screen with a counter, badges, visitor stickers, guest chairs.                  |
+| Obstacle  | A delivery trolley blocks the left lift door. The player enters through the right door.      |
+
+**Story: Opening Day.** It's opening morning at ByteWorks, and your first day as Operations Manager. A delivery trolley is stuck across the left lift door, so you step out through the right one. Pip is waiting inside, and the Director is watching from the corner cubicle. The visitor register is blank and the doors open in a few minutes. Get the guest area ready, then welcome the first visitor.
 
 #### C1: Guided
+
+**Story:** The register is blank, and a blank isn't a count.
+
+**Pip:** "Morning, boss! Nobody's signed in yet, but the register can't just be blank. Open it on the registration screen and start our guest count at zero."
 
 ```python
 guests = 0
@@ -21,9 +27,13 @@ guests = 0
 
 **Expected:** guests is 0.
 
-**Steps:** Read the request. The guide points to the register board. Place zero guest tokens there. Run the code and check the counter.
+**Steps:** Read the request. The guide points to the registration screen. Use it to open the register. The count changes from blank to 0. Run the code and check the counter.
 
 #### C2: Act
+
+**Story:** Two badges are needed before the doors open.
+
+**Pip:** "Two people are expected first thing. Can you put two badges by the counter?"
 
 ```python
 badges = 2
@@ -35,15 +45,23 @@ badges = 2
 
 #### C3: Act
 
+**Story:** The Director checks the seating.
+
+**Director:** "Guests shouldn't have to stand. I asked for four chairs. Count them, and make sure our records agree."
+
 ```python
 chairs = 4
 ```
 
 **Expected:** chairs is 4.
 
-**Steps:** Count four visitor chairs. Run and compare the displayed count.
+**Steps:** Set out four visitor chairs. Use the chair on the rug once for each one; use a placed chair to put it away. Run and compare the displayed count.
 
 #### C4: Explain
+
+**Story:** The doors open and the first visitor arrives.
+
+**Pip:** "Someone's here! Our very first visitor! Put one visitor sticker down so the office knows."
 
 ```python
 visitors = 1
@@ -53,14 +71,18 @@ visitors = 1
 
 **Steps:** Place one visitor token. Run and check. Explain what the assignment stores and where.
 
+**Explain question, Director:** "Before you go up, tell me: when you ran that last line, what did the office store, and where?"
+
+**Ending, Pip:** "Register's open, badges are out, chairs are counted, and our first visitor is in. Reception's next, and it gets busy up there!"
+
 ### Floor 2: Reception Desk
 
-| Detail | Description |
-|---|---|
-| Objective | Keep visitor counts current as guests arrive. |
-| Concept | Reassignment practice. |
-| Props | Visitor counter, badge reader, reception board. |
-| Obstacle | A lobby sign flickers. Follow the floor markings to the counter. |
+| Detail    | Description                                                      |
+| --------- | ---------------------------------------------------------------- |
+| Objective | Keep visitor counts current as guests arrive.                    |
+| Concept   | Reassignment practice.                                           |
+| Props     | Visitor counter, badge reader, reception board.                  |
+| Obstacle  | A lobby sign flickers. Follow the floor markings to the counter. |
 
 #### C1: Act
 
@@ -109,12 +131,12 @@ forms = 5
 
 ### Floor 3: Visitor Log Nook
 
-| Detail | Description |
-|---|---|
-| Objective | Save an intake snapshot while the live visitor count changes. |
-| Concept | Assigning a value from another variable. |
-| Props | Sign-in cards, live counter, intake counter. |
-| Obstacle | A spill blocks the direct path. Use the dry strip around the desk. |
+| Detail    | Description                                                        |
+| --------- | ------------------------------------------------------------------ |
+| Objective | Save an intake snapshot while the live visitor count changes.      |
+| Concept   | Assigning a value from another variable.                           |
+| Props     | Sign-in cards, live counter, intake counter.                       |
+| Obstacle  | A spill blocks the direct path. Use the dry strip around the desk. |
 
 #### C1: Act
 
@@ -166,12 +188,12 @@ visitors = 9
 
 ### Floor 4: Supply Counter
 
-| Detail | Description |
-|---|---|
-| Objective | Add deliveries to existing stock. |
-| Concept | Addition. |
-| Props | Stock board, supply bins, delivery tokens. |
-| Obstacle | Boxes block the short aisle. Take the alternate aisle. |
+| Detail    | Description                                            |
+| --------- | ------------------------------------------------------ |
+| Objective | Add deliveries to existing stock.                      |
+| Concept   | Addition.                                              |
+| Props     | Stock board, supply bins, delivery tokens.             |
+| Obstacle  | Boxes block the short aisle. Take the alternate aisle. |
 
 #### C1: Guided
 
@@ -222,12 +244,12 @@ total = trays + per_tray + extra
 
 ### Floor 5: Copy Prep
 
-| Detail | Description |
-|---|---|
-| Objective | Calculate forms packed across boxes. |
-| Concept | Multiplication. |
-| Props | Form bundles, labeled boxes, total display. |
-| Obstacle | A stuck trolley narrows the route. Go around by the open walkway. |
+| Detail    | Description                                                       |
+| --------- | ----------------------------------------------------------------- |
+| Objective | Calculate forms packed across boxes.                              |
+| Concept   | Multiplication.                                                   |
+| Props     | Form bundles, labeled boxes, total display.                       |
+| Obstacle  | A stuck trolley narrows the route. Go around by the open walkway. |
 
 #### C1: Guided
 
@@ -279,12 +301,12 @@ total = trays * items_per_tray
 
 ### Floor 6: Invoice Corner
 
-| Detail | Description |
-|---|---|
-| Objective | Check invoices with base amounts and repeated fees. |
-| Concept | Order of operations. |
-| Props | Invoice board, fee tokens, base-value tiles, total display. |
-| Obstacle | Lights flicker by the board. Use the emergency-lit route. |
+| Detail    | Description                                                 |
+| --------- | ----------------------------------------------------------- |
+| Objective | Check invoices with base amounts and repeated fees.         |
+| Concept   | Order of operations.                                        |
+| Props     | Invoice board, fee tokens, base-value tiles, total display. |
+| Obstacle  | Lights flicker by the board. Use the emergency-lit route.   |
 
 #### C1: Guided
 
@@ -338,12 +360,12 @@ total = base * rate + extra
 
 ### Floor 7: Stock Reconciliation
 
-| Detail | Description |
-|---|---|
-| Objective | Resolve mismatched office totals. |
-| Concept | Arithmetic integration. No new concept. |
-| Props | Running-total board, delivery trays, stock cards. |
-| Obstacle | A maintenance cart narrows one aisle. Use the route around the records table. |
+| Detail    | Description                                                                   |
+| --------- | ----------------------------------------------------------------------------- |
+| Objective | Resolve mismatched office totals.                                             |
+| Concept   | Arithmetic integration. No new concept.                                       |
+| Props     | Running-total board, delivery trays, stock cards.                             |
+| Obstacle  | A maintenance cart narrows one aisle. Use the route around the records table. |
 
 #### C1: Act
 
@@ -397,12 +419,12 @@ total = base * copies - used
 
 ### Floor 8: Accounts Checkpoint
 
-| Detail | Description |
-|---|---|
+| Detail    | Description                                                                        |
+| --------- | ---------------------------------------------------------------------------------- |
 | Objective | Find why an invoice requests too many pages. The work order requests three copies. |
-| Concept | Debugging a faulty numeric value. |
-| Props | Work order, copy dial, page stack, invoice display. |
-| Obstacle | A cart blocks the direct route. Use the side entrance. |
+| Concept   | Debugging a faulty numeric value.                                                  |
+| Props     | Work order, copy dial, page stack, invoice display.                                |
+| Obstacle  | A cart blocks the direct route. Use the side entrance.                             |
 
 #### C1: Act
 
@@ -458,12 +480,12 @@ pages = copies * pages_per_copy
 
 ### Floor 9: Badge Gate
 
-| Detail | Description |
-|---|---|
-| Objective | Open the gate for a valid badge. |
-| Concept | Conditional tests. Comparisons are introduced as part of if. |
-| Props | Badge reader, badge tokens, gate indicator. |
-| Obstacle | A corridor light is out. Follow lit floor markers. |
+| Detail    | Description                                                  |
+| --------- | ------------------------------------------------------------ |
+| Objective | Open the gate for a valid badge.                             |
+| Concept   | Conditional tests. Comparisons are introduced as part of if. |
+| Props     | Badge reader, badge tokens, gate indicator.                  |
+| Obstacle  | A corridor light is out. Follow lit floor markers.           |
 
 #### C1: Guided
 
@@ -523,12 +545,12 @@ if badge > 0:
 
 ### Floor 10: Two-Lane Entry
 
-| Detail | Description |
-|---|---|
-| Objective | Route visitors through one of two lanes. |
-| Concept | else. |
-| Props | Two-lane gate, badge reader, lane indicators. |
-| Obstacle | A spill blocks one approach. Use the open walkway. |
+| Detail    | Description                                        |
+| --------- | -------------------------------------------------- |
+| Objective | Route visitors through one of two lanes.           |
+| Concept   | else.                                              |
+| Props     | Two-lane gate, badge reader, lane indicators.      |
+| Obstacle  | A spill blocks one approach. Use the open walkway. |
 
 #### C1: Guided
 
@@ -596,12 +618,12 @@ else:
 
 ### Floor 11: Priority Routing
 
-| Detail | Description |
-|---|---|
-| Objective | Send service tickets to the correct lane. |
-| Concept | elif. |
-| Props | Numbered tickets, three lane signs, routing board. |
-| Obstacle | Boxes narrow the route. Take the marked alternate aisle. |
+| Detail    | Description                                              |
+| --------- | -------------------------------------------------------- |
+| Objective | Send service tickets to the correct lane.                |
+| Concept   | elif.                                                    |
+| Props     | Numbered tickets, three lane signs, routing board.       |
+| Obstacle  | Boxes narrow the route. Take the marked alternate aisle. |
 
 #### C1: Guided
 
@@ -677,12 +699,12 @@ else:
 
 ### Floor 12: Escort Checkpoint
 
-| Detail | Description |
-|---|---|
-| Objective | Admit a visitor only when both checks pass. |
-| Concept | Logical and. |
-| Props | Paired readers, indicator lights, entry gate. |
-| Obstacle | Alarm noise is distracting but leaves indicators visible. Follow the safety stripe. |
+| Detail    | Description                                                                         |
+| --------- | ----------------------------------------------------------------------------------- |
+| Objective | Admit a visitor only when both checks pass.                                         |
+| Concept   | Logical and.                                                                        |
+| Props     | Paired readers, indicator lights, entry gate.                                       |
+| Obstacle  | Alarm noise is distracting but leaves indicators visible. Follow the safety stripe. |
 
 #### C1: Guided
 
@@ -746,12 +768,12 @@ if badge == 1 and escort == 1:
 
 ### Floor 13: Night Access
 
-| Detail | Description |
-|---|---|
+| Detail    | Description                                      |
+| --------- | ------------------------------------------------ |
 | Objective | Permit access when a badge or escort is present. |
-| Concept | Logical or. |
-| Props | Badge reader, escort panel, access indicator. |
-| Obstacle | Main lights are out. Use emergency lighting. |
+| Concept   | Logical or.                                      |
+| Props     | Badge reader, escort panel, access indicator.    |
+| Obstacle  | Main lights are out. Use emergency lighting.     |
 
 #### C1: Guided
 
@@ -817,12 +839,12 @@ if badge == 1 or escort == 1:
 
 ### Floor 14: Copy Room
 
-| Detail | Description |
-|---|---|
-| Objective | Process print jobs with a known number of repetitions. |
-| Concept | Counted for loop using range. |
-| Props | Copier, job cards, output counter. |
-| Obstacle | A service cart blocks the copier approach. Use the marked service path. |
+| Detail    | Description                                                             |
+| --------- | ----------------------------------------------------------------------- |
+| Objective | Process print jobs with a known number of repetitions.                  |
+| Concept   | Counted for loop using range.                                           |
+| Props     | Copier, job cards, output counter.                                      |
+| Obstacle  | A service cart blocks the copier approach. Use the marked service path. |
 
 #### C1: Guided
 
@@ -878,12 +900,12 @@ for i in range(5):
 
 ### Floor 15: Mail Sorting
 
-| Detail | Description |
-|---|---|
-| Objective | Track a running total across repeated batches. |
-| Concept | Accumulator pattern. Reuses loops and addition. |
-| Props | Sorting trays, batch cards, running-total board. |
-| Obstacle | A cart blocks the direct route. Use the open aisle. |
+| Detail    | Description                                         |
+| --------- | --------------------------------------------------- |
+| Objective | Track a running total across repeated batches.      |
+| Concept   | Accumulator pattern. Reuses loops and addition.     |
+| Props     | Sorting trays, batch cards, running-total board.    |
+| Obstacle  | A cart blocks the direct route. Use the open aisle. |
 
 #### C1: Guided
 
@@ -939,12 +961,12 @@ for i in range(2):
 
 ### Floor 16: Loading Dock
 
-| Detail | Description |
-|---|---|
-| Objective | Process parcels until none remain. |
-| Concept | while loop. |
-| Props | Parcel tokens, remaining-count display, dock markers. |
-| Obstacle | Dock lights flicker. Follow the emergency-lit strip. |
+| Detail    | Description                                           |
+| --------- | ----------------------------------------------------- |
+| Objective | Process parcels until none remain.                    |
+| Concept   | while loop.                                           |
+| Props     | Parcel tokens, remaining-count display, dock markers. |
+| Obstacle  | Dock lights flicker. Follow the emergency-lit strip.  |
 
 #### C1: Guided
 
@@ -1008,12 +1030,12 @@ while remaining > 0:
 
 ### Floor 17: Printer Station
 
-| Detail | Description |
-|---|---|
-| Objective | Fix a print run that repeats once too many. |
-| Concept | Debug a faulty loop value. |
-| Props | Print request, copy-count display, output counter. |
-| Obstacle | A spill blocks the printer approach. Use the dry route. |
+| Detail    | Description                                             |
+| --------- | ------------------------------------------------------- |
+| Objective | Fix a print run that repeats once too many.             |
+| Concept   | Debug a faulty loop value.                              |
+| Props     | Print request, copy-count display, output counter.      |
+| Obstacle  | A spill blocks the printer approach. Use the dry route. |
 
 #### C1: Act
 
@@ -1074,12 +1096,12 @@ for i in range(copies):
 
 ### Floor 18: Filing Nook
 
-| Detail | Description |
-|---|---|
-| Objective | Organize stock records as an ordered collection. |
-| Concept | Lists. |
-| Props | Labeled bins, stock card, filing shelf. |
-| Obstacle | Boxes block one aisle. Use the alternate shelf aisle. |
+| Detail    | Description                                           |
+| --------- | ----------------------------------------------------- |
+| Objective | Organize stock records as an ordered collection.      |
+| Concept   | Lists.                                                |
+| Props     | Labeled bins, stock card, filing shelf.               |
+| Obstacle  | Boxes block one aisle. Use the alternate shelf aisle. |
 
 #### C1: Guided
 
@@ -1123,12 +1145,12 @@ tickets = [1, 4, 3]
 
 ### Floor 19: Cabinet Index
 
-| Detail | Description |
-|---|---|
-| Objective | Retrieve a record from a specified position. |
-| Concept | List indexing. |
-| Props | Indexed drawer slots, stock card, retrieval tray. |
-| Obstacle | Light is out by the cabinets. Use the emergency lamp and open aisle. |
+| Detail    | Description                                                          |
+| --------- | -------------------------------------------------------------------- |
+| Objective | Retrieve a record from a specified position.                         |
+| Concept   | List indexing.                                                       |
+| Props     | Indexed drawer slots, stock card, retrieval tray.                    |
+| Obstacle  | Light is out by the cabinets. Use the emergency lamp and open aisle. |
 
 #### C1: Guided
 
@@ -1176,12 +1198,12 @@ picked = folders[0]
 
 ### Floor 20: Records Update
 
-| Detail | Description |
-|---|---|
-| Objective | Correct one stock entry without changing the others. |
-| Concept | Updating a list item. |
-| Props | Record slots, correction cards, update counter. |
-| Obstacle | A spill blocks one cabinet front. Use the adjacent drawer. |
+| Detail    | Description                                                |
+| --------- | ---------------------------------------------------------- |
+| Objective | Correct one stock entry without changing the others.       |
+| Concept   | Updating a list item.                                      |
+| Props     | Record slots, correction cards, update counter.            |
+| Obstacle  | A spill blocks one cabinet front. Use the adjacent drawer. |
 
 #### C1: Guided
 
@@ -1230,12 +1252,12 @@ picked = stock[1]
 
 ### Floor 21: Incoming Records
 
-| Detail | Description |
-|---|---|
-| Objective | Add new stock records as deliveries arrive. |
-| Concept | append. |
-| Props | Incoming-record tray, stock slots, item tokens. |
-| Obstacle | A cart narrows the passage. Take the side aisle. |
+| Detail    | Description                                      |
+| --------- | ------------------------------------------------ |
+| Objective | Add new stock records as deliveries arrive.      |
+| Concept   | append.                                          |
+| Props     | Incoming-record tray, stock slots, item tokens.  |
+| Obstacle  | A cart narrows the passage. Take the side aisle. |
 
 #### C1: Guided
 
@@ -1283,12 +1305,12 @@ stock.append(2)
 
 ### Floor 22: Inventory Count
 
-| Detail | Description |
-|---|---|
-| Objective | Find the number of records in each collection. |
-| Concept | len. |
-| Props | Inventory rack, entry markers, count display. |
-| Obstacle | An alarm is noisy but leaves labels visible. Take the quiet side route. |
+| Detail    | Description                                                             |
+| --------- | ----------------------------------------------------------------------- |
+| Objective | Find the number of records in each collection.                          |
+| Concept   | len.                                                                    |
+| Props     | Inventory rack, entry markers, count display.                           |
+| Obstacle  | An alarm is noisy but leaves labels visible. Take the quiet side route. |
 
 #### C1: Guided
 
@@ -1336,12 +1358,12 @@ count = len(stock)
 
 ### Floor 23: Records Sweep
 
-| Detail | Description |
-|---|---|
-| Objective | Visit every record and calculate the total quantity. |
-| Concept | for item in list. Reuses loops and accumulation. |
-| Props | Stock cards, labeled bins, running-total board. |
-| Obstacle | Lights flicker on the main aisle. Use the emergency-lit side route. |
+| Detail    | Description                                                         |
+| --------- | ------------------------------------------------------------------- |
+| Objective | Visit every record and calculate the total quantity.                |
+| Concept   | for item in list. Reuses loops and accumulation.                    |
+| Props     | Stock cards, labeled bins, running-total board.                     |
+| Obstacle  | Lights flicker on the main aisle. Use the emergency-lit side route. |
 
 #### C1: Guided
 
@@ -1401,12 +1423,12 @@ for amount in stock:
 
 ### Floor 24: Dispatch Control
 
-| Detail | Description |
-|---|---|
-| Objective | Count queued jobs with positive quantities and prepare the report. |
-| Concept | Integration. No new concept. |
-| Props | Dispatch board, queue trays, ready-count display. |
-| Obstacle | Boxes block the direct aisle. Take the marked route around dispatch. |
+| Detail    | Description                                                          |
+| --------- | -------------------------------------------------------------------- |
+| Objective | Count queued jobs with positive quantities and prepare the report.   |
+| Concept   | Integration. No new concept.                                         |
+| Props     | Dispatch board, queue trays, ready-count display.                    |
+| Obstacle  | Boxes block the direct aisle. Take the marked route around dispatch. |
 
 #### C1: Act
 
@@ -1472,12 +1494,12 @@ for item in queue:
 
 ### Floor 25: B1 Core Systems
 
-| Detail | Description |
-|---|---|
-| Objective | Restore the clearance system after finding its threshold misconfigured. |
-| Concept | Debug and integration. No new concept. |
-| Props | Load panel, system racks, threshold dial, clearance counter. |
-| Obstacle | A power outage darkens the lower corridor. Follow emergency floor lights to the panel. |
+| Detail    | Description                                                                            |
+| --------- | -------------------------------------------------------------------------------------- |
+| Objective | Restore the clearance system after finding its threshold misconfigured.                |
+| Concept   | Debug and integration. No new concept.                                                 |
+| Props     | Load panel, system racks, threshold dial, clearance counter.                           |
+| Obstacle  | A power outage darkens the lower corridor. Follow emergency floor lights to the panel. |
 
 #### C1: Act
 
@@ -1542,16 +1564,16 @@ for load in loads:
 
 The campaign continues after B1 so every concept in the chart has a dedicated place in the progression. B1 remains the capstone for the first block of floors.
 
-| Concept | Chart responses | Chart percentage | Floor coverage |
-|---|---:|---:|---|
-| Variables and assignment | 4 | 2.7% | Floors 1-3 |
-| Conditional statements | 6 | 4.1% | Floors 9-13 |
-| Loops | 20 | 13.5% | Floors 14-17 and 23-24 |
-| Arrays and lists | 20 | 13.5% | Floors 18-24 |
-| Functions and parameters | 42 | 28.4% | Floors 26-27 |
-| Dictionaries | 48 | 32.4% | Floor 28 |
-| Objects and classes | 54 | 36.5% | Floor 29 |
-| Recursion | 80 | 54.1% | Floor 30 |
+| Concept                  | Chart responses | Chart percentage | Floor coverage         |
+| ------------------------ | --------------: | ---------------: | ---------------------- |
+| Variables and assignment |               4 |             2.7% | Floors 1-3             |
+| Conditional statements   |               6 |             4.1% | Floors 9-13            |
+| Loops                    |              20 |            13.5% | Floors 14-17 and 23-24 |
+| Arrays and lists         |              20 |            13.5% | Floors 18-24           |
+| Functions and parameters |              42 |            28.4% | Floors 26-27           |
+| Dictionaries             |              48 |            32.4% | Floor 28               |
+| Objects and classes      |              54 |            36.5% | Floor 29               |
+| Recursion                |              80 |            54.1% | Floor 30               |
 
 ## Chapter 6: Reusable Procedures
 
@@ -1559,12 +1581,12 @@ Floors 26-30 are part of the campaign scope. They introduce syntax not supported
 
 ### Floor 26: Workflow Templates
 
-| Detail | Description |
-|---|---|
+| Detail    | Description                                                |
+| --------- | ---------------------------------------------------------- |
 | Objective | Package a repeated office routine as a reusable procedure. |
-| Concept | Defining and calling a function without parameters. |
-| Props | Procedure cards, task board, form bundles, result display. |
-| Obstacle | A service cart narrows the route. Use the marked walkway. |
+| Concept   | Defining and calling a function without parameters.        |
+| Props     | Procedure cards, task board, form bundles, result display. |
+| Obstacle  | A service cart narrows the route. Use the marked walkway.  |
 
 #### C1: Guided
 
@@ -1622,12 +1644,12 @@ total = next_batch() + next_batch()
 
 ### Floor 27: Parameter Desk
 
-| Detail | Description |
-|---|---|
-| Objective | Reuse one procedure with different job details. |
-| Concept | Function parameters, arguments, and returned values. |
-| Props | Job tickets, parameter cards, desk counter, result display. |
-| Obstacle | Delivery boxes narrow the direct path. Use the side aisle. |
+| Detail    | Description                                                 |
+| --------- | ----------------------------------------------------------- |
+| Objective | Reuse one procedure with different job details.             |
+| Concept   | Function parameters, arguments, and returned values.        |
+| Props     | Job tickets, parameter cards, desk counter, result display. |
+| Obstacle  | Delivery boxes narrow the direct path. Use the side aisle.  |
 
 #### C1: Guided
 
@@ -1685,12 +1707,12 @@ total = invoice_total(10, 2, 3)
 
 ### Floor 28: Directory Archive
 
-| Detail | Description |
-|---|---|
-| Objective | Find and update records by their named keys. |
-| Concept | Dictionaries and key-value pairs. |
-| Props | Labeled folders, directory board, record cards, retrieval tray. |
-| Obstacle | A spill blocks one cabinet front. Use the dry aisle. |
+| Detail    | Description                                                     |
+| --------- | --------------------------------------------------------------- |
+| Objective | Find and update records by their named keys.                    |
+| Concept   | Dictionaries and key-value pairs.                               |
+| Props     | Labeled folders, directory board, record cards, retrieval tray. |
+| Obstacle  | A spill blocks one cabinet front. Use the dry aisle.            |
 
 #### C1: Guided
 
@@ -1740,12 +1762,12 @@ folders = stock["folders"]
 
 ### Floor 29: Prototype Workshop
 
-| Detail | Description |
-|---|---|
-| Objective | Create reusable supply-bin objects that keep their own values. |
-| Concept | Classes, objects, attributes, and methods. |
-| Props | Class blueprint board, storage bins, item cards, worktable. |
-| Obstacle | A cart blocks the shortest route. Use the marked path between worktables. |
+| Detail    | Description                                                               |
+| --------- | ------------------------------------------------------------------------- |
+| Objective | Create reusable supply-bin objects that keep their own values.            |
+| Concept   | Classes, objects, attributes, and methods.                                |
+| Props     | Class blueprint board, storage bins, item cards, worktable.               |
+| Obstacle  | A cart blocks the shortest route. Use the marked path between worktables. |
 
 #### C1: Guided
 
@@ -1819,12 +1841,12 @@ total = forms.items + badges.items
 
 ### Floor 30: Recursive Records Vault
 
-| Detail | Description |
-|---|---|
+| Detail    | Description                                                                           |
+| --------- | ------------------------------------------------------------------------------------- |
 | Objective | Trace a routine that repeats by calling itself until it reaches a stopping condition. |
-| Concept | Recursion, base cases, recursive calls, and call-stack tracing. |
-| Props | Record cards, call-stack board, archive shelves, result counter. |
-| Obstacle | An alarm interrupts the main aisle. Follow the emergency-lit route. |
+| Concept   | Recursion, base cases, recursive calls, and call-stack tracing.                       |
+| Props     | Record cards, call-stack board, archive shelves, result counter.                      |
+| Obstacle  | An alarm interrupts the main aisle. Follow the emergency-lit route.                   |
 
 #### C1: Guided
 

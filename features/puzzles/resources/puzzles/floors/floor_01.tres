@@ -9,7 +9,7 @@
 [sub_resource type="Resource" id="Challenge_1"]
 script = ExtResource("2_challenge")
 mode = "Guided"
-instruction = "Read the request. The guide points to the register board. Place zero guest tokens there. Run the code and check the counter."
+instruction = "Read the request. The guide points to the registration screen. Use it to open the register. The count changes from blank to 0. Run the code and check the counter."
 expected = {"guests":0}
 
 [sub_resource type="Resource" id="Challenge_2"]
@@ -21,7 +21,7 @@ expected = {"badges":2}
 [sub_resource type="Resource" id="Challenge_3"]
 script = ExtResource("2_challenge")
 mode = "Act"
-instruction = "Count four visitor chairs. Run and compare the displayed count."
+instruction = "Set out four visitor chairs. Use the chair on the rug once for each one; use a placed chair to put it away. Run and compare the displayed count."
 expected = {"chairs":4}
 
 [sub_resource type="Resource" id="Challenge_4"]

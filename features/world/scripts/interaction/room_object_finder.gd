@@ -13,6 +13,7 @@ extends RefCounted
 ##    `features/world/scenes/objects/` (excluding flat floor decals).
 
 const INTERACTABLE_GROUP := &"interactable"
+const OBJECT_LABEL_META := &"object_label"
 const OBJECT_SCENES_PREFIX := "res://features/world/scenes/objects/"
 
 const EXCLUDED_FLOOR_DECAL_FILENAMES: Array[String] = [
@@ -123,7 +124,7 @@ func _attach_runtime_slot(
 	var slot := InteractableObjectSlot.new()
 	slot.name = "RuntimeInteractableSlot"
 	slot.object_id = object_id
-	slot.object_label = _format_node_label(prop_node.name)
+	slot.object_label = prop_node.get_meta(OBJECT_LABEL_META, _format_node_label(prop_node.name))
 	slot.prompt_action_verb = "Inspect"
 	slot.prompt_input_hint = "E"
 	slot.visual_root = prop_node

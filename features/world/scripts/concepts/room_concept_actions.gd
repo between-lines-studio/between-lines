@@ -50,6 +50,17 @@ const TRAY_DROP_SPOTS := {
 	],
 }
 
+const ENDLESS_SUPPLY_META := &"endless_supply"
+const STACK_STEP := 0.022
+const MAX_STACK_LAYERS := 3
+
+## Marks a countable prop that stays hidden until the player sets it out.
+const SPARE_PROP_META := &"spare_prop"
+const PLAYER_CLEARANCE := 0.8
+const DROP_HEIGHT := 0.7
+const DROP_SECONDS := 0.5
+const LIFT_SECONDS := 0.18
+
 const CARRY_OFFSET := Vector3(0.0, 1.35, 0.0)
 
 var _concept_registry: ConceptInteractionRegistry = null
@@ -62,9 +73,13 @@ var _token_home_transforms: Dictionary = {}
 var _token_tray_by_id: Dictionary = {}
 var _tray_tokens_by_id: Dictionary = {}
 var _tray_kinds_by_id: Dictionary = {}
+var _tray_copies_by_id: Dictionary = {}
 var _tray_variable_keys_by_id: Dictionary = {}
 var _countable_group_by_id: Dictionary = {}
 var _counted_prop_ids: Dictionary = {}
+var _spare_prop_ids: Array[StringName] = []
+var _prop_tweens: Dictionary = {}
+var _player_node: Node3D = null
 var _display_counters: Array[Node3D] = []
 var _held_token_id: StringName = &""
 var _order_history_by_id: Dictionary = {}
@@ -155,6 +170,8 @@ func is_object_focusable(object_id: StringName) -> bool:
 		return false
 	if _token_tray_by_id.has(object_id):
 		return false
+	if _spare_prop_ids.has(object_id) and not _counted_prop_ids.has(object_id):
+		return false
 	var visual_node := _get_visual_node(object_id)
 	if visual_node != null and not visual_node.visible:
 		return false
@@ -222,9 +239,9 @@ func use_object(object_id: StringName) -> bool:
 	return handled
 
 
-func update_carried_token_visual(_carrier: Node3D) -> void:
+func update_carried_token_visual(carrier: Node3D) -> void:
 	# Taken tokens stay hidden until placed into a tray or returned home.
-	pass
+	_player_node = carrier
 
 
 func reset_room_objects() -> void:
@@ -237,6 +254,8 @@ func reset_room_objects() -> void:
 	for tray_id_variant in _tray_tokens_by_id.keys():
 		var tray_id := tray_id_variant as StringName
 		(_tray_tokens_by_id[tray_id] as Array).clear()
+		while not (_tray_copies_by_id[tray_id] as Array).is_empty():
+			_remove_last_copy(tray_id)
 		_apply_value_display(tray_id, "0")
 
 	for prop_id_variant in _counted_prop_ids.keys():
@@ -244,6 +263,9 @@ func reset_room_objects() -> void:
 		if _interaction_registry != null and _interaction_registry.has_object(prop_id):
 			_interaction_registry.set_object_state(prop_id, INDICATOR_STATE.IDLE)
 	_counted_prop_ids.clear()
+	for spare_id in _spare_prop_ids:
+		_stop_prop_tween(spare_id)
+		_set_spare_shown(spare_id, false)
 
 	if _last_selected_object_id != &"":
 		_reset_object_indicator_idle(_last_selected_object_id)
@@ -269,9 +291,12 @@ func _clear_bindings() -> void:
 	_token_tray_by_id.clear()
 	_tray_tokens_by_id.clear()
 	_tray_kinds_by_id.clear()
+	_tray_copies_by_id.clear()
 	_tray_variable_keys_by_id.clear()
 	_countable_group_by_id.clear()
 	_counted_prop_ids.clear()
+	_spare_prop_ids.clear()
+	_prop_tweens.clear()
 	_display_counters.clear()
 	_held_token_id = &""
 	_order_history_by_id.clear()
@@ -332,6 +357,7 @@ func _register_role_concept(slot: InteractableObjectSlot, role: int) -> void:
 			_tray_kinds_by_id[object_id] = kind
 			_tray_variable_keys_by_id[object_id] = variable_key
 			_tray_tokens_by_id[object_id] = []
+			_tray_copies_by_id[object_id] = []
 			_concept_registry.register_concept_object(
 				ConceptObjectSnapshot.new(
 					object_id,
@@ -350,6 +376,9 @@ func _register_role_concept(slot: InteractableObjectSlot, role: int) -> void:
 			var group_key := &"chairs"
 			var group_object_id := &"group_chairs"
 			_countable_group_by_id[object_id] = group_key
+			if prop_node != null and prop_node.get_meta(SPARE_PROP_META, false):
+				_spare_prop_ids.append(object_id)
+				_set_spare_shown(object_id, false)
 			if not _concept_registry.has_concept_key(group_key):
 				_concept_registry.register_concept_object(
 					ConceptObjectSnapshot.new(
@@ -485,9 +514,12 @@ func _use_tray(tray_id: StringName) -> bool:
 		return false
 
 	placed_list.append(token_id)
-	_token_tray_by_id[token_id] = tray_id
 	_held_token_id = &""
-	_snap_token_into_tray(token_id, tray_id, placed_list.size() - 1, expected_kind)
+	if _is_endless(token_id):
+		_add_copy_to_tray(token_id, tray_id, placed_list.size() - 1)
+	else:
+		_token_tray_by_id[token_id] = tray_id
+		_snap_token_into_tray(token_id, tray_id, placed_list.size() - 1, expected_kind)
 	_reset_object_indicator_idle(token_id)
 	_apply_value_display(tray_id, str(next_count))
 	_update_display_counters(next_count)
@@ -508,6 +540,8 @@ func _use_countable_prop(prop_id: StringName) -> bool:
 	var group_snapshot := _concept_registry.get_concept_snapshot_by_key(group_key)
 	if group_snapshot == null:
 		return false
+	if not _spare_prop_ids.is_empty():
+		return _use_chair_supply(prop_id, group_snapshot)
 	if _counted_prop_ids.has(prop_id):
 		action_message_emitted.emit(prop_id, "Already counted", false)
 		return false
@@ -528,6 +562,130 @@ func _use_countable_prop(prop_id: StringName) -> bool:
 	prop_counted.emit(prop_id, group_key, new_count)
 	action_message_emitted.emit(prop_id, "%s = %d" % [String(group_key), new_count], false)
 	return true
+
+
+func _use_chair_supply(prop_id: StringName, group: ConceptObjectSnapshot) -> bool:
+	var putting_away := _spare_prop_ids.has(prop_id)
+	var target_id := prop_id
+	if not putting_away and _counted_prop_ids.has(prop_id):
+		target_id = _find_free_spare()
+		if target_id == &"":
+			var all_out := _counted_prop_ids.size() > _spare_prop_ids.size()
+			var reason := "No more chairs" if all_out else "Step back to make room"
+			show_custom_operation(prop_id, reason, true)
+			action_message_emitted.emit(prop_id, reason, true)
+			return false
+
+	var action := ACTION.DECREMENT if putting_away else ACTION.INCREMENT
+	if not _concept_registry.perform_player_action(group.object_id, action):
+		return false
+
+	if putting_away:
+		_counted_prop_ids.erase(target_id)
+		_reset_object_indicator_idle(target_id)
+		_animate_put_away(target_id)
+	else:
+		_counted_prop_ids[target_id] = true
+		if target_id != prop_id:
+			_set_spare_shown(target_id, true)
+		_animate_set_down(target_id)
+
+	var new_count := _counted_prop_ids.size()
+	_update_display_counters(new_count)
+	for id: StringName in _countable_group_by_id:
+		if not _spare_prop_ids.has(id):
+			_apply_value_display(id, str(new_count))
+	var summary := "Chair put away" if putting_away else "Chair placed"
+	_record_interaction_order(
+		target_id,
+		&"put_away_prop" if putting_away else &"count_prop",
+		"%s\n └── %s = %d" % [summary, String(group.concept_key), new_count]
+	)
+	show_custom_operation(prop_id, summary)
+	prop_counted.emit(target_id, group.concept_key, new_count)
+	action_message_emitted.emit(prop_id, "%s = %d" % [String(group.concept_key), new_count], false)
+	return true
+
+
+func _find_free_spare() -> StringName:
+	for spare_id in _spare_prop_ids:
+		if _counted_prop_ids.has(spare_id):
+			continue
+		var node := _get_visual_node(spare_id)
+		if _player_node != null and is_instance_valid(_player_node):
+			var offset := node.global_position - _player_node.global_position
+			if Vector2(offset.x, offset.z).length() < PLAYER_CLEARANCE:
+				continue
+		return spare_id
+	return &""
+
+
+func _set_spare_shown(prop_id: StringName, shown: bool) -> void:
+	var node := _get_visual_node(prop_id)
+	if node == null:
+		return
+	node.visible = shown
+	for shape: CollisionShape3D in node.find_children("*", "CollisionShape3D", true, false):
+		shape.disabled = not shown
+
+
+func _stop_prop_tween(prop_id: StringName) -> void:
+	var tween := _prop_tweens.get(prop_id) as Tween
+	if tween != null:
+		tween.kill()
+	_prop_tweens.erase(prop_id)
+	var model := _get_prop_model(prop_id)
+	if model != null:
+		model.position = Vector3.ZERO
+		model.scale = Vector3.ONE
+
+
+func _get_prop_model(prop_id: StringName) -> Node3D:
+	var node := _get_visual_node(prop_id)
+	return node.get_node_or_null(^"Model") as Node3D if node != null else null
+
+
+func _can_animate(model: Node3D) -> bool:
+	if model == null or not model.is_inside_tree():
+		return false
+	var settings := model.get_node_or_null(^"/root/UserSettings")
+	return settings == null or not bool(settings.get(&"reduce_motion"))
+
+
+func _animate_set_down(prop_id: StringName) -> void:
+	_stop_prop_tween(prop_id)
+	var model := _get_prop_model(prop_id)
+	if not _can_animate(model):
+		return
+	model.position = Vector3.UP * DROP_HEIGHT
+	model.scale = Vector3.ONE * 0.6
+	var tween := model.create_tween().set_parallel()
+	(
+		tween
+		. tween_property(model, ^"position", Vector3.ZERO, DROP_SECONDS)
+		. set_trans(Tween.TRANS_BOUNCE)
+		. set_ease(Tween.EASE_OUT)
+	)
+	(
+		tween
+		. tween_property(model, ^"scale", Vector3.ONE, DROP_SECONDS * 0.5)
+		. set_trans(Tween.TRANS_BACK)
+		. set_ease(Tween.EASE_OUT)
+	)
+	_prop_tweens[prop_id] = tween
+
+
+func _animate_put_away(prop_id: StringName) -> void:
+	_stop_prop_tween(prop_id)
+	var model := _get_prop_model(prop_id)
+	if not _can_animate(model):
+		_set_spare_shown(prop_id, false)
+		return
+	var tween := model.create_tween().set_parallel()
+	tween.tween_property(model, ^"position", Vector3.UP * DROP_HEIGHT, LIFT_SECONDS)
+	tween.tween_property(model, ^"scale", Vector3.ONE * 0.1, LIFT_SECONDS)
+	tween.chain().tween_callback(_set_spare_shown.bind(prop_id, false))
+	_prop_tweens[prop_id] = tween
 
 
 func _use_counter_display(counter_id: StringName) -> bool:
@@ -562,8 +720,10 @@ func _use_counter_display(counter_id: StringName) -> bool:
 
 func _remove_token_from_tray(token_id: StringName, tray_id: StringName) -> void:
 	var placed_list := _tray_tokens_by_id[tray_id] as Array
-	placed_list.erase(token_id)
+	placed_list.remove_at(placed_list.rfind(token_id))
 	_token_tray_by_id.erase(token_id)
+	if _is_endless(token_id):
+		_remove_last_copy(tray_id)
 	var next_count := placed_list.size()
 	_concept_registry.perform_player_action(tray_id, ACTION.SET_VALUE, next_count)
 	_apply_value_display(tray_id, str(next_count))
@@ -581,9 +741,47 @@ func _snap_token_into_tray(
 	_set_token_mesh_visible(token_id, true)
 	if not token_node.is_inside_tree() or not tray_node.is_inside_tree():
 		return
+	var marker := tray_node.get_node_or_null("DropSpot%d" % (slot_index + 1)) as Node3D
+	if marker != null:
+		token_node.global_transform = marker.global_transform
+		return
 	var spots: Array = TRAY_DROP_SPOTS.get(token_kind, [Vector3(0.0, 0.02, 0.0)])
 	var local_spot: Vector3 = spots[mini(slot_index, spots.size() - 1)]
 	token_node.global_position = tray_node.to_global(local_spot)
+
+
+func _is_endless(token_id: StringName) -> bool:
+	var token_node := _get_visual_node(token_id)
+	return token_node != null and bool(token_node.get_meta(ENDLESS_SUPPLY_META, false))
+
+
+func _add_copy_to_tray(token_id: StringName, tray_id: StringName, slot_index: int) -> void:
+	var token_node := _get_visual_node(token_id)
+	var tray_node := _get_visual_node(tray_id)
+	var copy := Node3D.new()
+	(_tray_copies_by_id[tray_id] as Array).append(copy)
+	token_node.get_parent().add_child(copy)
+	for child in token_node.get_children():
+		if child is VisualInstance3D or child.name == &"Model":
+			copy.add_child(child.duplicate())
+
+	var spot_count := 0
+	while tray_node.has_node("DropSpot%d" % (spot_count + 1)):
+		spot_count += 1
+	if spot_count == 0:
+		copy.global_position = tray_node.global_position
+		return
+	var layer := floori(float(slot_index) / spot_count)
+	var spot := tray_node.get_node("DropSpot%d" % (slot_index % spot_count + 1)) as Node3D
+	copy.global_transform = spot.global_transform.translated_local(Vector3.UP * STACK_STEP * layer)
+	# shortcut: past this height the pile stops growing and only the number goes up.
+	copy.visible = layer < MAX_STACK_LAYERS
+
+
+func _remove_last_copy(tray_id: StringName) -> void:
+	var copy := (_tray_copies_by_id[tray_id] as Array).pop_back() as Node3D
+	if is_instance_valid(copy):
+		copy.free()
 
 
 func _restore_token_home(token_id: StringName) -> void:
@@ -600,7 +798,7 @@ func _restore_token_home(token_id: StringName) -> void:
 
 func _set_token_mesh_visible(token_id: StringName, is_visible: bool) -> void:
 	var token_node := _get_visual_node(token_id)
-	if token_node == null:
+	if token_node == null or _is_endless(token_id):
 		return
 	for child in token_node.get_children():
 		if child is InteractableObjectSlot:
@@ -689,6 +887,10 @@ func _apply_value_display(object_id: StringName, value_text: String) -> void:
 	var slot := _slots_by_id[object_id] as InteractableObjectSlot
 	if slot == null or not is_instance_valid(slot):
 		return
+	if slot.visual_root != null:
+		_set_counter_label_text(
+			slot.visual_root.get_node_or_null(^"CountPlate") as Node3D, value_text
+		)
 	for child in slot.get_children():
 		if child is InteractionIndicatorVisual:
 			(child as InteractionIndicatorVisual).set_value_display(value_text)
