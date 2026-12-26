@@ -19,14 +19,38 @@ signal camera_zoom_applied(snapshot: CameraZoomSnapshot)
 @export var clamp_to_room_bounds: bool = false
 @export var room_center: Vector3 = Vector3.ZERO
 @export var room_half_extents: Vector2 = Vector2(7.5, 5.2)
+@export var smooth_follow_speed: float = 6.5
 
 var _controller_bound: WorldCameraZoomController = null
 var _snapshot_latest: CameraZoomSnapshot = null
+var _smooth_follow_active: bool = false
+var _camera_frozen: bool = false
 
 
 func _process(delta: float) -> void:
+	if _camera_frozen:
+		return
 	if _controller_bound != null:
 		_controller_bound.step_zoom(delta)
+	if _smooth_follow_active and _snapshot_latest != null:
+		_step_camera_towards_snapshot(_snapshot_latest, delta)
+
+
+func set_follow_anchor_smooth(next_anchor: Node3D) -> void:
+	follow_anchor = next_anchor
+	_smooth_follow_active = true
+
+
+func snap_follow_anchor(next_anchor: Node3D) -> void:
+	follow_anchor = next_anchor
+	_smooth_follow_active = false
+	_camera_frozen = false
+	if _snapshot_latest != null:
+		apply_camera_zoom_snapshot(_snapshot_latest)
+
+
+func set_camera_frozen(is_frozen: bool) -> void:
+	_camera_frozen = is_frozen
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -67,15 +91,29 @@ func unbind_from_controller() -> void:
 
 func apply_camera_zoom_snapshot(snapshot: CameraZoomSnapshot) -> void:
 	_snapshot_latest = snapshot
-	if camera != null and is_instance_valid(camera):
-		var axis := (
-			camera_axis_direction.normalized()
-			if camera_axis_direction.length_squared() > 0.0001
-			else Vector3(0.0, 0.72, 0.69).normalized()
-		)
-		var anchor_position := _resolve_anchor_position(snapshot)
-		camera.position = anchor_position + axis * snapshot.distance_current
+	if _camera_frozen:
+		return
+	if camera != null and is_instance_valid(camera) and not _smooth_follow_active:
+		camera.position = _compute_target_camera_position(snapshot)
 	camera_zoom_applied.emit(snapshot)
+
+
+func _compute_target_camera_position(snapshot: CameraZoomSnapshot) -> Vector3:
+	var axis := (
+		camera_axis_direction.normalized()
+		if camera_axis_direction.length_squared() > 0.0001
+		else Vector3(0.0, 0.72, 0.69).normalized()
+	)
+	var anchor_position := _resolve_anchor_position(snapshot)
+	return anchor_position + axis * snapshot.distance_current
+
+
+func _step_camera_towards_snapshot(snapshot: CameraZoomSnapshot, delta: float) -> void:
+	if camera == null or not is_instance_valid(camera):
+		return
+	var target_pos := _compute_target_camera_position(snapshot)
+	var weight := 1.0 - exp(-smooth_follow_speed * maxf(delta, 0.0))
+	camera.position = camera.position.lerp(target_pos, clampf(weight, 0.0, 1.0))
 
 
 func get_last_zoom_snapshot() -> CameraZoomSnapshot:

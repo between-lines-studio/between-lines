@@ -29,8 +29,8 @@ func _expect(condition: bool, message: String) -> void:
 
 
 func _test_pip_actor_walks_checks_and_emits_completion() -> void:
-	var packed := load("res://features/world/scenes/npcs/pip_execution_actor.tscn") as PackedScene
-	_expect(packed != null, "pip_execution_actor.tscn must load cleanly")
+	var packed := load("res://features/world/scenes/npcs/pip_walker.tscn") as PackedScene
+	_expect(packed != null, "pip_walker.tscn must load cleanly")
 	var pip := packed.instantiate() as PipExecutionActor
 	pip.walk_speed = 4.0
 	pip.check_hold_seconds = 0.2

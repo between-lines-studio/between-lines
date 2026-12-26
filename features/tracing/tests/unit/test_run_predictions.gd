@@ -113,8 +113,8 @@ func _test_matching_prediction_runs_shortest_path_and_passes() -> void:
 
 	var ordered: Array = result["ordered_steps"]
 	_expect(
-		ordered.size() == 2 and ordered[0].object_id == &"badge_tray",
-		"Pip must visit nearer badge_tray (x=1) before coffee_table (x=6)"
+		ordered.size() == 2 and ordered[0].object_id == &"coffee_table",
+		"Pip must preserve action order (coffee_table before badge_tray) by default"
 	)
 
 	while runner.is_running():

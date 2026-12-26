@@ -151,6 +151,55 @@ static func play_entry_fade_in(host: Node) -> void:
 	tween.finished.connect(fade_layer.queue_free)
 
 
+static func reset_player_to_spawn(
+	player: OperationsManager,
+	spawn_pos: Vector3,
+	spawn_rot: Vector3,
+	zoom_rig: WorldCameraZoomRig,
+	zoom_ctrl: WorldCameraZoomController
+) -> void:
+	if player == null or not is_instance_valid(player):
+		return
+	player.global_position = spawn_pos
+	player.rotation = spawn_rot
+	if zoom_rig != null and zoom_ctrl != null:
+		zoom_rig.snap_follow_anchor(player)
+		zoom_rig.apply_camera_zoom_snapshot(zoom_ctrl.get_zoom_snapshot())
+
+
+static func pick_fallback_target_ids(
+	state_slots_by_id: Dictionary,
+	state_visualizer: ObjectStateVisualizer,
+	run_console_id: StringName
+) -> Array[StringName]:
+	var ids: Array[StringName] = []
+	for obj_id: StringName in state_slots_by_id.keys():
+		if obj_id == run_console_id:
+			continue
+		var snap := state_visualizer.get_state_snapshot(obj_id)
+		if snap != null and (snap.concept_key == &"variable" or snap.concept_key == &"storage"):
+			ids.append(obj_id)
+		if ids.size() >= 3:
+			break
+	return ids
+
+
+static func collect_object_positions(
+	slots_by_id: Dictionary, concept_actions: RoomConceptActions
+) -> Dictionary:
+	var positions: Dictionary = {}
+	for obj_id: StringName in slots_by_id.keys():
+		var slot := slots_by_id[obj_id] as InteractableObjectSlot
+		if is_instance_valid(slot):
+			positions[obj_id] = slot.global_position
+			if (
+				not positions.has(&"group_chairs")
+				and concept_actions.get_prop_role(obj_id) == RoomConceptActions.PropRole.COUNTABLE
+			):
+				positions[&"group_chairs"] = slot.global_position
+	return positions
+
+
 static func remove_static_floor_pip(node: Node) -> void:
 	if node == null:
 		return

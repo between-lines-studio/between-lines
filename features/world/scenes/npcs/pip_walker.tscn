@@ -1,6 +1,6 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://features/world/scripts/characters/pip_execution_actor.gd" id="1_pip_actor"]
+[ext_resource type="Script" path="res://features/world/scripts/characters/pip_walker.gd" id="1_pip_actor"]
 [ext_resource type="PackedScene" path="res://features/world/assets/characters/npcs/pip.glb" id="2_pip_glb"]
 
 [node name="PipExecutionActor" type="Node3D"]

@@ -13,7 +13,8 @@ static func try_run_predictions(
 	expected_steps: Array[TraceExecutionStep],
 	object_positions: Dictionary = {},
 	pip_start_position: Vector3 = Vector3.ZERO,
-	extra_player_actions: Dictionary = {}
+	extra_player_actions: Dictionary = {},
+	preserve_step_order: bool = true
 ) -> Dictionary:
 	if session == null or runner == null or expected_steps.is_empty() or runner.is_running():
 		return _build_result(false, "invalid_state", [], null, [])
@@ -28,8 +29,12 @@ static func try_run_predictions(
 	for key in extra_player_actions.keys():
 		if not player_actions.has(key):
 			player_actions[key] = extra_player_actions[key]
-	var ordered_steps := PredictionRoutePlanner.order_steps_by_shortest_distance(
-		expected_steps, object_positions, pip_start_position
+	var ordered_steps: Array[TraceExecutionStep] = (
+		expected_steps.duplicate()
+		if preserve_step_order
+		else PredictionRoutePlanner.order_steps_by_shortest_distance(
+			expected_steps, object_positions, pip_start_position
+		)
 	)
 
 	runner.configure_trace(ordered_steps, player_actions)

@@ -253,8 +253,14 @@ func reset_room_objects() -> void:
 			_interaction_registry.set_object_state(prop_id, INDICATOR_STATE.IDLE)
 	_counted_prop_ids.clear()
 
-	if _last_selected_object_id != &"":
-		_reset_object_indicator_idle(_last_selected_object_id)
+	for slot_id_variant in _slots_by_id.keys():
+		var slot_id := slot_id_variant as StringName
+		_reset_object_indicator_idle(slot_id)
+		var slot := _slots_by_id[slot_id] as InteractableObjectSlot
+		if slot != null and is_instance_valid(slot):
+			for child in slot.get_children():
+				if child is InteractionIndicatorVisual:
+					(child as InteractionIndicatorVisual).clear_operation_readout()
 	_last_selected_object_id = &""
 	_order_history_by_id.clear()
 	_next_order_number = 1

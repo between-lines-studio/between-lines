@@ -82,6 +82,17 @@ func set_home_position(home: Vector3) -> void:
 	_is_holding = false
 
 
+func reset_to_home() -> void:
+	position = _home_position
+	_target_position = _home_position
+	_has_target = false
+	_is_holding = false
+	_hold_remaining = 0.0
+	_active_step_index = -1
+	_active_status_text = ""
+	_clear_status_badge()
+
+
 func begin_step_action(object_position: Vector3, step: TraceExecutionStep, is_match: bool) -> void:
 	_active_step_index = step.step_index
 	_active_is_match = is_match
