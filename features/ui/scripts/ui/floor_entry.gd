@@ -14,6 +14,7 @@ extends Node
 const LEVEL_MAP_SCENE := "res://features/ui/scenes/ui/menus/level_map.tscn"
 const WATCHER_NAME := &"FloorEntryWatcher"
 const WATCHER_GROUP := &"floor_entry_watcher"
+const RUNTIME_NODE_NAME := &"FloorSessionRuntime"
 
 ## The floor most recently entered from a menu this session, or 0. The floor directory
 ## focuses it when the player comes back.
@@ -21,6 +22,8 @@ static var last_entered_floor := 0
 
 ## The scene file this watcher returns from, and whether that scene has loaded yet.
 var _floor_scene := ""
+var _floor_number := 1
+var _language_id := "python"
 var _floor_seen := false
 
 
@@ -38,16 +41,25 @@ static func enter(
 	# Whatever brings the player back from this floor (the Esc watcher or the floor's own end)
 	# returns to the map from a floor, so it opens with no intro.
 	LevelMap.open_reason = LevelMap.OpenReason.FROM_FLOOR
-	watch(tree, FloorDirectory.scene_for(floor_number))
+	var resolved_language := "python"
+	if profile != null:
+		var profile_lang: Variant = profile.get(&"language")
+		if profile_lang is String and not (profile_lang as String).is_empty():
+			resolved_language = profile_lang as String
+	watch(tree, FloorDirectory.scene_for(floor_number), floor_number, resolved_language)
 	return OK
 
 
 ## Puts the Esc watcher for scene_path on root, at index 0, at the end of the frame. Any
 ## watcher already there is replaced, so there is never more than one.
-static func watch(tree: SceneTree, scene_path: String) -> void:
+static func watch(
+	tree: SceneTree, scene_path: String, floor_number: int = 1, language_id: String = "python"
+) -> void:
 	var watcher := FloorEntry.new()
 	watcher.name = WATCHER_NAME
 	watcher._floor_scene = scene_path
+	watcher._floor_number = maxi(floor_number, 1)
+	watcher._language_id = language_id if not language_id.is_empty() else "python"
 	_attach.call_deferred(tree.root, watcher)
 
 
@@ -64,16 +76,42 @@ static func _attach(root: Window, watcher: FloorEntry) -> void:
 	watcher.add_to_group(WATCHER_GROUP)
 	root.add_child(watcher)
 	root.move_child(watcher, 0)
+	root.get_tree().node_added.connect(watcher._on_tree_node_added)
+
+
+func _exit_tree() -> void:
+	var tree := get_tree()
+	if tree != null and tree.node_added.is_connected(_on_tree_node_added):
+		tree.node_added.disconnect(_on_tree_node_added)
+
+
+func _on_tree_node_added(node: Node) -> void:
+	if _floor_seen or node == null:
+		return
+	if node.scene_file_path == _floor_scene and node.get_parent() == get_tree().root:
+		_floor_seen = true
+		_attach_floor_runtime(node)
 
 
 func _process(_delta: float) -> void:
 	var current := get_tree().current_scene
 	var in_floor := current != null and current.scene_file_path == _floor_scene
 	if in_floor:
-		_floor_seen = true
+		if not _floor_seen:
+			_floor_seen = true
+			_attach_floor_runtime(current)
 	elif _floor_seen:
 		# The floor has gone, through this watcher or anything else: stop watching.
 		queue_free()
+
+
+func _attach_floor_runtime(floor_scene: Node) -> void:
+	if floor_scene == null or floor_scene.get_node_or_null(NodePath(RUNTIME_NODE_NAME)) != null:
+		return
+	var runtime := FloorSessionRuntime.new()
+	runtime.name = RUNTIME_NODE_NAME
+	runtime.setup(floor_scene, _floor_number, _language_id)
+	floor_scene.add_child(runtime)
 
 
 func _unhandled_input(event: InputEvent) -> void:

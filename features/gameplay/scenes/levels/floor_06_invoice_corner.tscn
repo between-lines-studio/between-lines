@@ -4,6 +4,68 @@
 [ext_resource type="Resource" uid="uid://dhln61vu4n0sj" path="res://features/world/resources/office/themes/floor_06_invoice_corner.tres" id="2_floor_06_invoice_corner"]
 [ext_resource type="PackedScene" uid="uid://c1o8wq31tkjh3" path="res://features/world/assets/environments/office/modules/decor/decor_emblem_lobby.glb" id="3_decor_emblem_lobby"]
 [ext_resource type="PackedScene" uid="uid://b6li2vtbywks2" path="res://features/world/scenes/office/lighting_dusk_rain.tscn" id="4_lighting_dusk_rain"]
+[ext_resource type="Script" uid="uid://dkqvrr5pfp32f" path="res://features/gameplay/scripts/floor_object_config.gd" id="5_floor_object_config"]
+[ext_resource type="PackedScene" uid="uid://cjyvo8uxj86jr" path="res://features/world/scenes/objects/display_board.tscn" id="10_display_board"]
+[ext_resource type="PackedScene" uid="uid://boknxfo653ymx" path="res://features/world/scenes/objects/side_table.tscn" id="11_side_table"]
+[ext_resource type="PackedScene" uid="uid://c1hguomcdq8cm" path="res://features/world/scenes/objects/paper_stack.tscn" id="12_paper_stack"]
+[ext_resource type="PackedScene" uid="uid://cytvqjodu0dij" path="res://features/world/scenes/objects/office_desk.tscn" id="13_office_desk"]
+[ext_resource type="PackedScene" uid="uid://bhesktxnd3r2h" path="res://features/world/scenes/objects/numeric_counter.tscn" id="14_numeric_counter"]
+[ext_resource type="PackedScene" uid="uid://bylc0xestn5vd" path="res://features/world/scenes/objects/number_token.tscn" id="15_number_token"]
+[ext_resource type="PackedScene" uid="uid://crco8xmgwtkel" path="res://features/world/scenes/objects/file_folder.tscn" id="16_file_folder"]
+[ext_resource type="PackedScene" uid="uid://db1opy57oufaf" path="res://features/world/scenes/objects/office_chair.tscn" id="17_office_chair"]
+[ext_resource type="PackedScene" uid="uid://dj6arldcnl6gp" path="res://features/world/scenes/objects/filing_cabinet.tscn" id="18_filing_cabinet"]
+[ext_resource type="PackedScene" uid="uid://cmj5bpkmcme8s" path="res://features/world/scenes/objects/rug.tscn" id="19_rug"]
+[ext_resource type="PackedScene" uid="uid://dsa4ragpwpae1" path="res://features/world/scenes/objects/visitor_chair.tscn" id="20_visitor_chair"]
+[ext_resource type="PackedScene" uid="uid://ddsdwt0x6i3kl" path="res://features/world/scenes/objects/floor_lamp.tscn" id="21_floor_lamp"]
+[ext_resource type="PackedScene" uid="uid://dpbop81q48hy3" path="res://features/world/scenes/objects/storage_shelf.tscn" id="22_storage_shelf"]
+[ext_resource type="PackedScene" uid="uid://dmmo7pibuuyjd" path="res://features/world/scenes/objects/floor_planter.tscn" id="23_floor_planter"]
+[ext_resource type="PackedScene" uid="uid://dywskore4mtab" path="res://features/world/scenes/objects/emergency_light.tscn" id="24_emergency_light"]
+[ext_resource type="PackedScene" uid="uid://v3aqs3w7xlur" path="res://features/world/scenes/objects/floor_arrow.tscn" id="25_floor_arrow"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wood_walnut"]
+resource_name = "wood_walnut"
+albedo_color = Color(0.42, 0.275, 0.188, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kraft_walnut"]
+resource_name = "kraft_walnut"
+albedo_color = Color(0.478, 0.337, 0.22, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_board_navy"]
+resource_name = "board_navy"
+albedo_color = Color(0.173, 0.227, 0.306, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_paint_navy"]
+resource_name = "paint_navy"
+albedo_color = Color(0.247, 0.31, 0.4, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_paint_navy_dark"]
+resource_name = "paint_navy_dark"
+albedo_color = Color(0.184, 0.231, 0.302, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cloth_slate"]
+resource_name = "cloth_slate"
+albedo_color = Color(0.31, 0.46, 0.61, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cloth_charcoal"]
+resource_name = "cloth_charcoal"
+albedo_color = Color(0.298, 0.325, 0.361, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_arrow_amber"]
+resource_name = "arrow_amber"
+albedo_color = Color(0.878, 0.69, 0.29, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_paper_warm"]
+resource_name = "paper_warm"
+albedo_color = Color(0.957, 0.925, 0.847, 1)
+roughness = 0.9
 
 [sub_resource type="Animation" id="Animation_flicker"]
 resource_name = "flicker"
@@ -40,6 +102,8 @@ _data = {
 }
 
 [node name="Floor06InvoiceCorner" type="Node3D" unique_id=1467247789]
+script = ExtResource("5_floor_object_config")
+interactive_objects = Array[NodePath]([NodePath("Props/InvoiceBoard/Board"), NodePath("Props/CheckingDesk/TotalCounter"), NodePath("Props/CheckingDesk/FeeToken1"), NodePath("Props/CheckingDesk/FeeToken2"), NodePath("Props/CheckingDesk/FeeToken3"), NodePath("Props/CheckingDesk/BaseTile")])
 
 [node name="RoomShellArched" parent="." unique_id=1607319878 instance=ExtResource("1_room_shell_arched")]
 room_theme = ExtResource("2_floor_06_invoice_corner")
@@ -68,6 +132,341 @@ transform = Transform3D(1, 0, 0, 0, 0.49999997, 0.86602545, 0, -0.86602545, 0.49
 current = true
 fov = 40.0
 
+[node name="Props" type="Node3D" parent="." unique_id=1360600101]
+
+[node name="InvoiceBoard" type="Node3D" parent="Props" unique_id=1360600102]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3.85)
+
+[node name="Board" parent="Props/InvoiceBoard" unique_id=1360600103 instance=ExtResource("10_display_board")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0, 0)
+
+[node name="Text" parent="Props/InvoiceBoard/Board"]
+text = "INVOICE"
+
+[node name="display_board_face" parent="Props/InvoiceBoard/Board/Model/display_board_frame" index="0"]
+surface_material_override/0 = SubResource("StandardMaterial3D_board_navy")
+
+[node name="SideTableLeft" parent="Props/InvoiceBoard" unique_id=1360600104 instance=ExtResource("11_side_table")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -1.55, 0, -0.05)
+
+[node name="side_table_body" parent="Props/InvoiceBoard/SideTableLeft/Model" index="0"]
+surface_material_override/0 = SubResource("StandardMaterial3D_wood_walnut")
+
+[node name="SideTableRight" parent="Props/InvoiceBoard" unique_id=1360600105 instance=ExtResource("11_side_table")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 1.55, 0, -0.05)
+
+[node name="side_table_body" parent="Props/InvoiceBoard/SideTableRight/Model" index="0"]
+surface_material_override/0 = SubResource("StandardMaterial3D_wood_walnut")
+
+[node name="InvoicesIn" parent="Props/InvoiceBoard" unique_id=1360600106 instance=ExtResource("12_paper_stack")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -1.55, 0.6, -0.05)
+
+[node name="InvoicesOut" parent="Props/InvoiceBoard" unique_id=1360600107 instance=ExtResource("12_paper_stack")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 1.55, 0.6, -0.05)
+
+[node name="CheckingDesk" type="Node3D" parent="Props" unique_id=1360600108]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.3)
+
+[node name="DeskLeft" parent="Props/CheckingDesk" unique_id=1360600109 instance=ExtResource("13_office_desk")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -1.1, 0, 0)
+
+[node name="office_desk_body" parent="Props/CheckingDesk/DeskLeft/Model" index="0"]
+surface_material_override/0 = SubResource("StandardMaterial3D_wood_walnut")
+surface_material_override/3 = SubResource("StandardMaterial3D_kraft_walnut")
+
+[node name="office_desk_drawer_1" parent="Props/CheckingDesk/DeskLeft/Model/office_desk_body" index="0"]
+surface_material_override/0 = SubResource("StandardMaterial3D_kraft_walnut")
+
+[node name="office_desk_drawer_2" parent="Props/CheckingDesk/DeskLeft/Model/office_desk_body" index="1"]
+surface_material_override/0 = SubResource("StandardMaterial3D_kraft_walnut")
+
+[node name="office_desk_drawer_3" parent="Props/CheckingDesk/DeskLeft/Model/office_desk_body" index="2"]
+surface_material_override/0 = SubResource("StandardMaterial3D_kraft_walnut")
+
+[node name="office_desk_counter" parent="Props/CheckingDesk/DeskLeft/Model" index="1"]
+surface_material_override/0 = SubResource("StandardMaterial3D_wood_walnut")
+surface_material_override/2 = SubResource("StandardMaterial3D_kraft_walnut")
+
+[node name="DeskRight" parent="Props/CheckingDesk" unique_id=1360600110 instance=ExtResource("13_office_desk")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 1.1, 0, 0)
+
+[node name="office_desk_body" parent="Props/CheckingDesk/DeskRight/Model" index="0"]
+surface_material_override/0 = SubResource("StandardMaterial3D_wood_walnut")
+surface_material_override/3 = SubResource("StandardMaterial3D_kraft_walnut")
+
+[node name="office_desk_drawer_1" parent="Props/CheckingDesk/DeskRight/Model/office_desk_body" index="0"]
+surface_material_override/0 = SubResource("StandardMaterial3D_kraft_walnut")
+
+[node name="office_desk_drawer_2" parent="Props/CheckingDesk/DeskRight/Model/office_desk_body" index="1"]
+surface_material_override/0 = SubResource("StandardMaterial3D_kraft_walnut")
+
+[node name="office_desk_drawer_3" parent="Props/CheckingDesk/DeskRight/Model/office_desk_body" index="2"]
+surface_material_override/0 = SubResource("StandardMaterial3D_kraft_walnut")
+
+[node name="office_desk_counter" parent="Props/CheckingDesk/DeskRight/Model" index="1"]
+surface_material_override/0 = SubResource("StandardMaterial3D_wood_walnut")
+surface_material_override/2 = SubResource("StandardMaterial3D_kraft_walnut")
+
+[node name="TotalCounter" parent="Props/CheckingDesk" unique_id=1360600111 instance=ExtResource("14_numeric_counter")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 1.32, 0.375)
+
+[node name="Text" parent="Props/CheckingDesk/TotalCounter"]
+text = "0"
+pixel_size = 0.0025
+modulate = Color(1, 0.89, 0.42, 1)
+font_size = 76
+outline_size = 6
+outline_modulate = Color(1, 0.96, 0.8, 1)
+
+[node name="FeeToken1" parent="Props/CheckingDesk" unique_id=1360600112 instance=ExtResource("15_number_token")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -1.6, 0.93, -0.1)
+
+[node name="FeeToken2" parent="Props/CheckingDesk" unique_id=1360600113 instance=ExtResource("15_number_token")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -1.2, 0.93, -0.1)
+
+[node name="FeeToken3" parent="Props/CheckingDesk" unique_id=1360600114 instance=ExtResource("15_number_token")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -0.8, 0.93, -0.1)
+
+[node name="BaseTile" parent="Props/CheckingDesk" unique_id=1360600115 instance=ExtResource("15_number_token")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0.8, 0.93, -0.1)
+
+[node name="number_token_body" parent="Props/CheckingDesk/BaseTile/Model" index="0"]
+surface_material_override/0 = SubResource("StandardMaterial3D_board_navy")
+
+[node name="DeskFolder" parent="Props/CheckingDesk" unique_id=1360600116 instance=ExtResource("16_file_folder")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 1.8, 0.93, -0.15)
+
+[node name="file_folder_body" parent="Props/CheckingDesk/DeskFolder/Model" index="0"]
+surface_material_override/0 = SubResource("StandardMaterial3D_paper_warm")
+surface_material_override/3 = SubResource("StandardMaterial3D_paper_warm")
+
+[node name="ClerkChair" parent="Props/CheckingDesk" unique_id=1360600117 instance=ExtResource("17_office_chair")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 1.2, 0, -0.9)
+
+[node name="office_chair_seat" parent="Props/CheckingDesk/ClerkChair/Model/office_chair_base" index="0"]
+surface_material_override/2 = SubResource("StandardMaterial3D_cloth_slate")
+
+[node name="InvoiceFiles" type="Node3D" parent="Props" unique_id=1360600118]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, -4.55)
+
+[node name="CabinetLeft" parent="Props/InvoiceFiles" unique_id=1360600119 instance=ExtResource("18_filing_cabinet")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -0.4, 0, 0)
+
+[node name="filing_cabinet_body" parent="Props/InvoiceFiles/CabinetLeft/Model" index="0"]
+surface_material_override/2 = SubResource("StandardMaterial3D_paint_navy")
+surface_material_override/3 = SubResource("StandardMaterial3D_paint_navy_dark")
+
+[node name="filing_cabinet_drawer_1" parent="Props/InvoiceFiles/CabinetLeft/Model/filing_cabinet_body" index="0"]
+surface_material_override/0 = SubResource("StandardMaterial3D_paint_navy")
+surface_material_override/2 = SubResource("StandardMaterial3D_paint_navy_dark")
+
+[node name="filing_cabinet_drawer_2" parent="Props/InvoiceFiles/CabinetLeft/Model/filing_cabinet_body" index="1"]
+surface_material_override/0 = SubResource("StandardMaterial3D_paint_navy")
+surface_material_override/2 = SubResource("StandardMaterial3D_paint_navy_dark")
+
+[node name="filing_cabinet_drawer_3" parent="Props/InvoiceFiles/CabinetLeft/Model/filing_cabinet_body" index="2"]
+surface_material_override/0 = SubResource("StandardMaterial3D_paint_navy")
+surface_material_override/2 = SubResource("StandardMaterial3D_paint_navy_dark")
+
+[node name="CabinetRight" parent="Props/InvoiceFiles" unique_id=1360600120 instance=ExtResource("18_filing_cabinet")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0.4, 0, 0)
+
+[node name="filing_cabinet_body" parent="Props/InvoiceFiles/CabinetRight/Model" index="0"]
+surface_material_override/2 = SubResource("StandardMaterial3D_paint_navy")
+surface_material_override/3 = SubResource("StandardMaterial3D_paint_navy_dark")
+
+[node name="filing_cabinet_drawer_1" parent="Props/InvoiceFiles/CabinetRight/Model/filing_cabinet_body" index="0"]
+surface_material_override/0 = SubResource("StandardMaterial3D_paint_navy")
+surface_material_override/2 = SubResource("StandardMaterial3D_paint_navy_dark")
+
+[node name="filing_cabinet_drawer_2" parent="Props/InvoiceFiles/CabinetRight/Model/filing_cabinet_body" index="1"]
+surface_material_override/0 = SubResource("StandardMaterial3D_paint_navy")
+surface_material_override/2 = SubResource("StandardMaterial3D_paint_navy_dark")
+
+[node name="filing_cabinet_drawer_3" parent="Props/InvoiceFiles/CabinetRight/Model/filing_cabinet_body" index="2"]
+surface_material_override/0 = SubResource("StandardMaterial3D_paint_navy")
+surface_material_override/2 = SubResource("StandardMaterial3D_paint_navy_dark")
+
+[node name="CabinetPapers" parent="Props/InvoiceFiles" unique_id=1360600121 instance=ExtResource("12_paper_stack")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -0.4, 1.66, 0.05)
+
+[node name="CabinetFolder" parent="Props/InvoiceFiles" unique_id=1360600122 instance=ExtResource("16_file_folder")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0.4, 1.66, 0.05)
+
+[node name="file_folder_body" parent="Props/InvoiceFiles/CabinetFolder/Model" index="0"]
+surface_material_override/0 = SubResource("StandardMaterial3D_paper_warm")
+surface_material_override/3 = SubResource("StandardMaterial3D_paper_warm")
+
+[node name="ClientCorner" type="Node3D" parent="Props" unique_id=1360600123]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.4, 0, -2.1)
+
+[node name="Rug" parent="Props/ClientCorner" unique_id=1360600124 instance=ExtResource("19_rug")]
+transform = Transform3D(0, 0, 1.5, 0, 1.5, 0, -1.5, 0, 0, 0.2, 0, 0)
+
+[node name="rug_body" parent="Props/ClientCorner/Rug/Model" index="0"]
+surface_material_override/0 = SubResource("StandardMaterial3D_cloth_slate")
+
+[node name="ChairBack" parent="Props/ClientCorner" unique_id=1360600125 instance=ExtResource("20_visitor_chair")]
+transform = Transform3D(0, 0, -1.5, 0, 1.5, 0, 1.5, 0, 0, 0, 0, -0.75)
+
+[node name="visitor_chair_body" parent="Props/ClientCorner/ChairBack/Model" index="0"]
+surface_material_override/3 = SubResource("StandardMaterial3D_cloth_charcoal")
+
+[node name="ChairFront" parent="Props/ClientCorner" unique_id=1360600126 instance=ExtResource("20_visitor_chair")]
+transform = Transform3D(0, 0, -1.5, 0, 1.5, 0, 1.5, 0, 0, 0, 0, 0.75)
+
+[node name="visitor_chair_body" parent="Props/ClientCorner/ChairFront/Model" index="0"]
+surface_material_override/3 = SubResource("StandardMaterial3D_cloth_charcoal")
+
+[node name="SideTable" parent="Props/ClientCorner" unique_id=1360600127 instance=ExtResource("11_side_table")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0, 0)
+
+[node name="side_table_body" parent="Props/ClientCorner/SideTable/Model" index="0"]
+surface_material_override/0 = SubResource("StandardMaterial3D_wood_walnut")
+
+[node name="SidePapers" parent="Props/ClientCorner" unique_id=1360600128 instance=ExtResource("12_paper_stack")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0.6, 0)
+
+[node name="FloorLamp" parent="Props/ClientCorner" unique_id=1360600129 instance=ExtResource("21_floor_lamp")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0, 1.7)
+
+[node name="floor_lamp_body" parent="Props/ClientCorner/FloorLamp/Model" index="0"]
+surface_material_override/2 = SubResource("StandardMaterial3D_cloth_slate")
+
+[node name="Shelf" parent="Props/ClientCorner" unique_id=1360600130 instance=ExtResource("22_storage_shelf")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0.2, 0, -2.55)
+
+[node name="ShelfFolder1" parent="Props/ClientCorner" unique_id=1360600131 instance=ExtResource("16_file_folder")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -0.1, 1.17, -2.55)
+
+[node name="file_folder_body" parent="Props/ClientCorner/ShelfFolder1/Model" index="0"]
+surface_material_override/0 = SubResource("StandardMaterial3D_paper_warm")
+surface_material_override/3 = SubResource("StandardMaterial3D_paper_warm")
+
+[node name="ShelfFolder2" parent="Props/ClientCorner" unique_id=1360600132 instance=ExtResource("16_file_folder")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0.5, 1.17, -2.55)
+
+[node name="file_folder_body" parent="Props/ClientCorner/ShelfFolder2/Model" index="0"]
+surface_material_override/0 = SubResource("StandardMaterial3D_paper_warm")
+surface_material_override/3 = SubResource("StandardMaterial3D_paper_warm")
+
+[node name="ShelfPapers" parent="Props/ClientCorner" unique_id=1360600133 instance=ExtResource("12_paper_stack")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0.2, 0.67, -2.55)
+
+[node name="Planters" type="Node3D" parent="Props" unique_id=1360600134]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="PlanterLift" parent="Props/Planters" unique_id=1360600135 instance=ExtResource("23_floor_planter")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.15, 0, -0.55)
+
+[node name="PlanterFrontLeft" parent="Props/Planters" unique_id=1360600136 instance=ExtResource("23_floor_planter")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.1, 0, 3.9)
+
+[node name="PlanterFrontRight" parent="Props/Planters" unique_id=1360600137 instance=ExtResource("23_floor_planter")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.1, 0, 3.9)
+
+[node name="FrontLamp" parent="Props/Planters" unique_id=1360600151 instance=ExtResource("21_floor_lamp")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 5.2, 0, 3.9)
+
+[node name="floor_lamp_body" parent="Props/Planters/FrontLamp/Model" index="0"]
+surface_material_override/2 = SubResource("StandardMaterial3D_cloth_slate")
+
+[node name="ClientQueue" type="Node3D" parent="Props" unique_id=1360600152]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2.2)
+
+[node name="QueueRug" parent="Props/ClientQueue" unique_id=1360600153 instance=ExtResource("19_rug")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.1)
+
+[node name="rug_body" parent="Props/ClientQueue/QueueRug/Model" index="0"]
+surface_material_override/0 = SubResource("StandardMaterial3D_cloth_charcoal")
+
+[node name="QueueChairLeft" parent="Props/ClientQueue" unique_id=1360600154 instance=ExtResource("20_visitor_chair")]
+transform = Transform3D(-1.5, 0, 0, 0, 1.5, 0, 0, 0, -1.5, -0.76, 0, 0)
+
+[node name="visitor_chair_body" parent="Props/ClientQueue/QueueChairLeft/Model" index="0"]
+surface_material_override/3 = SubResource("StandardMaterial3D_cloth_charcoal")
+
+[node name="QueueChairRight" parent="Props/ClientQueue" unique_id=1360600155 instance=ExtResource("20_visitor_chair")]
+transform = Transform3D(-1.5, 0, 0, 0, 1.5, 0, 0, 0, -1.5, 0.76, 0, 0)
+
+[node name="visitor_chair_body" parent="Props/ClientQueue/QueueChairRight/Model" index="0"]
+surface_material_override/3 = SubResource("StandardMaterial3D_cloth_charcoal")
+
+[node name="QueueTable" parent="Props/ClientQueue" unique_id=1360600156 instance=ExtResource("11_side_table")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0, 0)
+
+[node name="side_table_body" parent="Props/ClientQueue/QueueTable/Model" index="0"]
+surface_material_override/0 = SubResource("StandardMaterial3D_wood_walnut")
+
+[node name="QueuePapers" parent="Props/ClientQueue" unique_id=1360600157 instance=ExtResource("12_paper_stack")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0.6, 0)
+
+[node name="Obstacle" type="Node3D" parent="Props" unique_id=1360600138]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="EmergencyLight1" parent="Props/Obstacle" unique_id=1360600139 instance=ExtResource("24_emergency_light")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -6.76, 2, -0.85)
+
+[node name="Glow" type="OmniLight3D" parent="Props/Obstacle/EmergencyLight1" unique_id=1360600140]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, 0.25)
+light_color = Color(0.96, 0.65, 0.24, 1)
+light_energy = 3.0
+omni_range = 4.0
+
+[node name="EmergencyLight2" parent="Props/Obstacle" unique_id=1360600141 instance=ExtResource("24_emergency_light")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -6.76, 2, -4.5)
+
+[node name="Glow" type="OmniLight3D" parent="Props/Obstacle/EmergencyLight2" unique_id=1360600142]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, 0.25)
+light_color = Color(0.96, 0.65, 0.24, 1)
+light_energy = 3.0
+omni_range = 4.0
+
+[node name="EmergencyLight3" parent="Props/Obstacle" unique_id=1360600143 instance=ExtResource("24_emergency_light")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.1, 2, -4.96)
+
+[node name="Glow" type="OmniLight3D" parent="Props/Obstacle/EmergencyLight3" unique_id=1360600144]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, 0.25)
+light_color = Color(0.96, 0.65, 0.24, 1)
+light_energy = 3.0
+omni_range = 4.0
+
+[node name="RouteArrow1" parent="Props/Obstacle" unique_id=1360600145 instance=ExtResource("25_floor_arrow")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.4, 0.01, -0.2)
+
+[node name="RouteArrow2" parent="Props/Obstacle" unique_id=1360600146 instance=ExtResource("25_floor_arrow")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.4, 0.01, -1.2)
+
+[node name="RouteArrow3" parent="Props/Obstacle" unique_id=1360600147 instance=ExtResource("25_floor_arrow")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.4, 0.01, -2.2)
+
+[node name="RouteArrow4" parent="Props/Obstacle" unique_id=1360600148 instance=ExtResource("25_floor_arrow")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -4.6, 0.01, -3)
+
+[node name="RouteArrow5" parent="Props/Obstacle" unique_id=1360600149 instance=ExtResource("25_floor_arrow")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -3.7, 0.01, -3)
+
+[node name="RouteArrow6" parent="Props/Obstacle" unique_id=1360600150 instance=ExtResource("25_floor_arrow")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -2.8, 0.01, -3)
+
+[node name="floor_arrow_body" parent="Props/Obstacle/RouteArrow1/Model" index="0"]
+surface_material_override/0 = SubResource("StandardMaterial3D_arrow_amber")
+
+[node name="floor_arrow_body" parent="Props/Obstacle/RouteArrow2/Model" index="0"]
+surface_material_override/0 = SubResource("StandardMaterial3D_arrow_amber")
+
+[node name="floor_arrow_body" parent="Props/Obstacle/RouteArrow3/Model" index="0"]
+surface_material_override/0 = SubResource("StandardMaterial3D_arrow_amber")
+
+[node name="floor_arrow_body" parent="Props/Obstacle/RouteArrow4/Model" index="0"]
+surface_material_override/0 = SubResource("StandardMaterial3D_arrow_amber")
+
+[node name="floor_arrow_body" parent="Props/Obstacle/RouteArrow5/Model" index="0"]
+surface_material_override/0 = SubResource("StandardMaterial3D_arrow_amber")
+
+[node name="floor_arrow_body" parent="Props/Obstacle/RouteArrow6/Model" index="0"]
+surface_material_override/0 = SubResource("StandardMaterial3D_arrow_amber")
+
 [node name="Flicker" type="AnimationPlayer" parent="." unique_id=1904417753]
 libraries = {
 &"": SubResource("AnimationLibrary_flicker")
@@ -75,3 +474,62 @@ libraries = {
 autoplay = &"flicker"
 
 [editable path="RoomShellArched"]
+[editable path="Props/InvoiceBoard/Board"]
+[editable path="Props/InvoiceBoard/Board/Model"]
+[editable path="Props/InvoiceBoard/SideTableLeft"]
+[editable path="Props/InvoiceBoard/SideTableLeft/Model"]
+[editable path="Props/InvoiceBoard/SideTableRight"]
+[editable path="Props/InvoiceBoard/SideTableRight/Model"]
+[editable path="Props/CheckingDesk/DeskLeft"]
+[editable path="Props/CheckingDesk/DeskLeft/Model"]
+[editable path="Props/CheckingDesk/DeskRight"]
+[editable path="Props/CheckingDesk/DeskRight/Model"]
+[editable path="Props/CheckingDesk/TotalCounter"]
+[editable path="Props/CheckingDesk/BaseTile"]
+[editable path="Props/CheckingDesk/BaseTile/Model"]
+[editable path="Props/CheckingDesk/DeskFolder"]
+[editable path="Props/CheckingDesk/DeskFolder/Model"]
+[editable path="Props/CheckingDesk/ClerkChair"]
+[editable path="Props/CheckingDesk/ClerkChair/Model"]
+[editable path="Props/InvoiceFiles/CabinetLeft"]
+[editable path="Props/InvoiceFiles/CabinetLeft/Model"]
+[editable path="Props/InvoiceFiles/CabinetRight"]
+[editable path="Props/InvoiceFiles/CabinetRight/Model"]
+[editable path="Props/InvoiceFiles/CabinetFolder"]
+[editable path="Props/InvoiceFiles/CabinetFolder/Model"]
+[editable path="Props/ClientCorner/Rug"]
+[editable path="Props/ClientCorner/Rug/Model"]
+[editable path="Props/ClientCorner/ChairBack"]
+[editable path="Props/ClientCorner/ChairBack/Model"]
+[editable path="Props/ClientCorner/ChairFront"]
+[editable path="Props/ClientCorner/ChairFront/Model"]
+[editable path="Props/ClientCorner/SideTable"]
+[editable path="Props/ClientCorner/SideTable/Model"]
+[editable path="Props/ClientCorner/FloorLamp"]
+[editable path="Props/ClientCorner/FloorLamp/Model"]
+[editable path="Props/Planters/FrontLamp"]
+[editable path="Props/Planters/FrontLamp/Model"]
+[editable path="Props/ClientQueue/QueueRug"]
+[editable path="Props/ClientQueue/QueueRug/Model"]
+[editable path="Props/ClientQueue/QueueChairLeft"]
+[editable path="Props/ClientQueue/QueueChairLeft/Model"]
+[editable path="Props/ClientQueue/QueueChairRight"]
+[editable path="Props/ClientQueue/QueueChairRight/Model"]
+[editable path="Props/ClientQueue/QueueTable"]
+[editable path="Props/ClientQueue/QueueTable/Model"]
+[editable path="Props/ClientCorner/ShelfFolder1"]
+[editable path="Props/ClientCorner/ShelfFolder1/Model"]
+[editable path="Props/ClientCorner/ShelfFolder2"]
+[editable path="Props/ClientCorner/ShelfFolder2/Model"]
+[editable path="Props/Obstacle/RouteArrow1"]
+[editable path="Props/Obstacle/RouteArrow1/Model"]
+[editable path="Props/Obstacle/RouteArrow2"]
+[editable path="Props/Obstacle/RouteArrow2/Model"]
+[editable path="Props/Obstacle/RouteArrow3"]
+[editable path="Props/Obstacle/RouteArrow3/Model"]
+[editable path="Props/Obstacle/RouteArrow4"]
+[editable path="Props/Obstacle/RouteArrow4/Model"]
+[editable path="Props/Obstacle/RouteArrow5"]
+[editable path="Props/Obstacle/RouteArrow5/Model"]
+[editable path="Props/Obstacle/RouteArrow6"]
+[editable path="Props/Obstacle/RouteArrow6/Model"]

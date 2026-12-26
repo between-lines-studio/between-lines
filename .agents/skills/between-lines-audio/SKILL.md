@@ -5,7 +5,7 @@ description: "Design, source, edit, and review music, sound effects, character s
 
 # BETWEEN LINES — Audio
 
-Use this skill for audio identity, music, sound effects, character sounds, office ambience, and audio mix decisions in BETWEEN LINES. Its direction is tailored to the warm storybook office, paper-cutout coworkers, tactile interface, and read–act–run–check gameplay shown in the project package used to create this skill.
+Use this skill for audio identity, music, sound effects, character sounds, office ambience, and audio mix decisions in BETWEEN LINES. Its direction is tailored to the warm storybook office, chibi toon coworkers, tactile interface, and read–act–run–check gameplay shown in the project package used to create this skill.
 
 The supplied project package contains audio directories as placeholders but no finished sound files. The guides below therefore define a coherent production target, not claims about sounds already shipped in the game. Keep every sound supportive, readable, and rooted in an office people work in.
 

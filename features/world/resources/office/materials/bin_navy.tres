@@ -1,0 +1,6 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://eevi7mvqs8ov"]
+
+[resource]
+resource_name = "bin_navy"
+albedo_color = Color(0.247, 0.333, 0.467, 1)
+roughness = 0.9

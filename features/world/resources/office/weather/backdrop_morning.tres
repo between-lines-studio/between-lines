@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="BackdropWeather" format=3]
+
+[ext_resource type="Script" uid="uid://bcv5s3ijotbd8" path="res://features/world/scripts/office/backdrop_weather.gd" id="1_weather"]
+
+[resource]
+resource_name = "Backdrop_morning"
+script = ExtResource("1_weather")
+sky_high = Color(0.557, 0.718, 0.859, 1)
+sky_mid = Color(0.804, 0.796, 0.859, 1)
+sky_low = Color(0.976, 0.839, 0.702, 1)
+sun = Color(1, 0.8, 0.451, 1)
+moon = Color(0.941, 0.902, 0.753, 1)
+star = Color(0.961, 0.902, 0.659, 1)
+cloud = Color(0.992, 0.902, 0.851, 1)
+hill_far = Color(0.6, 0.682, 0.62, 1)
+hill_near = Color(0.471, 0.6, 0.443, 1)
+ground = Color(0.4, 0.529, 0.373, 1)
+tree = Color(0.333, 0.471, 0.31, 1)
+trunk = Color(0.478, 0.322, 0.212, 1)
+bush = Color(0.369, 0.522, 0.333, 1)
+rain = Color(0.659, 0.753, 0.847, 1)
+snow = Color(0.98, 0.988, 1, 1)

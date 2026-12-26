@@ -30,7 +30,7 @@ The main menu is the reference for the current look. Before you design or review
 - **Layout:** a dark `sidebar` rail on the left with a `kraft_dark` edge, and the warm, illustrated office filling the rest. The interface frames the office and doesn't cover it.
 - **Type:** cream Fredoka title, `tape` Fredoka caps for the company name and section headings, Nunito for body and buttons, and a thin `paper_edge` rule under a section heading.
 - **Buttons:** `OfficePaperButton`. One `stamp_red` primary action per screen, with the rest as `kraft_light` paper and ink text. Dark outline, small drop shadow, 3 px `tape` focus ring.
-- **Art:** thick dark-brown outlines, flat warm fills and friendly paper-doll staff.
+- **Art:** thick dark-brown outlines, flat warm fills and friendly chibi staff as layered cardboard cards.
 - **Voice:** short, dry office copy, such as "The level folders are still empty."
 
 The menu and the guides differ in places. For example, `components.md` gives secondary buttons `#6B5A45`, while the menu uses `kraft_light`. Match the surface your screen sits beside, and list the difference in your report so that someone can settle it. Never add a third variant.

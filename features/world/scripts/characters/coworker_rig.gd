@@ -27,6 +27,8 @@ const FIRST_DEPTH := 0.001
 const DEPTH_STEP := 0.0006
 
 var _cutouts: Dictionary[String, MeshInstance3D] = {}
+## Two kraft fillers per bone ("<view>/<bone>"), each through the card, seen from its own side.
+var _fillers: Dictionary[String, MeshInstance3D] = {}
 
 @onready var _joints: Dictionary[String, Node3D] = {
 	"leg_r": $Root/LegR,
@@ -43,6 +45,9 @@ func _ready() -> void:
 	for i: int in LAYERS.size():
 		_add_cutout("front", LAYERS[i], FIRST_DEPTH + DEPTH_STEP * i)
 		_add_cutout("back", LAYERS[i], FIRST_DEPTH + DEPTH_STEP * i)
+	for bone: String in ["leg_r", "leg_l", "body", "arm_r", "arm_l", "head"]:
+		_add_filler("front", bone)
+		_add_filler("back", bone)
 	# Opened on its own in the editor, for example to edit the clips: show somebody.
 	if Engine.is_editor_hint() and owner == null:
 		var catalogue := load(CATALOGUE_PATH) as CoworkerCatalogue
@@ -53,6 +58,15 @@ func show_look(catalogue: CoworkerCatalogue, look: CoworkerLook) -> void:
 	var pieces := CoworkerComposer.compose(catalogue, look)
 	for piece: String in _cutouts:
 		_cutouts[piece].mesh = pieces.get(piece)
+	for key: String in _fillers:
+		var view := key.get_slice("/", 0)
+		var bone := key.get_slice("/", 1)
+		var sources: Array[Mesh] = [
+			pieces.get("%s/backing/%s" % [view, bone]), pieces.get("%s/art/%s" % [view, bone])
+		]
+		if bone == "body":
+			sources.append(pieces.get(view + "/art/chest"))
+		_fillers[key].mesh = CardboardThickness.filler_for(sources)
 
 
 func _add_cutout(view: String, layer: String, depth: float) -> void:
@@ -63,16 +77,40 @@ func _add_cutout(view: String, layer: String, depth: float) -> void:
 	if copied != null:
 		_cutouts["%s/%s" % [view, layer]] = copied
 		return
+	# Drawings cover the whole figure, so move them back by where the joint rests.
+	var cutout := MeshInstance3D.new()
+	cutout.name = cutout_name
+	depth += CardboardThickness.HALF
+	cutout.position = Vector3(0.0, 0.0, depth if view == "front" else -depth) - _joint_spot(joint)
+	if view == "back":
+		cutout.rotation.y = PI
+	joint.add_child(cutout)
+	_cutouts["%s/%s" % [view, layer]] = cutout
+
+
+func _add_filler(view: String, bone: String) -> void:
+	var joint := _joints[bone]
+	var key := "%s/%s" % [view, bone]
+	var filler_name := "filler_%s_%s" % [view, bone]
+	var copied := joint.get_node_or_null(filler_name) as MeshInstance3D
+	if copied != null:
+		_fillers[key] = copied
+		return
+	var filler := MeshInstance3D.new()
+	filler.name = filler_name
+	filler.position = -_joint_spot(joint)
+	# The back pieces are drawn facing +Z, so turn their half round like the back cutouts.
+	if view == "back":
+		filler.rotation.y = PI
+	joint.add_child(filler)
+	_fillers[key] = filler
+
+
+## Where the joint rests in the rig.
+func _joint_spot(joint: Node3D) -> Vector3:
 	var joint_spot := Vector3.ZERO
 	var node: Node = joint
 	while node != self:
 		joint_spot += (node as Node3D).position
 		node = node.get_parent()
-	# Drawings cover the whole figure, so move them back by where the joint rests.
-	var cutout := MeshInstance3D.new()
-	cutout.name = cutout_name
-	cutout.position = Vector3(0.0, 0.0, depth if view == "front" else -depth) - joint_spot
-	if view == "back":
-		cutout.rotation.y = PI
-	joint.add_child(cutout)
-	_cutouts["%s/%s" % [view, layer]] = cutout
+	return joint_spot

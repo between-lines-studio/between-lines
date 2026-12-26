@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://b8qikrr1touc2"]
+
+[ext_resource type="PackedScene" uid="uid://bkusw1aqaomk2" path="res://features/world/assets/objects/cardboard_box_open.glb" id="1_cbo5m"]
+[ext_resource type="FontFile" uid="uid://dp60b7s3umfia" path="res://features/ui/assets/fonts/fredoka.ttf" id="2_fdk"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_cardboard_box_open"]
+size = Vector3(0.71, 0.34, 0.63)
+
+[node name="CardboardBoxOpen" type="Node3D" unique_id=1850500111]
+
+[node name="Model" parent="." unique_id=1850500112 instance=ExtResource("1_cbo5m")]
+
+[node name="Body" type="StaticBody3D" parent="." unique_id=1850500113]
+
+[node name="Collision" type="CollisionShape3D" parent="Body" unique_id=1850500114]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.16, 0)
+shape = SubResource("BoxShape3D_cardboard_box_open")
+
+[node name="Text" type="Label3D" parent="." unique_id=1850500115]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 0.12, 0.192)
+pixel_size = 0.0016
+modulate = Color(0.353, 0.196, 0.09, 1)
+font = ExtResource("2_fdk")
+font_size = 64
+outline_size = 0

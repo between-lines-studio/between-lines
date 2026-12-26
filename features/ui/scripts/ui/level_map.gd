@@ -1,3 +1,4 @@
+@tool
 class_name LevelMap
 extends Control
 
@@ -40,10 +41,6 @@ const INTRO_UI_START := 2.0
 const BOARD_RISE := 16.0
 const INTRO_LIVE_TEXT := "Going up to the Floor Directory."
 const BOARD_PADDING := 16.0
-const BOARD_BORDER := 3
-const BOARD_RADIUS := 10
-const BOARD_SHADOW_SIZE := 6
-const BOARD_SHADOW_OFFSET := Vector2(0, 5)
 const HINT_BAND_GAP := 8.0
 const HINT_BAND_HEIGHT := 48.0
 const LARGE_TEXT_HINT_BAND_HEIGHT := 56.0
@@ -55,10 +52,7 @@ const TOOLBAR_MIN_WIDTH := 40.0
 const TOOLBAR_TEXT_SIZE := 14
 const SECTION_TEXT_SIZE := 14
 const COUNT_TEXT_SIZE := 14
-const BUTTON_HEIGHT := 44.0
 
-const HEADING_TEXT := "FLOOR DIRECTORY"
-const SECTION_TEXT := "SELECTED FLOOR"
 const NOBODY_TEXT := "Nobody is clocked in."
 const EVERY_FLOOR_TEXT := "Every floor is approved."
 const REST_NOT_READY_TEXT := "Floors 1-%d approved. The rest are not ready yet."
@@ -67,9 +61,6 @@ const NOT_READY_TEXT := "Not ready yet. This floor's cards can't run in the game
 const CANCELLED_TEXT := "Lift cancelled."
 const OVERVIEW_ON_TEXT := "Overview on."
 const OVERVIEW_OFF_TEXT := "Overview off."
-const START_TEXT := "START"
-const CHAPTER_TEXT := "CH"
-const START_TOOLTIP := "Start, Lift Lobby (HOME / View)"
 
 ## Set by main_menu.gd before it opens the map, and by FloorEntry when a floor returns here.
 static var open_reason := OpenReason.MAIN_MENU
@@ -121,6 +112,9 @@ var _first_target := OfficeMapLayout.START
 
 
 func _ready() -> void:
+	if Engine.is_editor_hint():
+		_preview_in_editor()
+		return
 	resized.connect(_layout)
 	_overview_announcer = _make_announcer()
 	_profile = _active_profile()
@@ -157,7 +151,23 @@ func _ready() -> void:
 	_arrive(arrival_kind, first.x)
 
 
+## The editor's 2D view: the screen as a new player first sees it, Floor 1 next up and selected,
+## with no profile, settings, lift intro or focus. _style() is left out: the scene already holds
+## the look, and its runtime overrides would be saved into the scene.
+func _preview_in_editor() -> void:
+	_hints.set_rows(control_rows())
+	for floor_number: int in range(1, FloorDirectory.count() + 1):
+		_states[floor_number] = _state_with_next(null, floor_number, 1)
+	_map.set_states(_states, 0)
+	_layout()
+	_map.centre_on(Vector2i(1, 0), false, false)
+	_show_card(Vector2i(1, 0))
+	resized.connect(_layout)
+
+
 func _input(event: InputEvent) -> void:
+	if Engine.is_editor_hint():
+		return
 	var was_pointer := OfficeUiStyle.pointer_mode()
 	OfficeUiStyle.track_focus_ring(event, get_tree())
 	var device := MainMenuScript.input_device_of(event)
@@ -178,7 +188,7 @@ func _input(event: InputEvent) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if _loading or _ride_host.is_active():
+	if Engine.is_editor_hint() or _loading or _ride_host.is_active():
 		return
 	if event.is_echo():
 		return
@@ -666,68 +676,18 @@ func _layout() -> void:
 		Rect2(_toolbar.position, toolbar_size), Rect2(_key.position, key_size)
 	]
 	# While a note shows, the strip along the viewport's bottom is out of the camera safe area.
-	var strip := _status_note.strip_height() if _status_note.is_strip() else 0.0
+	# The note's script doesn't run in the editor, so there is no note there.
+	var strip := 0.0
+	if not Engine.is_editor_hint() and _status_note.is_strip():
+		strip = _status_note.strip_height()
 	_map.set_reserved_rects(reserved, strip)
 
 
+## The board, rail, labels and buttons are styled in level_map.tscn; the labels still go
+## through style_text so large text can rescale them.
 func _style() -> void:
-	var board := StyleBoxFlat.new()
-	board.bg_color = OfficeUiStyle.SIDEBAR
-	board.border_color = OfficeUiStyle.KRAFT_DARK
-	board.set_border_width_all(BOARD_BORDER)
-	board.set_corner_radius_all(BOARD_RADIUS)
-	board.shadow_color = OfficeUiStyle.SHADOW
-	board.shadow_size = BOARD_SHADOW_SIZE
-	board.shadow_offset = BOARD_SHADOW_OFFSET
-	board.anti_aliasing = true
-	_board.add_theme_stylebox_override(&"panel", board)
-	OfficeLiftBackdrop.add_keyline(_board, BOARD_RADIUS, false)
-	var band := StyleBoxFlat.new()
-	band.bg_color = OfficeUiStyle.SIDEBAR_EDGE
-	band.border_color = OfficeUiStyle.PAPER_EDGE
-	band.border_width_top = 1
-	band.content_margin_left = 12
-	band.content_margin_right = 12
-	_hint_band.add_theme_stylebox_override(&"panel", band)
-	var rail := StyleBoxFlat.new()
-	rail.bg_color = OfficeUiStyle.SIDEBAR
-	rail.border_color = OfficeUiStyle.KRAFT_DARK
-	rail.border_width_right = OfficeMenuRail.EDGE_WIDTH
-	rail.shadow_color = OfficeUiStyle.SHADOW
-	rail.shadow_size = OfficeMenuRail.SHADOW_SIZE
-	rail.shadow_offset = OfficeMenuRail.SHADOW_OFFSET
-	_rail.add_theme_stylebox_override(&"panel", rail)
-	OfficeLiftBackdrop.add_keyline(_rail, 0, true)
-	_branding.title_text = HEADING_TEXT
-	_section_label.text = SECTION_TEXT
-	_section_label.add_theme_color_override(&"font_color", OfficeUiStyle.TAPE)
 	OfficeUiStyle.style_text(_section_label, OfficeUiStyle.DISPLAY_FONT, SECTION_TEXT_SIZE, true)
-	_count_label.add_theme_color_override(&"font_color", OfficeUiStyle.QUIET_TEXT)
 	OfficeUiStyle.style_text(_count_label, OfficeUiStyle.BODY_FONT, COUNT_TEXT_SIZE)
-	_go_button.icon_id = OfficeIcons.FORWARD
-	_back_button.icon_id = OfficeIcons.BACK
-	for button: OfficePaperButton in [_go_button, _back_button]:
-		button.custom_minimum_size.y = BUTTON_HEIGHT
-		button.accessibility_name = button.text.capitalize()
-	# "← CH" is the BACK icon then "CH"; "CH →" is "CH" then the FORWARD icon; START has none.
-	_prev_button.text = CHAPTER_TEXT
-	_hub_button.text = START_TEXT
-	_next_button.text = CHAPTER_TEXT
-	_prev_button.icon_id = OfficeIcons.BACK
-	_hub_button.icon_id = &""
-	_next_button.icon_id = OfficeIcons.FORWARD
-	_next_button.icon_after_text = true
-	_prev_button.centre_icon_group = true
-	_next_button.centre_icon_group = true
-	_overview_button.icon_id = OfficeIcons.BOX_EMPTY
-	_prev_button.tooltip_text = "Previous chapter"
-	_hub_button.tooltip_text = START_TOOLTIP
-	_next_button.tooltip_text = "Next chapter"
-	_overview_button.tooltip_text = "Overview"
-	_prev_button.accessibility_name = "Previous chapter"
-	_hub_button.accessibility_name = "Start"
-	_next_button.accessibility_name = "Next chapter"
-	_overview_button.accessibility_name = "Overview"
 	_style_toolbar()
 
 
@@ -856,8 +816,9 @@ func backdrop() -> OfficeLiftBackdrop:
 	return _backdrop
 
 
-## Puts the lift behind the UI: LiftBackdrop, then LiftDim, under everything; the intro's ink and
-## skip plate over everything. Without it OfficeDressing stays, with no intro and no error.
+## The lift behind the UI: LiftBackdrop, then LiftDim, under everything; the intro's ink and
+## skip plate over everything, all in level_map.tscn. Without the LiftBackdrop node OfficeDressing
+## shows, with no intro and no error.
 func _setup_backdrop() -> void:
 	_backdrop = OfficeLiftBackdrop.attach(self, _ride_host)
 	if _backdrop == null:

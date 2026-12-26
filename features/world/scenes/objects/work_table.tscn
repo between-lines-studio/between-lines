@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://d3egjt2sgu5vm"]
+
+[ext_resource type="PackedScene" uid="uid://22gypni8xugn" path="res://features/world/assets/objects/work_table.glb" id="1_wt5r8"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_work_table"]
+size = Vector3(1.62, 0.64, 0.82)
+
+[node name="WorkTable" type="Node3D" unique_id=1840417221]
+
+[node name="Model" parent="." unique_id=1840417222 instance=ExtResource("1_wt5r8")]
+
+[node name="Body" type="StaticBody3D" parent="." unique_id=1840417223]
+
+[node name="Collision" type="CollisionShape3D" parent="Body" unique_id=1840417224]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.32, 0)
+shape = SubResource("BoxShape3D_work_table")

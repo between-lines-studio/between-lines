@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://cj020b5mtfj85"]
+
+[ext_resource type="PackedScene" uid="uid://mv1n2nya5d1a" path="res://features/world/assets/objects/office_pier.glb" id="1_op6h4"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_office_pier"]
+size = Vector3(0.56, 4.29, 0.56)
+
+[node name="OfficePier" type="Node3D" unique_id=1840417261]
+
+[node name="Model" parent="." unique_id=1840417262 instance=ExtResource("1_op6h4")]
+
+[node name="Body" type="StaticBody3D" parent="." unique_id=1840417263]
+
+[node name="Collision" type="CollisionShape3D" parent="Body" unique_id=1840417264]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.145, 0)
+shape = SubResource("BoxShape3D_office_pier")

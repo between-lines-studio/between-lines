@@ -19,6 +19,7 @@
 [ext_resource type="PackedScene" uid="uid://dv7716mr3xdqn" path="res://features/world/assets/environments/office/modules/decor/decor_lounge_wall_vent.glb" id="17_decor_lounge_wall_vent"]
 [ext_resource type="PackedScene" uid="uid://dkabx07goa3ke" path="res://features/world/assets/environments/office/modules/decor/decor_lounge_curtains.glb" id="18_decor_lounge_curtains"]
 [ext_resource type="PackedScene" path="res://features/world/scenes/office/wall_collision.tscn" id="wc_wall_collision"]
+[ext_resource type="PackedScene" path="res://features/world/scenes/objects/run_console.tscn" id="rc_run_console"]
 
 [sub_resource type="Animation" id="Animation_wind"]
 resource_name = "wind"
@@ -827,3 +828,6 @@ libraries = {
 &"": SubResource("AnimationLibrary_flutter")
 }
 autoplay = &"flutter"
+
+[node name="RunConsole" parent="." instance=ExtResource("rc_run_console")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0, 2.1)

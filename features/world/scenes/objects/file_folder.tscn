@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://crco8xmgwtkel"]
+
+[ext_resource type="PackedScene" uid="uid://cbsmhgcr6758" path="res://features/world/assets/objects/file_folder.glb" id="1_ff2n8"]
+
+[node name="FileFolder" type="Node3D" unique_id=905371642]
+
+[node name="Model" parent="." unique_id=1601847729 instance=ExtResource("1_ff2n8")]

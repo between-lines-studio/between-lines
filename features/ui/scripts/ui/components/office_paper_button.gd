@@ -1,7 +1,9 @@
+@tool
 class_name OfficePaperButton
 extends Button
 
-## A paper menu button. Every state has a non-colour cue, applied instantly: hover raises
+## A paper menu button (a @tool script, so scenes show its look in the editor). Every state
+## has a non-colour cue, applied instantly: hover raises
 ## the shadow, pressed sinks the button 2 px, and focus draws a 2 px ink line and a 3 px
 ## tape ring around it. With icon_id set, an OfficeIcons icon in the text colour sits just
 ## left of the centred caption, or in a fixed box at the left edge (icon_at_left with
@@ -52,6 +54,13 @@ const BADGE_RING := 2
 const BADGE_TEXT_ROOM := 10.0
 ## The badge is at most this many times as wide as it is tall.
 const BADGE_MAX_STRETCH := 1.5
+const _TEXT_COLOR_STATES: Array[StringName] = [
+	&"font_color",
+	&"font_hover_color",
+	&"font_pressed_color",
+	&"font_hover_pressed_color",
+	&"font_focus_color",
+]
 
 @export var action_id: StringName
 @export var primary := false:
@@ -116,10 +125,9 @@ func _ready() -> void:
 	mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	if icon_at_left:
 		alignment = HORIZONTAL_ALIGNMENT_LEFT
-	OfficeUiStyle.style_text(self, OfficeUiStyle.BODY_FONT, text_size, true)
 	_small_font = OfficeUiStyle.bold(OfficeUiStyle.BODY_FONT)
 	_badge_style = _make_badge_style()
-	_apply_styles()
+	_apply_look()
 	pressed.connect(_emit_activation)
 	add_to_group(OfficeUiStyle.FOCUS_RING_GROUP)
 
@@ -129,6 +137,12 @@ func _notification(what: int) -> void:
 	# icon box and badge grow with it.
 	if what == NOTIFICATION_THEME_CHANGED and is_node_ready():
 		_update_content_margins()
+	# The look is built in _ready (this is a @tool script so scenes show it in the editor);
+	# keep it out of the saved scene, which stores only the exported settings.
+	elif what == NOTIFICATION_EDITOR_PRE_SAVE and is_node_ready():
+		_clear_look()
+	elif what == NOTIFICATION_EDITOR_POST_SAVE and is_node_ready():
+		_apply_look()
 
 
 ## The fill of each state, for the button's role. Hover and pressed fills are fixed tokens.
@@ -301,6 +315,19 @@ func _badge_text_size() -> int:
 	return OfficeUiStyle.text_size(BADGE_TEXT_SIZE, is_large_text())
 
 
+func _apply_look() -> void:
+	OfficeUiStyle.style_text(self, OfficeUiStyle.BODY_FONT, text_size, true)
+	_apply_styles()
+
+
+func _clear_look() -> void:
+	OfficeUiStyle.clear_text(self)
+	for state: StringName in [&"normal", &"hover", &"pressed", &"hover_pressed", &"focus"]:
+		remove_theme_stylebox_override(state)
+	for state: StringName in _TEXT_COLOR_STATES:
+		remove_theme_color_override(state)
+
+
 func _apply_styles() -> void:
 	var text_color := OfficeUiStyle.CREAM if primary else OfficeUiStyle.INK
 	_text_color = text_color
@@ -320,13 +347,7 @@ func _apply_styles() -> void:
 	add_theme_stylebox_override(&"focus", StyleBoxEmpty.new())
 	_focus_ink = _ring(OfficeUiStyle.INK, FOCUS_INK_WIDTH, 0)
 	_focus_tape = _ring(OfficeUiStyle.TAPE, FOCUS_TAPE_WIDTH, FOCUS_INK_WIDTH)
-	for state: StringName in [
-		&"font_color",
-		&"font_hover_color",
-		&"font_pressed_color",
-		&"font_hover_pressed_color",
-		&"font_focus_color",
-	]:
+	for state: StringName in _TEXT_COLOR_STATES:
 		add_theme_color_override(state, text_color)
 	_update_content_margins()
 
