@@ -1,2 +1,2 @@
 Purpose: Room layout specs, one per floor (floor_NN_<slug>.md), written by the interior-designer and built by the set-dresser.
-Current specs: floor_01_guest_area.md (built), floor_02_reception_desk.md (proposed).
+Current specs: floor_01_guest_area.md (built), floor_02_reception_desk.md (proposed), floor_03_visitor_log_nook.md (revision 3 built, rest of revision 2 proposed), floor_07_stock_reconciliation.md (built), floor_08_accounts_checkpoint.md (built), floor_09_badge_gate.md (built).

@@ -18,18 +18,8 @@ const NOTICES_ITEM := &"notices"
 const SETTINGS_ITEM := &"settings"
 ## The tray's right edge is this far from the screen's right edge.
 const RIGHT_INSET := 16.0
-const TRAY_BORDER := 3
-const TRAY_RADIUS := 12
-const TRAY_SHADOW_ALPHA := 0.42
-const TRAY_SHADOW_SIZE := 6
-const TRAY_SHADOW_OFFSET := Vector2(0, 3)
-const TRAY_PADDING := Vector2(10.0, 6.0)
-const ITEM_GAP := 8
-const ICON_BUTTON_SIZE := Vector2(40.0, 40.0)
 const PILL_GAP := 6.0
-const PILL_BORDER := 2
-const PILL_RADIUS := 9
-const PILL_PADDING := Vector2(10.0, 4.0)
+## The pill label's size in the scene; large_text rescales from it.
 const PILL_TEXT_SIZE := 14
 ## The badge shows a digit up to this count and "9+" past it.
 const MAX_BADGE_COUNT := 9
@@ -43,13 +33,14 @@ var _hovered: OfficePaperButton
 var _return_target: Control
 var _first_rail: Control
 var _last_rail: Control
-var _tray: PanelContainer
-var _row: HBoxContainer
-var _chip: OfficeProfileChip
-var _bell: OfficePaperButton
-var _gear: OfficePaperButton
-var _pill: PanelContainer
-var _pill_label: Label
+
+@onready var _tray: PanelContainer = $Tray
+@onready var _row: HBoxContainer = $Tray/Items
+@onready var _chip: OfficeProfileChip = $Tray/Items/ProfileChip
+@onready var _bell: OfficePaperButton = $Tray/Items/NoticesBell
+@onready var _gear: OfficePaperButton = $Tray/Items/SettingsGear
+@onready var _pill: PanelContainer = $LabelPill
+@onready var _pill_label: Label = $LabelPill/Label
 
 
 func _ready() -> void:
@@ -61,28 +52,11 @@ func _ready() -> void:
 	anchor_bottom = 0.0
 	offset_right = -RIGHT_INSET
 	offset_top = 0.0
-	_tray = PanelContainer.new()
-	_tray.name = "Tray"
-	_tray.mouse_filter = Control.MOUSE_FILTER_PASS
-	_tray.add_theme_stylebox_override(&"panel", _tray_style())
-	add_child(_tray)
-	_row = HBoxContainer.new()
-	_row.name = "Items"
-	_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_row.add_theme_constant_override(&"separation", ITEM_GAP)
-	_tray.add_child(_row)
-	_chip = OfficeProfileChip.new()
-	_chip.name = "ProfileChip"
-	_chip.action_id = PROFILE_ITEM
-	_add_item(_chip)
-	_bell = _icon_button(NOTICES_ITEM, OfficeIcons.BELL)
-	_bell.name = "NoticesBell"
-	_add_item(_bell)
-	_gear = _icon_button(SETTINGS_ITEM, OfficeIcons.SETTINGS)
-	_gear.name = "SettingsGear"
-	_gear.accessibility_name = "Settings"
-	_add_item(_gear)
-	_build_pill()
+	# The tray, its items and the pill are nodes in office_menu_top_bar.tscn.
+	for button: OfficePaperButton in [_chip, _bell, _gear]:
+		_add_item(button)
+	# The scene already has this look; style_text records it so large_text can rescale it.
+	OfficeUiStyle.style_text(_pill_label, OfficeUiStyle.BODY_FONT, PILL_TEXT_SIZE, true)
 	set_unread_count(0)
 	_tray.minimum_size_changed.connect(_fit)
 	_fit()
@@ -269,26 +243,15 @@ func _link_focus() -> void:
 			button.focus_next = button.get_path_to(_first_rail)
 
 
+## Wires up one of the tray's buttons. The bell and gear have no tooltip: the label pill
+## already shows the word, and a tooltip could cover it.
 func _add_item(button: OfficePaperButton) -> void:
-	button.surface = OfficePaperButton.Surface.SIDEBAR
 	button.activated.connect(_on_item_activated)
 	button.click_requested.connect(click_requested.emit)
 	button.mouse_entered.connect(_on_item_hovered.bind(button, true))
 	button.mouse_exited.connect(_on_item_hovered.bind(button, false))
 	button.focus_entered.connect(_update_pill)
 	button.focus_exited.connect(_update_pill)
-	_row.add_child(button)
-
-
-func _icon_button(id: StringName, icon: StringName) -> OfficePaperButton:
-	var button := OfficePaperButton.new()
-	button.action_id = id
-	button.icon_id = icon
-	button.icon_only = true
-	button.custom_minimum_size = ICON_BUTTON_SIZE
-	# No tooltip: the label pill already shows the word, and a tooltip could cover it.
-	button.tooltip_text = ""
-	return button
 
 
 func _on_item_activated(id: StringName) -> void:
@@ -349,29 +312,6 @@ func _update_pill() -> void:
 	_pill.position = Vector2(x, _tray.position.y + _tray.size.y + PILL_GAP).round()
 
 
-func _build_pill() -> void:
-	_pill = PanelContainer.new()
-	_pill.name = "LabelPill"
-	_pill.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_pill.visible = false
-	var style := StyleBoxFlat.new()
-	style.bg_color = OfficeUiStyle.SIDEBAR
-	style.border_color = OfficeUiStyle.TAPE
-	style.set_border_width_all(PILL_BORDER)
-	style.set_corner_radius_all(PILL_RADIUS)
-	style.content_margin_left = PILL_PADDING.x + PILL_BORDER
-	style.content_margin_right = PILL_PADDING.x + PILL_BORDER
-	style.content_margin_top = PILL_PADDING.y + PILL_BORDER
-	style.content_margin_bottom = PILL_PADDING.y + PILL_BORDER
-	_pill.add_theme_stylebox_override(&"panel", style)
-	add_child(_pill)
-	_pill_label = OfficeUiStyle.make_label(
-		"", OfficeUiStyle.CREAM, OfficeUiStyle.BODY_FONT, PILL_TEXT_SIZE, true
-	)
-	_pill_label.autowrap_mode = TextServer.AUTOWRAP_OFF
-	_pill.add_child(_pill_label)
-
-
 ## The bar is exactly as big as its tray, anchored to the top right and growing left.
 func _fit() -> void:
 	var tray_size := _tray.get_combined_minimum_size()
@@ -380,24 +320,3 @@ func _fit() -> void:
 	_tray.position = Vector2.ZERO
 	_tray.size = tray_size
 	_update_pill()
-
-
-## sidebar, with a kraft_dark edge on the left, right and bottom; the window edge frames the
-## top. Rounded at the bottom only.
-func _tray_style() -> StyleBoxFlat:
-	var style := StyleBoxFlat.new()
-	style.bg_color = OfficeUiStyle.SIDEBAR
-	style.border_color = OfficeUiStyle.KRAFT_DARK
-	style.border_width_left = TRAY_BORDER
-	style.border_width_right = TRAY_BORDER
-	style.border_width_bottom = TRAY_BORDER
-	style.corner_radius_bottom_left = TRAY_RADIUS
-	style.corner_radius_bottom_right = TRAY_RADIUS
-	style.shadow_color = Color(OfficeUiStyle.SIDEBAR_EDGE, TRAY_SHADOW_ALPHA)
-	style.shadow_size = TRAY_SHADOW_SIZE
-	style.shadow_offset = TRAY_SHADOW_OFFSET
-	style.content_margin_left = TRAY_PADDING.x
-	style.content_margin_right = TRAY_PADDING.x
-	style.content_margin_top = TRAY_PADDING.y
-	style.content_margin_bottom = TRAY_PADDING.y
-	return style

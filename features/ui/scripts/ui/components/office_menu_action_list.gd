@@ -2,7 +2,9 @@ class_name OfficeMenuActionList
 extends VBoxContainer
 
 ## The rail's menu buttons in two groups, captions and icons left-aligned so every caption
-## starts at the same x. Exactly one shown button is primary (stamp_red, PRIMARY_EXTRA px
+## starts at the same x. The buttons are OfficePaperButton nodes in the scene, under
+## GroupOne and GroupTwo; their order there is the focus order. Exactly one shown button is
+## primary (stamp_red, PRIMARY_EXTRA px
 ## taller than the rest); the others are secondary. The rail sets the heights and gaps with
 ## apply_layout so the buttons fill it. Up/Down run through the shown buttons and wrap.
 ## Right and Tab past the ends can lead out to the top bar (set_outer_links); Left does
@@ -17,23 +19,14 @@ signal action_focused(action: StringName)
 const BASE_BUTTON_GAP := 12
 const BASE_GROUP_GAP := 24
 ## Secondary height at 1280×720 until the rail hands over its own.
-const DEFAULT_SECONDARY_HEIGHT := 66.0
+const DEFAULT_SECONDARY_HEIGHT := 60.0
 const MIN_SECONDARY_HEIGHT := 52.0
-const MAX_SECONDARY_HEIGHT := 72.0
+const MAX_SECONDARY_HEIGHT := 60.0
 ## The primary is always this much taller, a second cue beside its colour.
-const PRIMARY_EXTRA := 6.0
+const PRIMARY_EXTRA := 14.0
 const PRIMARY_TEXT_SIZE := 22
 const SECONDARY_TEXT_SIZE := 20
-## Fixed for every button, so captions line up at 56 (60 with large text).
-const ICON_BOX := 24.0
-const EDGE_PADDING := 20.0
 
-## Each item: caption, action, group (1 or 2), and optionally an OfficeIcons icon.
-@export var menu_items: Array[Dictionary] = [
-	{"caption": "NEW GAME", "action": &"play", "icon": &"play", "group": 1},
-	{"caption": "HOW TO PLAY", "action": &"how_to_play", "icon": &"help", "group": 1},
-	{"caption": "EXIT", "action": &"exit", "icon": &"exit", "group": 2},
-]
 ## The action drawn as the primary button.
 @export var primary_action := &"play"
 
@@ -49,20 +42,20 @@ var _buttons: Array[OfficePaperButton] = []
 var _right_target: Control
 var _next_target: Control
 var _previous_target: Control
-var _group_one: VBoxContainer
-var _group_gap: Control
-var _group_two: VBoxContainer
+
+@onready var _group_one: VBoxContainer = $GroupOne
+@onready var _group_gap: Control = $GroupGap
+@onready var _group_two: VBoxContainer = $GroupTwo
 
 
 func _ready() -> void:
-	add_theme_constant_override(&"separation", 0)
-	_group_one = _make_group(&"GroupOne")
-	_group_gap = Control.new()
-	_group_gap.name = "GroupGap"
-	_group_gap.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(_group_gap)
-	_group_two = _make_group(&"GroupTwo")
-	_build_buttons()
+	for group: VBoxContainer in [_group_one, _group_two]:
+		for child: Node in group.get_children():
+			var button := child as OfficePaperButton
+			if button != null:
+				_add_button(button)
+	_update_group_gap()
+	_link_focus()
 	_apply_layout()
 	set_large_text(_large_text)
 
@@ -97,12 +90,6 @@ func shown_counts() -> Array[int]:
 	for button: OfficePaperButton in visible_buttons():
 		counts[1 if button.get_parent() == _group_two else 0] += 1
 	return counts
-
-
-func set_actions(items: Array[Dictionary]) -> void:
-	menu_items = items.duplicate(true)
-	if is_node_ready():
-		_build_buttons()
 
 
 ## Makes action's button the one primary button; every other button becomes secondary.
@@ -201,43 +188,17 @@ func visible_buttons() -> Array[OfficePaperButton]:
 	return shown
 
 
-func _make_group(group_name: StringName) -> VBoxContainer:
-	var group := VBoxContainer.new()
-	group.name = group_name
-	group.add_theme_constant_override(&"separation", _button_gap)
-	add_child(group)
-	return group
-
-
-func _build_buttons() -> void:
-	for button: OfficePaperButton in _buttons:
-		button.get_parent().remove_child(button)
-		button.queue_free()
-	_buttons.clear()
-	for item: Dictionary in menu_items:
-		var button := OfficePaperButton.new()
-		var action := StringName(item.get("action", ""))
-		var group_two := int(item.get("group", 1)) == 2
-		button.name = String(action).to_pascal_case()
-		button.text = str(item.get("caption", ""))
-		button.action_id = action
-		button.icon_id = StringName(item.get("icon", ""))
-		button.icon_at_left = true
-		button.icon_box = ICON_BOX
-		button.edge_padding = EDGE_PADDING
-		button.focus_mode = Control.FOCUS_ALL if _focusable else Control.FOCUS_NONE
-		button.visible = not _hidden_actions.has(action)
-		button.activated.connect(_forward_action)
-		button.click_requested.connect(_forward_click)
-		button.focus_entered.connect(_on_button_focused.bind(action))
-		(_group_two if group_two else _group_one).add_child(button)
-		_apply_role(button, action == primary_action)
-		_buttons.append(button)
-		# The button sets its own focus mode when it enters the tree.
-		button.focus_mode = Control.FOCUS_ALL if _focusable else Control.FOCUS_NONE
-	_update_group_gap()
-	OfficeUiStyle.apply_large_text(self, _large_text)
-	_link_focus()
+## Wires up one button from the scene. Buttons are ready before this list, so the focus mode
+## set here sticks.
+func _add_button(button: OfficePaperButton) -> void:
+	var action := button.action_id
+	button.focus_mode = Control.FOCUS_ALL if _focusable else Control.FOCUS_NONE
+	button.visible = not _hidden_actions.has(action)
+	button.activated.connect(_forward_action)
+	button.click_requested.connect(_forward_click)
+	button.focus_entered.connect(_on_button_focused.bind(action))
+	_apply_role(button, action == primary_action)
+	_buttons.append(button)
 
 
 func _apply_layout() -> void:
@@ -257,16 +218,14 @@ func _button_height(primary: bool) -> float:
 	return _secondary_height + (PRIMARY_EXTRA if primary else 0.0)
 
 
-## Primary: stamp_red, 22 px text. Secondary: kraft_light, 20 px text. Heights from
+## Primary: stamp_red, 22 px text. Secondary: cream, 20 px text. Heights from
 ## apply_layout.
 func _apply_role(button: OfficePaperButton, primary: bool) -> void:
 	button.custom_minimum_size.y = _button_height(primary)
 	button.text_size = PRIMARY_TEXT_SIZE if primary else SECONDARY_TEXT_SIZE
 	button.primary = primary
 	if button.is_node_ready():
-		OfficeUiStyle.style_text(
-			button, OfficeUiStyle.BODY_FONT, button.text_size, true, _large_text
-		)
+		OfficeUiStyle.style_text(button, button.caption_font(), button.text_size, true, _large_text)
 
 
 ## Up/Down follow the shown buttons and wrap. Tab/Shift+Tab follow them too, then lead out

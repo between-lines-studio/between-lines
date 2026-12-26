@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://bhda4i03m2o0m"]
+
+[ext_resource type="PackedScene" uid="uid://c78yqi7xracbu" path="res://features/world/assets/objects/security_door.glb" id="1_secdr"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_security_door"]
+size = Vector3(1.2, 2.2, 0.15)
+
+[node name="SecurityDoor" type="Node3D" unique_id=1914202631]
+
+[node name="Model" parent="." unique_id=1914202632 instance=ExtResource("1_secdr")]
+
+[node name="Body" type="StaticBody3D" parent="." unique_id=1914202633]
+
+[node name="Collision" type="CollisionShape3D" parent="Body" unique_id=1914202634]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0.075)
+shape = SubResource("BoxShape3D_security_door")
