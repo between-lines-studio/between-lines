@@ -1,0 +1,91 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" uid="uid://cjjilikgyys42" path="res://features/ui/resources/themes/level_map_theme.tres" id="theme"]
+[ext_resource type="Script" path="res://features/ui/scripts/ui/components/map/lift_ride_host.gd" id="1"]
+
+[node name="LiftRideHost" type="Control" groups=["map_theme"]]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("theme")
+script = ExtResource("1")
+
+[node name="Ride" type="SubViewportContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+stretch = true
+
+[node name="RideViewport" type="SubViewport" parent="Ride"]
+unique_name_in_owner = true
+own_world_3d = true
+handle_input_locally = false
+size = Vector2i(1280, 720)
+render_target_update_mode = 0
+
+[node name="Fade" type="ColorRect" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.1686, 0.1137, 0.0627, 1)
+
+[node name="RidePlate" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_bottom = -24.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_type_variation = &"RidePlate"
+
+[node name="Column" type="VBoxContainer" parent="RidePlate"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="Title" type="Label" parent="RidePlate/Column"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"RidePlateTitle"
+horizontal_alignment = 1
+text = "Floor 01"
+uppercase = true
+
+[node name="Status" type="Label" parent="RidePlate/Column"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"RidePlateText"
+horizontal_alignment = 1
+accessibility_live = 1
+text = "Taking the lift."
+
+[node name="KeyboardHint" type="Label" parent="RidePlate/Column"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"RidePlateQuiet"
+horizontal_alignment = 1
+text = "Enter or click skips. Esc goes back to the map."
+
+[node name="JoypadHint" type="Label" parent="RidePlate/Column"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_type_variation = &"RidePlateQuiet"
+horizontal_alignment = 1
+text = "(A) skips. (B) goes back to the map."

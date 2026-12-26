@@ -38,9 +38,6 @@ static func enter(
 	if result != OK:
 		return result
 	last_entered_floor = floor_number
-	# Whatever brings the player back from this floor (the Esc watcher or the floor's own end)
-	# returns to the map from a floor, so it opens with no intro.
-	LevelMap.open_reason = LevelMap.OpenReason.FROM_FLOOR
 	var resolved_language := "python"
 	if profile != null:
 		var profile_lang: Variant = profile.get(&"language")
@@ -121,6 +118,5 @@ func _unhandled_input(event: InputEvent) -> void:
 	if current == null or current.scene_file_path != _floor_scene:
 		return
 	get_viewport().set_input_as_handled()
-	LevelMap.open_reason = LevelMap.OpenReason.FROM_FLOOR
 	if get_tree().change_scene_to_file(LEVEL_MAP_SCENE) == OK:
 		queue_free()

@@ -1,0 +1,41 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://features/ui/scenes/ui/components/map/floor_stop.tscn" id="1"]
+
+[node name="FloorStop" instance=ExtResource("1")]
+
+[node name="Twig1" parent="."]
+points = PackedVector2Array(36, 36, 75, -7.5)
+
+[node name="Twig2" parent="."]
+points = PackedVector2Array(36, 36, 92.2, 19.9)
+
+[node name="Twig3" parent="."]
+points = PackedVector2Array(36, 36, 92.2, 52.1)
+
+[node name="Twig4" parent="."]
+points = PackedVector2Array(36, 36, 75, 79.5)
+
+[node name="Badge" parent="."]
+offset_left = 0.5
+offset_right = 20.5
+
+[node name="NextUpFlag" parent="."]
+offset_left = -48.0
+offset_right = 16.0
+
+[node name="C1" parent="."]
+offset_left = 68
+offset_right = 108
+
+[node name="C2" parent="."]
+offset_left = 91
+offset_right = 131
+
+[node name="C3" parent="."]
+offset_left = 91
+offset_right = 131
+
+[node name="C4" parent="."]
+offset_left = 68
+offset_right = 108

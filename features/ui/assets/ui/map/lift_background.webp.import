@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cr4vkg5fut48n"
-path="res://.godot/imported/line_dot.png-7b69036eeca3369540c217986380bf71.ctex"
+uid="uid://c3qnettl3wtnj"
+path="res://.godot/imported/lift_background.webp-819a4228eb42c1a63edac75e4c4887b6.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://features/ui/assets/ui/map/line_dot.png"
-dest_files=["res://.godot/imported/line_dot.png-7b69036eeca3369540c217986380bf71.ctex"]
+source_file="res://features/ui/assets/ui/map/lift_background.webp"
+dest_files=["res://.godot/imported/lift_background.webp-819a4228eb42c1a63edac75e4c4887b6.ctex"]
 
 [params]
 

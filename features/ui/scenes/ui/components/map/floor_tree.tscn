@@ -1,0 +1,594 @@
+[gd_scene format=3 uid="uid://chqkj8mpv7wlb"]
+
+[ext_resource type="Script" uid="uid://d8jemgeqi3u2" path="res://features/ui/scripts/ui/components/map/floor_tree.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://dqol2p5l0jre6" path="res://features/ui/assets/ui/map/ledger_rule.png" id="ledger"]
+[ext_resource type="PackedScene" path="res://features/ui/scenes/ui/components/map/floor_stop.tscn" id="left"]
+[ext_resource type="Texture2D" uid="uid://b875xow0dglsq" path="res://features/ui/assets/ui/map/level_map_hub.svg" id="lobby"]
+[ext_resource type="PackedScene" path="res://features/ui/scenes/ui/components/map/floor_stop_right.tscn" id="right"]
+[ext_resource type="Texture2D" uid="uid://dogkaar1tilpi" path="res://features/ui/assets/ui/map/ring_focus.png" id="ring"]
+[ext_resource type="Theme" uid="uid://cjjilikgyys42" path="res://features/ui/resources/themes/level_map_theme.tres" id="theme"]
+
+[sub_resource type="Gradient" id="branch_colors"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.4, 0.6)
+colors = PackedColorArray(0.2275, 0.1765, 0.1255, 1, 0.7882, 0.6588, 0.4157, 1, 0.2275, 0.1765, 0.1255, 1)
+
+[sub_resource type="GradientTexture2D" id="branch"]
+gradient = SubResource("branch_colors")
+width = 4
+height = 40
+fill_to = Vector2(0, 1)
+
+[node name="FloorTree" type="ScrollContainer" unique_id=479054368 groups=["map_theme"]]
+offset_right = 776.0
+offset_bottom = 600.0
+theme = ExtResource("theme")
+horizontal_scroll_mode = 0
+script = ExtResource("1")
+
+[node name="Canvas" type="Control" parent="." unique_id=319848111]
+custom_minimum_size = Vector2(776, 4220)
+layout_mode = 2
+size_flags_horizontal = 6
+mouse_filter = 2
+
+[node name="Ledger" type="TextureRect" parent="Canvas" unique_id=861198471]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("ledger")
+stretch_mode = 1
+
+[node name="Branches" type="Control" parent="Canvas" unique_id=344195446]
+unique_name_in_owner = true
+anchors_preset = 0
+mouse_filter = 2
+
+[node name="To01" type="Line2D" parent="Canvas/Branches" unique_id=2046246148]
+points = PackedVector2Array(388, 4070, 389, 4053.6, 391.9, 4039.4, 396.3, 4027, 401.9, 4016, 408.4, 4006, 415.6, 3996.8, 423, 3988, 430.4, 3979.2, 437.6, 3970, 444.1, 3960, 449.7, 3949, 454.1, 3936.6, 457, 3922.4, 458, 3906)
+width = 20.0
+texture = SubResource("branch")
+texture_mode = 2
+joint_mode = 2
+antialiased = true
+
+[node name="To02" type="Line2D" parent="Canvas/Branches" unique_id=1845752167]
+points = PackedVector2Array(458, 3906, 456, 3889.6, 450.2, 3875.4, 441.5, 3863, 430.2, 3852, 417.2, 3842, 402.9, 3832.8, 388, 3824, 373.1, 3815.2, 358.8, 3806, 345.8, 3796, 334.5, 3785, 325.8, 3772.6, 320, 3758.4, 318, 3742)
+width = 20.0
+texture = SubResource("branch")
+texture_mode = 2
+joint_mode = 2
+antialiased = true
+
+[node name="To03" type="Line2D" parent="Canvas/Branches" unique_id=1611141433]
+points = PackedVector2Array(318, 3742, 320, 3725.6, 325.8, 3711.4, 334.5, 3699, 345.8, 3688, 358.8, 3678, 373.1, 3668.8, 388, 3660, 402.9, 3651.2, 417.2, 3642, 430.2, 3632, 441.5, 3621, 450.2, 3608.6, 456, 3594.4, 458, 3578)
+width = 20.0
+texture = SubResource("branch")
+texture_mode = 2
+joint_mode = 2
+antialiased = true
+
+[node name="To04" type="Line2D" parent="Canvas/Branches" unique_id=778023451]
+points = PackedVector2Array(458, 3578, 456, 3561.6, 450.2, 3547.4, 441.5, 3535, 430.2, 3524, 417.2, 3514, 402.9, 3504.8, 388, 3496, 373.1, 3487.2, 358.8, 3478, 345.8, 3468, 334.5, 3457, 325.8, 3444.6, 320, 3430.4, 318, 3414)
+width = 20.0
+texture = SubResource("branch")
+texture_mode = 2
+joint_mode = 2
+antialiased = true
+
+[node name="To05" type="Line2D" parent="Canvas/Branches" unique_id=1477651874]
+points = PackedVector2Array(318, 3414, 320, 3397.6, 325.8, 3383.4, 334.5, 3371, 345.8, 3360, 358.8, 3350, 373.1, 3340.8, 388, 3332, 402.9, 3323.2, 417.2, 3314, 430.2, 3304, 441.5, 3293, 450.2, 3280.6, 456, 3266.4, 458, 3250)
+width = 20.0
+texture = SubResource("branch")
+texture_mode = 2
+joint_mode = 2
+antialiased = true
+
+[node name="To06" type="Line2D" parent="Canvas/Branches" unique_id=2095781218]
+points = PackedVector2Array(458, 3250, 456, 3233.6, 450.2, 3219.4, 441.5, 3207, 430.2, 3196, 417.2, 3186, 402.9, 3176.8, 388, 3168, 373.1, 3159.2, 358.8, 3150, 345.8, 3140, 334.5, 3129, 325.8, 3116.6, 320, 3102.4, 318, 3086)
+width = 20.0
+texture = SubResource("branch")
+texture_mode = 2
+joint_mode = 2
+antialiased = true
+
+[node name="To07" type="Line2D" parent="Canvas/Branches" unique_id=585791150]
+points = PackedVector2Array(318, 3086, 320, 3069.6, 325.8, 3055.4, 334.5, 3043, 345.8, 3032, 358.8, 3022, 373.1, 3012.8, 388, 3004, 402.9, 2995.2, 417.2, 2986, 430.2, 2976, 441.5, 2965, 450.2, 2952.6, 456, 2938.4, 458, 2922)
+width = 20.0
+texture = SubResource("branch")
+texture_mode = 2
+joint_mode = 2
+antialiased = true
+
+[node name="To08" type="Line2D" parent="Canvas/Branches" unique_id=1373231823]
+points = PackedVector2Array(458, 2922, 456, 2905.6, 450.2, 2891.4, 441.5, 2879, 430.2, 2868, 417.2, 2858, 402.9, 2848.8, 388, 2840, 373.1, 2831.2, 358.8, 2822, 345.8, 2812, 334.5, 2801, 325.8, 2788.6, 320, 2774.4, 318, 2758)
+width = 20.0
+texture = SubResource("branch")
+texture_mode = 2
+joint_mode = 2
+antialiased = true
+
+[node name="To09" type="Line2D" parent="Canvas/Branches" unique_id=1262346486]
+points = PackedVector2Array(318, 2758, 320, 2741.6, 325.8, 2727.4, 334.5, 2715, 345.8, 2704, 358.8, 2694, 373.1, 2684.8, 388, 2676, 402.9, 2667.2, 417.2, 2658, 430.2, 2648, 441.5, 2637, 450.2, 2624.6, 456, 2610.4, 458, 2594)
+width = 20.0
+texture = SubResource("branch")
+texture_mode = 2
+joint_mode = 2
+antialiased = true
+
+[node name="To10" type="Line2D" parent="Canvas/Branches" unique_id=1351004602]
+points = PackedVector2Array(458, 2594, 452.9, 2572.7, 438.6, 2554.2, 416.7, 2538.1, 388.6, 2523.8, 356, 2510.9, 320.2, 2498.9, 283, 2487.4, 245.8, 2475.9, 210, 2463.9, 177.4, 2451, 149.3, 2436.7, 127.4, 2420.6, 113.1, 2402.1, 108, 2380.8)
+width = 20.0
+texture = SubResource("branch")
+texture_mode = 2
+joint_mode = 2
+antialiased = true
+
+[node name="To11" type="Line2D" parent="Canvas/Branches" unique_id=29329712]
+points = PackedVector2Array(108, 2380.8, 108.3, 2364.4, 109.2, 2350.2, 110.6, 2337.8, 112.4, 2326.8, 114.4, 2316.8, 116.7, 2307.6, 119, 2298.8, 121.3, 2290, 123.6, 2280.8, 125.6, 2270.8, 127.4, 2259.8, 128.8, 2247.4, 129.7, 2233.2, 130, 2216.8)
+width = 20.0
+texture = SubResource("branch")
+texture_mode = 2
+joint_mode = 2
+antialiased = true
+
+[node name="To12" type="Line2D" parent="Canvas/Branches" unique_id=310760661]
+points = PackedVector2Array(130, 2216.8, 129.6, 2200.4, 128.4, 2186.2, 126.7, 2173.8, 124.4, 2162.8, 121.8, 2152.8, 119, 2143.6, 116, 2134.8, 113, 2126, 110.2, 2116.8, 107.6, 2106.8, 105.3, 2095.8, 103.6, 2083.4, 102.4, 2069.2, 102, 2052.8)
+width = 20.0
+texture = SubResource("branch")
+texture_mode = 2
+joint_mode = 2
+antialiased = true
+
+[node name="To13" type="Line2D" parent="Canvas/Branches" unique_id=2062821175]
+points = PackedVector2Array(102, 2052.8, 102.3, 2036.4, 103.3, 2022.2, 104.8, 2009.8, 106.8, 1998.8, 109, 1988.8, 111.4, 1979.6, 114, 1970.8, 116.6, 1962, 119, 1952.8, 121.2, 1942.8, 123.2, 1931.8, 124.7, 1919.4, 125.7, 1905.2, 126, 1888.8)
+width = 20.0
+texture = SubResource("branch")
+texture_mode = 2
+joint_mode = 2
+antialiased = true
+
+[node name="To14" type="Line2D" parent="Canvas/Branches" unique_id=1602902464]
+points = PackedVector2Array(458, 2594, 456, 2561.2, 450.2, 2532.8, 441.5, 2507.9, 430.2, 2485.9, 417.2, 2466.1, 402.9, 2447.7, 388, 2430, 373.1, 2412.3, 358.8, 2393.9, 345.8, 2374.1, 334.5, 2352.1, 325.8, 2327.2, 320, 2298.8, 318, 2266)
+width = 20.0
+texture = SubResource("branch")
+texture_mode = 2
+joint_mode = 2
+antialiased = true
+
+[node name="To15" type="Line2D" parent="Canvas/Branches" unique_id=1859603868]
+points = PackedVector2Array(318, 2266, 323, 2249.6, 336.8, 2235.4, 358.1, 2223, 385.4, 2212, 417.1, 2202, 451.8, 2192.8, 488, 2184, 524.2, 2175.2, 558.9, 2166, 590.6, 2156, 617.9, 2145, 639.2, 2132.6, 653, 2118.4, 658, 2102)
+width = 20.0
+texture = SubResource("branch")
+texture_mode = 2
+joint_mode = 2
+antialiased = true
+
+[node name="To16" type="Line2D" parent="Canvas/Branches" unique_id=1351836162]
+points = PackedVector2Array(658, 2102, 657.7, 2085.6, 656.9, 2071.4, 655.6, 2059, 654, 2048, 652.2, 2038, 650.1, 2028.8, 648, 2020, 645.9, 2011.2, 643.8, 2002, 642, 1992, 640.4, 1981, 639.1, 1968.6, 638.3, 1954.4, 638, 1938)
+width = 20.0
+texture = SubResource("branch")
+texture_mode = 2
+joint_mode = 2
+antialiased = true
+
+[node name="To17" type="Line2D" parent="Canvas/Branches" unique_id=1641834067]
+points = PackedVector2Array(638, 1938, 638.3, 1921.6, 639.3, 1907.4, 640.8, 1895, 642.8, 1884, 645, 1874, 647.4, 1864.8, 650, 1856, 652.6, 1847.2, 655, 1838, 657.2, 1828, 659.2, 1817, 660.7, 1804.6, 661.7, 1790.4, 662, 1774)
+width = 20.0
+texture = SubResource("branch")
+texture_mode = 2
+joint_mode = 2
+antialiased = true
+
+[node name="To18" type="Line2D" parent="Canvas/Branches" unique_id=276957623]
+points = PackedVector2Array(318, 2266, 320, 2216.9, 325.8, 2174.2, 334.5, 2136.9, 345.8, 2103.9, 358.8, 2074.1, 373.1, 2046.5, 388, 2020, 402.9, 1993.5, 417.2, 1965.9, 430.2, 1936.1, 441.5, 1903.1, 450.2, 1865.8, 456, 1823.1, 458, 1774)
+width = 20.0
+texture = SubResource("branch")
+texture_mode = 2
+joint_mode = 2
+antialiased = true
+
+[node name="To19" type="Line2D" parent="Canvas/Branches" unique_id=87113340]
+points = PackedVector2Array(458, 1774, 452.9, 1752.7, 438.6, 1734.2, 416.7, 1718.1, 388.6, 1703.8, 356, 1690.9, 320.2, 1678.9, 283, 1667.4, 245.8, 1655.9, 210, 1643.9, 177.4, 1631, 149.3, 1616.7, 127.4, 1600.6, 113.1, 1582.1, 108, 1560.8)
+width = 20.0
+texture = SubResource("branch")
+texture_mode = 2
+joint_mode = 2
+antialiased = true
+
+[node name="To20" type="Line2D" parent="Canvas/Branches" unique_id=1209944186]
+points = PackedVector2Array(108, 1560.8, 108.3, 1544.4, 109.2, 1530.2, 110.6, 1517.8, 112.4, 1506.8, 114.4, 1496.8, 116.7, 1487.6, 119, 1478.8, 121.3, 1470, 123.6, 1460.8, 125.6, 1450.8, 127.4, 1439.8, 128.8, 1427.4, 129.7, 1413.2, 130, 1396.8)
+width = 20.0
+texture = SubResource("branch")
+texture_mode = 2
+joint_mode = 2
+antialiased = true
+
+[node name="To21" type="Line2D" parent="Canvas/Branches" unique_id=865085202]
+points = PackedVector2Array(130, 1396.8, 129.6, 1380.4, 128.4, 1366.2, 126.7, 1353.8, 124.4, 1342.8, 121.8, 1332.8, 119, 1323.6, 116, 1314.8, 113, 1306, 110.2, 1296.8, 107.6, 1286.8, 105.3, 1275.8, 103.6, 1263.4, 102.4, 1249.2, 102, 1232.8)
+width = 20.0
+texture = SubResource("branch")
+texture_mode = 2
+joint_mode = 2
+antialiased = true
+
+[node name="To22" type="Line2D" parent="Canvas/Branches" unique_id=1902299633]
+points = PackedVector2Array(102, 1232.8, 102.4, 1216.4, 103.4, 1202.2, 105.1, 1189.8, 107.2, 1178.8, 109.6, 1168.8, 112.2, 1159.6, 115, 1150.8, 117.8, 1142, 120.4, 1132.8, 122.8, 1122.8, 124.9, 1111.8, 126.6, 1099.4, 127.6, 1085.2, 128, 1068.8)
+width = 20.0
+texture = SubResource("branch")
+texture_mode = 2
+joint_mode = 2
+antialiased = true
+
+[node name="To23" type="Line2D" parent="Canvas/Branches" unique_id=2073938353]
+points = PackedVector2Array(128, 1068.8, 127.7, 1052.4, 126.7, 1038.2, 125.2, 1025.8, 123.2, 1014.8, 121, 1004.8, 118.6, 995.6, 116, 986.8, 113.4, 978, 111, 968.8, 108.8, 958.8, 106.8, 947.8, 105.3, 935.4, 104.3, 921.2, 104, 904.8)
+width = 20.0
+texture = SubResource("branch")
+texture_mode = 2
+joint_mode = 2
+antialiased = true
+
+[node name="To24" type="Line2D" parent="Canvas/Branches" unique_id=395576987]
+points = PackedVector2Array(104, 904.8, 104.3, 888.4, 105.1, 874.2, 106.4, 861.8, 108, 850.8, 109.8, 840.8, 111.9, 831.6, 114, 822.8, 116.1, 814, 118.2, 804.8, 120, 794.8, 121.6, 783.8, 122.9, 771.4, 123.7, 757.2, 124, 740.8)
+width = 20.0
+texture = SubResource("branch")
+texture_mode = 2
+joint_mode = 2
+antialiased = true
+
+[node name="To25" type="Line2D" parent="Canvas/Branches" unique_id=77296039]
+points = PackedVector2Array(458, 1774, 457.2, 1724.9, 455, 1682.2, 451.5, 1644.9, 447.1, 1611.9, 442, 1582.1, 436.4, 1554.5, 430.5, 1528, 424.6, 1501.5, 419, 1473.9, 413.9, 1444.1, 409.5, 1411.1, 406, 1373.8, 403.8, 1331.1, 403, 1282)
+width = 20.0
+texture = SubResource("branch")
+texture_mode = 2
+joint_mode = 2
+antialiased = true
+
+[node name="To26" type="Line2D" parent="Canvas/Branches" unique_id=1503978349]
+points = PackedVector2Array(403, 1282, 401.8, 1232.9, 398.3, 1190.2, 393, 1152.9, 386.1, 1119.9, 378.2, 1090.1, 369.5, 1062.5, 360.5, 1036, 351.5, 1009.5, 342.8, 981.9, 334.9, 952.1, 328, 919.1, 322.7, 881.8, 319.2, 839.1, 318, 790)
+width = 20.0
+texture = SubResource("branch")
+texture_mode = 2
+joint_mode = 2
+antialiased = true
+
+[node name="To27" type="Line2D" parent="Canvas/Branches" unique_id=150232011]
+points = PackedVector2Array(318, 790, 323, 773.6, 336.8, 759.4, 358.1, 747, 385.4, 736, 417.1, 726, 451.8, 716.8, 488, 708, 524.2, 699.2, 558.9, 690, 590.6, 680, 617.9, 669, 639.2, 656.6, 653, 642.4, 658, 626)
+width = 20.0
+texture = SubResource("branch")
+texture_mode = 2
+joint_mode = 2
+antialiased = true
+
+[node name="To28" type="Line2D" parent="Canvas/Branches" unique_id=181162127]
+points = PackedVector2Array(318, 790, 320, 757.2, 325.8, 728.8, 334.5, 703.9, 345.8, 681.9, 358.8, 662.1, 373.1, 643.7, 388, 626, 402.9, 608.3, 417.2, 589.9, 430.2, 570.1, 441.5, 548.1, 450.2, 523.2, 456, 494.8, 458, 462)
+width = 20.0
+texture = SubResource("branch")
+texture_mode = 2
+joint_mode = 2
+antialiased = true
+
+[node name="To29" type="Line2D" parent="Canvas/Branches" unique_id=1104514293]
+points = PackedVector2Array(458, 462, 456, 445.6, 450.2, 431.4, 441.5, 419, 430.2, 408, 417.2, 398, 402.9, 388.8, 388, 380, 373.1, 371.2, 358.8, 362, 345.8, 352, 334.5, 341, 325.8, 328.6, 320, 314.4, 318, 298)
+width = 20.0
+texture = SubResource("branch")
+texture_mode = 2
+joint_mode = 2
+antialiased = true
+
+[node name="To30" type="Line2D" parent="Canvas/Branches" unique_id=956586562]
+points = PackedVector2Array(318, 298, 319, 281.6, 321.9, 267.4, 326.3, 255, 331.9, 244, 338.4, 234, 345.6, 224.8, 353, 216, 360.4, 207.2, 367.6, 198, 374.1, 188, 379.7, 177, 384.1, 164.6, 387, 150.4, 388, 134)
+width = 20.0
+texture = SubResource("branch")
+texture_mode = 2
+joint_mode = 2
+antialiased = true
+
+[node name="Lobby" type="TextureRect" parent="Canvas" unique_id=1982743536]
+layout_mode = 0
+offset_left = 328.0
+offset_top = 4010.0
+offset_right = 448.0
+offset_bottom = 4130.0
+mouse_filter = 2
+texture = ExtResource("lobby")
+expand_mode = 1
+
+[node name="Plate" type="PanelContainer" parent="Canvas/Lobby" unique_id=66188446]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 116.0
+offset_right = 108.0
+offset_bottom = 144.0
+mouse_filter = 2
+theme_type_variation = &"HubPlate"
+
+[node name="Text" type="Label" parent="Canvas/Lobby/Plate" unique_id=908447342]
+layout_mode = 2
+theme_type_variation = &"HubPlateText"
+text = "LOBBY"
+horizontal_alignment = 1
+
+[node name="Floors" type="Control" parent="Canvas" unique_id=1295256505]
+unique_name_in_owner = true
+anchors_preset = 0
+mouse_filter = 2
+
+[node name="Floor01" parent="Canvas/Floors" unique_id=120453655 instance=ExtResource("right")]
+layout_mode = 0
+offset_left = 422.0
+offset_top = 3870.0
+offset_right = 494.0
+offset_bottom = 3942.0
+
+[node name="Floor02" parent="Canvas/Floors" unique_id=1164080726 instance=ExtResource("left")]
+layout_mode = 0
+offset_left = 282.0
+offset_top = 3706.0
+offset_right = 354.0
+offset_bottom = 3778.0
+floor_number = 2
+came_from = 1
+
+[node name="Floor03" parent="Canvas/Floors" unique_id=630561093 instance=ExtResource("right")]
+layout_mode = 0
+offset_left = 422.0
+offset_top = 3542.0
+offset_right = 494.0
+offset_bottom = 3614.0
+floor_number = 3
+came_from = 2
+
+[node name="Floor04" parent="Canvas/Floors" unique_id=291279633 instance=ExtResource("left")]
+layout_mode = 0
+offset_left = 282.0
+offset_top = 3378.0
+offset_right = 354.0
+offset_bottom = 3450.0
+floor_number = 4
+came_from = 3
+
+[node name="Floor05" parent="Canvas/Floors" unique_id=1217311537 instance=ExtResource("right")]
+layout_mode = 0
+offset_left = 422.0
+offset_top = 3214.0
+offset_right = 494.0
+offset_bottom = 3286.0
+floor_number = 5
+came_from = 4
+
+[node name="Floor06" parent="Canvas/Floors" unique_id=170694175 instance=ExtResource("left")]
+layout_mode = 0
+offset_left = 282.0
+offset_top = 3050.0
+offset_right = 354.0
+offset_bottom = 3122.0
+floor_number = 6
+came_from = 5
+
+[node name="Floor07" parent="Canvas/Floors" unique_id=1442796249 instance=ExtResource("right")]
+layout_mode = 0
+offset_left = 422.0
+offset_top = 2886.0
+offset_right = 494.0
+offset_bottom = 2958.0
+floor_number = 7
+came_from = 6
+
+[node name="Floor08" parent="Canvas/Floors" unique_id=1014207196 instance=ExtResource("left")]
+layout_mode = 0
+offset_left = 282.0
+offset_top = 2722.0
+offset_right = 354.0
+offset_bottom = 2794.0
+floor_number = 8
+came_from = 7
+
+[node name="Floor09" parent="Canvas/Floors" unique_id=1151361687 instance=ExtResource("right")]
+layout_mode = 0
+offset_left = 422.0
+offset_top = 2558.0
+offset_right = 494.0
+offset_bottom = 2630.0
+floor_number = 9
+came_from = 8
+
+[node name="Floor10" parent="Canvas/Floors" unique_id=2052674623 instance=ExtResource("left")]
+layout_mode = 0
+offset_left = 72.0
+offset_top = 2344.8
+offset_right = 144.0
+offset_bottom = 2416.8
+floor_number = 10
+came_from = 9
+
+[node name="Floor11" parent="Canvas/Floors" unique_id=712817073 instance=ExtResource("left")]
+layout_mode = 0
+offset_left = 94.0
+offset_top = 2180.8
+offset_right = 166.0
+offset_bottom = 2252.8
+floor_number = 11
+came_from = 10
+
+[node name="Floor12" parent="Canvas/Floors" unique_id=1328203737 instance=ExtResource("left")]
+layout_mode = 0
+offset_left = 66.0
+offset_top = 2016.8
+offset_right = 138.0
+offset_bottom = 2088.8
+floor_number = 12
+came_from = 11
+
+[node name="Floor13" parent="Canvas/Floors" unique_id=1244200759 instance=ExtResource("left")]
+layout_mode = 0
+offset_left = 90.0
+offset_top = 1852.8
+offset_right = 162.0
+offset_bottom = 1924.8
+floor_number = 13
+came_from = 12
+
+[node name="Floor14" parent="Canvas/Floors" unique_id=21329781 instance=ExtResource("left")]
+layout_mode = 0
+offset_left = 282.0
+offset_top = 2230.0
+offset_right = 354.0
+offset_bottom = 2302.0
+floor_number = 14
+came_from = 9
+
+[node name="Floor15" parent="Canvas/Floors" unique_id=577503161 instance=ExtResource("right")]
+layout_mode = 0
+offset_left = 622.0
+offset_top = 2066.0
+offset_right = 694.0
+offset_bottom = 2138.0
+floor_number = 15
+came_from = 14
+
+[node name="Floor16" parent="Canvas/Floors" unique_id=928106179 instance=ExtResource("right")]
+layout_mode = 0
+offset_left = 602.0
+offset_top = 1902.0
+offset_right = 674.0
+offset_bottom = 1974.0
+floor_number = 16
+came_from = 15
+
+[node name="Floor17" parent="Canvas/Floors" unique_id=694929716 instance=ExtResource("right")]
+layout_mode = 0
+offset_left = 626.0
+offset_top = 1738.0
+offset_right = 698.0
+offset_bottom = 1810.0
+floor_number = 17
+came_from = 16
+
+[node name="Floor18" parent="Canvas/Floors" unique_id=2074624947 instance=ExtResource("right")]
+layout_mode = 0
+offset_left = 422.0
+offset_top = 1738.0
+offset_right = 494.0
+offset_bottom = 1810.0
+floor_number = 18
+came_from = 14
+
+[node name="Floor19" parent="Canvas/Floors" unique_id=838870541 instance=ExtResource("left")]
+layout_mode = 0
+offset_left = 72.0
+offset_top = 1524.8
+offset_right = 144.0
+offset_bottom = 1596.8
+floor_number = 19
+came_from = 18
+
+[node name="Floor20" parent="Canvas/Floors" unique_id=1456189945 instance=ExtResource("left")]
+layout_mode = 0
+offset_left = 94.0
+offset_top = 1360.8
+offset_right = 166.0
+offset_bottom = 1432.8
+floor_number = 20
+came_from = 19
+
+[node name="Floor21" parent="Canvas/Floors" unique_id=1496731932 instance=ExtResource("left")]
+layout_mode = 0
+offset_left = 66.0
+offset_top = 1196.8
+offset_right = 138.0
+offset_bottom = 1268.8
+floor_number = 21
+came_from = 20
+
+[node name="Floor22" parent="Canvas/Floors" unique_id=161922778 instance=ExtResource("left")]
+layout_mode = 0
+offset_left = 92.0
+offset_top = 1032.8
+offset_right = 164.0
+offset_bottom = 1104.8
+floor_number = 22
+came_from = 21
+
+[node name="Floor23" parent="Canvas/Floors" unique_id=690032268 instance=ExtResource("left")]
+layout_mode = 0
+offset_left = 68.0
+offset_top = 868.8
+offset_right = 140.0
+offset_bottom = 940.8
+floor_number = 23
+came_from = 22
+
+[node name="Floor24" parent="Canvas/Floors" unique_id=97546302 instance=ExtResource("left")]
+layout_mode = 0
+offset_left = 88.0
+offset_top = 704.8
+offset_right = 160.0
+offset_bottom = 776.8
+floor_number = 24
+came_from = 23
+
+[node name="Floor25" parent="Canvas/Floors" unique_id=1998669753 instance=ExtResource("right")]
+layout_mode = 0
+offset_left = 367.0
+offset_top = 1246.0
+offset_right = 439.0
+offset_bottom = 1318.0
+floor_number = 25
+came_from = 18
+
+[node name="Floor26" parent="Canvas/Floors" unique_id=1867559947 instance=ExtResource("left")]
+layout_mode = 0
+offset_left = 282.0
+offset_top = 754.0
+offset_right = 354.0
+offset_bottom = 826.0
+floor_number = 26
+came_from = 25
+
+[node name="Floor27" parent="Canvas/Floors" unique_id=462047298 instance=ExtResource("right")]
+layout_mode = 0
+offset_left = 622.0
+offset_top = 590.0
+offset_right = 694.0
+offset_bottom = 662.0
+floor_number = 27
+came_from = 26
+
+[node name="Floor28" parent="Canvas/Floors" unique_id=1265715322 instance=ExtResource("right")]
+layout_mode = 0
+offset_left = 422.0
+offset_top = 426.0
+offset_right = 494.0
+offset_bottom = 498.0
+floor_number = 28
+came_from = 26
+
+[node name="Floor29" parent="Canvas/Floors" unique_id=799927916 instance=ExtResource("left")]
+layout_mode = 0
+offset_left = 282.0
+offset_top = 262.0
+offset_right = 354.0
+offset_bottom = 334.0
+floor_number = 29
+came_from = 28
+
+[node name="Floor30" parent="Canvas/Floors" unique_id=645199441 instance=ExtResource("right")]
+layout_mode = 0
+offset_left = 352.0
+offset_top = 98.0
+offset_right = 424.0
+offset_bottom = 170.0
+floor_number = 30
+came_from = 29
+
+[node name="SelectionRing" type="TextureRect" parent="Canvas" unique_id=1417217489]
+unique_name_in_owner = true
+layout_mode = 0
+mouse_filter = 2
+texture = ExtResource("ring")
+expand_mode = 1

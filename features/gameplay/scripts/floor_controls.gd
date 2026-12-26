@@ -241,7 +241,6 @@ func _on_backdrop_gui_input(event: InputEvent) -> void:
 
 func _on_memo_action_requested(action: StringName) -> void:
 	if action == &"Menu":
-		LevelMap.open_reason = LevelMap.OpenReason.FROM_FLOOR
 		get_tree().change_scene_to_file(LEVEL_MAP_SCENE_PATH)
 
 

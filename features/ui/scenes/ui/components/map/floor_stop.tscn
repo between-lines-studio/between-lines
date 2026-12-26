@@ -1,0 +1,138 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" uid="uid://cjjilikgyys42" path="res://features/ui/resources/themes/level_map_theme.tres" id="theme"]
+[ext_resource type="Script" path="res://features/ui/scripts/ui/components/map/floor_stop.gd" id="1"]
+
+[node name="FloorStop" type="Control" groups=["map_theme"]]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 72.0
+offset_bottom = 72.0
+mouse_filter = 2
+theme = ExtResource("theme")
+script = ExtResource("1")
+
+[node name="Twig1" type="Line2D" parent="."]
+points = PackedVector2Array(36, 36, -3, -7.5)
+width = 3.0
+default_color = Color(0.7882, 0.6588, 0.4157, 1)
+antialiased = true
+
+[node name="Twig2" type="Line2D" parent="."]
+points = PackedVector2Array(36, 36, -20.2, 19.9)
+width = 3.0
+default_color = Color(0.7882, 0.6588, 0.4157, 1)
+antialiased = true
+
+[node name="Twig3" type="Line2D" parent="."]
+points = PackedVector2Array(36, 36, -20.2, 52.1)
+width = 3.0
+default_color = Color(0.7882, 0.6588, 0.4157, 1)
+antialiased = true
+
+[node name="Twig4" type="Line2D" parent="."]
+points = PackedVector2Array(36, 36, -3, 79.5)
+width = 3.0
+default_color = Color(0.7882, 0.6588, 0.4157, 1)
+antialiased = true
+
+[node name="Backing" type="Panel" parent="."]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 72
+offset_bottom = 72
+mouse_filter = 2
+theme_type_variation = &"FloorBacking"
+
+[node name="Floor" type="Button" parent="."]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 72
+offset_bottom = 72
+focus_mode = 2
+mouse_default_cursor_shape = 2
+theme_type_variation = &"FloorOpen"
+text = "01"
+
+[node name="Badge" type="Panel" parent="."]
+layout_mode = 0
+offset_left = 51.5
+offset_top = 51.5
+offset_right = 71.5
+offset_bottom = 71.5
+mouse_filter = 2
+theme_type_variation = &"BadgeOpen"
+
+[node name="NextUpFlag" type="PanelContainer" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 56
+offset_top = -10
+offset_right = 120
+offset_bottom = 10
+grow_horizontal = 2
+mouse_filter = 2
+theme_type_variation = &"NextUpFlag"
+
+[node name="Text" type="Label" parent="NextUpFlag"]
+layout_mode = 2
+theme_type_variation = &"FlagText"
+text = "NEXT UP"
+horizontal_alignment = 1
+
+[node name="C1" type="Button" parent="."]
+layout_mode = 0
+offset_left = -36
+offset_top = -42
+offset_right = 4
+offset_bottom = -2
+focus_mode = 2
+mouse_default_cursor_shape = 2
+theme_type_variation = &"ChallengeOpen"
+text = "C1"
+
+[node name="C2" type="Button" parent="."]
+layout_mode = 0
+offset_left = -59
+offset_top = -5.5
+offset_right = -19
+offset_bottom = 34.5
+focus_mode = 2
+mouse_default_cursor_shape = 2
+theme_type_variation = &"ChallengeOpen"
+text = "C2"
+
+[node name="C3" type="Button" parent="."]
+layout_mode = 0
+offset_left = -59
+offset_top = 37.5
+offset_right = -19
+offset_bottom = 77.5
+focus_mode = 2
+mouse_default_cursor_shape = 2
+theme_type_variation = &"ChallengeOpen"
+text = "C3"
+
+[node name="C4" type="Button" parent="."]
+layout_mode = 0
+offset_left = -36
+offset_top = 74
+offset_right = 4
+offset_bottom = 114
+focus_mode = 2
+mouse_default_cursor_shape = 2
+theme_type_variation = &"ChallengeOpen"
+text = "C4"
+
+[connection signal="focus_entered" from="Floor" to="." method="_on_button_focused" binds= [0]]
+[connection signal="pressed" from="Floor" to="." method="_on_button_pressed"]
+[connection signal="focus_entered" from="C1" to="." method="_on_button_focused" binds= [1]]
+[connection signal="pressed" from="C1" to="." method="_on_button_pressed"]
+[connection signal="focus_entered" from="C2" to="." method="_on_button_focused" binds= [2]]
+[connection signal="pressed" from="C2" to="." method="_on_button_pressed"]
+[connection signal="focus_entered" from="C3" to="." method="_on_button_focused" binds= [3]]
+[connection signal="pressed" from="C3" to="." method="_on_button_pressed"]
+[connection signal="focus_entered" from="C4" to="." method="_on_button_focused" binds= [4]]
+[connection signal="pressed" from="C4" to="." method="_on_button_pressed"]
