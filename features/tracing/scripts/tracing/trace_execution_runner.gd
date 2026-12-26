@@ -187,9 +187,11 @@ func _values_match(expected: Variant, actual: Variant) -> bool:
 
 
 func _format_mismatch_label(step: TraceExecutionStep, player_value: Variant) -> String:
+	if str(step.expected_value) == "__wrong_object__":
+		return "Wrong object"
 	var expected_text := (
 		step.expected_state_label
 		if not step.expected_state_label.is_empty()
 		else str(step.expected_value)
 	)
-	return "Got %s (expected %s)" % [str(player_value), expected_text]
+	return "Got %s, want %s" % [str(player_value), expected_text]

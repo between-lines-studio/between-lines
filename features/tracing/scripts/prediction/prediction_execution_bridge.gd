@@ -12,7 +12,8 @@ static func try_run_predictions(
 	runner: TraceExecutionRunner,
 	expected_steps: Array[TraceExecutionStep],
 	object_positions: Dictionary = {},
-	pip_start_position: Vector3 = Vector3.ZERO
+	pip_start_position: Vector3 = Vector3.ZERO,
+	extra_player_actions: Dictionary = {}
 ) -> Dictionary:
 	if session == null or runner == null or expected_steps.is_empty() or runner.is_running():
 		return _build_result(false, "invalid_state", [], null, [])
@@ -24,6 +25,9 @@ static func try_run_predictions(
 		)
 
 	var player_actions := build_player_actions(submission)
+	for key in extra_player_actions.keys():
+		if not player_actions.has(key):
+			player_actions[key] = extra_player_actions[key]
 	var ordered_steps := PredictionRoutePlanner.order_steps_by_shortest_distance(
 		expected_steps, object_positions, pip_start_position
 	)

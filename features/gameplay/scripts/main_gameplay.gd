@@ -47,6 +47,7 @@ var _state_slots_by_id: Dictionary = {}
 var _expected_floor_steps: Array[TraceExecutionStep] = []
 var _active_retrace_step: TraceExecutionStep = null
 var _pending_execution_finish: Dictionary = {}
+var _camera_following_pip: bool = false
 var _active_snippet_viewer: CodeSnippetViewer = null
 var _prediction_overlay: CanvasLayer = null
 var _prediction_dialog: PredictionInputDialog = null
@@ -92,6 +93,15 @@ func _exit_tree() -> void:
 
 
 func _process(_delta: float) -> void:
+	if _camera_following_pip:
+		if _pip_actor != null and is_instance_valid(_pip_actor) and _pip_actor.is_busy():
+			if _zoom_rig != null:
+				_zoom_rig.apply_camera_zoom_snapshot(_zoom_controller.get_zoom_snapshot())
+		else:
+			_camera_following_pip = false
+			if _zoom_rig != null:
+				_zoom_rig.follow_anchor = _player
+				_zoom_rig.apply_camera_zoom_snapshot(_zoom_controller.get_zoom_snapshot())
 	if _player == null:
 		return
 	var moved_delta := _player.global_position - _last_player_position
@@ -100,7 +110,7 @@ func _process(_delta: float) -> void:
 		_player_facing_direction = horizontal_move.normalized()
 		_last_player_position = _player.global_position
 		_update_proximity_focus()
-		if _zoom_rig != null:
+		if _zoom_rig != null and not _camera_following_pip:
 			_zoom_rig.apply_camera_zoom_snapshot(_zoom_controller.get_zoom_snapshot())
 
 
@@ -338,7 +348,12 @@ func activate_run_console() -> bool:
 	_concept_actions.reset_room_objects()
 	_active_retrace_step = null
 	_pending_execution_finish.clear()
-	_registry.set_execution_lock(true, "Pip is running your prediction")
+	_registry.clear_focus()
+	if _pip_actor != null and _zoom_rig != null:
+		_camera_following_pip = true
+		_zoom_controller.set_overview_mode(false)
+		_zoom_rig.follow_anchor = _pip_actor
+		_zoom_rig.apply_camera_zoom_snapshot(_zoom_controller.get_zoom_snapshot())
 	_trace_runner.advance_step()
 	return true
 
@@ -534,6 +549,8 @@ func _on_zoom_snapshot_changed(_snapshot: CameraZoomSnapshot) -> void:
 
 
 func _on_trace_active_line_changed(line_number: int, _step_index: int) -> void:
+	if line_number <= 0 and _pip_actor != null and _pip_actor.is_busy():
+		return
 	if _active_snippet_viewer != null and is_instance_valid(_active_snippet_viewer):
 		_active_snippet_viewer.highlight_active_line(line_number)
 	if _event_label != null and line_number > 0:
@@ -585,11 +602,11 @@ func _on_trace_execution_finished(all_matched: bool, first_mismatch_step: int) -
 
 
 func _finalize_trace_execution(all_matched: bool, first_mismatch_step: int) -> void:
-	_registry.set_execution_lock(false)
+	set_sidebar_open(false)
 	if not all_matched:
 		_prediction_session.reopen_for_revision()
 	if _pip_actor != null:
-		var summary := "All matched!" if all_matched else "Mismatch @ step %d" % first_mismatch_step
+		var summary := "Correct!" if all_matched else "Try again!"
 		_pip_actor.return_home(summary, all_matched)
 	if _event_label != null:
 		_event_label.text = (

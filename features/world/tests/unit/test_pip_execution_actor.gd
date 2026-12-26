@@ -85,8 +85,11 @@ func _test_state_visual_display_shows_changes_and_hides_when_idle() -> void:
 		"completed object badge must hide so no floating text remains"
 	)
 
-	visualizer.mark_object_error(&"numeric_counter", "Got 2 (expected 7)", 3)
-	_expect(display.get_displayed_text().begins_with("! "), "error badge must prefix warning")
+	visualizer.mark_object_error(&"numeric_counter", "Got 2, want 7", 3)
+	_expect(
+		not display.is_badge_visible(),
+		"error state must not show floating text above the object (Pip and modal report it)"
+	)
 	slot.free()
 
 

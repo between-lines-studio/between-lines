@@ -55,7 +55,13 @@ var _slots_by_id: Dictionary = {}
 var _state_slots_by_id: Dictionary = {}
 var _expected_steps: Array[TraceExecutionStep] = []
 var _active_retrace_step: TraceExecutionStep = null
+var _active_retrace_is_match: bool = true
+var _retrace_player_values: Dictionary = {}
+var _last_counter_input_by_id: Dictionary = {}
 var _pending_execution_finish: Dictionary = {}
+var _pending_modal_result: Dictionary = {}
+var _clear_retrace_on_next_action: bool = false
+var _camera_following_pip: bool = false
 var _last_player_position: Vector3 = Vector3.INF
 var _player_facing_direction: Vector2 = Vector2(0.0, -1.0)
 var _proximity_focused_id: StringName = &""
@@ -65,6 +71,7 @@ var _backdrop_catcher: Control = null
 var _memo_panel: Control = null
 var _order_sidebar: ActionOrderSidebar = null
 var _held_item_banner: HeldItemBanner = null
+var _overlays: FloorPredictionOverlays = FloorPredictionOverlays.new()
 var _sidebar_open: bool = false
 
 
@@ -95,6 +102,7 @@ func _ready() -> void:
 	_setup_camera_zoom_rig()
 	_setup_sidebar_overlay()
 	_setup_held_item_hud()
+	_setup_prediction_overlays()
 	_setup_floor_predictions()
 	_sync_sidebar_state(false)
 
@@ -107,6 +115,21 @@ func _exit_tree() -> void:
 
 func _process(_delta: float) -> void:
 	_poll_memo_panel_collapse_state()
+	if _camera_following_pip:
+		if _pip_actor != null and is_instance_valid(_pip_actor) and _pip_actor.is_busy():
+			if _zoom_rig != null:
+				_zoom_rig.apply_camera_zoom_snapshot(_zoom_controller.get_zoom_snapshot())
+		else:
+			_camera_following_pip = false
+			if _zoom_rig != null:
+				_zoom_rig.follow_anchor = _player
+				_zoom_rig.apply_camera_zoom_snapshot(_zoom_controller.get_zoom_snapshot())
+			if not _pending_modal_result.is_empty():
+				var modal_data := _pending_modal_result.duplicate()
+				_pending_modal_result.clear()
+				_show_result_modal(
+					bool(modal_data["all_matched"]), int(modal_data["first_mismatch_step"])
+				)
 	if _player == null or not is_instance_valid(_player):
 		return
 	_concept_actions.update_carried_token_visual(_player)
@@ -116,7 +139,7 @@ func _process(_delta: float) -> void:
 		_player_facing_direction = horizontal_move.normalized()
 		_last_player_position = _player.global_position
 		_update_proximity_focus()
-		if _zoom_rig != null:
+		if _zoom_rig != null and not _camera_following_pip:
 			_zoom_rig.apply_camera_zoom_snapshot(_zoom_controller.get_zoom_snapshot())
 
 
@@ -160,26 +183,53 @@ func activate_run_console() -> bool:
 	if _trace_runner.is_running() or _expected_steps.is_empty():
 		return false
 	var recorded_steps := _concept_actions.get_recorded_steps()
-	var retrace_steps := _build_retrace_steps(recorded_steps)
+	if (
+		recorded_steps.is_empty()
+		and (
+			_prediction_session.get_missing_required_target_ids().size()
+			== _prediction_session.get_targets().size()
+		)
+	):
+		_concept_actions.show_custom_operation(
+			RUN_CONSOLE_OBJECT_ID, "Interact with objects to predict first", true
+		)
+		return false
+
+	# Fill any untouched expected targets with null so wrong-object predictions
+	# still execute and get evaluated as mismatches rather than blocking RUN.
+	for missing_id in _prediction_session.get_missing_required_target_ids():
+		_prediction_session.record_prediction(missing_id, null)
+
+	var player_object_values := _capture_recorded_object_values(recorded_steps)
+	_retrace_player_values = player_object_values
+	var retrace_steps := _build_player_retrace_steps(recorded_steps, player_object_values)
 	var pip_start := _pip_actor.global_position if _pip_actor != null else DEFAULT_PIP_HOME_POSITION
 	var result := PredictionExecutionBridge.try_run_predictions(
-		_prediction_session, _trace_runner, retrace_steps, _collect_object_positions(), pip_start
+		_prediction_session,
+		_trace_runner,
+		retrace_steps,
+		_collect_object_positions(),
+		pip_start,
+		player_object_values
 	)
 	if not bool(result["started"]):
-		if String(result["reason"]) == "missing_predictions":
-			var missing: Array = result["missing_target_ids"]
-			_concept_actions.show_custom_operation(
-				RUN_CONSOLE_OBJECT_ID, "Set predictions first (%d left)" % missing.size(), true
-			)
 		return false
 	# Return all objects and stored data to their original state so Pip can retrace.
 	_concept_actions.reset_room_objects()
+	_last_counter_input_by_id.clear()
 	_active_retrace_step = null
 	_pending_execution_finish.clear()
-	_registry.set_execution_lock(true, "Pip is running your prediction")
+	_pending_modal_result.clear()
+	_registry.clear_focus()
 	_concept_actions.show_custom_operation(RUN_CONSOLE_OBJECT_ID, "Running prediction...")
 	if _memo_panel != null and _memo_panel.has_method(&"set_phase"):
 		_memo_panel.call(&"set_phase", "RUN")
+	if _pip_actor != null and _zoom_rig != null:
+		_camera_following_pip = true
+		_zoom_controller.set_overview_mode(false)
+		_zoom_rig.follow_anchor = _pip_actor
+		_zoom_rig.apply_camera_zoom_snapshot(_zoom_controller.get_zoom_snapshot())
+	set_sidebar_open(true)
 	_trace_runner.advance_step()
 	return true
 
@@ -226,7 +276,7 @@ func _resolve_or_spawn_player() -> void:
 
 
 func _setup_camera_zoom_rig() -> void:
-	_disable_floor_preview_cameras(_floor_root)
+	FloorPredictionOverlays.disable_preview_cameras(_floor_root, _zoom_camera)
 	_zoom_rig = WorldCameraZoomRig.new()
 	_zoom_rig.name = "WorldCameraZoomRig"
 	_zoom_rig.camera_axis_direction = CAMERA_AXIS_DEFAULT
@@ -245,24 +295,7 @@ func _setup_camera_zoom_rig() -> void:
 	_zoom_rig.bind_to_controller(_zoom_controller)
 	_zoom_controller.snap_to_target()
 	_zoom_camera.make_current()
-	_play_entry_fade_in()
-
-
-func _play_entry_fade_in() -> void:
-	var fade_layer := CanvasLayer.new()
-	fade_layer.name = "EntryFadeLayer"
-	fade_layer.layer = 20
-	add_child(fade_layer)
-
-	var fade_rect := ColorRect.new()
-	fade_rect.color = Color(0.07, 0.06, 0.05, 1.0)
-	fade_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	fade_rect.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	fade_layer.add_child(fade_rect)
-
-	var tween := create_tween()
-	tween.tween_property(fade_rect, "color:a", 0.0, 0.25)
-	tween.finished.connect(fade_layer.queue_free)
+	FloorPredictionOverlays.play_entry_fade_in(self)
 
 
 func _setup_sidebar_overlay() -> void:
@@ -293,8 +326,12 @@ func _setup_sidebar_overlay() -> void:
 		return
 	root_control.add_child(_memo_panel)
 	_memo_panel.call(&"load_challenge", floor_number, 1, language_id)
+	if _memo_panel.has_method(&"highlight_line"):
+		_memo_panel.call(&"highlight_line", 0)
 	if _memo_panel.has_signal(&"action_requested"):
 		_memo_panel.connect(&"action_requested", _on_memo_action_requested)
+	if _memo_panel.has_signal(&"language_changed"):
+		_memo_panel.connect(&"language_changed", _on_memo_language_changed)
 	# Start collapsed so player sees the full office floor with hidden cursor.
 	if not bool(_memo_panel.get(&"collapsed")):
 		_memo_panel.call(&"toggle_panel")
@@ -362,8 +399,22 @@ func _on_memo_action_requested(action: StringName) -> void:
 		get_tree().change_scene_to_file(LEVEL_MAP_SCENE_PATH)
 
 
+func _on_memo_language_changed(new_language: String) -> void:
+	language_id = new_language
+	var pip_running := _trace_runner.is_running() or (_pip_actor != null and _pip_actor.is_busy())
+	if not pip_running and _memo_panel != null and _memo_panel.has_method(&"highlight_line"):
+		_memo_panel.call(&"highlight_line", 0)
+
+
 func _handle_key_event(key_event: InputEventKey) -> void:
 	if not key_event.pressed or key_event.echo:
+		return
+	if _overlays.is_result_open():
+		return
+	if _overlays.is_input_open():
+		if key_event.keycode == KEY_ESCAPE:
+			_overlays.close_input()
+			get_viewport().set_input_as_handled()
 		return
 	if key_event.keycode == KEY_TAB:
 		set_sidebar_open(not _sidebar_open)
@@ -376,9 +427,11 @@ func _handle_key_event(key_event: InputEventKey) -> void:
 
 	match key_event.keycode:
 		KEY_E:
-			_registry.select_focused_object()
+			if not _trace_runner.is_running() and (_pip_actor == null or not _pip_actor.is_busy()):
+				_registry.select_focused_object()
 		KEY_C:
-			_zoom_controller.toggle_overview_mode()
+			if not _camera_following_pip:
+				_zoom_controller.toggle_overview_mode()
 		KEY_ESCAPE:
 			if _registry.get_focused_object_id() != &"":
 				_registry.clear_focus()
@@ -386,7 +439,7 @@ func _handle_key_event(key_event: InputEventKey) -> void:
 
 
 func _handle_mouse_button_event(mouse_event: InputEventMouseButton) -> void:
-	if not mouse_event.pressed or _sidebar_open:
+	if not mouse_event.pressed or _sidebar_open or _camera_following_pip or _overlays.is_any_open():
 		return
 	if mouse_event.button_index == MOUSE_BUTTON_WHEEL_UP:
 		_zoom_controller.zoom_by_steps(-1.0)
@@ -511,13 +564,6 @@ func _find_operations_manager(node: Node) -> OperationsManager:
 	return null
 
 
-func _disable_floor_preview_cameras(node: Node) -> void:
-	if node is Camera3D and node != _zoom_camera:
-		(node as Camera3D).current = false
-	for child in node.get_children():
-		_disable_floor_preview_cameras(child)
-
-
 func _on_focus_changed(
 	_previous_object_id: StringName, _current_snapshot: InteractionIndicatorSnapshot
 ) -> void:
@@ -529,6 +575,17 @@ func _on_interaction_triggered(snapshot: InteractionIndicatorSnapshot) -> void:
 		return
 	if snapshot.object_id == RUN_CONSOLE_OBJECT_ID:
 		activate_run_console()
+		return
+
+	if _clear_retrace_on_next_action:
+		_clear_retrace_on_next_action = false
+		_last_counter_input_by_id.clear()
+		_concept_actions.reset_room_objects()
+
+	# Named counters (e.g. GuestCounter, FormCounter on Floor 2) open a number input
+	# so players can enter reassignment values like 2 then 5 directly.
+	if _is_named_counter(snapshot.object_id) and not _prediction_session.is_locked():
+		_open_counter_input_dialog(snapshot.object_id, snapshot.object_label)
 		return
 
 	# Physical interactions (placing tokens in trays, checking empty trays for 0,
@@ -543,14 +600,82 @@ func _on_interaction_triggered(snapshot: InteractionIndicatorSnapshot) -> void:
 func _record_prediction_from_interaction(object_id: StringName) -> void:
 	var concept_snap := _concept_registry.get_concept_snapshot(object_id)
 	if concept_snap != null:
-		_prediction_session.record_prediction_by_object(object_id, concept_snap.value_current)
+		_record_sequential_prediction_for_object(object_id, concept_snap.value_current)
 		return
 	if _concept_actions.get_prop_role(object_id) == RoomConceptActions.PropRole.COUNTABLE:
 		var chairs_snap := _concept_registry.get_concept_snapshot_by_key(&"chairs")
 		if chairs_snap != null:
-			_prediction_session.record_prediction_by_object(
+			_record_sequential_prediction_for_object(
 				chairs_snap.object_id, chairs_snap.value_current
 			)
+
+
+func _record_sequential_prediction_for_object(object_id: StringName, value: Variant) -> void:
+	var matching_targets: Array[PredictionTarget] = []
+	for target in _prediction_session.get_targets():
+		var step_obj := (
+			_expected_steps[target.step_index].object_id
+			if target.step_index >= 0 and target.step_index < _expected_steps.size()
+			else target.object_id
+		)
+		if step_obj == object_id:
+			matching_targets.append(target)
+
+	for target in matching_targets:
+		if _prediction_session.get_entry(target.target_id) == null:
+			_prediction_session.record_prediction(target.target_id, value)
+			return
+	if not matching_targets.is_empty():
+		var last_target := matching_targets[matching_targets.size() - 1]
+		_prediction_session.record_prediction(last_target.target_id, value)
+		return
+	_prediction_session.record_prediction_by_object(object_id, value)
+
+
+func _is_named_counter(object_id: StringName) -> bool:
+	return (
+		_concept_actions.get_interaction_type(object_id)
+		== ObjectInteractionType.InteractionType.INPUT_NEEDED
+	)
+
+
+func _setup_prediction_overlays() -> void:
+	_overlays.mount_on(self)
+	_overlays.counter_value_confirmed.connect(_on_counter_input_confirmed)
+	_overlays.counter_value_cleared.connect(_on_counter_input_cleared)
+	_overlays.counter_input_closed.connect(_restore_gameplay_input)
+	_overlays.result_modal_retry.connect(_on_result_modal_retry)
+	_overlays.result_modal_quit.connect(_on_result_modal_quit)
+
+
+func _open_counter_input_dialog(object_id: StringName, object_label: String) -> void:
+	if _player != null:
+		_player.set_input_enabled(false)
+	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
+	var placeholder := String(_last_counter_input_by_id.get(object_id, ""))
+	_overlays.open_input(object_id, object_label, "int", placeholder)
+
+
+func _restore_gameplay_input() -> void:
+	if _overlays.is_any_open():
+		return
+	if _player != null:
+		_player.set_input_enabled(true)
+	if not _sidebar_open:
+		Input.set_mouse_mode(Input.MOUSE_MODE_HIDDEN)
+
+
+func _on_counter_input_confirmed(object_id: StringName, raw_value: String) -> void:
+	var parsed: Variant = PredictionExecutionBridge.parse_predicted_value(raw_value, "int")
+	if typeof(parsed) == TYPE_INT:
+		if _concept_actions.set_counter_value(object_id, int(parsed)):
+			_last_counter_input_by_id[object_id] = str(int(parsed))
+			_record_sequential_prediction_for_object(object_id, int(parsed))
+
+
+func _on_counter_input_cleared(object_id: StringName) -> void:
+	_last_counter_input_by_id.erase(object_id)
+	_concept_actions.set_counter_value(object_id, 0)
 
 
 func _ensure_run_console() -> void:
@@ -580,6 +705,7 @@ func _find_run_console_slot(node: Node) -> InteractableObjectSlot:
 
 
 func _resolve_or_spawn_pip() -> void:
+	FloorPredictionOverlays.remove_static_floor_pip(_floor_root)
 	var packed := ResourceLoader.load(PIP_ACTOR_SCENE_PATH) as PackedScene
 	if packed == null:
 		return
@@ -686,36 +812,81 @@ func _collect_object_positions() -> Dictionary:
 	return positions
 
 
-func _build_retrace_steps(recorded_steps: Array[Dictionary]) -> Array[TraceExecutionStep]:
-	var steps: Array[TraceExecutionStep] = _expected_steps.duplicate()
-	var covered_ids: Dictionary = {}
-	for step in steps:
-		covered_ids[step.object_id] = true
-
+func _capture_recorded_object_values(recorded_steps: Array[Dictionary]) -> Dictionary:
+	var values: Dictionary = {}
 	for entry in recorded_steps:
 		var obj_id := entry.get("object_id", &"") as StringName
-		if obj_id == &"" or obj_id == RUN_CONSOLE_OBJECT_ID or covered_ids.has(obj_id):
+		if obj_id == &"" or obj_id == RUN_CONSOLE_OBJECT_ID:
 			continue
-		if not _slots_by_id.has(obj_id):
+		var snap := _concept_registry.get_concept_snapshot(obj_id)
+		if snap != null:
+			values[obj_id] = snap.value_current
+		elif _concept_actions.get_prop_role(obj_id) == RoomConceptActions.PropRole.COUNTABLE:
+			var chairs_snap := _concept_registry.get_concept_snapshot_by_key(&"chairs")
+			if chairs_snap != null:
+				values[&"group_chairs"] = chairs_snap.value_current
+	return values
+
+
+func _build_player_retrace_steps(
+	recorded_steps: Array[Dictionary], player_object_values: Dictionary
+) -> Array[TraceExecutionStep]:
+	var expected_lists_by_object: Dictionary = {}
+	for step in _expected_steps:
+		if not expected_lists_by_object.has(step.object_id):
+			expected_lists_by_object[step.object_id] = []
+		(expected_lists_by_object[step.object_id] as Array).append(step)
+
+	var steps: Array[TraceExecutionStep] = []
+	var seen_expected_ids: Dictionary = {}
+	var seen_wrong_ids: Dictionary = {}
+	var first_line := _expected_steps[0].line_number if not _expected_steps.is_empty() else 1
+
+	# Retrace the exact objects the player pressed [E] on (shortest path ordered by bridge).
+	for entry in recorded_steps:
+		var raw_id := entry.get("object_id", &"") as StringName
+		if raw_id == &"" or raw_id == RUN_CONSOLE_OBJECT_ID:
 			continue
-		covered_ids[obj_id] = true
-		var slot := _slots_by_id[obj_id] as InteractableObjectSlot
-		var obj_label := slot.object_label if slot != null else String(obj_id)
-		steps.append(
-			TraceExecutionStep.new(
-				steps.size(),
-				0,
-				obj_id,
-				null,
-				"",
-				ObjectStateSnapshot.VisualState.ACTIVE,
-				"Visit %s" % obj_label
-			)
+		var obj_id := (
+			&"group_chairs"
+			if _concept_actions.get_prop_role(raw_id) == RoomConceptActions.PropRole.COUNTABLE
+			else raw_id
 		)
+
+		if expected_lists_by_object.has(obj_id):
+			if seen_expected_ids.has(obj_id):
+				continue
+			seen_expected_ids[obj_id] = true
+			for expected_step in expected_lists_by_object[obj_id]:
+				steps.append(expected_step as TraceExecutionStep)
+		else:
+			if seen_wrong_ids.has(obj_id):
+				continue
+			seen_wrong_ids[obj_id] = true
+			var slot := _slots_by_id.get(raw_id) as InteractableObjectSlot
+			var label := slot.object_label if slot != null else String(raw_id)
+			var val: Variant = player_object_values.get(obj_id, null)
+			steps.append(
+				TraceExecutionStep.new(
+					steps.size(),
+					first_line,
+					obj_id,
+					"__wrong_object__",
+					"Wrong object",
+					ObjectStateSnapshot.VisualState.CHANGED,
+					"Check %s" % label
+				)
+			)
+			_prediction_session.record_prediction_by_object(obj_id, val)
+
+	if steps.is_empty():
+		return _expected_steps.duplicate()
 	return steps
 
 
 func _on_trace_active_line_changed(line_number: int, _step_index: int) -> void:
+	if line_number <= 0 and _pip_actor != null and _pip_actor.is_busy():
+		return
 	if _memo_panel != null and _memo_panel.has_method(&"highlight_line"):
 		_memo_panel.call(&"highlight_line", line_number)
 
@@ -724,6 +895,7 @@ func _on_trace_pip_action_requested(step: TraceExecutionStep, is_match: bool) ->
 	if _pip_actor == null:
 		return
 	_active_retrace_step = step
+	_active_retrace_is_match = is_match
 	var target_pos := DEFAULT_PIP_HOME_POSITION
 	var positions := _collect_object_positions()
 	if positions.has(step.object_id):
@@ -738,10 +910,18 @@ func _on_trace_pip_action_requested(step: TraceExecutionStep, is_match: bool) ->
 func _on_pip_arrived_at_target(_target_position: Vector3) -> void:
 	if _active_retrace_step == null:
 		return
-	if _active_retrace_step.expected_value != null:
-		_concept_actions.retrace_object_value(
-			_active_retrace_step.object_id, _active_retrace_step.expected_value
-		)
+	if (
+		_active_retrace_step.line_number > 0
+		and _memo_panel != null
+		and _memo_panel.has_method(&"highlight_line")
+	):
+		var highlight_state := &"correct" if _active_retrace_is_match else &"error"
+		_memo_panel.call(&"highlight_line", _active_retrace_step.line_number, highlight_state)
+	var retrace_val: Variant = _active_retrace_step.expected_value
+	if str(retrace_val) == "__wrong_object__":
+		retrace_val = _retrace_player_values.get(_active_retrace_step.object_id, 0)
+	if retrace_val != null:
+		_concept_actions.retrace_object_value(_active_retrace_step.object_id, retrace_val)
 	_active_retrace_step = null
 
 
@@ -768,13 +948,50 @@ func _on_trace_execution_finished(all_matched: bool, first_mismatch_step: int) -
 
 
 func _finalize_trace_execution(all_matched: bool, first_mismatch_step: int) -> void:
-	_registry.set_execution_lock(false)
 	if _memo_panel != null and _memo_panel.has_method(&"highlight_line"):
 		_memo_panel.call(&"highlight_line", 0)
 	if _memo_panel != null and _memo_panel.has_method(&"set_phase"):
 		_memo_panel.call(&"set_phase", "CHECK")
+	set_sidebar_open(false)
 	if not all_matched:
 		_prediction_session.reopen_for_revision()
+		_clear_retrace_on_next_action = true
 	if _pip_actor != null:
-		var summary := "All matched!" if all_matched else "Mismatch @ step %d" % first_mismatch_step
+		var summary := "Correct!" if all_matched else "Try again!"
 		_pip_actor.return_home(summary, all_matched)
+		if _pip_actor.is_busy():
+			_pending_modal_result = {
+				"all_matched": all_matched,
+				"first_mismatch_step": first_mismatch_step,
+			}
+			return
+	_show_result_modal(all_matched, first_mismatch_step)
+
+
+func _show_result_modal(all_matched: bool, first_mismatch_step: int) -> void:
+	if _player != null:
+		_player.set_input_enabled(false)
+	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
+	_overlays.show_result(all_matched, _expected_steps, first_mismatch_step)
+
+
+func _on_result_modal_retry() -> void:
+	_clear_retrace_on_next_action = false
+	_last_counter_input_by_id.clear()
+	_active_retrace_step = null
+	_pending_execution_finish.clear()
+	_pending_modal_result.clear()
+	_concept_actions.reset_room_objects()
+	_state_visualizer.reset_to_initial_states()
+	_setup_floor_predictions()
+	if _memo_panel != null:
+		if _memo_panel.has_method(&"highlight_line"):
+			_memo_panel.call(&"highlight_line", 0)
+		if _memo_panel.has_method(&"set_phase"):
+			_memo_panel.call(&"set_phase", "READ")
+	_restore_gameplay_input()
+
+
+func _on_result_modal_quit() -> void:
+	LevelMap.open_reason = LevelMap.OpenReason.FROM_FLOOR
+	get_tree().change_scene_to_file(LEVEL_MAP_SCENE_PATH)

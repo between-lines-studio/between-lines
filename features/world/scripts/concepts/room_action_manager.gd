@@ -56,6 +56,7 @@ var _concept_registry: ConceptInteractionRegistry = null
 var _interaction_registry: WorldInteractionRegistry = null
 var _slots_by_id: Dictionary = {}
 var _roles_by_id: Dictionary = {}
+var _interaction_types_by_id: Dictionary = {}
 var _token_kinds_by_id: Dictionary = {}
 var _token_home_parents: Dictionary = {}
 var _token_home_transforms: Dictionary = {}
@@ -115,6 +116,10 @@ func get_prop_role(object_id: StringName) -> int:
 	return int(_roles_by_id.get(object_id, PropRole.NONE))
 
 
+func get_interaction_type(object_id: StringName) -> int:
+	return int(_interaction_types_by_id.get(object_id, ObjectInteractionType.InteractionType.NONE))
+
+
 func get_tray_token_count(tray_object_id: StringName) -> int:
 	if not _tray_tokens_by_id.has(tray_object_id):
 		return 0
@@ -170,6 +175,9 @@ func bind_room_slots(slots: Array[InteractableObjectSlot]) -> void:
 		var prop_node := slot.visual_root
 		var role := _classify_prop(slot.object_id, prop_node)
 		_roles_by_id[slot.object_id] = role
+		_interaction_types_by_id[slot.object_id] = ObjectInteractionType.classify(
+			slot.object_id, prop_node
+		)
 		_register_role_concept(slot, role)
 
 
@@ -255,9 +263,31 @@ func reset_room_objects() -> void:
 	_recorded_steps.clear()
 
 	_concept_registry.reset_all_concepts()
+	for counter_node in _display_counters:
+		_set_counter_label_text(counter_node, "0")
 	_update_display_counters(0)
 	held_item_changed.emit(get_held_item_label())
 	recorded_steps_changed.emit(get_recorded_steps())
+
+
+## Sets a named counter (e.g. GuestCounter, FormCounter) to a player-entered value
+## and records each assignment as its own step so reassignments (e.g. 2 then 5) are kept.
+func set_counter_value(counter_id: StringName, next_value: int) -> bool:
+	var snapshot := _concept_registry.get_concept_snapshot(counter_id)
+	if snapshot == null:
+		return false
+	if not _concept_registry.apply_runtime_value(snapshot.concept_key, next_value, true):
+		return false
+	var counter_node := _get_visual_node(counter_id)
+	_set_counter_label_text(counter_node, str(next_value))
+	_apply_value_display(counter_id, str(next_value))
+	var detail := (
+		"%s\n └── %s = %d"
+		% [_get_object_label(counter_id), String(snapshot.concept_key), next_value]
+	)
+	_record_interaction_order(counter_id, StringName("set_counter_%d" % _next_order_number), detail)
+	show_custom_operation(counter_id, "%s = %d" % [String(snapshot.concept_key), next_value])
+	return true
 
 
 ## Replays an expected object value during Pip's execution retrace after
@@ -276,6 +306,11 @@ func retrace_object_value(object_id: StringName, target_value: Variant) -> void:
 			marked += 1
 		_concept_registry.apply_runtime_value(&"chairs", marked, true)
 		_update_display_counters(marked)
+		_record_interaction_order(
+			object_id,
+			StringName("retrace_chairs_%d" % _next_order_number),
+			"Visitor Chairs\n └── chairs = %d" % marked
+		)
 		return
 
 	var role := int(_roles_by_id.get(object_id, PropRole.NONE))
@@ -301,6 +336,11 @@ func retrace_object_value(object_id: StringName, target_value: Variant) -> void:
 		_concept_registry.apply_runtime_value(variable_key, placed_list.size(), true)
 		_apply_value_display(object_id, str(placed_list.size()))
 		_update_display_counters(placed_list.size())
+		var tray_label := _get_object_label(object_id)
+		var detail := "%s\n └── %s = %d" % [tray_label, String(variable_key), placed_list.size()]
+		_record_interaction_order(
+			object_id, StringName("retrace_tray_%d" % _next_order_number), detail
+		)
 		return
 
 	if role == PropRole.COUNTER_DISPLAY:
@@ -309,11 +349,19 @@ func retrace_object_value(object_id: StringName, target_value: Variant) -> void:
 		_concept_registry.apply_runtime_value(counter_key, target_value, true)
 		_set_counter_label_text(_get_visual_node(object_id), str(target_value))
 		_apply_value_display(object_id, str(target_value))
+		var counter_detail := (
+			"%s\n └── %s = %s"
+			% [_get_object_label(object_id), String(counter_key), str(target_value)]
+		)
+		_record_interaction_order(
+			object_id, StringName("retrace_counter_%d" % _next_order_number), counter_detail
+		)
 
 
 func _clear_bindings() -> void:
 	_slots_by_id.clear()
 	_roles_by_id.clear()
+	_interaction_types_by_id.clear()
 	_token_kinds_by_id.clear()
 	_token_home_parents.clear()
 	_token_home_transforms.clear()
@@ -419,11 +467,16 @@ func _register_role_concept(slot: InteractableObjectSlot, role: int) -> void:
 			if prop_node != null:
 				_display_counters.append(prop_node)
 			if not _concept_registry.has_concept_object(object_id):
+				var counter_key := object_id
+				if String(object_id).to_lower() != "numeric_counter":
+					var inferred := _pluralize_kind(_extract_kind_prefix(object_id, "counter"))
+					if not _concept_registry.has_concept_key(inferred):
+						counter_key = inferred
 				_concept_registry.register_concept_object(
 					ConceptObjectSnapshot.new(
 						object_id,
 						CONCEPT_KIND.COUNTER,
-						object_id,
+						counter_key,
 						slot.object_label,
 						"int",
 						0,

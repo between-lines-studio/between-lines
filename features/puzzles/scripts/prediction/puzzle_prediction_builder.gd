@@ -77,7 +77,7 @@ static func build_from_assignment_lines(
 ) -> Dictionary:
 	var targets: Array[PredictionTarget] = []
 	var steps: Array[TraceExecutionStep] = []
-	var seen_targets: Dictionary = {}
+	var counts_by_key: Dictionary = {}
 	var raw_lines := snippet_text.split("\n")
 
 	for line_idx in raw_lines.size():
@@ -89,9 +89,13 @@ static func build_from_assignment_lines(
 		if not concept_keys_to_object_ids.has(key):
 			continue
 		var object_id := StringName(concept_keys_to_object_ids[key])
-		if object_id == &"" or seen_targets.has(key):
+		if object_id == &"":
 			continue
-		seen_targets[key] = true
+
+		var occurrence := int(counts_by_key.get(key, 0)) + 1
+		counts_by_key[key] = occurrence
+		var target_id := key if occurrence == 1 else StringName("%s_%d" % [var_name, occurrence])
+		var bound_obj_id := object_id if occurrence == 1 else &""
 
 		var expected_val: Variant = parsed["value"]
 		var type_hint := String(parsed["type_hint"])
@@ -101,11 +105,11 @@ static func build_from_assignment_lines(
 
 		targets.append(
 			PredictionTarget.new(
-				key,
+				target_id,
 				label,
 				PredictionTarget.TargetKind.VARIABLE_VALUE,
-				object_id,
-				PredictionTarget.FINAL_STEP_INDEX,
+				bound_obj_id,
+				step_idx,
 				line_num,
 				type_hint,
 				true

@@ -83,21 +83,20 @@ func _on_state_visual_updated(snapshot: ObjectStateSnapshot) -> void:
 		return
 
 	var is_hidden_state := (
-		snapshot.visual_state == VISUAL_STATE.IDLE or snapshot.visual_state == VISUAL_STATE.COMPLETE
+		snapshot.visual_state == VISUAL_STATE.IDLE
+		or snapshot.visual_state == VISUAL_STATE.COMPLETE
+		or snapshot.visual_state == VISUAL_STATE.ERROR
 	)
 	var tint: Color = STATE_COLORS.get(snapshot.visual_state, Color.WHITE)
 	_state_label.text = _format_badge_text(snapshot)
 	_state_label.modulate = Color(1.0, 0.97, 0.90) if is_hidden_state else tint
 	_state_label.visible = show_when_idle or not is_hidden_state
 
-	if snapshot.has_changed or snapshot.visual_state == VISUAL_STATE.ERROR:
+	if snapshot.has_changed:
 		_pulse_remaining = 0.35
 
 
 func _format_badge_text(snapshot: ObjectStateSnapshot) -> String:
-	var value_text := (
+	return (
 		snapshot.state_label if not snapshot.state_label.is_empty() else str(snapshot.state_value)
 	)
-	if snapshot.visual_state == VISUAL_STATE.ERROR:
-		return "! %s" % value_text
-	return value_text
