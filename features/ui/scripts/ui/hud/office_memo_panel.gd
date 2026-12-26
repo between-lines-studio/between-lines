@@ -92,8 +92,8 @@ func set_language(language: String) -> void:
 	language_changed.emit(language)
 
 
-func highlight_line(number: int) -> void:
-	%Snippet.highlight_line(number)
+func highlight_line(number: int, state: StringName = &"active") -> void:
+	%Snippet.highlight_line(number, state)
 	_update_action()
 
 

@@ -31,6 +31,8 @@ var active_line := 0
 var _font := SystemFont.new()
 var _tokens := RegEx.new()
 var _highlight := StyleBoxFlat.new()
+var _success_highlight := StyleBoxFlat.new()
+var _error_highlight := StyleBoxFlat.new()
 var _quiet := StyleBoxFlat.new()
 var _text_size := 15
 
@@ -60,6 +62,16 @@ func _ready() -> void:
 	_highlight.set_border_width_all(2)
 	_highlight.set_corner_radius_all(6)
 	_highlight.set_content_margin_all(4)
+	_success_highlight.bg_color = Color("#244b31")
+	_success_highlight.border_color = Color("#57c973")
+	_success_highlight.set_border_width_all(2)
+	_success_highlight.set_corner_radius_all(6)
+	_success_highlight.set_content_margin_all(4)
+	_error_highlight.bg_color = Color("#5e2424")
+	_error_highlight.border_color = Color("#ef5350")
+	_error_highlight.set_border_width_all(2)
+	_error_highlight.set_corner_radius_all(6)
+	_error_highlight.set_content_margin_all(4)
 	_quiet.bg_color = Color.TRANSPARENT
 	_quiet.set_content_margin_all(4)
 	var group := ButtonGroup.new()
@@ -100,13 +112,18 @@ func line_count() -> int:
 	return _lines.get_child_count()
 
 
-func highlight_line(number: int) -> void:
+func highlight_line(number: int, state: StringName = &"active") -> void:
 	if active_line:
 		_lines.get_child(active_line - 1).add_theme_stylebox_override("panel", _quiet)
 	active_line = number if number > 0 and number <= line_count() else 0
 	if active_line:
 		var row := _lines.get_child(active_line - 1)
-		row.add_theme_stylebox_override("panel", _highlight)
+		var style := _highlight
+		if state == &"correct":
+			style = _success_highlight
+		elif state == &"error":
+			style = _error_highlight
+		row.add_theme_stylebox_override("panel", style)
 		_reveal_active.call_deferred()
 
 
