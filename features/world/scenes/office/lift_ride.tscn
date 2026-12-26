@@ -1,11 +1,41 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://cwu4vn3p7or0b"]
 
-[ext_resource type="Script" path="res://features/world/scripts/office/lift_ride.gd" id="1_ride"]
+[ext_resource type="Script" uid="uid://4tr3ppirpg7e" path="res://features/world/scripts/office/lift_ride.gd" id="1_ride"]
 [ext_resource type="PackedScene" uid="uid://b7s3yg0u8r2n8" path="res://features/world/assets/environments/office/modules/elevator.glb" id="2_elevator"]
 [ext_resource type="PackedScene" uid="uid://c5stdp1ouo7y" path="res://features/world/assets/environments/office/modules/lift_car_interior.glb" id="3_interior"]
 [ext_resource type="PackedScene" uid="uid://b3gp5mfgxkyju" path="res://features/world/assets/environments/office/modules/lift_shaft_landing.glb" id="4_landing"]
 [ext_resource type="FontFile" uid="uid://dp60b7s3umfia" path="res://features/ui/assets/fonts/fredoka.ttf" id="5_fredoka"]
-[ext_resource type="Shader" path="res://features/world/resources/office/lift_outside_view.gdshader" id="6_outside"]
+[ext_resource type="Shader" uid="uid://behn8b0by2kmo" path="res://features/world/resources/office/lift_outside_view.gdshader" id="6_outside"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_outside"]
+render_priority = 0
+shader = ExtResource("6_outside")
+shader_parameter/height = 0.0
+shader_parameter/cloud_drift = 0.0
+shader_parameter/sky_high = Color(0.435, 0.659, 0.839, 1)
+shader_parameter/sky_low = Color(0.722, 0.847, 0.91, 1)
+shader_parameter/sun = Color(1, 0.925, 0.69, 1)
+shader_parameter/cloud = Color(0.973, 0.965, 0.937, 1)
+shader_parameter/cloud_shade = Color(0.835, 0.867, 0.91, 1)
+shader_parameter/haze_blocks = Color(0.635, 0.737, 0.816, 1)
+shader_parameter/far_blocks = Color(0.549, 0.627, 0.706, 1)
+shader_parameter/near_blocks = Color(0.353, 0.333, 0.388, 1)
+shader_parameter/ledge = Color(0.553, 0.529, 0.573, 1)
+shader_parameter/lit_window = Color(0.996, 0.835, 0.494, 1)
+shader_parameter/dark_window = Color(0.243, 0.231, 0.282, 1)
+shader_parameter/glass = Color(0.616, 0.769, 0.835, 1)
+shader_parameter/awning_a = Color(0.808, 0.361, 0.294, 1)
+shader_parameter/awning_b = Color(0.275, 0.541, 0.58, 1)
+shader_parameter/paving = Color(0.663, 0.643, 0.604, 1)
+shader_parameter/trunk = Color(0.42, 0.302, 0.208, 1)
+shader_parameter/street = Color(0.373, 0.541, 0.333, 1)
+shader_parameter/soil = Color(0.29, 0.204, 0.141, 1)
+shader_parameter/soil_band = Color(0.235, 0.161, 0.11, 1)
+shader_parameter/outline = Color(0.11, 0.08, 0.05, 1)
+
+[sub_resource type="QuadMesh" id="QuadMesh_outside"]
+material = SubResource("ShaderMaterial_outside")
+size = Vector2(1.04, 1.2)
 
 [sub_resource type="Environment" id="Environment_ride"]
 background_mode = 1
@@ -15,85 +45,74 @@ ambient_light_color = Color(0.984314, 0.913725, 0.784314, 1)
 ambient_light_energy = 0.55
 tonemap_mode = 2
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_outside"]
-shader = ExtResource("6_outside")
-
-[sub_resource type="QuadMesh" id="QuadMesh_outside"]
-material = SubResource("ShaderMaterial_outside")
-size = Vector2(1.04, 1.2)
-
-[node name="LiftRide" type="Node3D"]
+[node name="LiftRide" type="Node3D" unique_id=494984163]
 script = ExtResource("1_ride")
 
-[node name="Elevator" parent="." instance=ExtResource("2_elevator")]
+[node name="Elevator" parent="." unique_id=510565866 instance=ExtResource("2_elevator")]
 
-[node name="LiftCarInterior" parent="." instance=ExtResource("3_interior")]
+[node name="LiftCarInterior" parent="." unique_id=137254360 instance=ExtResource("3_interior")]
 
-[node name="LiftShaftLanding" parent="." instance=ExtResource("4_landing")]
+[node name="LiftShaftLanding" parent="." unique_id=913182911 instance=ExtResource("4_landing")]
 
-[node name="OutsideView" type="MeshInstance3D" parent="."]
+[node name="OutsideView" type="MeshInstance3D" parent="." unique_id=216712024]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.69, 1.6, 0.09)
 cast_shadow = 0
 mesh = SubResource("QuadMesh_outside")
 
-[node name="IndicatorNumber" type="Label3D" parent="."]
+[node name="IndicatorNumber" type="Label3D" parent="." unique_id=1875330480]
 unique_name_in_owner = true
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -7.272, 2.22, 0.9)
 pixel_size = 0.0022
-modulate = Color(1, 0.706, 0.227, 1)
-shaded = false
 double_sided = false
+modulate = Color(1, 0.706, 0.227, 1)
 text = "G"
 font = ExtResource("5_fredoka")
 font_size = 64
 outline_size = 0
 
-[node name="LandingNumber" type="Label3D" parent="."]
+[node name="LandingNumber" type="Label3D" parent="." unique_id=821982780]
 unique_name_in_owner = true
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -6.69, 2.5, 0.9)
 pixel_size = 0.0025
-modulate = Color(1, 0.706, 0.227, 1)
-shaded = false
 double_sided = false
+modulate = Color(1, 0.706, 0.227, 1)
 text = "G"
 font = ExtResource("5_fredoka")
 font_size = 64
 outline_size = 0
 
-[node name="CapacityText" type="Label3D" parent="."]
+[node name="CapacityText" type="Label3D" parent="." unique_id=1806211624]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -7.58, 1.62, 1.638)
 pixel_size = 0.001
-modulate = Color(1, 0.706, 0.227, 1)
-shaded = false
 double_sided = false
+modulate = Color(1, 0.706, 0.227, 1)
 text = "8 PERSONS
 630 KG"
 font = ExtResource("5_fredoka")
 font_size = 20
 outline_size = 0
 
-[node name="ShakePivot" type="Node3D" parent="."]
+[node name="ShakePivot" type="Node3D" parent="." unique_id=1481365538]
 unique_name_in_owner = true
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -8.15, 1.4, 0.9)
 
-[node name="RideCamera" type="Camera3D" parent="ShakePivot"]
+[node name="RideCamera" type="Camera3D" parent="ShakePivot" unique_id=1179059920]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 0.992546, -0.121869, 0, 0.121869, 0.992546, 0, 0, 0)
 fov = 84.0
-near = 0.05
 
-[node name="CarLampLight" type="OmniLight3D" parent="."]
+[node name="CarLampLight" type="OmniLight3D" parent="." unique_id=2010631643]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.695, 2.2, 0.9)
 light_color = Color(1, 0.898039, 0.752941, 1)
 light_energy = 1.6
 omni_range = 3.5
 
-[node name="LandingLight" type="OmniLight3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.75, 2.0, 0.9)
+[node name="LandingLight" type="OmniLight3D" parent="." unique_id=1498380459]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.75, 2, 0.9)
 light_color = Color(1, 0.898039, 0.752941, 1)
 light_energy = 0.8
 omni_range = 1.6
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=533261136]
 environment = SubResource("Environment_ride")

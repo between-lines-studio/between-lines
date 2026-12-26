@@ -31,8 +31,7 @@ const _TEXT_META := &"office_text_style"
 ## Every control that draws a focus ring joins this group and has refresh_focus_ring(), which
 ## redraws it when the focus-visible state changes.
 const FOCUS_RING_GROUP := &"office_focus_ring"
-## Keyboard and controller moves that show the focus ring again. Page Up and Page Down jump
-## a chapter on the floor directory.
+## Keyboard and controller moves that show the focus ring again.
 const NAVIGATION_ACTIONS: Array[StringName] = [
 	&"ui_up",
 	&"ui_down",
@@ -40,8 +39,6 @@ const NAVIGATION_ACTIONS: Array[StringName] = [
 	&"ui_right",
 	&"ui_focus_next",
 	&"ui_focus_prev",
-	&"ui_page_up",
-	&"ui_page_down",
 ]
 ## A mouse must move at least this far (logical px) from where it rested at the last
 ## navigation input to hide the rings, so a resting or jittery mouse can't hide them.

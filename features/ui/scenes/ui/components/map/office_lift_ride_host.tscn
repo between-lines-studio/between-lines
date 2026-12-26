@@ -1,8 +1,8 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://c2v11flleo7nq"]
 
-[ext_resource type="Script" path="res://features/ui/scripts/ui/components/office_lift_ride_host.gd" id="1"]
+[ext_resource type="Script" uid="uid://bma060q8ca43u" path="res://features/ui/scripts/ui/components/map/office_lift_ride_host.gd" id="1"]
 
-[node name="LiftRideHost" type="Control"]
+[node name="LiftRideHost" type="Control" unique_id=549187541]
 visible = false
 layout_mode = 3
 anchors_preset = 15
@@ -12,7 +12,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1")
 
-[node name="Stage" type="SubViewportContainer" parent="."]
+[node name="Stage" type="SubViewportContainer" parent="." unique_id=537051198]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 15
@@ -23,12 +23,14 @@ grow_vertical = 2
 mouse_filter = 2
 stretch = true
 
-[node name="StageViewport" type="SubViewport" parent="Stage"]
+[node name="StageViewport" type="SubViewport" parent="Stage" unique_id=884730437]
 unique_name_in_owner = true
 own_world_3d = true
 handle_input_locally = false
+size = Vector2i(1280, 720)
+render_target_update_mode = 0
 
-[node name="RidePlate" type="PanelContainer" parent="."]
+[node name="RidePlate" type="PanelContainer" parent="." unique_id=2131677815]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 7
@@ -42,45 +44,45 @@ grow_vertical = 0
 mouse_filter = 2
 theme_type_variation = &"RidePlate"
 
-[node name="Column" type="VBoxContainer" parent="RidePlate"]
+[node name="Column" type="VBoxContainer" parent="RidePlate" unique_id=350370647]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 4
 
-[node name="Title" type="Label" parent="RidePlate/Column"]
+[node name="Title" type="Label" parent="RidePlate/Column" unique_id=886104547]
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"RidePlateTitle"
 horizontal_alignment = 1
 uppercase = true
 
-[node name="Live" type="Label" parent="RidePlate/Column"]
+[node name="Live" type="Label" parent="RidePlate/Column" unique_id=568879258]
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"RidePlateText"
 horizontal_alignment = 1
 
-[node name="Skip" type="Label" parent="RidePlate/Column"]
+[node name="Skip" type="Label" parent="RidePlate/Column" unique_id=1189768010]
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"RidePlateQuiet"
 horizontal_alignment = 1
 
-[node name="Back" type="Label" parent="RidePlate/Column"]
+[node name="Back" type="Label" parent="RidePlate/Column" unique_id=681945282]
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"RidePlateQuiet"
 horizontal_alignment = 1
 
-[node name="Loading" type="Label" parent="RidePlate/Column"]
+[node name="Loading" type="Label" parent="RidePlate/Column" unique_id=1611372930]
 unique_name_in_owner = true
 visible = false
-accessibility_live = 1
 layout_mode = 2
+accessibility_live = 1
 theme_type_variation = &"RidePlateText"
 horizontal_alignment = 1
 
-[node name="Fade" type="ColorRect" parent="."]
+[node name="Fade" type="ColorRect" parent="." unique_id=764504461]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 15

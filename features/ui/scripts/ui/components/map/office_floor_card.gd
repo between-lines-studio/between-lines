@@ -37,7 +37,7 @@ func _get_minimum_size() -> Vector2:
 
 
 static func top_line(number: int) -> String:
-	return "Floor %02d · CH %d" % [number, FloorDirectory.chapter_for(number)]
+	return "Floor %02d" % number
 
 
 ## The guidance line for a state; blocking is the floor to get approved for a locked one.
@@ -71,23 +71,6 @@ static func request_kind(number: int, index: int) -> String:
 	return kinds[index - 1]
 
 
-## The note a focused request shows: its first listed kind's description.
-static func request_description(kind: String) -> String:
-	var first := kind.split(",")[0].split(" and ")[0].strip_edges()
-	match first:
-		"Guided":
-			return "Someone points to where to start. Not to the answer."
-		"Act":
-			return "Read the request, act, run the code and check."
-		"Explain":
-			return "After the check, answer a question about what the code did."
-		"Debug":
-			return "Starts with a wrong result. Find the faulty value."
-		"Main request":
-			return "The floor's main request."
-	return ""
-
-
 ## "C1 Guided · C2 Act · C3 Act · C4 Explain"; the focused request (1-4) is underlined.
 static func request_line(number: int, focused: int = 0) -> String:
 	var parts := PackedStringArray()
@@ -98,15 +81,13 @@ static func request_line(number: int, focused: int = 0) -> String:
 
 
 ## Shows a floor. note replaces the state's guidance line when it isn't empty; focused_request
-## (1-4) underlines that request and shows its description as the note. extra adds lines under
-## the note (a chapter end's).
+## (1-4) underlines that request and shows its instruction from the floor file as the note.
 func show_floor(
 	number: int,
 	state: OfficeFloorNode.Progress,
 	blocking: int,
 	note: String = "",
-	focused_request: int = 0,
-	extra: String = ""
+	focused_request: int = 0
 ) -> void:
 	_set_text(_top, top_line(number))
 	_set_text(_name, FloorDirectory.title_for(number))
@@ -120,12 +101,10 @@ func show_floor(
 	_requests.text = request_line(number, focused_request)
 	var shown := note
 	if shown.is_empty() and focused_request > 0:
-		var kinds := FloorDirectory.challenge_kinds_for(number)
-		if focused_request <= kinds.size():
-			shown = request_description(kinds[focused_request - 1])
+		shown = FloorDirectory.challenge_instruction(number, focused_request)
 	if shown.is_empty():
 		shown = note_for(state, blocking)
-	_set_text(_note, shown if extra.is_empty() else shown + "\n" + extra)
+	_set_text(_note, shown)
 
 
 ## Shows START (the Lift Lobby) with note as its guidance line.

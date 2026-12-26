@@ -1,6 +1,6 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://features/ui/scripts/ui/components/office_floor_node.gd" id="1"]
+[ext_resource type="Script" path="res://features/ui/scripts/ui/components/map/office_floor_node.gd" id="1"]
 [ext_resource type="Texture2D" path="res://features/ui/assets/ui/map/level_map_hub.svg" id="hub"]
 [ext_resource type="Texture2D" path="res://features/ui/assets/ui/map/disc_shadow.png" id="shadow"]
 [ext_resource type="Texture2D" path="res://features/ui/assets/ui/map/ring_focus.png" id="focus"]

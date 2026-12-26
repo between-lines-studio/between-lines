@@ -1,8 +1,8 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3 uid="uid://hq5ljfuamf3r"]
 
-[ext_resource type="Script" path="res://features/ui/scripts/ui/components/office_confirm_memo.gd" id="1"]
+[ext_resource type="Script" uid="uid://mfs8jo1e3asw" path="res://features/ui/scripts/ui/components/office_confirm_memo.gd" id="1"]
 
-[node name="OfficeConfirmMemo" type="Control"]
+[node name="OfficeConfirmMemo" type="Control" unique_id=1282373284]
 visible = false
 layout_mode = 3
 anchors_preset = 15

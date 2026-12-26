@@ -1,6 +1,6 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://features/ui/scripts/ui/components/office_floor_node.gd" id="1"]
+[ext_resource type="Script" path="res://features/ui/scripts/ui/components/map/office_floor_node.gd" id="1"]
 [ext_resource type="Texture2D" path="res://features/ui/assets/ui/map/request_refused.png" id="refused"]
 [ext_resource type="Texture2D" path="res://features/ui/assets/ui/map/request_open.png" id="open"]
 [ext_resource type="Texture2D" path="res://features/ui/assets/ui/map/badge_approved.png" id="done"]
@@ -112,8 +112,3 @@ theme_type_variation = &"FocusTagTitle"
 layout_mode = 2
 size_flags_vertical = 4
 theme_type_variation = &"FocusTagWord"
-
-[node name="Extra" type="Label" parent="Tag/Lines"]
-visible = false
-layout_mode = 2
-theme_type_variation = &"FocusTagTitle"

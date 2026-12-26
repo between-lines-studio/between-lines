@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bgrrrgeugcjrx"
-path="res://.godot/imported/ring_chapter_end.png-f377f60eca2be5e4ce4bb08047cef1e0.ctex"
+uid="uid://m4rvuy0c7a2e"
+path="res://.godot/imported/paper_button_primary_pressed.png-ecaef3ad3be3f623e556d1490ccaa4b8.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://features/ui/assets/ui/map/ring_chapter_end.png"
-dest_files=["res://.godot/imported/ring_chapter_end.png-f377f60eca2be5e4ce4bb08047cef1e0.ctex"]
+source_file="res://features/ui/assets/ui/buttons/paper_button_primary_pressed.png"
+dest_files=["res://.godot/imported/paper_button_primary_pressed.png-ecaef3ad3be3f623e556d1490ccaa4b8.ctex"]
 
 [params]
 

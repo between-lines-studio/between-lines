@@ -1,6 +1,6 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://features/ui/scripts/ui/components/office_floor_node.gd" id="1"]
+[ext_resource type="Script" path="res://features/ui/scripts/ui/components/map/office_floor_node.gd" id="1"]
 [ext_resource type="Texture2D" path="res://features/ui/assets/ui/map/disc_locked.png" id="d0"]
 [ext_resource type="Texture2D" path="res://features/ui/assets/ui/map/disc_open.png" id="d1"]
 [ext_resource type="Texture2D" path="res://features/ui/assets/ui/map/disc_next_up.png" id="d2"]
@@ -12,7 +12,6 @@
 [ext_resource type="Texture2D" path="res://features/ui/assets/ui/map/badge_approved.png" id="b3"]
 [ext_resource type="Texture2D" path="res://features/ui/assets/ui/map/badge_not_ready.png" id="b4"]
 [ext_resource type="Texture2D" path="res://features/ui/assets/ui/map/disc_shadow.png" id="shadow"]
-[ext_resource type="Texture2D" path="res://features/ui/assets/ui/map/ring_chapter_end.png" id="end"]
 [ext_resource type="Texture2D" path="res://features/ui/assets/ui/map/ring_segments.png" id="segments"]
 [ext_resource type="Texture2D" path="res://features/ui/assets/ui/map/ring_focus.png" id="focus"]
 
@@ -56,20 +55,6 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2
 texture = ExtResource("d0")
-expand_mode = 1
-
-[node name="EndRing" type="TextureRect" parent="Body"]
-visible = false
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -8.0
-offset_top = -8.0
-offset_right = 8.0
-offset_bottom = 8.0
-mouse_filter = 2
-texture = ExtResource("end")
 expand_mode = 1
 
 [node name="Segments" type="TextureRect" parent="Body"]
@@ -162,8 +147,3 @@ theme_type_variation = &"FocusTagTitle"
 layout_mode = 2
 size_flags_vertical = 4
 theme_type_variation = &"FocusTagWord"
-
-[node name="Extra" type="Label" parent="Tag/Lines"]
-visible = false
-layout_mode = 2
-theme_type_variation = &"FocusTagTitle"

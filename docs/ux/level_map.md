@@ -11,6 +11,15 @@ skills. Several code comments cite sections of this file ("Purpose", "Components
 "Components" and "Copy". The tile anatomy is replaced by **Floor node anatomy**, and **Floor card**
 is a subsection of Components. Update those comments when the screen is rebuilt.
 
+> **Update (BLS-53): no chapters on the map.** The map is one continuous tree of floors and
+> their C1-C4 challenges. Removed: the chapter tags on the board, the toolbar's "← CH", START
+> and "CH →" buttons (the toolbar is only OVERVIEW now), Page Up / Page Down and LB / RB chapter
+> jumps (and the `map_prev_chapter` / `map_next_chapter` input actions), the bigger chapter-end
+> floors with their second ring, the "End of Chapter" and "back on the trunk" lines, "CH n" on the
+> card ("FLOOR 04" only), and the chapter data in `FloorDirectory`. The hint band has four items:
+> Move, Go, Back, Overview. The START stop on the map and the Home key still go to the Lift Lobby.
+> Chapter wording further down in this file describes the earlier design.
+
 ## Purpose
 
 The player picks a floor to work on, sees what is open, what is done and what comes next, and reads
@@ -43,7 +52,7 @@ node on its branch. Each floor's four requests (C1-C4) are small sub-nodes that 
 | | · C3 Act · C4 Expl.| | |   (o)(o)   5           mainly vertically       |  |
 | | note (2 ln)        | | | [ status note strip, only while a note shows ] |  |
 | |                    | | +--------------------------------------------------+ |
-| |                    | | | hint band (opaque): Move  Go  Back  Chapter  Overview |
+| |                    | | | hint band (opaque): Move  Go  Back  Overview |
 | +--------------------+ | +--------------------------------------------------+  |
 | [  -> GO TO FLOOR   ]  |   office dressing visible in the 24 px margin          |
 | [  <- BACK          ]  |                                                        |
@@ -371,11 +380,14 @@ The screen is scenes, a Godot Theme and Blender art; no script builds or styles 
 | --- | --- | --- |
 | Theme | `features/ui/resources/themes/level_map_theme.tres` | every map style as a type variation (`MapBoard`, `MapRail`, `FloorCard`, `TagNextUp`, `FloorNumber`, `RidePlate`, ...), with the font variations in `features/ui/resources/fonts/`. Applied on the `LevelMap` root only, so the shared menu components keep their own look. `large_text` swaps in a copy with sizes up to 24 px ×1.2 (`LevelMap.large_text_theme`) |
 | Screen | `features/ui/scenes/ui/menus/level_map.tscn` | rail, board, toolbar, KEY, hint band, status note, lift backdrop, dim, ink, intro skip plate and the overview announcer, laid out with anchors and containers |
-| Board | `features/ui/scenes/ui/components/office_floor_map.tscn` | the whole tree at its canvas positions: ledger, washes, trunk and boughs (tapered `Line2D`), stubs, connectors, twigs, chapter tags, START, 30 floors and 120 requests. Each stop's arrow neighbours are set in the scene. `OfficeFloorMap` only moves the camera, shows states and asks to enter |
+| Board | `features/ui/scenes/ui/components/map/office_floor_map.tscn` | the whole tree at its canvas positions: ledger, washes, trunk and boughs (tapered `Line2D`), stubs, connectors, twigs, chapter tags, START, 30 floors and 120 requests. Each stop's arrow neighbours are set in the scene. `OfficeFloorMap` only moves the camera, shows states and asks to enter |
 | Stops | `office_floor_node.tscn`, `office_request_node.tscn`, `office_map_hub.tscn` | one script, `OfficeFloorNode`, swaps each state's disc, badge and number style |
 | Card, KEY, ride plate | `office_floor_card.tscn`, `office_map_key.tscn`, `office_lift_ride_host.tscn` | the scripts only fill in text |
 | Art | `features/ui/assets/ui/map/*.png` | rendered from `art_source/ui/level_map/level_map_ui.blend` (run its `build_level_map_ui` text block to re-render). The START dial is still `level_map_hub.svg` |
 | Buttons | `features/ui/resources/themes/office_theme.tres` | the shared `OfficePaperButton` looks for every screen: `PaperButton`, `PaperButtonPrimary`, `PaperButtonPrimaryOnPaper`, `PaperButtonIcon`, `PaperButtonItem` and `PaperButtonItemPrimary` (styles, colours, font, focus rings, badge). It is the project theme (Project Settings, GUI, Theme, Custom), so buttons built in code get it too. Icons are `features/ui/assets/ui/icons/*.png`, rendered from `art_source/ui/office_icons/office_icons.blend` (text block `build_office_icons`). The button script picks the variation and draws only the focus rings, badge and ON/OFF word. GO TO FLOOR and BACK use the left-aligned item layout, like the main menu rail |
+| Map buttons | `features/ui/scenes/ui/components/map/map_button.tscn` | a plain Button with no script; every look is in `level_map_theme.tres`: `MapButton` (paper textures, ink font and icon colours, focus ring), `MapToolButton` (the 14 px toolbar: CH, START, CH, OVERVIEW) and `MapRailButton` (left-aligned GO TO FLOOR and BACK). Each instance sets only its text, icon and variation; `level_map.gd` connects `pressed`, and swaps the Overview icon. The paper and focus-ring PNGs are in `features/ui/assets/ui/buttons/`, rendered from `art_source/ui/buttons/paper_buttons.blend` (text block `build_paper_buttons`). Other screens still use the scripted `OfficePaperButton` |
+
+The map's component scenes are in `features/ui/scenes/ui/components/map/` and their scripts in `features/ui/scripts/ui/components/map/`.
 
 To move a floor or reshape a branch, edit `office_floor_map.tscn` in the editor: the scene is the source of truth, and the connectors and neighbours next to it change by hand with it.
 
@@ -573,15 +585,13 @@ No timers, scores, star ratings, or hints about the answer appear anywhere on th
   Explain". Segment labels: "Guided", "Act", "Explain", "Debug", "Main + Explain", "Debug + Main +
   Explain". The full guide text ("Debug, Main request, and Explain") goes in the sub-node's
   accessible description.
-- Request descriptions (note line when a sub-node is focused, from the guide's rules; each fits 2
-  lines at `large_text`):
-  - Guided: "Someone points to where to start. Not to the answer."
-  - Act: "Read the request, act, run the code and check."
-  - Explain: "After the check, answer a question about what the code did."
-  - Debug: "Starts with a wrong result. Find the faulty value."
-  - Main request: "The floor's main request." (see Open question 5)
-  - The line "Requests run in order. GO TO FLOOR starts at C1." is in the sub-node's accessible
-    description and the KEY tooltip, not the note (it would not fit the 2-line limit).
+- Request note (note line when a sub-node is focused): that challenge's own `instruction` from
+  the floor file, `features/puzzles/resources/puzzles/floors/floor_NN.tres` (read through
+  `FloorDirectory.challenge_instruction`), for example "Read the badge request. Place two badge
+  tokens by the counter. Run and check." The card caps it at five lines with an ellipsis; the
+  sub-node's accessible description has the full text plus "Requests run in order. GO TO FLOOR
+  starts at C1.". The floor's room name, objective, concept and request kinds come from the same
+  file, so the map, the floor and the office memo always show the same words.
 - Hint band, five items in one row, 20 px between items: "Move", "Go", "Back", "Chapter",
   "Overview". Keyboard caps (one cap each): "ARROWS", "ENTER", "ESC", "PG UP/DN", "Z". Controller
   caps: D-pad icon, (A), (B), "LB/RB", (Y). No START hint: the START button covers it, and its tooltip

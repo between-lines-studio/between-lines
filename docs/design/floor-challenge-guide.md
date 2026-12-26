@@ -600,7 +600,7 @@ else:
 | Detail | Description |
 |---|---|
 | Objective | Send service tickets to the correct lane. |
-| Concept | elif. |
+| Concept | Chained conditions. |
 | Props | Numbered tickets, three lane signs, routing board. |
 | Obstacle | Boxes narrow the route. Take the marked alternate aisle. |
 
@@ -822,7 +822,7 @@ if badge == 1 or escort == 1:
 | Detail | Description |
 |---|---|
 | Objective | Process print jobs with a known number of repetitions. |
-| Concept | Counted for loop using range. |
+| Concept | Counted for loop. |
 | Props | Copier, job cards, output counter. |
 | Obstacle | A service cart blocks the copier approach. Use the marked service path. |
 
@@ -1291,7 +1291,7 @@ picked = stock[1]
 | Detail | Description |
 |---|---|
 | Objective | Add new stock records as deliveries arrive. |
-| Concept | append. |
+| Concept | Adding an item to the end of a list. |
 | Props | Incoming-record tray, stock slots, item tokens. |
 | Obstacle | A cart narrows the passage. Take the side aisle. |
 
@@ -1355,7 +1355,7 @@ for i in range(2):
 | Detail | Description |
 |---|---|
 | Objective | Find the number of records in each collection. |
-| Concept | len. |
+| Concept | List length. |
 | Props | Inventory rack, entry markers, count display. |
 | Obstacle | An alarm is noisy but leaves labels visible. Take the quiet side route. |
 
@@ -1416,7 +1416,7 @@ while count < len(stock):
 | Detail | Description |
 |---|---|
 | Objective | Visit every record and calculate the total quantity. |
-| Concept | for item in list. Reuses loops and accumulation. |
+| Concept | Looping over a list and accumulating a total. |
 | Props | Stock cards, labeled bins, running-total board. |
 | Obstacle | Lights flicker on the main aisle. Use the emergency-lit side route. |
 

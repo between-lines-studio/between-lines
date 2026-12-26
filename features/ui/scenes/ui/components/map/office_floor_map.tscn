@@ -1,13 +1,12 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://bp5st12diritu"]
 
-[ext_resource type="Script" path="res://features/ui/scripts/ui/components/office_floor_map.gd" id="1_5d870"]
-[ext_resource type="Texture2D" path="res://features/ui/assets/ui/map/line_dash.png" id="2_3j4mq"]
-[ext_resource type="Texture2D" path="res://features/ui/assets/ui/map/line_dot.png" id="3_x1uej"]
-[ext_resource type="Texture2D" path="res://features/ui/assets/ui/map/ledger_rule.png" id="4_kpk5d"]
-[ext_resource type="Texture2D" path="res://features/ui/assets/ui/map/glyph_lock.png" id="5_cm3ax"]
-[ext_resource type="PackedScene" path="res://features/ui/scenes/ui/components/office_request_node.tscn" id="6_apfme"]
-[ext_resource type="PackedScene" path="res://features/ui/scenes/ui/components/office_map_hub.tscn" id="11_qocrh"]
-[ext_resource type="PackedScene" path="res://features/ui/scenes/ui/components/office_floor_node.tscn" id="12_m51e2"]
+[ext_resource type="Script" uid="uid://bg5rsjroq5pia" path="res://features/ui/scripts/ui/components/map/office_floor_map.gd" id="1_5d870"]
+[ext_resource type="Texture2D" uid="uid://bsh2gshpcoyly" path="res://features/ui/assets/ui/map/line_dash.png" id="2_3j4mq"]
+[ext_resource type="Texture2D" uid="uid://cr4vkg5fut48n" path="res://features/ui/assets/ui/map/line_dot.png" id="3_x1uej"]
+[ext_resource type="Texture2D" uid="uid://dqol2p5l0jre6" path="res://features/ui/assets/ui/map/ledger_rule.png" id="4_kpk5d"]
+[ext_resource type="PackedScene" path="res://features/ui/scenes/ui/components/map/office_request_node.tscn" id="6_apfme"]
+[ext_resource type="PackedScene" path="res://features/ui/scenes/ui/components/map/office_map_hub.tscn" id="11_qocrh"]
+[ext_resource type="PackedScene" path="res://features/ui/scenes/ui/components/map/office_floor_node.tscn" id="12_m51e2"]
 
 [sub_resource type="Curve" id="Curve_y1eg2"]
 _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.53846157), 0.0, 0.0, 0, 0]
@@ -72,7 +71,7 @@ point_count = 2
 [node name="FloorMap" type="Control" unique_id=2098372044]
 clip_contents = true
 layout_mode = 3
-anchors_preset = 0
+anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 script = ExtResource("1_5d870")
@@ -85,10 +84,10 @@ mouse_filter = 2
 
 [node name="Ledger" type="TextureRect" parent="Canvas" unique_id=218568505]
 layout_mode = 0
-offset_left = -3000.0
-offset_top = -3504.0
-offset_right = 3000.0
-offset_bottom = 1008.0
+offset_left = -3036.0
+offset_top = -2292.0
+offset_right = 2964.0
+offset_bottom = 2220.0
 mouse_filter = 2
 texture = ExtResource("4_kpk5d")
 stretch_mode = 1
@@ -1429,274 +1428,29 @@ default_color = Color(0.7882353, 0.65882355, 0.41568628, 1)
 joint_mode = 2
 antialiased = true
 
-[node name="ChapterTags" type="Control" parent="Canvas" unique_id=1990481234]
-anchors_preset = 0
-mouse_filter = 2
-
-[node name="Chapter1" type="PanelContainer" parent="Canvas/ChapterTags" unique_id=756480651]
-custom_minimum_size = Vector2(64, 28)
-layout_mode = 0
-offset_left = 110.0
-offset_top = -80.0
-offset_right = 110.0
-offset_bottom = -80.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-theme_type_variation = &"ChapterTag"
-metadata/floor = 1
-
-[node name="Row" type="HBoxContainer" parent="Canvas/ChapterTags/Chapter1" unique_id=1239051865]
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/separation = 4
-alignment = 1
-
-[node name="Text" type="Label" parent="Canvas/ChapterTags/Chapter1/Row" unique_id=139868935]
-layout_mode = 2
-theme_type_variation = &"ChapterTagText"
-text = "CH 1"
-
-[node name="Lock" type="TextureRect" parent="Canvas/ChapterTags/Chapter1/Row" unique_id=882861753]
-visible = false
-self_modulate = Color(0.9607843, 0.78431374, 0.25882354, 1)
-custom_minimum_size = Vector2(14, 14)
-layout_mode = 2
-size_flags_vertical = 4
-mouse_filter = 2
-texture = ExtResource("5_cm3ax")
-expand_mode = 1
-
-[node name="Chapter2" type="PanelContainer" parent="Canvas/ChapterTags" unique_id=1636818026]
-custom_minimum_size = Vector2(64, 28)
-layout_mode = 0
-offset_left = -557.0
-offset_top = -1875.0
-offset_right = -557.0
-offset_bottom = -1875.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-theme_type_variation = &"ChapterTag"
-metadata/floor = 9
-
-[node name="Row" type="HBoxContainer" parent="Canvas/ChapterTags/Chapter2" unique_id=1058578057]
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/separation = 4
-alignment = 1
-
-[node name="Text" type="Label" parent="Canvas/ChapterTags/Chapter2/Row" unique_id=1799469898]
-layout_mode = 2
-theme_type_variation = &"ChapterTagText"
-text = "CH 2"
-
-[node name="Lock" type="TextureRect" parent="Canvas/ChapterTags/Chapter2/Row" unique_id=304629638]
-visible = false
-self_modulate = Color(0.9607843, 0.78431374, 0.25882354, 1)
-custom_minimum_size = Vector2(14, 14)
-layout_mode = 2
-size_flags_vertical = 4
-mouse_filter = 2
-texture = ExtResource("5_cm3ax")
-expand_mode = 1
-
-[node name="Chapter3" type="PanelContainer" parent="Canvas/ChapterTags" unique_id=1825028799]
-custom_minimum_size = Vector2(64, 28)
-layout_mode = 0
-offset_left = 442.0
-offset_top = -2012.0
-offset_right = 442.0
-offset_bottom = -2012.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-theme_type_variation = &"ChapterTag"
-metadata/floor = 14
-
-[node name="Row" type="HBoxContainer" parent="Canvas/ChapterTags/Chapter3" unique_id=836028743]
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/separation = 4
-alignment = 1
-
-[node name="Text" type="Label" parent="Canvas/ChapterTags/Chapter3/Row" unique_id=1952110443]
-layout_mode = 2
-theme_type_variation = &"ChapterTagText"
-text = "CH 3"
-
-[node name="Lock" type="TextureRect" parent="Canvas/ChapterTags/Chapter3/Row" unique_id=953323119]
-visible = false
-self_modulate = Color(0.9607843, 0.78431374, 0.25882354, 1)
-custom_minimum_size = Vector2(14, 14)
-layout_mode = 2
-size_flags_vertical = 4
-mouse_filter = 2
-texture = ExtResource("5_cm3ax")
-expand_mode = 1
-
-[node name="Chapter4" type="PanelContainer" parent="Canvas/ChapterTags" unique_id=817787839]
-custom_minimum_size = Vector2(64, 28)
-layout_mode = 0
-offset_left = -786.0
-offset_top = -2681.0
-offset_right = -786.0
-offset_bottom = -2681.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-theme_type_variation = &"ChapterTag"
-metadata/floor = 18
-
-[node name="Row" type="HBoxContainer" parent="Canvas/ChapterTags/Chapter4" unique_id=2025904113]
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/separation = 4
-alignment = 1
-
-[node name="Text" type="Label" parent="Canvas/ChapterTags/Chapter4/Row" unique_id=357874132]
-layout_mode = 2
-theme_type_variation = &"ChapterTagText"
-text = "CH 4"
-
-[node name="Lock" type="TextureRect" parent="Canvas/ChapterTags/Chapter4/Row" unique_id=1010732665]
-visible = false
-self_modulate = Color(0.9607843, 0.78431374, 0.25882354, 1)
-custom_minimum_size = Vector2(14, 14)
-layout_mode = 2
-size_flags_vertical = 4
-mouse_filter = 2
-texture = ExtResource("5_cm3ax")
-expand_mode = 1
-
-[node name="Chapter5" type="PanelContainer" parent="Canvas/ChapterTags" unique_id=1605495954]
-custom_minimum_size = Vector2(64, 28)
-layout_mode = 0
-offset_left = -50.0
-offset_top = -2280.0
-offset_right = -50.0
-offset_bottom = -2280.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-theme_type_variation = &"ChapterTag"
-metadata/floor = 25
-
-[node name="Row" type="HBoxContainer" parent="Canvas/ChapterTags/Chapter5" unique_id=390285998]
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/separation = 4
-alignment = 1
-
-[node name="Text" type="Label" parent="Canvas/ChapterTags/Chapter5/Row" unique_id=1514810838]
-layout_mode = 2
-theme_type_variation = &"ChapterTagText"
-text = "CH 5"
-
-[node name="Lock" type="TextureRect" parent="Canvas/ChapterTags/Chapter5/Row" unique_id=1369352250]
-visible = false
-self_modulate = Color(0.9607843, 0.78431374, 0.25882354, 1)
-custom_minimum_size = Vector2(14, 14)
-layout_mode = 2
-size_flags_vertical = 4
-mouse_filter = 2
-texture = ExtResource("5_cm3ax")
-expand_mode = 1
-
-[node name="Chapter6" type="PanelContainer" parent="Canvas/ChapterTags" unique_id=823977567]
-custom_minimum_size = Vector2(64, 28)
-layout_mode = 0
-offset_left = 251.0
-offset_top = -2585.0
-offset_right = 251.0
-offset_bottom = -2585.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-theme_type_variation = &"ChapterTag"
-metadata/floor = 26
-
-[node name="Row" type="HBoxContainer" parent="Canvas/ChapterTags/Chapter6" unique_id=148703361]
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/separation = 4
-alignment = 1
-
-[node name="Text" type="Label" parent="Canvas/ChapterTags/Chapter6/Row" unique_id=1511718276]
-layout_mode = 2
-theme_type_variation = &"ChapterTagText"
-text = "CH 6"
-
-[node name="Lock" type="TextureRect" parent="Canvas/ChapterTags/Chapter6/Row" unique_id=130345941]
-visible = false
-self_modulate = Color(0.9607843, 0.78431374, 0.25882354, 1)
-custom_minimum_size = Vector2(14, 14)
-layout_mode = 2
-size_flags_vertical = 4
-mouse_filter = 2
-texture = ExtResource("5_cm3ax")
-expand_mode = 1
-
-[node name="Chapter7" type="PanelContainer" parent="Canvas/ChapterTags" unique_id=1645349175]
-custom_minimum_size = Vector2(64, 28)
-layout_mode = 0
-offset_left = -130.0
-offset_top = -2640.0
-offset_right = -130.0
-offset_bottom = -2640.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-theme_type_variation = &"ChapterTag"
-metadata/floor = 28
-
-[node name="Row" type="HBoxContainer" parent="Canvas/ChapterTags/Chapter7" unique_id=1551406619]
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/separation = 4
-alignment = 1
-
-[node name="Text" type="Label" parent="Canvas/ChapterTags/Chapter7/Row" unique_id=1096867689]
-layout_mode = 2
-theme_type_variation = &"ChapterTagText"
-text = "CH 7"
-
-[node name="Lock" type="TextureRect" parent="Canvas/ChapterTags/Chapter7/Row" unique_id=1039506954]
-visible = false
-self_modulate = Color(0.9607843, 0.78431374, 0.25882354, 1)
-custom_minimum_size = Vector2(14, 14)
-layout_mode = 2
-size_flags_vertical = 4
-mouse_filter = 2
-texture = ExtResource("5_cm3ax")
-expand_mode = 1
-
 [node name="Requests" type="Control" parent="Canvas" unique_id=1643370469]
 anchors_preset = 0
 mouse_filter = 2
 
-[node name="Floor01C1" type="Control" parent="Canvas/Requests" unique_id=574756719 instance=ExtResource("6_apfme")]
-custom_minimum_size = Vector2(40, 40)
+[node name="Floor01C1" parent="Canvas/Requests" unique_id=574756719 instance=ExtResource("6_apfme")]
+layout_mode = 0
 offset_left = -142.1922
 offset_top = -162.0347
 offset_right = -102.1922
 offset_bottom = -122.0347
-pivot_offset = Vector2(20, 20)
 focus_neighbor_left = NodePath(".")
 focus_neighbor_top = NodePath("../../Requests/Floor01C2")
 focus_neighbor_right = NodePath("../../Floors/Floor01")
 focus_neighbor_bottom = NodePath(".")
 floor_number = 1
-request_index = 1
 away = Vector2(-0.6691306, 0.7431448)
 
-[node name="Floor01C2" type="Control" parent="Canvas/Requests" unique_id=1275546060 instance=ExtResource("6_apfme")]
-custom_minimum_size = Vector2(40, 40)
+[node name="Floor01C2" parent="Canvas/Requests" unique_id=1275546060 instance=ExtResource("6_apfme")]
+layout_mode = 0
 offset_left = -164.97841
 offset_top = -198.50029
 offset_right = -124.97841
 offset_bottom = -158.50029
-pivot_offset = Vector2(20, 20)
 focus_neighbor_left = NodePath(".")
 focus_neighbor_top = NodePath("../../Requests/Floor01C3")
 focus_neighbor_right = NodePath("../../Floors/Floor01")
@@ -1705,13 +1459,12 @@ floor_number = 1
 request_index = 2
 away = Vector2(-0.96126175, 0.27563733)
 
-[node name="Floor01C3" type="Control" parent="Canvas/Requests" unique_id=1704601600 instance=ExtResource("6_apfme")]
-custom_minimum_size = Vector2(40, 40)
+[node name="Floor01C3" parent="Canvas/Requests" unique_id=1704601600 instance=ExtResource("6_apfme")]
+layout_mode = 0
 offset_left = -164.97841
 offset_top = -241.49971
 offset_right = -124.97841
 offset_bottom = -201.49971
-pivot_offset = Vector2(20, 20)
 focus_neighbor_left = NodePath(".")
 focus_neighbor_top = NodePath("../../Requests/Floor01C4")
 focus_neighbor_right = NodePath("../../Floors/Floor01")
@@ -1720,13 +1473,12 @@ floor_number = 1
 request_index = 3
 away = Vector2(-0.96126175, -0.27563733)
 
-[node name="Floor01C4" type="Control" parent="Canvas/Requests" unique_id=1482927258 instance=ExtResource("6_apfme")]
-custom_minimum_size = Vector2(40, 40)
+[node name="Floor01C4" parent="Canvas/Requests" unique_id=1482927258 instance=ExtResource("6_apfme")]
+layout_mode = 0
 offset_left = -142.19218
 offset_top = -277.9653
 offset_right = -102.192184
 offset_bottom = -237.9653
-pivot_offset = Vector2(20, 20)
 focus_neighbor_left = NodePath(".")
 focus_neighbor_top = NodePath(".")
 focus_neighbor_right = NodePath("../../Floors/Floor01")
@@ -1735,28 +1487,25 @@ floor_number = 1
 request_index = 4
 away = Vector2(-0.66913056, -0.74314487)
 
-[node name="Floor02C1" type="Control" parent="Canvas/Requests" unique_id=1492522105 instance=ExtResource("6_apfme")]
-custom_minimum_size = Vector2(40, 40)
+[node name="Floor02C1" parent="Canvas/Requests" unique_id=1492522105 instance=ExtResource("6_apfme")]
+layout_mode = 0
 offset_left = 102.192184
 offset_top = -427.9653
 offset_right = 142.19218
 offset_bottom = -387.9653
-pivot_offset = Vector2(20, 20)
 focus_neighbor_left = NodePath("../../Floors/Floor02")
 focus_neighbor_top = NodePath(".")
 focus_neighbor_right = NodePath(".")
 focus_neighbor_bottom = NodePath("../../Requests/Floor02C2")
 floor_number = 2
-request_index = 1
 away = Vector2(0.66913056, -0.74314487)
 
-[node name="Floor02C2" type="Control" parent="Canvas/Requests" unique_id=1613687201 instance=ExtResource("6_apfme")]
-custom_minimum_size = Vector2(40, 40)
+[node name="Floor02C2" parent="Canvas/Requests" unique_id=1613687201 instance=ExtResource("6_apfme")]
+layout_mode = 0
 offset_left = 124.97841
 offset_top = -391.49973
 offset_right = 164.97841
 offset_bottom = -351.49973
-pivot_offset = Vector2(20, 20)
 focus_neighbor_left = NodePath("../../Floors/Floor02")
 focus_neighbor_top = NodePath("../../Requests/Floor02C1")
 focus_neighbor_right = NodePath(".")
@@ -1765,13 +1514,12 @@ floor_number = 2
 request_index = 2
 away = Vector2(0.96126163, -0.2756375)
 
-[node name="Floor02C3" type="Control" parent="Canvas/Requests" unique_id=302230380 instance=ExtResource("6_apfme")]
-custom_minimum_size = Vector2(40, 40)
+[node name="Floor02C3" parent="Canvas/Requests" unique_id=302230380 instance=ExtResource("6_apfme")]
+layout_mode = 0
 offset_left = 124.97841
 offset_top = -348.50027
 offset_right = 164.97841
 offset_bottom = -308.50027
-pivot_offset = Vector2(20, 20)
 focus_neighbor_left = NodePath("../../Floors/Floor02")
 focus_neighbor_top = NodePath("../../Requests/Floor02C2")
 focus_neighbor_right = NodePath(".")
@@ -1780,13 +1528,12 @@ floor_number = 2
 request_index = 3
 away = Vector2(0.96126163, 0.2756375)
 
-[node name="Floor02C4" type="Control" parent="Canvas/Requests" unique_id=955002708 instance=ExtResource("6_apfme")]
-custom_minimum_size = Vector2(40, 40)
+[node name="Floor02C4" parent="Canvas/Requests" unique_id=955002708 instance=ExtResource("6_apfme")]
+layout_mode = 0
 offset_left = 102.192184
 offset_top = -312.0347
 offset_right = 142.19218
 offset_bottom = -272.0347
-pivot_offset = Vector2(20, 20)
 focus_neighbor_left = NodePath("../../Floors/Floor02")
 focus_neighbor_top = NodePath("../../Requests/Floor02C3")
 focus_neighbor_right = NodePath(".")
@@ -1795,28 +1542,25 @@ floor_number = 2
 request_index = 4
 away = Vector2(0.66913056, 0.74314487)
 
-[node name="Floor03C1" type="Control" parent="Canvas/Requests" unique_id=713073477 instance=ExtResource("6_apfme")]
-custom_minimum_size = Vector2(40, 40)
+[node name="Floor03C1" parent="Canvas/Requests" unique_id=713073477 instance=ExtResource("6_apfme")]
+layout_mode = 0
 offset_left = -142.1922
 offset_top = -462.0347
 offset_right = -102.1922
 offset_bottom = -422.0347
-pivot_offset = Vector2(20, 20)
 focus_neighbor_left = NodePath(".")
 focus_neighbor_top = NodePath("../../Requests/Floor03C2")
 focus_neighbor_right = NodePath("../../Floors/Floor03")
 focus_neighbor_bottom = NodePath(".")
 floor_number = 3
-request_index = 1
 away = Vector2(-0.6691306, 0.7431448)
 
-[node name="Floor03C2" type="Control" parent="Canvas/Requests" unique_id=1256873930 instance=ExtResource("6_apfme")]
-custom_minimum_size = Vector2(40, 40)
+[node name="Floor03C2" parent="Canvas/Requests" unique_id=1256873930 instance=ExtResource("6_apfme")]
+layout_mode = 0
 offset_left = -164.97841
 offset_top = -498.50027
 offset_right = -124.97841
 offset_bottom = -458.50027
-pivot_offset = Vector2(20, 20)
 focus_neighbor_left = NodePath(".")
 focus_neighbor_top = NodePath("../../Requests/Floor03C3")
 focus_neighbor_right = NodePath("../../Floors/Floor03")
@@ -1825,13 +1569,12 @@ floor_number = 3
 request_index = 2
 away = Vector2(-0.96126163, 0.2756375)
 
-[node name="Floor03C3" type="Control" parent="Canvas/Requests" unique_id=554895152 instance=ExtResource("6_apfme")]
-custom_minimum_size = Vector2(40, 40)
+[node name="Floor03C3" parent="Canvas/Requests" unique_id=554895152 instance=ExtResource("6_apfme")]
+layout_mode = 0
 offset_left = -164.97841
 offset_top = -541.4997
 offset_right = -124.97841
 offset_bottom = -501.4997
-pivot_offset = Vector2(20, 20)
 focus_neighbor_left = NodePath(".")
 focus_neighbor_top = NodePath("../../Requests/Floor03C4")
 focus_neighbor_right = NodePath("../../Floors/Floor03")
@@ -1840,13 +1583,12 @@ floor_number = 3
 request_index = 3
 away = Vector2(-0.96126175, -0.27563715)
 
-[node name="Floor03C4" type="Control" parent="Canvas/Requests" unique_id=337933465 instance=ExtResource("6_apfme")]
-custom_minimum_size = Vector2(40, 40)
+[node name="Floor03C4" parent="Canvas/Requests" unique_id=337933465 instance=ExtResource("6_apfme")]
+layout_mode = 0
 offset_left = -142.19218
 offset_top = -577.96533
 offset_right = -102.192184
 offset_bottom = -537.96533
-pivot_offset = Vector2(20, 20)
 focus_neighbor_left = NodePath(".")
 focus_neighbor_top = NodePath(".")
 focus_neighbor_right = NodePath("../../Floors/Floor03")
@@ -1855,28 +1597,25 @@ floor_number = 3
 request_index = 4
 away = Vector2(-0.6691304, -0.74314505)
 
-[node name="Floor04C1" type="Control" parent="Canvas/Requests" unique_id=1156785792 instance=ExtResource("6_apfme")]
-custom_minimum_size = Vector2(40, 40)
+[node name="Floor04C1" parent="Canvas/Requests" unique_id=1156785792 instance=ExtResource("6_apfme")]
+layout_mode = 0
 offset_left = 102.192184
 offset_top = -727.96533
 offset_right = 142.19218
 offset_bottom = -687.96533
-pivot_offset = Vector2(20, 20)
 focus_neighbor_left = NodePath("../../Floors/Floor04")
 focus_neighbor_top = NodePath(".")
 focus_neighbor_right = NodePath(".")
 focus_neighbor_bottom = NodePath("../../Requests/Floor04C2")
 floor_number = 4
-request_index = 1
 away = Vector2(0.6691304, -0.74314505)
 
-[node name="Floor04C2" type="Control" parent="Canvas/Requests" unique_id=237093178 instance=ExtResource("6_apfme")]
-custom_minimum_size = Vector2(40, 40)
+[node name="Floor04C2" parent="Canvas/Requests" unique_id=237093178 instance=ExtResource("6_apfme")]
+layout_mode = 0
 offset_left = 124.97841
 offset_top = -691.4997
 offset_right = 164.97841
 offset_bottom = -651.4997
-pivot_offset = Vector2(20, 20)
 focus_neighbor_left = NodePath("../../Floors/Floor04")
 focus_neighbor_top = NodePath("../../Requests/Floor04C1")
 focus_neighbor_right = NodePath(".")
@@ -1885,13 +1624,12 @@ floor_number = 4
 request_index = 2
 away = Vector2(0.96126175, -0.27563715)
 
-[node name="Floor04C3" type="Control" parent="Canvas/Requests" unique_id=114272618 instance=ExtResource("6_apfme")]
-custom_minimum_size = Vector2(40, 40)
+[node name="Floor04C3" parent="Canvas/Requests" unique_id=114272618 instance=ExtResource("6_apfme")]
+layout_mode = 0
 offset_left = 124.97841
 offset_top = -648.5003
 offset_right = 164.97841
 offset_bottom = -608.5003
-pivot_offset = Vector2(20, 20)
 focus_neighbor_left = NodePath("../../Floors/Floor04")
 focus_neighbor_top = NodePath("../../Requests/Floor04C2")
 focus_neighbor_right = NodePath(".")
@@ -1900,13 +1638,12 @@ floor_number = 4
 request_index = 3
 away = Vector2(0.96126175, 0.27563715)
 
-[node name="Floor04C4" type="Control" parent="Canvas/Requests" unique_id=1833744040 instance=ExtResource("6_apfme")]
-custom_minimum_size = Vector2(40, 40)
+[node name="Floor04C4" parent="Canvas/Requests" unique_id=1833744040 instance=ExtResource("6_apfme")]
+layout_mode = 0
 offset_left = 102.192184
 offset_top = -612.03467
 offset_right = 142.19218
 offset_bottom = -572.03467
-pivot_offset = Vector2(20, 20)
 focus_neighbor_left = NodePath("../../Floors/Floor04")
 focus_neighbor_top = NodePath("../../Requests/Floor04C3")
 focus_neighbor_right = NodePath(".")
@@ -1915,28 +1652,25 @@ floor_number = 4
 request_index = 4
 away = Vector2(0.6691304, 0.74314505)
 
-[node name="Floor05C1" type="Control" parent="Canvas/Requests" unique_id=16210580 instance=ExtResource("6_apfme")]
-custom_minimum_size = Vector2(40, 40)
+[node name="Floor05C1" parent="Canvas/Requests" unique_id=16210580 instance=ExtResource("6_apfme")]
+layout_mode = 0
 offset_left = -142.1922
 offset_top = -762.0347
 offset_right = -102.1922
 offset_bottom = -722.0347
-pivot_offset = Vector2(20, 20)
 focus_neighbor_left = NodePath(".")
 focus_neighbor_top = NodePath("../../Requests/Floor05C2")
 focus_neighbor_right = NodePath("../../Floors/Floor05")
 focus_neighbor_bottom = NodePath(".")
 floor_number = 5
-request_index = 1
 away = Vector2(-0.6691308, 0.74314463)
 
-[node name="Floor05C2" type="Control" parent="Canvas/Requests" unique_id=1887390618 instance=ExtResource("6_apfme")]
-custom_minimum_size = Vector2(40, 40)
+[node name="Floor05C2" parent="Canvas/Requests" unique_id=1887390618 instance=ExtResource("6_apfme")]
+layout_mode = 0
 offset_left = -164.97841
 offset_top = -798.5003
 offset_right = -124.97841
 offset_bottom = -758.5003
-pivot_offset = Vector2(20, 20)
 focus_neighbor_left = NodePath(".")
 focus_neighbor_top = NodePath("../../Requests/Floor05C3")
 focus_neighbor_right = NodePath("../../Floors/Floor05")
@@ -1945,13 +1679,12 @@ floor_number = 5
 request_index = 2
 away = Vector2(-0.96126175, 0.27563715)
 
-[node name="Floor05C3" type="Control" parent="Canvas/Requests" unique_id=13943898 instance=ExtResource("6_apfme")]
-custom_minimum_size = Vector2(40, 40)
+[node name="Floor05C3" parent="Canvas/Requests" unique_id=13943898 instance=ExtResource("6_apfme")]
+layout_mode = 0
 offset_left = -164.97841
 offset_top = -841.4997
 offset_right = -124.97841
 offset_bottom = -801.4997
-pivot_offset = Vector2(20, 20)
 focus_neighbor_left = NodePath(".")
 focus_neighbor_top = NodePath("../../Requests/Floor05C4")
 focus_neighbor_right = NodePath("../../Floors/Floor05")
@@ -1960,13 +1693,12 @@ floor_number = 5
 request_index = 3
 away = Vector2(-0.96126175, -0.27563715)
 
-[node name="Floor05C4" type="Control" parent="Canvas/Requests" unique_id=1353174520 instance=ExtResource("6_apfme")]
-custom_minimum_size = Vector2(40, 40)
+[node name="Floor05C4" parent="Canvas/Requests" unique_id=1353174520 instance=ExtResource("6_apfme")]
+layout_mode = 0
 offset_left = -142.19218
 offset_top = -877.96533
 offset_right = -102.192184
 offset_bottom = -837.96533
-pivot_offset = Vector2(20, 20)
 focus_neighbor_left = NodePath(".")
 focus_neighbor_top = NodePath(".")
 focus_neighbor_right = NodePath("../../Floors/Floor05")
@@ -1975,28 +1707,25 @@ floor_number = 5
 request_index = 4
 away = Vector2(-0.6691304, -0.74314505)
 
-[node name="Floor06C1" type="Control" parent="Canvas/Requests" unique_id=1874657460 instance=ExtResource("6_apfme")]
-custom_minimum_size = Vector2(40, 40)
+[node name="Floor06C1" parent="Canvas/Requests" unique_id=1874657460 instance=ExtResource("6_apfme")]
+layout_mode = 0
 offset_left = 102.192184
 offset_top = -1027.9653
 offset_right = 142.19218
 offset_bottom = -987.96533
-pivot_offset = Vector2(20, 20)
 focus_neighbor_left = NodePath("../../Floors/Floor06")
 focus_neighbor_top = NodePath(".")
 focus_neighbor_right = NodePath(".")
 focus_neighbor_bottom = NodePath("../../Requests/Floor06C2")
 floor_number = 6
-request_index = 1
 away = Vector2(0.6691304, -0.74314505)
 
-[node name="Floor06C2" type="Control" parent="Canvas/Requests" unique_id=889012335 instance=ExtResource("6_apfme")]
-custom_minimum_size = Vector2(40, 40)
+[node name="Floor06C2" parent="Canvas/Requests" unique_id=889012335 instance=ExtResource("6_apfme")]
+layout_mode = 0
 offset_left = 124.97841
 offset_top = -991.4997
 offset_right = 164.97841
 offset_bottom = -951.4997
-pivot_offset = Vector2(20, 20)
 focus_neighbor_left = NodePath("../../Floors/Floor06")
 focus_neighbor_top = NodePath("../../Requests/Floor06C1")
 focus_neighbor_right = NodePath(".")
@@ -2005,13 +1734,12 @@ floor_number = 6
 request_index = 2
 away = Vector2(0.96126175, -0.27563715)
 
-[node name="Floor06C3" type="Control" parent="Canvas/Requests" unique_id=864444250 instance=ExtResource("6_apfme")]
-custom_minimum_size = Vector2(40, 40)
+[node name="Floor06C3" parent="Canvas/Requests" unique_id=864444250 instance=ExtResource("6_apfme")]
+layout_mode = 0
 offset_left = 124.97841
 offset_top = -948.5003
 offset_right = 164.97841
 offset_bottom = -908.5003
-pivot_offset = Vector2(20, 20)
 focus_neighbor_left = NodePath("../../Floors/Floor06")
 focus_neighbor_top = NodePath("../../Requests/Floor06C2")
 focus_neighbor_right = NodePath(".")
@@ -2020,13 +1748,12 @@ floor_number = 6
 request_index = 3
 away = Vector2(0.96126175, 0.27563715)
 
-[node name="Floor06C4" type="Control" parent="Canvas/Requests" unique_id=159961693 instance=ExtResource("6_apfme")]
-custom_minimum_size = Vector2(40, 40)
+[node name="Floor06C4" parent="Canvas/Requests" unique_id=159961693 instance=ExtResource("6_apfme")]
+layout_mode = 0
 offset_left = 102.192184
 offset_top = -912.03467
 offset_right = 142.19218
 offset_bottom = -872.03467
-pivot_offset = Vector2(20, 20)
 focus_neighbor_left = NodePath("../../Floors/Floor06")
 focus_neighbor_top = NodePath("../../Requests/Floor06C3")
 focus_neighbor_right = NodePath(".")
@@ -2035,28 +1762,25 @@ floor_number = 6
 request_index = 4
 away = Vector2(0.6691304, 0.74314505)
 
-[node name="Floor07C1" type="Control" parent="Canvas/Requests" unique_id=531275875 instance=ExtResource("6_apfme")]
-custom_minimum_size = Vector2(40, 40)
+[node name="Floor07C1" parent="Canvas/Requests" unique_id=531275875 instance=ExtResource("6_apfme")]
+layout_mode = 0
 offset_left = -142.1922
 offset_top = -1062.0347
 offset_right = -102.1922
 offset_bottom = -1022.03467
-pivot_offset = Vector2(20, 20)
 focus_neighbor_left = NodePath(".")
 focus_neighbor_top = NodePath("../../Requests/Floor07C2")
 focus_neighbor_right = NodePath("../../Floors/Floor07")
 focus_neighbor_bottom = NodePath(".")
 floor_number = 7
-request_index = 1
 away = Vector2(-0.6691304, 0.743145)
 
-[node name="Floor07C2" type="Control" parent="Canvas/Requests" unique_id=418279491 instance=ExtResource("6_apfme")]
-custom_minimum_size = Vector2(40, 40)
+[node name="Floor07C2" parent="Canvas/Requests" unique_id=418279491 instance=ExtResource("6_apfme")]
+layout_mode = 0
 offset_left = -164.97841
 offset_top = -1098.5002
 offset_right = -124.97841
 offset_bottom = -1058.5002
-pivot_offset = Vector2(20, 20)
 focus_neighbor_left = NodePath(".")
 focus_neighbor_top = NodePath("../../Requests/Floor07C3")
 focus_neighbor_right = NodePath("../../Floors/Floor07")
@@ -2065,13 +1789,12 @@ floor_number = 7
 request_index = 2
 away = Vector2(-0.9612616, 0.27563787)
 
-[node name="Floor07C3" type="Control" parent="Canvas/Requests" unique_id=1522058174 instance=ExtResource("6_apfme")]
-custom_minimum_size = Vector2(40, 40)
+[node name="Floor07C3" parent="Canvas/Requests" unique_id=1522058174 instance=ExtResource("6_apfme")]
+layout_mode = 0
 offset_left = -164.97841
 offset_top = -1141.4998
 offset_right = -124.97841
 offset_bottom = -1101.4998
-pivot_offset = Vector2(20, 20)
 focus_neighbor_left = NodePath(".")
 focus_neighbor_top = NodePath("../../Requests/Floor07C4")
 focus_neighbor_right = NodePath("../../Floors/Floor07")
@@ -2080,13 +1803,12 @@ floor_number = 7
 request_index = 3
 away = Vector2(-0.9612616, -0.27563787)
 
-[node name="Floor07C4" type="Control" parent="Canvas/Requests" unique_id=990478048 instance=ExtResource("6_apfme")]
-custom_minimum_size = Vector2(40, 40)
+[node name="Floor07C4" parent="Canvas/Requests" unique_id=990478048 instance=ExtResource("6_apfme")]
+layout_mode = 0
 offset_left = -142.19218
 offset_top = -1177.9653
 offset_right = -102.192184
 offset_bottom = -1137.9653
-pivot_offset = Vector2(20, 20)
 focus_neighbor_left = NodePath(".")
 focus_neighbor_top = NodePath(".")
 focus_neighbor_right = NodePath("../../Floors/Floor07")
@@ -2095,28 +1817,25 @@ floor_number = 7
 request_index = 4
 away = Vector2(-0.6691304, -0.74314505)
 
-[node name="Floor08C1" type="Control" parent="Canvas/Requests" unique_id=2049529031 instance=ExtResource("6_apfme")]
-custom_minimum_size = Vector2(40, 40)
+[node name="Floor08C1" parent="Canvas/Requests" unique_id=2049529031 instance=ExtResource("6_apfme")]
+layout_mode = 0
 offset_left = 102.192184
 offset_top = -1327.9653
 offset_right = 142.19218
 offset_bottom = -1287.9653
-pivot_offset = Vector2(20, 20)
 focus_neighbor_left = NodePath("../../Floors/Floor08")
 focus_neighbor_top = NodePath(".")
 focus_neighbor_right = NodePath(".")
 focus_neighbor_bottom = NodePath("../../Requests/Floor08C2")
 floor_number = 8
-request_index = 1
 away = Vector2(0.6691304, -0.74314505)
 
-[node name="Floor08C2" type="Control" parent="Canvas/Requests" unique_id=346458472 instance=ExtResource("6_apfme")]
-custom_minimum_size = Vector2(40, 40)
+[node name="Floor08C2" parent="Canvas/Requests" unique_id=346458472 instance=ExtResource("6_apfme")]
+layout_mode = 0
 offset_left = 124.97841
 offset_top = -1291.4998
 offset_right = 164.97841
 offset_bottom = -1251.4998
-pivot_offset = Vector2(20, 20)
 focus_neighbor_left = NodePath("../../Floors/Floor08")
 focus_neighbor_top = NodePath("../../Requests/Floor08C1")
 focus_neighbor_right = NodePath(".")
@@ -2125,13 +1844,12 @@ floor_number = 8
 request_index = 2
 away = Vector2(0.9612616, -0.27563787)
 
-[node name="Floor08C3" type="Control" parent="Canvas/Requests" unique_id=622172411 instance=ExtResource("6_apfme")]
-custom_minimum_size = Vector2(40, 40)
+[node name="Floor08C3" parent="Canvas/Requests" unique_id=622172411 instance=ExtResource("6_apfme")]
+layout_mode = 0
 offset_left = 124.97841
 offset_top = -1248.5002
 offset_right = 164.97841
 offset_bottom = -1208.5002
-pivot_offset = Vector2(20, 20)
 focus_neighbor_left = NodePath("../../Floors/Floor08")
 focus_neighbor_top = NodePath("../../Requests/Floor08C2")
 focus_neighbor_right = NodePath(".")
@@ -2140,13 +1858,12 @@ floor_number = 8
 request_index = 3
 away = Vector2(0.9612616, 0.27563787)
 
-[node name="Floor08C4" type="Control" parent="Canvas/Requests" unique_id=253604360 instance=ExtResource("6_apfme")]
-custom_minimum_size = Vector2(40, 40)
+[node name="Floor08C4" parent="Canvas/Requests" unique_id=253604360 instance=ExtResource("6_apfme")]
+layout_mode = 0
 offset_left = 102.192184
 offset_top = -1212.0347
 offset_right = 142.19218
 offset_bottom = -1172.0347
-pivot_offset = Vector2(20, 20)
 focus_neighbor_left = NodePath("../../Floors/Floor08")
 focus_neighbor_top = NodePath("../../Requests/Floor08C3")
 focus_neighbor_right = NodePath(".")
@@ -2155,28 +1872,25 @@ floor_number = 8
 request_index = 4
 away = Vector2(0.6691304, 0.74314505)
 
-[node name="Floor09C1" type="Control" parent="Canvas/Requests" unique_id=475273525 instance=ExtResource("6_apfme")]
-custom_minimum_size = Vector2(40, 40)
+[node name="Floor09C1" parent="Canvas/Requests" unique_id=475273525 instance=ExtResource("6_apfme")]
+layout_mode = 0
 offset_left = 82.192184
 offset_top = -1517.9653
 offset_right = 122.192184
 offset_bottom = -1477.9653
-pivot_offset = Vector2(20, 20)
 focus_neighbor_left = NodePath("../../Floors/Floor09")
 focus_neighbor_top = NodePath(".")
 focus_neighbor_right = NodePath(".")
 focus_neighbor_bottom = NodePath("../../Requests/Floor09C2")
 floor_number = 9
-request_index = 1
 away = Vector2(0.6691304, -0.74314505)
 
-[node name="Floor09C2" type="Control" parent="Canvas/Requests" unique_id=1431579448 instance=ExtResource("6_apfme")]
-custom_minimum_size = Vector2(40, 40)
+[node name="Floor09C2" parent="Canvas/Requests" unique_id=1431579448 instance=ExtResource("6_apfme")]
+layout_mode = 0
 offset_left = 104.97841
 offset_top = -1481.4998
 offset_right = 144.97841
 offset_bottom = -1441.4998
-pivot_offset = Vector2(20, 20)
 focus_neighbor_left = NodePath("../../Floors/Floor09")
 focus_neighbor_top = NodePath("../../Requests/Floor09C1")
 focus_neighbor_right = NodePath(".")
@@ -2185,13 +1899,12 @@ floor_number = 9
 request_index = 2
 away = Vector2(0.9612616, -0.27563787)
 
-[node name="Floor09C3" type="Control" parent="Canvas/Requests" unique_id=1830858083 instance=ExtResource("6_apfme")]
-custom_minimum_size = Vector2(40, 40)
+[node name="Floor09C3" parent="Canvas/Requests" unique_id=1830858083 instance=ExtResource("6_apfme")]
+layout_mode = 0
 offset_left = 104.97841
 offset_top = -1438.5002
 offset_right = 144.97841
 offset_bottom = -1398.5002
-pivot_offset = Vector2(20, 20)
 focus_neighbor_left = NodePath("../../Floors/Floor09")
 focus_neighbor_top = NodePath("../../Requests/Floor09C2")
 focus_neighbor_right = NodePath(".")
@@ -2200,13 +1913,12 @@ floor_number = 9
 request_index = 3
 away = Vector2(0.9612616, 0.27563787)
 
-[node name="Floor09C4" type="Control" parent="Canvas/Requests" unique_id=1953314747 instance=ExtResource("6_apfme")]
-custom_minimum_size = Vector2(40, 40)
+[node name="Floor09C4" parent="Canvas/Requests" unique_id=1953314747 instance=ExtResource("6_apfme")]
+layout_mode = 0
 offset_left = 82.192184
 offset_top = -1402.0347
 offset_right = 122.192184
 offset_bottom = -1362.0347
-pivot_offset = Vector2(20, 20)
 focus_neighbor_left = NodePath("../../Floors/Floor09")
 focus_neighbor_top = NodePath("../../Requests/Floor09C3")
 focus_neighbor_right = NodePath(".")
@@ -2215,28 +1927,25 @@ floor_number = 9
 request_index = 4
 away = Vector2(0.6691304, 0.74314505)
 
-[node name="Floor10C1" type="Control" parent="Canvas/Requests" unique_id=1943708937 instance=ExtResource("6_apfme")]
-custom_minimum_size = Vector2(40, 40)
+[node name="Floor10C1" parent="Canvas/Requests" unique_id=1943708937 instance=ExtResource("6_apfme")]
+layout_mode = 0
 offset_left = -89.52298
 offset_top = -1442.2007
 offset_right = -49.52298
 offset_bottom = -1402.2007
-pivot_offset = Vector2(20, 20)
 focus_neighbor_left = NodePath("../../Requests/Floor10C2")
 focus_neighbor_top = NodePath("../../Floors/Floor10")
 focus_neighbor_right = NodePath(".")
 focus_neighbor_bottom = NodePath(".")
 floor_number = 10
-request_index = 1
 away = Vector2(0.39073133, 0.92050475)
 
-[node name="Floor10C2" type="Control" parent="Canvas/Requests" unique_id=205220763 instance=ExtResource("6_apfme")]
-custom_minimum_size = Vector2(40, 40)
+[node name="Floor10C2" parent="Canvas/Requests" unique_id=205220763 instance=ExtResource("6_apfme")]
+layout_mode = 0
 offset_left = -132.20189
 offset_top = -1436.9603
 offset_right = -92.20189
 offset_bottom = -1396.9603
-pivot_offset = Vector2(20, 20)
 focus_neighbor_left = NodePath("../../Requests/Floor10C3")
 focus_neighbor_top = NodePath("../../Floors/Floor10")
 focus_neighbor_right = NodePath("../../Requests/Floor10C1")
@@ -2245,13 +1954,12 @@ floor_number = 10
 request_index = 2
 away = Vector2(-0.1564345, 0.9876883)
 
-[node name="Floor10C3" type="Control" parent="Canvas/Requests" unique_id=500034713 instance=ExtResource("6_apfme")]
-custom_minimum_size = Vector2(40, 40)
+[node name="Floor10C3" parent="Canvas/Requests" unique_id=500034713 instance=ExtResource("6_apfme")]
+layout_mode = 0
 offset_left = -171.1726
 offset_top = -1455.1327
 offset_right = -131.1726
 offset_bottom = -1415.1327
-pivot_offset = Vector2(20, 20)
 focus_neighbor_left = NodePath("../../Requests/Floor10C4")
 focus_neighbor_top = NodePath("../../Floors/Floor10")
 focus_neighbor_right = NodePath("../../Requests/Floor10C2")
@@ -2260,13 +1968,12 @@ floor_number = 10
 request_index = 3
 away = Vector2(-0.65605927, 0.7547093)
 
-[node name="Floor10C4" type="Control" parent="Canvas/Requests" unique_id=608745534 instance=ExtResource("6_apfme")]
-custom_minimum_size = Vector2(40, 40)
+[node name="Floor10C4" parent="Canvas/Requests" unique_id=608745534 instance=ExtResource("6_apfme")]
+layout_mode = 0
 offset_left = -194.59177
 offset_top = -1491.1951
 offset_right = -154.59177
 offset_bottom = -1451.1951
-pivot_offset = Vector2(20, 20)
 focus_neighbor_left = NodePath(".")
 focus_neighbor_top = NodePath("../../Floors/Floor10")
 focus_neighbor_right = NodePath("../../Requests/Floor10C3")
@@ -2275,28 +1982,25 @@ floor_number = 10
 request_index = 4
 away = Vector2(-0.95630497, 0.292371)
 
-[node name="Floor11C1" type="Control" parent="Canvas/Requests" unique_id=1700556206 instance=ExtResource("6_apfme")]
-custom_minimum_size = Vector2(40, 40)
+[node name="Floor11C1" parent="Canvas/Requests" unique_id=1700556206 instance=ExtResource("6_apfme")]
+layout_mode = 0
 offset_left = -262.72217
 offset_top = -1514.0475
 offset_right = -222.72217
 offset_bottom = -1474.0475
-pivot_offset = Vector2(20, 20)
 focus_neighbor_left = NodePath(".")
 focus_neighbor_top = NodePath("../../Requests/Floor11C2")
 focus_neighbor_right = NodePath("../../Floors/Floor11")
 focus_neighbor_bottom = NodePath(".")
 floor_number = 11
-request_index = 1
 away = Vector2(-0.03489938, 0.99939084)
 
-[node name="Floor11C2" type="Control" parent="Canvas/Requests" unique_id=2120012821 instance=ExtResource("6_apfme")]
-custom_minimum_size = Vector2(40, 40)
+[node name="Floor11C2" parent="Canvas/Requests" unique_id=2120012821 instance=ExtResource("6_apfme")]
+layout_mode = 0
 offset_left = -303.61703
 offset_top = -1527.3351
 offset_right = -263.61703
 offset_bottom = -1487.3351
-pivot_offset = Vector2(20, 20)
 focus_neighbor_left = NodePath(".")
 focus_neighbor_top = NodePath("../../Requests/Floor11C3")
 focus_neighbor_right = NodePath("../../Floors/Floor11")
@@ -2305,13 +2009,12 @@ floor_number = 11
 request_index = 2
 away = Vector2(-0.55919284, 0.82903755)
 
-[node name="Floor11C3" type="Control" parent="Canvas/Requests" unique_id=828887723 instance=ExtResource("6_apfme")]
-custom_minimum_size = Vector2(40, 40)
+[node name="Floor11C3" parent="Canvas/Requests" unique_id=828887723 instance=ExtResource("6_apfme")]
+layout_mode = 0
 offset_left = -331.25653
 offset_top = -1560.2745
 offset_right = -291.25653
 offset_bottom = -1520.2745
-pivot_offset = Vector2(20, 20)
 focus_neighbor_left = NodePath(".")
 focus_neighbor_top = NodePath("../../Requests/Floor11C4")
 focus_neighbor_right = NodePath("../../Floors/Floor11")
@@ -2320,13 +2023,12 @@ floor_number = 11
 request_index = 3
 away = Vector2(-0.9135454, 0.4067368)
 
-[node name="Floor11C4" type="Control" parent="Canvas/Requests" unique_id=889579759 instance=ExtResource("6_apfme")]
-custom_minimum_size = Vector2(40, 40)
+[node name="Floor11C4" parent="Canvas/Requests" unique_id=889579759 instance=ExtResource("6_apfme")]
+layout_mode = 0
 offset_left = -337.2409
 offset_top = -1602.8555
 offset_right = -297.2409
 offset_bottom = -1562.8555
-pivot_offset = Vector2(20, 20)
 focus_neighbor_left = NodePath(".")
 focus_neighbor_top = NodePath(".")
 focus_neighbor_right = NodePath("../../Floors/Floor11")
@@ -2335,28 +2037,25 @@ floor_number = 11
 request_index = 4
 away = Vector2(-0.9902681, -0.13917269)
 
-[node name="Floor12C1" type="Control" parent="Canvas/Requests" unique_id=708554211 instance=ExtResource("6_apfme")]
-custom_minimum_size = Vector2(40, 40)
+[node name="Floor12C1" parent="Canvas/Requests" unique_id=708554211 instance=ExtResource("6_apfme")]
+layout_mode = 0
 offset_left = -402.2171
 offset_top = -1613.7045
 offset_right = -362.2171
 offset_bottom = -1573.7045
-pivot_offset = Vector2(20, 20)
 focus_neighbor_left = NodePath(".")
 focus_neighbor_top = NodePath("../../Requests/Floor12C2")
 focus_neighbor_right = NodePath("../../Floors/Floor12")
 focus_neighbor_bottom = NodePath(".")
 floor_number = 12
-request_index = 1
 away = Vector2(-0.20791152, 0.9781477)
 
-[node name="Floor12C2" type="Control" parent="Canvas/Requests" unique_id=1919939154 instance=ExtResource("6_apfme")]
-custom_minimum_size = Vector2(40, 40)
+[node name="Floor12C2" parent="Canvas/Requests" unique_id=1919939154 instance=ExtResource("6_apfme")]
+layout_mode = 0
 offset_left = -440.18335
 offset_top = -1633.8915
 offset_right = -400.18335
 offset_bottom = -1593.8915
-pivot_offset = Vector2(20, 20)
 focus_neighbor_left = NodePath(".")
 focus_neighbor_top = NodePath("../../Requests/Floor12C3")
 focus_neighbor_right = NodePath("../../Floors/Floor12")
@@ -2365,13 +2064,12 @@ floor_number = 12
 request_index = 2
 away = Vector2(-0.6946583, 0.7193399)
 
-[node name="Floor12C3" type="Control" parent="Canvas/Requests" unique_id=1076379258 instance=ExtResource("6_apfme")]
-custom_minimum_size = Vector2(40, 40)
+[node name="Floor12C3" parent="Canvas/Requests" unique_id=1076379258 instance=ExtResource("6_apfme")]
+layout_mode = 0
 offset_left = -461.68307
 offset_top = -1671.1301
 offset_right = -421.68307
 offset_bottom = -1631.1301
-pivot_offset = Vector2(20, 20)
 focus_neighbor_left = NodePath(".")
 focus_neighbor_top = NodePath("../../Requests/Floor12C4")
 focus_neighbor_right = NodePath("../../Floors/Floor12")
@@ -2380,13 +2078,12 @@ floor_number = 12
 request_index = 3
 away = Vector2(-0.97029585, 0.24192145)
 
-[node name="Floor12C4" type="Control" parent="Canvas/Requests" unique_id=259821778 instance=ExtResource("6_apfme")]
-custom_minimum_size = Vector2(40, 40)
+[node name="Floor12C4" parent="Canvas/Requests" unique_id=259821778 instance=ExtResource("6_apfme")]
+layout_mode = 0
 offset_left = -460.1824
 offset_top = -1714.1033
 offset_right = -420.1824
 offset_bottom = -1674.1033
-pivot_offset = Vector2(20, 20)
 focus_neighbor_left = NodePath(".")
 focus_neighbor_top = NodePath(".")
 focus_neighbor_right = NodePath("../../Floors/Floor12")
@@ -2395,28 +2092,25 @@ floor_number = 12
 request_index = 4
 away = Vector2(-0.9510567, -0.3090164)
 
-[node name="Floor13C1" type="Control" parent="Canvas/Requests" unique_id=617225926 instance=ExtResource("6_apfme")]
-custom_minimum_size = Vector2(40, 40)
+[node name="Floor13C1" parent="Canvas/Requests" unique_id=617225926 instance=ExtResource("6_apfme")]
+layout_mode = 0
 offset_left = -492.27786
 offset_top = -1884.9525
 offset_right = -452.27786
 offset_bottom = -1844.9525
-pivot_offset = Vector2(20, 20)
 focus_neighbor_left = NodePath("../../Floors/Floor13")
 focus_neighbor_top = NodePath(".")
 focus_neighbor_right = NodePath(".")
 focus_neighbor_bottom = NodePath("../../Requests/Floor13C2")
 floor_number = 13
-request_index = 1
 away = Vector2(0.034899183, -0.99939084)
 
-[node name="Floor13C2" type="Control" parent="Canvas/Requests" unique_id=2088875890 instance=ExtResource("6_apfme")]
-custom_minimum_size = Vector2(40, 40)
+[node name="Floor13C2" parent="Canvas/Requests" unique_id=2088875890 instance=ExtResource("6_apfme")]
+layout_mode = 0
 offset_left = -451.38297
 offset_top = -1871.6649
 offset_right = -411.38297
 offset_bottom = -1831.6649
-pivot_offset = Vector2(20, 20)
 focus_neighbor_left = NodePath("../../Floors/Floor13")
 focus_neighbor_top = NodePath("../../Requests/Floor13C1")
 focus_neighbor_right = NodePath(".")
@@ -2425,13 +2119,12 @@ floor_number = 13
 request_index = 2
 away = Vector2(0.55919284, -0.82903755)
 
-[node name="Floor13C3" type="Control" parent="Canvas/Requests" unique_id=726183901 instance=ExtResource("6_apfme")]
-custom_minimum_size = Vector2(40, 40)
+[node name="Floor13C3" parent="Canvas/Requests" unique_id=726183901 instance=ExtResource("6_apfme")]
+layout_mode = 0
 offset_left = -423.74344
 offset_top = -1838.7255
 offset_right = -383.74344
 offset_bottom = -1798.7255
-pivot_offset = Vector2(20, 20)
 focus_neighbor_left = NodePath("../../Floors/Floor13")
 focus_neighbor_top = NodePath("../../Requests/Floor13C2")
 focus_neighbor_right = NodePath(".")
@@ -2440,13 +2133,12 @@ floor_number = 13
 request_index = 3
 away = Vector2(0.9135455, -0.40673664)
 
-[node name="Floor13C4" type="Control" parent="Canvas/Requests" unique_id=143913710 instance=ExtResource("6_apfme")]
-custom_minimum_size = Vector2(40, 40)
+[node name="Floor13C4" parent="Canvas/Requests" unique_id=143913710 instance=ExtResource("6_apfme")]
+layout_mode = 0
 offset_left = -417.7591
 offset_top = -1796.1445
 offset_right = -377.7591
 offset_bottom = -1756.1445
-pivot_offset = Vector2(20, 20)
 focus_neighbor_left = NodePath("../../Floors/Floor13")
 focus_neighbor_top = NodePath("../../Requests/Floor13C3")
 focus_neighbor_right = NodePath(".")
@@ -2455,28 +2147,25 @@ floor_number = 13
 request_index = 4
 away = Vector2(0.9902681, 0.13917269)
 
-[node name="Floor14C1" type="Control" parent="Canvas/Requests" unique_id=2031104352 instance=ExtResource("6_apfme")]
-custom_minimum_size = Vector2(40, 40)
+[node name="Floor14C1" parent="Canvas/Requests" unique_id=2031104352 instance=ExtResource("6_apfme")]
+layout_mode = 0
 offset_left = -122.19219
 offset_top = -1642.0347
 offset_right = -82.19219
 offset_bottom = -1602.0347
-pivot_offset = Vector2(20, 20)
 focus_neighbor_left = NodePath(".")
 focus_neighbor_top = NodePath("../../Requests/Floor14C2")
 focus_neighbor_right = NodePath("../../Floors/Floor14")
 focus_neighbor_bottom = NodePath(".")
 floor_number = 14
-request_index = 1
 away = Vector2(-0.6691304, 0.743145)
 
-[node name="Floor14C2" type="Control" parent="Canvas/Requests" unique_id=2048292560 instance=ExtResource("6_apfme")]
-custom_minimum_size = Vector2(40, 40)
+[node name="Floor14C2" parent="Canvas/Requests" unique_id=2048292560 instance=ExtResource("6_apfme")]
+layout_mode = 0
 offset_left = -144.97841
 offset_top = -1678.5002
 offset_right = -104.97841
 offset_bottom = -1638.5002
-pivot_offset = Vector2(20, 20)
 focus_neighbor_left = NodePath(".")
 focus_neighbor_top = NodePath("../../Requests/Floor14C3")
 focus_neighbor_right = NodePath("../../Floors/Floor14")
@@ -2485,13 +2174,12 @@ floor_number = 14
 request_index = 2
 away = Vector2(-0.9612616, 0.27563787)
 
-[node name="Floor14C3" type="Control" parent="Canvas/Requests" unique_id=1456674926 instance=ExtResource("6_apfme")]
-custom_minimum_size = Vector2(40, 40)
+[node name="Floor14C3" parent="Canvas/Requests" unique_id=1456674926 instance=ExtResource("6_apfme")]
+layout_mode = 0
 offset_left = -144.97841
 offset_top = -1721.4998
 offset_right = -104.97841
 offset_bottom = -1681.4998
-pivot_offset = Vector2(20, 20)
 focus_neighbor_left = NodePath(".")
 focus_neighbor_top = NodePath("../../Requests/Floor14C4")
 focus_neighbor_right = NodePath("../../Floors/Floor14")
@@ -2500,13 +2188,12 @@ floor_number = 14
 request_index = 3
 away = Vector2(-0.9612616, -0.27563787)
 
-[node name="Floor14C4" type="Control" parent="Canvas/Requests" unique_id=1688759796 instance=ExtResource("6_apfme")]
-custom_minimum_size = Vector2(40, 40)
+[node name="Floor14C4" parent="Canvas/Requests" unique_id=1688759796 instance=ExtResource("6_apfme")]
+layout_mode = 0
 offset_left = -122.192184
 offset_top = -1757.9653
 offset_right = -82.192184
 offset_bottom = -1717.9653
-pivot_offset = Vector2(20, 20)
 focus_neighbor_left = NodePath(".")
 focus_neighbor_top = NodePath(".")
 focus_neighbor_right = NodePath("../../Floors/Floor14")
@@ -2515,28 +2202,25 @@ floor_number = 14
 request_index = 4
 away = Vector2(-0.6691304, -0.74314505)
 
-[node name="Floor15C1" type="Control" parent="Canvas/Requests" unique_id=1712024850 instance=ExtResource("6_apfme")]
-custom_minimum_size = Vector2(40, 40)
+[node name="Floor15C1" parent="Canvas/Requests" unique_id=1712024850 instance=ExtResource("6_apfme")]
+layout_mode = 0
 offset_left = 152.59177
 offset_top = -1736.1951
 offset_right = 192.59177
 offset_bottom = -1696.1951
-pivot_offset = Vector2(20, 20)
 focus_neighbor_left = NodePath("../../Requests/Floor15C2")
 focus_neighbor_top = NodePath("../../Floors/Floor15")
 focus_neighbor_right = NodePath(".")
 focus_neighbor_bottom = NodePath(".")
 floor_number = 15
-request_index = 1
 away = Vector2(0.95630497, 0.292371)
 
-[node name="Floor15C2" type="Control" parent="Canvas/Requests" unique_id=87784734 instance=ExtResource("6_apfme")]
-custom_minimum_size = Vector2(40, 40)
+[node name="Floor15C2" parent="Canvas/Requests" unique_id=87784734 instance=ExtResource("6_apfme")]
+layout_mode = 0
 offset_left = 129.1726
 offset_top = -1700.1327
 offset_right = 169.1726
 offset_bottom = -1660.1327
-pivot_offset = Vector2(20, 20)
 focus_neighbor_left = NodePath("../../Requests/Floor15C3")
 focus_neighbor_top = NodePath("../../Floors/Floor15")
 focus_neighbor_right = NodePath("../../Requests/Floor15C1")
@@ -2545,13 +2229,12 @@ floor_number = 15
 request_index = 2
 away = Vector2(0.65605927, 0.7547093)
 
-[node name="Floor15C3" type="Control" parent="Canvas/Requests" unique_id=1793510524 instance=ExtResource("6_apfme")]
-custom_minimum_size = Vector2(40, 40)
+[node name="Floor15C3" parent="Canvas/Requests" unique_id=1793510524 instance=ExtResource("6_apfme")]
+layout_mode = 0
 offset_left = 90.20189
 offset_top = -1681.9603
 offset_right = 130.20189
 offset_bottom = -1641.9603
-pivot_offset = Vector2(20, 20)
 focus_neighbor_left = NodePath("../../Requests/Floor15C4")
 focus_neighbor_top = NodePath("../../Floors/Floor15")
 focus_neighbor_right = NodePath("../../Requests/Floor15C2")
@@ -2560,13 +2243,12 @@ floor_number = 15
 request_index = 3
 away = Vector2(0.1564345, 0.9876883)
 
-[node name="Floor15C4" type="Control" parent="Canvas/Requests" unique_id=1860012290 instance=ExtResource("6_apfme")]
-custom_minimum_size = Vector2(40, 40)
+[node name="Floor15C4" parent="Canvas/Requests" unique_id=1860012290 instance=ExtResource("6_apfme")]
+layout_mode = 0
 offset_left = 47.522972
 offset_top = -1687.2007
 offset_right = 87.52297
 offset_bottom = -1647.2007
-pivot_offset = Vector2(20, 20)
 focus_neighbor_left = NodePath(".")
 focus_neighbor_top = NodePath("../../Floors/Floor15")
 focus_neighbor_right = NodePath("../../Requests/Floor15C3")
@@ -2575,28 +2257,25 @@ floor_number = 15
 request_index = 4
 away = Vector2(-0.39073142, 0.92050475)
 
-[node name="Floor16C1" type="Control" parent="Canvas/Requests" unique_id=1704104852 instance=ExtResource("6_apfme")]
-custom_minimum_size = Vector2(40, 40)
+[node name="Floor16C1" parent="Canvas/Requests" unique_id=1704104852 instance=ExtResource("6_apfme")]
+layout_mode = 0
 offset_left = 291.2409
 offset_top = -1854.8555
 offset_right = 331.2409
 offset_bottom = -1814.8555
-pivot_offset = Vector2(20, 20)
 focus_neighbor_left = NodePath("../../Floors/Floor16")
 focus_neighbor_top = NodePath(".")
 focus_neighbor_right = NodePath(".")
 focus_neighbor_bottom = NodePath("../../Requests/Floor16C2")
 floor_number = 16
-request_index = 1
 away = Vector2(0.9902681, -0.13917269)
 
-[node name="Floor16C2" type="Control" parent="Canvas/Requests" unique_id=1320606088 instance=ExtResource("6_apfme")]
-custom_minimum_size = Vector2(40, 40)
+[node name="Floor16C2" parent="Canvas/Requests" unique_id=1320606088 instance=ExtResource("6_apfme")]
+layout_mode = 0
 offset_left = 285.25653
 offset_top = -1812.2745
 offset_right = 325.25653
 offset_bottom = -1772.2745
-pivot_offset = Vector2(20, 20)
 focus_neighbor_left = NodePath("../../Floors/Floor16")
 focus_neighbor_top = NodePath("../../Requests/Floor16C1")
 focus_neighbor_right = NodePath(".")
@@ -2605,13 +2284,12 @@ floor_number = 16
 request_index = 2
 away = Vector2(0.9135454, 0.4067368)
 
-[node name="Floor16C3" type="Control" parent="Canvas/Requests" unique_id=1447369041 instance=ExtResource("6_apfme")]
-custom_minimum_size = Vector2(40, 40)
+[node name="Floor16C3" parent="Canvas/Requests" unique_id=1447369041 instance=ExtResource("6_apfme")]
+layout_mode = 0
 offset_left = 257.61703
 offset_top = -1779.3351
 offset_right = 297.61703
 offset_bottom = -1739.3351
-pivot_offset = Vector2(20, 20)
 focus_neighbor_left = NodePath("../../Floors/Floor16")
 focus_neighbor_top = NodePath("../../Requests/Floor16C2")
 focus_neighbor_right = NodePath(".")
@@ -2620,13 +2298,12 @@ floor_number = 16
 request_index = 3
 away = Vector2(0.55919284, 0.82903755)
 
-[node name="Floor16C4" type="Control" parent="Canvas/Requests" unique_id=926558751 instance=ExtResource("6_apfme")]
-custom_minimum_size = Vector2(40, 40)
+[node name="Floor16C4" parent="Canvas/Requests" unique_id=926558751 instance=ExtResource("6_apfme")]
+layout_mode = 0
 offset_left = 216.72217
 offset_top = -1766.0475
 offset_right = 256.72217
 offset_bottom = -1726.0475
-pivot_offset = Vector2(20, 20)
 focus_neighbor_left = NodePath("../../Floors/Floor16")
 focus_neighbor_top = NodePath("../../Requests/Floor16C3")
 focus_neighbor_right = NodePath(".")
@@ -2635,28 +2312,25 @@ floor_number = 16
 request_index = 4
 away = Vector2(0.034899577, 0.99939084)
 
-[node name="Floor17C1" type="Control" parent="Canvas/Requests" unique_id=463770745 instance=ExtResource("6_apfme")]
-custom_minimum_size = Vector2(40, 40)
+[node name="Floor17C1" parent="Canvas/Requests" unique_id=463770745 instance=ExtResource("6_apfme")]
+layout_mode = 0
 offset_left = 254.1069
 offset_top = -1946.9178
 offset_right = 294.1069
 offset_bottom = -1906.9178
-pivot_offset = Vector2(20, 20)
 focus_neighbor_left = NodePath(".")
 focus_neighbor_top = NodePath("../../Requests/Floor17C2")
 focus_neighbor_right = NodePath("../../Floors/Floor17")
 focus_neighbor_bottom = NodePath(".")
 floor_number = 17
-request_index = 1
 away = Vector2(-0.99862957, 0.052335303)
 
-[node name="Floor17C2" type="Control" parent="Canvas/Requests" unique_id=412082528 instance=ExtResource("6_apfme")]
-custom_minimum_size = Vector2(40, 40)
+[node name="Floor17C2" parent="Canvas/Requests" unique_id=412082528 instance=ExtResource("6_apfme")]
+layout_mode = 0
 offset_left = 263.77966
 offset_top = -1988.8152
 offset_right = 303.77966
 offset_bottom = -1948.8152
-pivot_offset = Vector2(20, 20)
 focus_neighbor_left = NodePath(".")
 focus_neighbor_top = NodePath("../../Requests/Floor17C3")
 focus_neighbor_right = NodePath("../../Floors/Floor17")
@@ -2665,13 +2339,12 @@ floor_number = 17
 request_index = 2
 away = Vector2(-0.87461954, -0.48480996)
 
-[node name="Floor17C3" type="Control" parent="Canvas/Requests" unique_id=236651222 instance=ExtResource("6_apfme")]
-custom_minimum_size = Vector2(40, 40)
+[node name="Floor17C3" parent="Canvas/Requests" unique_id=236651222 instance=ExtResource("6_apfme")]
+layout_mode = 0
 offset_left = 294.18484
 offset_top = -2019.2203
 offset_right = 334.18484
 offset_bottom = -1979.2203
-pivot_offset = Vector2(20, 20)
 focus_neighbor_left = NodePath(".")
 focus_neighbor_top = NodePath("../../Requests/Floor17C4")
 focus_neighbor_right = NodePath("../../Floors/Floor17")
@@ -2680,13 +2353,12 @@ floor_number = 17
 request_index = 3
 away = Vector2(-0.48480967, -0.8746197)
 
-[node name="Floor17C4" type="Control" parent="Canvas/Requests" unique_id=551722779 instance=ExtResource("6_apfme")]
-custom_minimum_size = Vector2(40, 40)
+[node name="Floor17C4" parent="Canvas/Requests" unique_id=551722779 instance=ExtResource("6_apfme")]
+layout_mode = 0
 offset_left = 336.0822
 offset_top = -2028.8931
 offset_right = 376.0822
 offset_bottom = -1988.8931
-pivot_offset = Vector2(20, 20)
 focus_neighbor_left = NodePath(".")
 focus_neighbor_top = NodePath(".")
 focus_neighbor_right = NodePath("../../Floors/Floor17")
@@ -2695,28 +2367,25 @@ floor_number = 17
 request_index = 4
 away = Vector2(0.052336108, -0.99862957)
 
-[node name="Floor18C1" type="Control" parent="Canvas/Requests" unique_id=1047838745 instance=ExtResource("6_apfme")]
-custom_minimum_size = Vector2(40, 40)
+[node name="Floor18C1" parent="Canvas/Requests" unique_id=1047838745 instance=ExtResource("6_apfme")]
+layout_mode = 0
 offset_left = 82.192184
 offset_top = -2117.9653
 offset_right = 122.192184
 offset_bottom = -2077.9653
-pivot_offset = Vector2(20, 20)
 focus_neighbor_left = NodePath("../../Floors/Floor18")
 focus_neighbor_top = NodePath(".")
 focus_neighbor_right = NodePath(".")
 focus_neighbor_bottom = NodePath("../../Requests/Floor18C2")
 floor_number = 18
-request_index = 1
 away = Vector2(0.6691304, -0.74314505)
 
-[node name="Floor18C2" type="Control" parent="Canvas/Requests" unique_id=663975063 instance=ExtResource("6_apfme")]
-custom_minimum_size = Vector2(40, 40)
+[node name="Floor18C2" parent="Canvas/Requests" unique_id=663975063 instance=ExtResource("6_apfme")]
+layout_mode = 0
 offset_left = 104.97841
 offset_top = -2081.4998
 offset_right = 144.97841
 offset_bottom = -2041.4998
-pivot_offset = Vector2(20, 20)
 focus_neighbor_left = NodePath("../../Floors/Floor18")
 focus_neighbor_top = NodePath("../../Requests/Floor18C1")
 focus_neighbor_right = NodePath(".")
@@ -2725,13 +2394,12 @@ floor_number = 18
 request_index = 2
 away = Vector2(0.9612616, -0.27563787)
 
-[node name="Floor18C3" type="Control" parent="Canvas/Requests" unique_id=618772580 instance=ExtResource("6_apfme")]
-custom_minimum_size = Vector2(40, 40)
+[node name="Floor18C3" parent="Canvas/Requests" unique_id=618772580 instance=ExtResource("6_apfme")]
+layout_mode = 0
 offset_left = 104.97841
 offset_top = -2038.5002
 offset_right = 144.97841
 offset_bottom = -1998.5002
-pivot_offset = Vector2(20, 20)
 focus_neighbor_left = NodePath("../../Floors/Floor18")
 focus_neighbor_top = NodePath("../../Requests/Floor18C2")
 focus_neighbor_right = NodePath(".")
@@ -2740,13 +2408,12 @@ floor_number = 18
 request_index = 3
 away = Vector2(0.9612616, 0.27563787)
 
-[node name="Floor18C4" type="Control" parent="Canvas/Requests" unique_id=400924351 instance=ExtResource("6_apfme")]
-custom_minimum_size = Vector2(40, 40)
+[node name="Floor18C4" parent="Canvas/Requests" unique_id=400924351 instance=ExtResource("6_apfme")]
+layout_mode = 0
 offset_left = 82.192184
 offset_top = -2002.0347
 offset_right = 122.192184
 offset_bottom = -1962.0347
-pivot_offset = Vector2(20, 20)
 focus_neighbor_left = NodePath("../../Floors/Floor18")
 focus_neighbor_top = NodePath("../../Requests/Floor18C3")
 focus_neighbor_right = NodePath(".")
@@ -2755,28 +2422,25 @@ floor_number = 18
 request_index = 4
 away = Vector2(0.6691304, 0.74314505)
 
-[node name="Floor19C1" type="Control" parent="Canvas/Requests" unique_id=824868342 instance=ExtResource("6_apfme")]
-custom_minimum_size = Vector2(40, 40)
+[node name="Floor19C1" parent="Canvas/Requests" unique_id=824868342 instance=ExtResource("6_apfme")]
+layout_mode = 0
 offset_left = -85.38121
 offset_top = -2040.1301
 offset_right = -45.38121
 offset_bottom = -2000.1301
-pivot_offset = Vector2(20, 20)
 focus_neighbor_left = NodePath("../../Requests/Floor19C2")
 focus_neighbor_top = NodePath("../../Floors/Floor19")
 focus_neighbor_right = NodePath(".")
 focus_neighbor_bottom = NodePath(".")
 floor_number = 19
-request_index = 1
 away = Vector2(0.46947184, 0.88294744)
 
-[node name="Floor19C2" type="Control" parent="Canvas/Requests" unique_id=1941034397 instance=ExtResource("6_apfme")]
-custom_minimum_size = Vector2(40, 40)
+[node name="Floor19C2" parent="Canvas/Requests" unique_id=1941034397 instance=ExtResource("6_apfme")]
+layout_mode = 0
 offset_left = -127.441
 offset_top = -2031.19
 offset_right = -87.441
 offset_bottom = -1991.19
-pivot_offset = Vector2(20, 20)
 focus_neighbor_left = NodePath("../../Requests/Floor19C3")
 focus_neighbor_top = NodePath("../../Floors/Floor19")
 focus_neighbor_right = NodePath("../../Requests/Floor19C1")
@@ -2785,13 +2449,12 @@ floor_number = 19
 request_index = 2
 away = Vector2(-0.06975638, 0.9975641)
 
-[node name="Floor19C3" type="Control" parent="Canvas/Requests" unique_id=868938591 instance=ExtResource("6_apfme")]
-custom_minimum_size = Vector2(40, 40)
+[node name="Floor19C3" parent="Canvas/Requests" unique_id=868938591 instance=ExtResource("6_apfme")]
+layout_mode = 0
 offset_left = -167.84724
 offset_top = -2045.8967
 offset_right = -127.847244
 offset_bottom = -2005.8967
-pivot_offset = Vector2(20, 20)
 focus_neighbor_left = NodePath("../../Requests/Floor19C4")
 focus_neighbor_top = NodePath("../../Floors/Floor19")
 focus_neighbor_right = NodePath("../../Requests/Floor19C2")
@@ -2800,13 +2463,12 @@ floor_number = 19
 request_index = 3
 away = Vector2(-0.58778554, 0.80901676)
 
-[node name="Floor19C4" type="Control" parent="Canvas/Requests" unique_id=1209508104 instance=ExtResource("6_apfme")]
-custom_minimum_size = Vector2(40, 40)
+[node name="Floor19C4" parent="Canvas/Requests" unique_id=1209508104 instance=ExtResource("6_apfme")]
+layout_mode = 0
 offset_left = -194.32034
 offset_top = -2079.7808
 offset_right = -154.32034
 offset_bottom = -2039.7808
-pivot_offset = Vector2(20, 20)
 focus_neighbor_left = NodePath(".")
 focus_neighbor_top = NodePath("../../Floors/Floor19")
 focus_neighbor_right = NodePath("../../Requests/Floor19C3")
@@ -2815,28 +2477,25 @@ floor_number = 19
 request_index = 4
 away = Vector2(-0.92718416, 0.37460572)
 
-[node name="Floor20C1" type="Control" parent="Canvas/Requests" unique_id=1851976873 instance=ExtResource("6_apfme")]
-custom_minimum_size = Vector2(40, 40)
+[node name="Floor20C1" parent="Canvas/Requests" unique_id=1851976873 instance=ExtResource("6_apfme")]
+layout_mode = 0
 offset_left = -262.9178
 offset_top = -2099.107
 offset_right = -222.91779
 offset_bottom = -2059.107
-pivot_offset = Vector2(20, 20)
 focus_neighbor_left = NodePath(".")
 focus_neighbor_top = NodePath("../../Requests/Floor20C2")
 focus_neighbor_right = NodePath("../../Floors/Floor20")
 focus_neighbor_bottom = NodePath(".")
 floor_number = 20
-request_index = 1
 away = Vector2(0.05233591, 0.99862957)
 
-[node name="Floor20C2" type="Control" parent="Canvas/Requests" unique_id=35999446 instance=ExtResource("6_apfme")]
-custom_minimum_size = Vector2(40, 40)
+[node name="Floor20C2" parent="Canvas/Requests" unique_id=35999446 instance=ExtResource("6_apfme")]
+layout_mode = 0
 offset_left = -304.81516
 offset_top = -2108.7798
 offset_right = -264.81516
 offset_bottom = -2068.7798
-pivot_offset = Vector2(20, 20)
 focus_neighbor_left = NodePath(".")
 focus_neighbor_top = NodePath("../../Requests/Floor20C3")
 focus_neighbor_right = NodePath("../../Floors/Floor20")
@@ -2845,13 +2504,12 @@ floor_number = 20
 request_index = 2
 away = Vector2(-0.48481035, 0.87461936)
 
-[node name="Floor20C3" type="Control" parent="Canvas/Requests" unique_id=919924239 instance=ExtResource("6_apfme")]
-custom_minimum_size = Vector2(40, 40)
+[node name="Floor20C3" parent="Canvas/Requests" unique_id=919924239 instance=ExtResource("6_apfme")]
+layout_mode = 0
 offset_left = -335.22034
 offset_top = -2139.1848
 offset_right = -295.22034
 offset_bottom = -2099.1848
-pivot_offset = Vector2(20, 20)
 focus_neighbor_left = NodePath(".")
 focus_neighbor_top = NodePath("../../Requests/Floor20C4")
 focus_neighbor_right = NodePath("../../Floors/Floor20")
@@ -2860,13 +2518,12 @@ floor_number = 20
 request_index = 3
 away = Vector2(-0.87461954, 0.48480996)
 
-[node name="Floor20C4" type="Control" parent="Canvas/Requests" unique_id=627940127 instance=ExtResource("6_apfme")]
-custom_minimum_size = Vector2(40, 40)
+[node name="Floor20C4" parent="Canvas/Requests" unique_id=627940127 instance=ExtResource("6_apfme")]
+layout_mode = 0
 offset_left = -344.8931
 offset_top = -2181.0823
 offset_right = -304.8931
 offset_bottom = -2141.0823
-pivot_offset = Vector2(20, 20)
 focus_neighbor_left = NodePath(".")
 focus_neighbor_top = NodePath(".")
 focus_neighbor_right = NodePath("../../Floors/Floor20")
@@ -2875,28 +2532,25 @@ floor_number = 20
 request_index = 4
 away = Vector2(-0.99862945, -0.052336864)
 
-[node name="Floor21C1" type="Control" parent="Canvas/Requests" unique_id=1528608527 instance=ExtResource("6_apfme")]
-custom_minimum_size = Vector2(40, 40)
+[node name="Floor21C1" parent="Canvas/Requests" unique_id=1528608527 instance=ExtResource("6_apfme")]
+layout_mode = 0
 offset_left = -411.5058
 offset_top = -2183.5813
 offset_right = -371.5058
 offset_bottom = -2143.5813
-pivot_offset = Vector2(20, 20)
 focus_neighbor_left = NodePath(".")
 focus_neighbor_top = NodePath("../../Requests/Floor21C2")
 focus_neighbor_right = NodePath("../../Floors/Floor21")
 focus_neighbor_bottom = NodePath(".")
 floor_number = 21
-request_index = 1
 away = Vector2(-0.12186906, 0.9925462)
 
-[node name="Floor21C2" type="Control" parent="Canvas/Requests" unique_id=107140223 instance=ExtResource("6_apfme")]
-custom_minimum_size = Vector2(40, 40)
+[node name="Floor21C2" parent="Canvas/Requests" unique_id=107140223 instance=ExtResource("6_apfme")]
+layout_mode = 0
 offset_left = -451.08698
 offset_top = -2200.3826
 offset_right = -411.08698
 offset_bottom = -2160.3826
-pivot_offset = Vector2(20, 20)
 focus_neighbor_left = NodePath(".")
 focus_neighbor_top = NodePath("../../Requests/Floor21C3")
 focus_neighbor_right = NodePath("../../Floors/Floor21")
@@ -2905,13 +2559,12 @@ floor_number = 21
 request_index = 2
 away = Vector2(-0.62932, 0.77714634)
 
-[node name="Floor21C3" type="Control" parent="Canvas/Requests" unique_id=1420628313 instance=ExtResource("6_apfme")]
-custom_minimum_size = Vector2(40, 40)
+[node name="Floor21C3" parent="Canvas/Requests" unique_id=1420628313 instance=ExtResource("6_apfme")]
+layout_mode = 0
 offset_left = -475.75046
 offset_top = -2235.6057
 offset_right = -435.75046
 offset_bottom = -2195.6057
-pivot_offset = Vector2(20, 20)
 focus_neighbor_left = NodePath(".")
 focus_neighbor_top = NodePath("../../Requests/Floor21C4")
 focus_neighbor_right = NodePath("../../Floors/Floor21")
@@ -2920,13 +2573,12 @@ floor_number = 21
 request_index = 3
 away = Vector2(-0.9455187, 0.32556778)
 
-[node name="Floor21C4" type="Control" parent="Canvas/Requests" unique_id=797709767 instance=ExtResource("6_apfme")]
-custom_minimum_size = Vector2(40, 40)
+[node name="Floor21C4" parent="Canvas/Requests" unique_id=797709767 instance=ExtResource("6_apfme")]
+layout_mode = 0
 offset_left = -478.00085
 offset_top = -2278.5461
 offset_right = -438.00085
 offset_bottom = -2238.5461
-pivot_offset = Vector2(20, 20)
 focus_neighbor_left = NodePath(".")
 focus_neighbor_top = NodePath(".")
 focus_neighbor_right = NodePath("../../Floors/Floor21")
@@ -2935,28 +2587,25 @@ floor_number = 21
 request_index = 4
 away = Vector2(-0.9743701, -0.2249506)
 
-[node name="Floor22C1" type="Control" parent="Canvas/Requests" unique_id=441997885 instance=ExtResource("6_apfme")]
-custom_minimum_size = Vector2(40, 40)
+[node name="Floor22C1" parent="Canvas/Requests" unique_id=441997885 instance=ExtResource("6_apfme")]
+layout_mode = 0
 offset_left = -543.2171
 offset_top = -2285.7046
 offset_right = -503.2171
 offset_bottom = -2245.7046
-pivot_offset = Vector2(20, 20)
 focus_neighbor_left = NodePath(".")
 focus_neighbor_top = NodePath("../../Requests/Floor22C2")
 focus_neighbor_right = NodePath("../../Floors/Floor22")
 focus_neighbor_bottom = NodePath(".")
 floor_number = 22
-request_index = 1
 away = Vector2(-0.20791183, 0.9781475)
 
-[node name="Floor22C2" type="Control" parent="Canvas/Requests" unique_id=1368567096 instance=ExtResource("6_apfme")]
-custom_minimum_size = Vector2(40, 40)
+[node name="Floor22C2" parent="Canvas/Requests" unique_id=1368567096 instance=ExtResource("6_apfme")]
+layout_mode = 0
 offset_left = -581.18335
 offset_top = -2305.8916
 offset_right = -541.18335
 offset_bottom = -2265.8916
-pivot_offset = Vector2(20, 20)
 focus_neighbor_left = NodePath(".")
 focus_neighbor_top = NodePath("../../Requests/Floor22C3")
 focus_neighbor_right = NodePath("../../Floors/Floor22")
@@ -2965,13 +2614,12 @@ floor_number = 22
 request_index = 2
 away = Vector2(-0.694659, 0.71933913)
 
-[node name="Floor22C3" type="Control" parent="Canvas/Requests" unique_id=520036809 instance=ExtResource("6_apfme")]
-custom_minimum_size = Vector2(40, 40)
+[node name="Floor22C3" parent="Canvas/Requests" unique_id=520036809 instance=ExtResource("6_apfme")]
+layout_mode = 0
 offset_left = -602.68304
 offset_top = -2343.1301
 offset_right = -562.68304
 offset_bottom = -2303.1301
-pivot_offset = Vector2(20, 20)
 focus_neighbor_left = NodePath(".")
 focus_neighbor_top = NodePath("../../Requests/Floor22C4")
 focus_neighbor_right = NodePath("../../Floors/Floor22")
@@ -2980,13 +2628,12 @@ floor_number = 22
 request_index = 3
 away = Vector2(-0.97029585, 0.24192154)
 
-[node name="Floor22C4" type="Control" parent="Canvas/Requests" unique_id=480896799 instance=ExtResource("6_apfme")]
-custom_minimum_size = Vector2(40, 40)
+[node name="Floor22C4" parent="Canvas/Requests" unique_id=480896799 instance=ExtResource("6_apfme")]
+layout_mode = 0
 offset_left = -601.18243
 offset_top = -2386.1033
 offset_right = -561.18243
 offset_bottom = -2346.1033
-pivot_offset = Vector2(20, 20)
 focus_neighbor_left = NodePath(".")
 focus_neighbor_top = NodePath(".")
 focus_neighbor_right = NodePath("../../Floors/Floor22")
@@ -2995,28 +2642,25 @@ floor_number = 22
 request_index = 4
 away = Vector2(-0.9510568, -0.30901626)
 
-[node name="Floor23C1" type="Control" parent="Canvas/Requests" unique_id=398812137 instance=ExtResource("6_apfme")]
-custom_minimum_size = Vector2(40, 40)
+[node name="Floor23C1" parent="Canvas/Requests" unique_id=398812137 instance=ExtResource("6_apfme")]
+layout_mode = 0
 offset_left = -660.805
 offset_top = -2402.4082
 offset_right = -620.805
 offset_bottom = -2362.4082
-pivot_offset = Vector2(20, 20)
 focus_neighbor_left = NodePath(".")
 focus_neighbor_top = NodePath("../../Requests/Floor23C2")
 focus_neighbor_right = NodePath("../../Floors/Floor23")
 focus_neighbor_bottom = NodePath(".")
 floor_number = 23
-request_index = 1
 away = Vector2(-0.2923716, 0.9563048)
 
-[node name="Floor23C2" type="Control" parent="Canvas/Requests" unique_id=2025131722 instance=ExtResource("6_apfme")]
-custom_minimum_size = Vector2(40, 40)
+[node name="Floor23C2" parent="Canvas/Requests" unique_id=2025131722 instance=ExtResource("6_apfme")]
+layout_mode = 0
 offset_left = -696.8674
 offset_top = -2425.8274
 offset_right = -656.8674
 offset_bottom = -2385.8274
-pivot_offset = Vector2(20, 20)
 focus_neighbor_left = NodePath(".")
 focus_neighbor_top = NodePath("../../Requests/Floor23C3")
 focus_neighbor_right = NodePath("../../Floors/Floor23")
@@ -3025,13 +2669,12 @@ floor_number = 23
 request_index = 2
 away = Vector2(-0.7547097, 0.65605897)
 
-[node name="Floor23C3" type="Control" parent="Canvas/Requests" unique_id=1546932508 instance=ExtResource("6_apfme")]
-custom_minimum_size = Vector2(40, 40)
+[node name="Floor23C3" parent="Canvas/Requests" unique_id=1546932508 instance=ExtResource("6_apfme")]
+layout_mode = 0
 offset_left = -715.0397
 offset_top = -2464.798
 offset_right = -675.0397
 offset_bottom = -2424.798
-pivot_offset = Vector2(20, 20)
 focus_neighbor_left = NodePath(".")
 focus_neighbor_top = NodePath("../../Requests/Floor23C4")
 focus_neighbor_right = NodePath("../../Floors/Floor23")
@@ -3040,13 +2683,12 @@ floor_number = 23
 request_index = 3
 away = Vector2(-0.9876883, 0.1564347)
 
-[node name="Floor23C4" type="Control" parent="Canvas/Requests" unique_id=667909268 instance=ExtResource("6_apfme")]
-custom_minimum_size = Vector2(40, 40)
+[node name="Floor23C4" parent="Canvas/Requests" unique_id=667909268 instance=ExtResource("6_apfme")]
+layout_mode = 0
 offset_left = -709.7994
 offset_top = -2507.477
 offset_right = -669.7994
 offset_bottom = -2467.477
-pivot_offset = Vector2(20, 20)
 focus_neighbor_left = NodePath(".")
 focus_neighbor_top = NodePath(".")
 focus_neighbor_right = NodePath("../../Floors/Floor23")
@@ -3055,28 +2697,25 @@ floor_number = 23
 request_index = 4
 away = Vector2(-0.92050475, -0.3907314)
 
-[node name="Floor24C1" type="Control" parent="Canvas/Requests" unique_id=1888597097 instance=ExtResource("6_apfme")]
-custom_minimum_size = Vector2(40, 40)
+[node name="Floor24C1" parent="Canvas/Requests" unique_id=1888597097 instance=ExtResource("6_apfme")]
+layout_mode = 0
 offset_left = -724.4942
 offset_top = -2682.4187
 offset_right = -684.4942
 offset_bottom = -2642.4187
-pivot_offset = Vector2(20, 20)
 focus_neighbor_left = NodePath("../../Floors/Floor24")
 focus_neighbor_top = NodePath(".")
 focus_neighbor_right = NodePath(".")
 focus_neighbor_bottom = NodePath("../../Requests/Floor24C2")
 floor_number = 24
-request_index = 1
 away = Vector2(0.12186906, -0.9925462)
 
-[node name="Floor24C2" type="Control" parent="Canvas/Requests" unique_id=2101992963 instance=ExtResource("6_apfme")]
-custom_minimum_size = Vector2(40, 40)
+[node name="Floor24C2" parent="Canvas/Requests" unique_id=2101992963 instance=ExtResource("6_apfme")]
+layout_mode = 0
 offset_left = -684.913
 offset_top = -2665.6174
 offset_right = -644.913
 offset_bottom = -2625.6174
-pivot_offset = Vector2(20, 20)
 focus_neighbor_left = NodePath("../../Floors/Floor24")
 focus_neighbor_top = NodePath("../../Requests/Floor24C1")
 focus_neighbor_right = NodePath(".")
@@ -3085,13 +2724,12 @@ floor_number = 24
 request_index = 2
 away = Vector2(0.62932, -0.77714634)
 
-[node name="Floor24C3" type="Control" parent="Canvas/Requests" unique_id=955349059 instance=ExtResource("6_apfme")]
-custom_minimum_size = Vector2(40, 40)
+[node name="Floor24C3" parent="Canvas/Requests" unique_id=955349059 instance=ExtResource("6_apfme")]
+layout_mode = 0
 offset_left = -660.2496
 offset_top = -2630.3943
 offset_right = -620.2496
 offset_bottom = -2590.3943
-pivot_offset = Vector2(20, 20)
 focus_neighbor_left = NodePath("../../Floors/Floor24")
 focus_neighbor_top = NodePath("../../Requests/Floor24C2")
 focus_neighbor_right = NodePath(".")
@@ -3100,13 +2738,12 @@ floor_number = 24
 request_index = 3
 away = Vector2(0.9455187, -0.3255679)
 
-[node name="Floor24C4" type="Control" parent="Canvas/Requests" unique_id=2095729124 instance=ExtResource("6_apfme")]
-custom_minimum_size = Vector2(40, 40)
+[node name="Floor24C4" parent="Canvas/Requests" unique_id=2095729124 instance=ExtResource("6_apfme")]
+layout_mode = 0
 offset_left = -657.99915
 offset_top = -2587.4539
 offset_right = -617.99915
 offset_bottom = -2547.4539
-pivot_offset = Vector2(20, 20)
 focus_neighbor_left = NodePath("../../Floors/Floor24")
 focus_neighbor_top = NodePath("../../Requests/Floor24C3")
 focus_neighbor_right = NodePath(".")
@@ -3115,28 +2752,25 @@ floor_number = 24
 request_index = 4
 away = Vector2(0.9743701, 0.2249506)
 
-[node name="Floor25C1" type="Control" parent="Canvas/Requests" unique_id=1844696383 instance=ExtResource("6_apfme")]
-custom_minimum_size = Vector2(40, 40)
+[node name="Floor25C1" parent="Canvas/Requests" unique_id=1844696383 instance=ExtResource("6_apfme")]
+layout_mode = 0
 offset_left = 102.192184
 offset_top = -2357.9653
 offset_right = 142.19218
 offset_bottom = -2317.9653
-pivot_offset = Vector2(20, 20)
 focus_neighbor_left = NodePath("../../Floors/Floor25")
 focus_neighbor_top = NodePath(".")
 focus_neighbor_right = NodePath(".")
 focus_neighbor_bottom = NodePath("../../Requests/Floor25C2")
 floor_number = 25
-request_index = 1
 away = Vector2(0.6691304, -0.74314505)
 
-[node name="Floor25C2" type="Control" parent="Canvas/Requests" unique_id=183852081 instance=ExtResource("6_apfme")]
-custom_minimum_size = Vector2(40, 40)
+[node name="Floor25C2" parent="Canvas/Requests" unique_id=183852081 instance=ExtResource("6_apfme")]
+layout_mode = 0
 offset_left = 124.97841
 offset_top = -2321.4998
 offset_right = 164.97841
 offset_bottom = -2281.4998
-pivot_offset = Vector2(20, 20)
 focus_neighbor_left = NodePath("../../Floors/Floor25")
 focus_neighbor_top = NodePath("../../Requests/Floor25C1")
 focus_neighbor_right = NodePath(".")
@@ -3145,13 +2779,12 @@ floor_number = 25
 request_index = 2
 away = Vector2(0.9612616, -0.27563787)
 
-[node name="Floor25C3" type="Control" parent="Canvas/Requests" unique_id=1653687770 instance=ExtResource("6_apfme")]
-custom_minimum_size = Vector2(40, 40)
+[node name="Floor25C3" parent="Canvas/Requests" unique_id=1653687770 instance=ExtResource("6_apfme")]
+layout_mode = 0
 offset_left = 124.97841
 offset_top = -2278.5002
 offset_right = 164.97841
 offset_bottom = -2238.5002
-pivot_offset = Vector2(20, 20)
 focus_neighbor_left = NodePath("../../Floors/Floor25")
 focus_neighbor_top = NodePath("../../Requests/Floor25C2")
 focus_neighbor_right = NodePath(".")
@@ -3160,13 +2793,12 @@ floor_number = 25
 request_index = 3
 away = Vector2(0.9612616, 0.27563787)
 
-[node name="Floor25C4" type="Control" parent="Canvas/Requests" unique_id=1569134006 instance=ExtResource("6_apfme")]
-custom_minimum_size = Vector2(40, 40)
+[node name="Floor25C4" parent="Canvas/Requests" unique_id=1569134006 instance=ExtResource("6_apfme")]
+layout_mode = 0
 offset_left = 102.192184
 offset_top = -2242.0347
 offset_right = 142.19218
 offset_bottom = -2202.0347
-pivot_offset = Vector2(20, 20)
 focus_neighbor_left = NodePath("../../Floors/Floor25")
 focus_neighbor_top = NodePath("../../Requests/Floor25C3")
 focus_neighbor_right = NodePath(".")
@@ -3175,28 +2807,25 @@ floor_number = 25
 request_index = 4
 away = Vector2(0.6691304, 0.74314505)
 
-[node name="Floor26C1" type="Control" parent="Canvas/Requests" unique_id=806694861 instance=ExtResource("6_apfme")]
-custom_minimum_size = Vector2(40, 40)
+[node name="Floor26C1" parent="Canvas/Requests" unique_id=806694861 instance=ExtResource("6_apfme")]
+layout_mode = 0
 offset_left = -112.19219
 offset_top = -2402.0347
 offset_right = -72.19219
 offset_bottom = -2362.0347
-pivot_offset = Vector2(20, 20)
 focus_neighbor_left = NodePath(".")
 focus_neighbor_top = NodePath("../../Requests/Floor26C2")
 focus_neighbor_right = NodePath("../../Floors/Floor26")
 focus_neighbor_bottom = NodePath(".")
 floor_number = 26
-request_index = 1
 away = Vector2(-0.6691304, 0.743145)
 
-[node name="Floor26C2" type="Control" parent="Canvas/Requests" unique_id=1777651099 instance=ExtResource("6_apfme")]
-custom_minimum_size = Vector2(40, 40)
+[node name="Floor26C2" parent="Canvas/Requests" unique_id=1777651099 instance=ExtResource("6_apfme")]
+layout_mode = 0
 offset_left = -134.97841
 offset_top = -2438.5002
 offset_right = -94.97841
 offset_bottom = -2398.5002
-pivot_offset = Vector2(20, 20)
 focus_neighbor_left = NodePath(".")
 focus_neighbor_top = NodePath("../../Requests/Floor26C3")
 focus_neighbor_right = NodePath("../../Floors/Floor26")
@@ -3205,13 +2834,12 @@ floor_number = 26
 request_index = 2
 away = Vector2(-0.9612616, 0.27563787)
 
-[node name="Floor26C3" type="Control" parent="Canvas/Requests" unique_id=958933225 instance=ExtResource("6_apfme")]
-custom_minimum_size = Vector2(40, 40)
+[node name="Floor26C3" parent="Canvas/Requests" unique_id=958933225 instance=ExtResource("6_apfme")]
+layout_mode = 0
 offset_left = -134.97841
 offset_top = -2481.4998
 offset_right = -94.97841
 offset_bottom = -2441.4998
-pivot_offset = Vector2(20, 20)
 focus_neighbor_left = NodePath(".")
 focus_neighbor_top = NodePath("../../Requests/Floor26C4")
 focus_neighbor_right = NodePath("../../Floors/Floor26")
@@ -3220,13 +2848,12 @@ floor_number = 26
 request_index = 3
 away = Vector2(-0.9612616, -0.27563787)
 
-[node name="Floor26C4" type="Control" parent="Canvas/Requests" unique_id=1374453098 instance=ExtResource("6_apfme")]
-custom_minimum_size = Vector2(40, 40)
+[node name="Floor26C4" parent="Canvas/Requests" unique_id=1374453098 instance=ExtResource("6_apfme")]
+layout_mode = 0
 offset_left = -112.192184
 offset_top = -2517.9653
 offset_right = -72.192184
 offset_bottom = -2477.9653
-pivot_offset = Vector2(20, 20)
 focus_neighbor_left = NodePath(".")
 focus_neighbor_top = NodePath(".")
 focus_neighbor_right = NodePath("../../Floors/Floor26")
@@ -3235,28 +2862,25 @@ floor_number = 26
 request_index = 4
 away = Vector2(-0.6691304, -0.74314505)
 
-[node name="Floor27C1" type="Control" parent="Canvas/Requests" unique_id=1014338260 instance=ExtResource("6_apfme")]
-custom_minimum_size = Vector2(40, 40)
+[node name="Floor27C1" parent="Canvas/Requests" unique_id=1014338260 instance=ExtResource("6_apfme")]
+layout_mode = 0
 offset_left = 199.32034
 offset_top = -2515.7808
 offset_right = 239.32034
 offset_bottom = -2475.7808
-pivot_offset = Vector2(20, 20)
 focus_neighbor_left = NodePath("../../Requests/Floor27C2")
 focus_neighbor_top = NodePath("../../Floors/Floor27")
 focus_neighbor_right = NodePath(".")
 focus_neighbor_bottom = NodePath(".")
 floor_number = 27
-request_index = 1
 away = Vector2(0.92718416, 0.37460572)
 
-[node name="Floor27C2" type="Control" parent="Canvas/Requests" unique_id=1685324213 instance=ExtResource("6_apfme")]
-custom_minimum_size = Vector2(40, 40)
+[node name="Floor27C2" parent="Canvas/Requests" unique_id=1685324213 instance=ExtResource("6_apfme")]
+layout_mode = 0
 offset_left = 172.84724
 offset_top = -2481.8967
 offset_right = 212.84724
 offset_bottom = -2441.8967
-pivot_offset = Vector2(20, 20)
 focus_neighbor_left = NodePath("../../Requests/Floor27C3")
 focus_neighbor_top = NodePath("../../Floors/Floor27")
 focus_neighbor_right = NodePath("../../Requests/Floor27C1")
@@ -3265,13 +2889,12 @@ floor_number = 27
 request_index = 2
 away = Vector2(0.58778554, 0.80901676)
 
-[node name="Floor27C3" type="Control" parent="Canvas/Requests" unique_id=998130051 instance=ExtResource("6_apfme")]
-custom_minimum_size = Vector2(40, 40)
+[node name="Floor27C3" parent="Canvas/Requests" unique_id=998130051 instance=ExtResource("6_apfme")]
+layout_mode = 0
 offset_left = 132.44101
 offset_top = -2467.19
 offset_right = 172.44101
 offset_bottom = -2427.19
-pivot_offset = Vector2(20, 20)
 focus_neighbor_left = NodePath("../../Requests/Floor27C4")
 focus_neighbor_top = NodePath("../../Floors/Floor27")
 focus_neighbor_right = NodePath("../../Requests/Floor27C2")
@@ -3280,13 +2903,12 @@ floor_number = 27
 request_index = 3
 away = Vector2(0.06975648, 0.9975641)
 
-[node name="Floor27C4" type="Control" parent="Canvas/Requests" unique_id=226162126 instance=ExtResource("6_apfme")]
-custom_minimum_size = Vector2(40, 40)
+[node name="Floor27C4" parent="Canvas/Requests" unique_id=226162126 instance=ExtResource("6_apfme")]
+layout_mode = 0
 offset_left = 90.38122
 offset_top = -2476.1301
 offset_right = 130.38123
 offset_bottom = -2436.1301
-pivot_offset = Vector2(20, 20)
 focus_neighbor_left = NodePath(".")
 focus_neighbor_top = NodePath("../../Floors/Floor27")
 focus_neighbor_right = NodePath("../../Requests/Floor27C3")
@@ -3295,28 +2917,25 @@ floor_number = 27
 request_index = 4
 away = Vector2(-0.46947178, 0.8829475)
 
-[node name="Floor28C1" type="Control" parent="Canvas/Requests" unique_id=1368296956 instance=ExtResource("6_apfme")]
-custom_minimum_size = Vector2(40, 40)
+[node name="Floor28C1" parent="Canvas/Requests" unique_id=1368296956 instance=ExtResource("6_apfme")]
+layout_mode = 0
 offset_left = 32.192184
 offset_top = -2717.9653
 offset_right = 72.192184
 offset_bottom = -2677.9653
-pivot_offset = Vector2(20, 20)
 focus_neighbor_left = NodePath("../../Floors/Floor28")
 focus_neighbor_top = NodePath(".")
 focus_neighbor_right = NodePath(".")
 focus_neighbor_bottom = NodePath("../../Requests/Floor28C2")
 floor_number = 28
-request_index = 1
 away = Vector2(0.6691304, -0.74314505)
 
-[node name="Floor28C2" type="Control" parent="Canvas/Requests" unique_id=863309478 instance=ExtResource("6_apfme")]
-custom_minimum_size = Vector2(40, 40)
+[node name="Floor28C2" parent="Canvas/Requests" unique_id=863309478 instance=ExtResource("6_apfme")]
+layout_mode = 0
 offset_left = 54.97841
 offset_top = -2681.4998
 offset_right = 94.97841
 offset_bottom = -2641.4998
-pivot_offset = Vector2(20, 20)
 focus_neighbor_left = NodePath("../../Floors/Floor28")
 focus_neighbor_top = NodePath("../../Requests/Floor28C1")
 focus_neighbor_right = NodePath(".")
@@ -3325,13 +2944,12 @@ floor_number = 28
 request_index = 2
 away = Vector2(0.9612616, -0.27563787)
 
-[node name="Floor28C3" type="Control" parent="Canvas/Requests" unique_id=664230829 instance=ExtResource("6_apfme")]
-custom_minimum_size = Vector2(40, 40)
+[node name="Floor28C3" parent="Canvas/Requests" unique_id=664230829 instance=ExtResource("6_apfme")]
+layout_mode = 0
 offset_left = 54.97841
 offset_top = -2638.5002
 offset_right = 94.97841
 offset_bottom = -2598.5002
-pivot_offset = Vector2(20, 20)
 focus_neighbor_left = NodePath("../../Floors/Floor28")
 focus_neighbor_top = NodePath("../../Requests/Floor28C2")
 focus_neighbor_right = NodePath(".")
@@ -3340,13 +2958,12 @@ floor_number = 28
 request_index = 3
 away = Vector2(0.9612616, 0.27563787)
 
-[node name="Floor28C4" type="Control" parent="Canvas/Requests" unique_id=1117245162 instance=ExtResource("6_apfme")]
-custom_minimum_size = Vector2(40, 40)
+[node name="Floor28C4" parent="Canvas/Requests" unique_id=1117245162 instance=ExtResource("6_apfme")]
+layout_mode = 0
 offset_left = 32.192184
 offset_top = -2602.0347
 offset_right = 72.192184
 offset_bottom = -2562.0347
-pivot_offset = Vector2(20, 20)
 focus_neighbor_left = NodePath("../../Floors/Floor28")
 focus_neighbor_top = NodePath("../../Requests/Floor28C3")
 focus_neighbor_right = NodePath(".")
@@ -3355,28 +2972,25 @@ floor_number = 28
 request_index = 4
 away = Vector2(0.6691304, 0.74314505)
 
-[node name="Floor29C1" type="Control" parent="Canvas/Requests" unique_id=60151091 instance=ExtResource("6_apfme")]
-custom_minimum_size = Vector2(40, 40)
+[node name="Floor29C1" parent="Canvas/Requests" unique_id=60151091 instance=ExtResource("6_apfme")]
+layout_mode = 0
 offset_left = -122.19219
 offset_top = -2752.0347
 offset_right = -82.19219
 offset_bottom = -2712.0347
-pivot_offset = Vector2(20, 20)
 focus_neighbor_left = NodePath(".")
 focus_neighbor_top = NodePath("../../Requests/Floor29C2")
 focus_neighbor_right = NodePath("../../Floors/Floor29")
 focus_neighbor_bottom = NodePath(".")
 floor_number = 29
-request_index = 1
 away = Vector2(-0.6691304, 0.743145)
 
-[node name="Floor29C2" type="Control" parent="Canvas/Requests" unique_id=2089410866 instance=ExtResource("6_apfme")]
-custom_minimum_size = Vector2(40, 40)
+[node name="Floor29C2" parent="Canvas/Requests" unique_id=2089410866 instance=ExtResource("6_apfme")]
+layout_mode = 0
 offset_left = -144.97841
 offset_top = -2788.5002
 offset_right = -104.97841
 offset_bottom = -2748.5002
-pivot_offset = Vector2(20, 20)
 focus_neighbor_left = NodePath(".")
 focus_neighbor_top = NodePath("../../Requests/Floor29C3")
 focus_neighbor_right = NodePath("../../Floors/Floor29")
@@ -3385,13 +2999,12 @@ floor_number = 29
 request_index = 2
 away = Vector2(-0.9612616, 0.27563787)
 
-[node name="Floor29C3" type="Control" parent="Canvas/Requests" unique_id=1902646410 instance=ExtResource("6_apfme")]
-custom_minimum_size = Vector2(40, 40)
+[node name="Floor29C3" parent="Canvas/Requests" unique_id=1902646410 instance=ExtResource("6_apfme")]
+layout_mode = 0
 offset_left = -144.97841
 offset_top = -2831.4998
 offset_right = -104.97841
 offset_bottom = -2791.4998
-pivot_offset = Vector2(20, 20)
 focus_neighbor_left = NodePath(".")
 focus_neighbor_top = NodePath("../../Requests/Floor29C4")
 focus_neighbor_right = NodePath("../../Floors/Floor29")
@@ -3400,13 +3013,12 @@ floor_number = 29
 request_index = 3
 away = Vector2(-0.9612616, -0.27563787)
 
-[node name="Floor29C4" type="Control" parent="Canvas/Requests" unique_id=2139057064 instance=ExtResource("6_apfme")]
-custom_minimum_size = Vector2(40, 40)
+[node name="Floor29C4" parent="Canvas/Requests" unique_id=2139057064 instance=ExtResource("6_apfme")]
+layout_mode = 0
 offset_left = -122.192184
 offset_top = -2867.9653
 offset_right = -82.192184
 offset_bottom = -2827.9653
-pivot_offset = Vector2(20, 20)
 focus_neighbor_left = NodePath(".")
 focus_neighbor_top = NodePath(".")
 focus_neighbor_right = NodePath("../../Floors/Floor29")
@@ -3415,28 +3027,25 @@ floor_number = 29
 request_index = 4
 away = Vector2(-0.6691304, -0.74314505)
 
-[node name="Floor30C1" type="Control" parent="Canvas/Requests" unique_id=22372618 instance=ExtResource("6_apfme")]
-custom_minimum_size = Vector2(40, 40)
+[node name="Floor30C1" parent="Canvas/Requests" unique_id=22372618 instance=ExtResource("6_apfme")]
+layout_mode = 0
 offset_left = -86.14775
 offset_top = -3001.3337
 offset_right = -46.14775
 offset_bottom = -2961.3337
-pivot_offset = Vector2(20, 20)
 focus_neighbor_left = NodePath(".")
 focus_neighbor_top = NodePath(".")
 focus_neighbor_right = NodePath("../../Requests/Floor30C2")
 focus_neighbor_bottom = NodePath("../../Floors/Floor30")
 floor_number = 30
-request_index = 1
 away = Vector2(-0.8480479, -0.5299196)
 
-[node name="Floor30C2" type="Control" parent="Canvas/Requests" unique_id=1812866121 instance=ExtResource("6_apfme")]
-custom_minimum_size = Vector2(40, 40)
+[node name="Floor30C2" parent="Canvas/Requests" unique_id=1812866121 instance=ExtResource("6_apfme")]
+layout_mode = 0
 offset_left = -54.192936
 offset_top = -3030.106
 offset_right = -14.192936
 offset_bottom = -2990.106
-pivot_offset = Vector2(20, 20)
 focus_neighbor_left = NodePath("../../Requests/Floor30C1")
 focus_neighbor_top = NodePath(".")
 focus_neighbor_right = NodePath("../../Requests/Floor30C3")
@@ -3445,13 +3054,12 @@ floor_number = 30
 request_index = 2
 away = Vector2(-0.43837088, -0.8987942)
 
-[node name="Floor30C3" type="Control" parent="Canvas/Requests" unique_id=168416455 instance=ExtResource("6_apfme")]
-custom_minimum_size = Vector2(40, 40)
+[node name="Floor30C3" parent="Canvas/Requests" unique_id=168416455 instance=ExtResource("6_apfme")]
+layout_mode = 0
 offset_left = -11.846787
 offset_top = -3037.5728
 offset_right = 28.153214
 offset_bottom = -2997.5728
-pivot_offset = Vector2(20, 20)
 focus_neighbor_left = NodePath("../../Requests/Floor30C2")
 focus_neighbor_top = NodePath(".")
 focus_neighbor_right = NodePath("../../Requests/Floor30C4")
@@ -3460,13 +3068,12 @@ floor_number = 30
 request_index = 3
 away = Vector2(0.10452831, -0.9945219)
 
-[node name="Floor30C4" type="Control" parent="Canvas/Requests" unique_id=536448624 instance=ExtResource("6_apfme")]
-custom_minimum_size = Vector2(40, 40)
+[node name="Floor30C4" parent="Canvas/Requests" unique_id=536448624 instance=ExtResource("6_apfme")]
+layout_mode = 0
 offset_left = 28.021599
 offset_top = -3021.4648
 offset_right = 68.0216
 offset_bottom = -2981.4648
-pivot_offset = Vector2(20, 20)
 focus_neighbor_left = NodePath("../../Requests/Floor30C3")
 focus_neighbor_top = NodePath(".")
 focus_neighbor_right = NodePath(".")
@@ -3475,13 +3082,12 @@ floor_number = 30
 request_index = 4
 away = Vector2(0.61566144, -0.7880107)
 
-[node name="Start" type="Control" parent="Canvas" unique_id=876455013 instance=ExtResource("11_qocrh")]
-custom_minimum_size = Vector2(120, 120)
+[node name="Start" parent="Canvas" unique_id=876455013 instance=ExtResource("11_qocrh")]
+layout_mode = 0
 offset_left = -60.0
 offset_top = -60.0
 offset_right = 60.0
 offset_bottom = 60.0
-pivot_offset = Vector2(60, 60)
 focus_neighbor_left = NodePath(".")
 focus_neighbor_top = NodePath("../Floors/Floor01")
 focus_neighbor_right = NodePath(".")
@@ -3491,13 +3097,12 @@ focus_neighbor_bottom = NodePath(".")
 anchors_preset = 0
 mouse_filter = 2
 
-[node name="Floor01" type="Control" parent="Canvas/Floors" unique_id=1571855053 instance=ExtResource("12_m51e2")]
-custom_minimum_size = Vector2(72, 72)
+[node name="Floor01" parent="Canvas/Floors" unique_id=1571855053 instance=ExtResource("12_m51e2")]
+layout_mode = 0
 offset_left = -106.0
 offset_top = -236.0
 offset_right = -34.0
 offset_bottom = -164.0
-pivot_offset = Vector2(36, 36)
 focus_neighbor_left = NodePath("../../Requests/Floor01C1")
 focus_neighbor_top = NodePath("../../Floors/Floor02")
 focus_neighbor_right = NodePath(".")
@@ -3505,13 +3110,12 @@ focus_neighbor_bottom = NodePath("../../Start")
 floor_number = 1
 away = Vector2(1, 1.7484555e-07)
 
-[node name="Floor02" type="Control" parent="Canvas/Floors" unique_id=2009912040 instance=ExtResource("12_m51e2")]
-custom_minimum_size = Vector2(72, 72)
+[node name="Floor02" parent="Canvas/Floors" unique_id=2009912040 instance=ExtResource("12_m51e2")]
+layout_mode = 0
 offset_left = 34.0
 offset_top = -386.0
 offset_right = 106.0
 offset_bottom = -314.0
-pivot_offset = Vector2(36, 36)
 focus_neighbor_left = NodePath(".")
 focus_neighbor_top = NodePath("../../Floors/Floor03")
 focus_neighbor_right = NodePath("../../Requests/Floor02C1")
@@ -3519,13 +3123,12 @@ focus_neighbor_bottom = NodePath("../../Floors/Floor01")
 floor_number = 2
 away = Vector2(-1, -8.742278e-08)
 
-[node name="Floor03" type="Control" parent="Canvas/Floors" unique_id=1557798533 instance=ExtResource("12_m51e2")]
-custom_minimum_size = Vector2(72, 72)
+[node name="Floor03" parent="Canvas/Floors" unique_id=1557798533 instance=ExtResource("12_m51e2")]
+layout_mode = 0
 offset_left = -106.0
 offset_top = -536.0
 offset_right = -34.0
 offset_bottom = -464.0
-pivot_offset = Vector2(36, 36)
 focus_neighbor_left = NodePath("../../Requests/Floor03C1")
 focus_neighbor_top = NodePath("../../Floors/Floor04")
 focus_neighbor_right = NodePath(".")
@@ -3533,13 +3136,12 @@ focus_neighbor_bottom = NodePath("../../Floors/Floor02")
 floor_number = 3
 away = Vector2(1, 1.7484555e-07)
 
-[node name="Floor04" type="Control" parent="Canvas/Floors" unique_id=1304565417 instance=ExtResource("12_m51e2")]
-custom_minimum_size = Vector2(72, 72)
+[node name="Floor04" parent="Canvas/Floors" unique_id=1304565417 instance=ExtResource("12_m51e2")]
+layout_mode = 0
 offset_left = 34.0
 offset_top = -686.0
 offset_right = 106.0
 offset_bottom = -614.0
-pivot_offset = Vector2(36, 36)
 focus_neighbor_left = NodePath(".")
 focus_neighbor_top = NodePath("../../Floors/Floor05")
 focus_neighbor_right = NodePath("../../Requests/Floor04C1")
@@ -3547,13 +3149,12 @@ focus_neighbor_bottom = NodePath("../../Floors/Floor03")
 floor_number = 4
 away = Vector2(-1, -8.742278e-08)
 
-[node name="Floor05" type="Control" parent="Canvas/Floors" unique_id=1179882886 instance=ExtResource("12_m51e2")]
-custom_minimum_size = Vector2(72, 72)
+[node name="Floor05" parent="Canvas/Floors" unique_id=1179882886 instance=ExtResource("12_m51e2")]
+layout_mode = 0
 offset_left = -106.0
 offset_top = -836.0
 offset_right = -34.0
 offset_bottom = -764.0
-pivot_offset = Vector2(36, 36)
 focus_neighbor_left = NodePath("../../Requests/Floor05C1")
 focus_neighbor_top = NodePath("../../Floors/Floor06")
 focus_neighbor_right = NodePath(".")
@@ -3561,13 +3162,12 @@ focus_neighbor_bottom = NodePath("../../Floors/Floor04")
 floor_number = 5
 away = Vector2(1, 1.7484555e-07)
 
-[node name="Floor06" type="Control" parent="Canvas/Floors" unique_id=952889869 instance=ExtResource("12_m51e2")]
-custom_minimum_size = Vector2(72, 72)
+[node name="Floor06" parent="Canvas/Floors" unique_id=952889869 instance=ExtResource("12_m51e2")]
+layout_mode = 0
 offset_left = 34.0
 offset_top = -986.0
 offset_right = 106.0
 offset_bottom = -914.0
-pivot_offset = Vector2(36, 36)
 focus_neighbor_left = NodePath(".")
 focus_neighbor_top = NodePath("../../Floors/Floor07")
 focus_neighbor_right = NodePath("../../Requests/Floor06C1")
@@ -3575,13 +3175,12 @@ focus_neighbor_bottom = NodePath("../../Floors/Floor05")
 floor_number = 6
 away = Vector2(-1, -8.742278e-08)
 
-[node name="Floor07" type="Control" parent="Canvas/Floors" unique_id=769570816 instance=ExtResource("12_m51e2")]
-custom_minimum_size = Vector2(72, 72)
+[node name="Floor07" parent="Canvas/Floors" unique_id=769570816 instance=ExtResource("12_m51e2")]
+layout_mode = 0
 offset_left = -106.0
 offset_top = -1136.0
 offset_right = -34.0
 offset_bottom = -1064.0
-pivot_offset = Vector2(36, 36)
 focus_neighbor_left = NodePath("../../Requests/Floor07C1")
 focus_neighbor_top = NodePath("../../Floors/Floor08")
 focus_neighbor_right = NodePath(".")
@@ -3589,8 +3188,9 @@ focus_neighbor_bottom = NodePath("../../Floors/Floor06")
 floor_number = 7
 away = Vector2(1, 1.7484555e-07)
 
-[node name="Floor08" type="Control" parent="Canvas/Floors" unique_id=1919969880 instance=ExtResource("12_m51e2")]
+[node name="Floor08" parent="Canvas/Floors" unique_id=1919969880 instance=ExtResource("12_m51e2")]
 custom_minimum_size = Vector2(84, 84)
+layout_mode = 0
 offset_left = 28.0
 offset_top = -1292.0
 offset_right = 112.0
@@ -3601,16 +3201,14 @@ focus_neighbor_top = NodePath("../../Floors/Floor09")
 focus_neighbor_right = NodePath("../../Requests/Floor08C1")
 focus_neighbor_bottom = NodePath("../../Floors/Floor07")
 floor_number = 8
-chapter_end = true
 away = Vector2(-1, -8.742278e-08)
 
-[node name="Floor09" type="Control" parent="Canvas/Floors" unique_id=1509939857 instance=ExtResource("12_m51e2")]
-custom_minimum_size = Vector2(72, 72)
+[node name="Floor09" parent="Canvas/Floors" unique_id=1509939857 instance=ExtResource("12_m51e2")]
+layout_mode = 0
 offset_left = 14.0
 offset_top = -1476.0
 offset_right = 86.0
 offset_bottom = -1404.0
-pivot_offset = Vector2(36, 36)
 focus_neighbor_left = NodePath("../../Floors/Floor10")
 focus_neighbor_top = NodePath("../../Floors/Floor14")
 focus_neighbor_right = NodePath("../../Requests/Floor09C1")
@@ -3618,13 +3216,12 @@ focus_neighbor_bottom = NodePath("../../Floors/Floor08")
 floor_number = 9
 away = Vector2(-1, -8.742278e-08)
 
-[node name="Floor10" type="Control" parent="Canvas/Floors" unique_id=1092465349 instance=ExtResource("12_m51e2")]
-custom_minimum_size = Vector2(72, 72)
+[node name="Floor10" parent="Canvas/Floors" unique_id=1092465349 instance=ExtResource("12_m51e2")]
+layout_mode = 0
 offset_left = -136.0
 offset_top = -1530.0
 offset_right = -64.0
 offset_bottom = -1458.0
-pivot_offset = Vector2(36, 36)
 focus_neighbor_left = NodePath("../../Floors/Floor11")
 focus_neighbor_top = NodePath(".")
 focus_neighbor_right = NodePath("../../Floors/Floor09")
@@ -3632,13 +3229,12 @@ focus_neighbor_bottom = NodePath("../../Requests/Floor10C1")
 floor_number = 10
 away = Vector2(0.42261818, -0.9063078)
 
-[node name="Floor11" type="Control" parent="Canvas/Floors" unique_id=181577442 instance=ExtResource("12_m51e2")]
-custom_minimum_size = Vector2(72, 72)
+[node name="Floor11" parent="Canvas/Floors" unique_id=181577442 instance=ExtResource("12_m51e2")]
+layout_mode = 0
 offset_left = -276.0
 offset_top = -1608.0
 offset_right = -204.0
 offset_bottom = -1536.0
-pivot_offset = Vector2(36, 36)
 focus_neighbor_left = NodePath("../../Requests/Floor11C1")
 focus_neighbor_top = NodePath("../../Floors/Floor12")
 focus_neighbor_right = NodePath("../../Floors/Floor10")
@@ -3646,13 +3242,12 @@ focus_neighbor_bottom = NodePath(".")
 floor_number = 11
 away = Vector2(0.7660443, -0.64278775)
 
-[node name="Floor12" type="Control" parent="Canvas/Floors" unique_id=1289670960 instance=ExtResource("12_m51e2")]
-custom_minimum_size = Vector2(72, 72)
+[node name="Floor12" parent="Canvas/Floors" unique_id=1289670960 instance=ExtResource("12_m51e2")]
+layout_mode = 0
 offset_left = -402.0
 offset_top = -1706.0
 offset_right = -330.0
 offset_bottom = -1634.0
-pivot_offset = Vector2(36, 36)
 focus_neighbor_left = NodePath("../../Requests/Floor12C1")
 focus_neighbor_top = NodePath("../../Floors/Floor13")
 focus_neighbor_right = NodePath("../../Floors/Floor11")
@@ -3660,8 +3255,9 @@ focus_neighbor_bottom = NodePath(".")
 floor_number = 12
 away = Vector2(0.8660253, -0.5000002)
 
-[node name="Floor13" type="Control" parent="Canvas/Floors" unique_id=2053298061 instance=ExtResource("12_m51e2")]
+[node name="Floor13" parent="Canvas/Floors" unique_id=2053298061 instance=ExtResource("12_m51e2")]
 custom_minimum_size = Vector2(84, 84)
+layout_mode = 0
 offset_left = -517.0
 offset_top = -1829.0
 offset_right = -433.0
@@ -3672,16 +3268,14 @@ focus_neighbor_top = NodePath("../../Requests/Floor13C1")
 focus_neighbor_right = NodePath("../../Floors/Floor12")
 focus_neighbor_bottom = NodePath(".")
 floor_number = 13
-chapter_end = true
 away = Vector2(-0.76604456, 0.64278746)
 
-[node name="Floor14" type="Control" parent="Canvas/Floors" unique_id=2098601558 instance=ExtResource("12_m51e2")]
-custom_minimum_size = Vector2(72, 72)
+[node name="Floor14" parent="Canvas/Floors" unique_id=2098601558 instance=ExtResource("12_m51e2")]
+layout_mode = 0
 offset_left = -86.0
 offset_top = -1716.0
 offset_right = -14.0
 offset_bottom = -1644.0
-pivot_offset = Vector2(36, 36)
 focus_neighbor_left = NodePath("../../Requests/Floor14C1")
 focus_neighbor_top = NodePath("../../Floors/Floor18")
 focus_neighbor_right = NodePath("../../Floors/Floor15")
@@ -3689,13 +3283,12 @@ focus_neighbor_bottom = NodePath("../../Floors/Floor09")
 floor_number = 14
 away = Vector2(1, 1.7484555e-07)
 
-[node name="Floor15" type="Control" parent="Canvas/Floors" unique_id=181167948 instance=ExtResource("12_m51e2")]
-custom_minimum_size = Vector2(72, 72)
+[node name="Floor15" parent="Canvas/Floors" unique_id=181167948 instance=ExtResource("12_m51e2")]
+layout_mode = 0
 offset_left = 62.0
 offset_top = -1775.0
 offset_right = 134.0
 offset_bottom = -1703.0
-pivot_offset = Vector2(36, 36)
 focus_neighbor_left = NodePath("../../Floors/Floor14")
 focus_neighbor_top = NodePath(".")
 focus_neighbor_right = NodePath("../../Floors/Floor16")
@@ -3703,13 +3296,12 @@ focus_neighbor_bottom = NodePath("../../Requests/Floor15C1")
 floor_number = 15
 away = Vector2(-0.42261818, -0.9063078)
 
-[node name="Floor16" type="Control" parent="Canvas/Floors" unique_id=671585249 instance=ExtResource("12_m51e2")]
-custom_minimum_size = Vector2(72, 72)
+[node name="Floor16" parent="Canvas/Floors" unique_id=671585249 instance=ExtResource("12_m51e2")]
+layout_mode = 0
 offset_left = 198.0
 offset_top = -1860.0
 offset_right = 270.0
 offset_bottom = -1788.0
-pivot_offset = Vector2(36, 36)
 focus_neighbor_left = NodePath("../../Floors/Floor15")
 focus_neighbor_top = NodePath("../../Floors/Floor17")
 focus_neighbor_right = NodePath("../../Requests/Floor16C1")
@@ -3717,8 +3309,9 @@ focus_neighbor_bottom = NodePath(".")
 floor_number = 16
 away = Vector2(-0.7660445, -0.6427876)
 
-[node name="Floor17" type="Control" parent="Canvas/Floors" unique_id=1812954291 instance=ExtResource("12_m51e2")]
+[node name="Floor17" parent="Canvas/Floors" unique_id=1812954291 instance=ExtResource("12_m51e2")]
 custom_minimum_size = Vector2(84, 84)
+layout_mode = 0
 offset_left = 310.0
 offset_top = -1973.0
 offset_right = 394.0
@@ -3729,16 +3322,14 @@ focus_neighbor_top = NodePath("../../Requests/Floor17C1")
 focus_neighbor_right = NodePath(".")
 focus_neighbor_bottom = NodePath(".")
 floor_number = 17
-chapter_end = true
 away = Vector2(0.70710677, 0.70710677)
 
-[node name="Floor18" type="Control" parent="Canvas/Floors" unique_id=971563378 instance=ExtResource("12_m51e2")]
-custom_minimum_size = Vector2(72, 72)
+[node name="Floor18" parent="Canvas/Floors" unique_id=971563378 instance=ExtResource("12_m51e2")]
+layout_mode = 0
 offset_left = 14.0
 offset_top = -2076.0
 offset_right = 86.0
 offset_bottom = -2004.0
-pivot_offset = Vector2(36, 36)
 focus_neighbor_left = NodePath("../../Floors/Floor19")
 focus_neighbor_top = NodePath("../../Floors/Floor25")
 focus_neighbor_right = NodePath("../../Requests/Floor18C1")
@@ -3746,13 +3337,12 @@ focus_neighbor_bottom = NodePath("../../Floors/Floor14")
 floor_number = 18
 away = Vector2(-1, -8.742278e-08)
 
-[node name="Floor19" type="Control" parent="Canvas/Floors" unique_id=1421699731 instance=ExtResource("12_m51e2")]
-custom_minimum_size = Vector2(72, 72)
+[node name="Floor19" parent="Canvas/Floors" unique_id=1421699731 instance=ExtResource("12_m51e2")]
+layout_mode = 0
 offset_left = -138.0
 offset_top = -2125.0
 offset_right = -66.0
 offset_bottom = -2053.0
-pivot_offset = Vector2(36, 36)
 focus_neighbor_left = NodePath("../../Floors/Floor20")
 focus_neighbor_top = NodePath(".")
 focus_neighbor_right = NodePath("../../Floors/Floor18")
@@ -3760,13 +3350,12 @@ focus_neighbor_bottom = NodePath("../../Requests/Floor19C1")
 floor_number = 19
 away = Vector2(0.3420201, -0.9396926)
 
-[node name="Floor20" type="Control" parent="Canvas/Floors" unique_id=1592784791 instance=ExtResource("12_m51e2")]
-custom_minimum_size = Vector2(72, 72)
+[node name="Floor20" parent="Canvas/Floors" unique_id=1592784791 instance=ExtResource("12_m51e2")]
+layout_mode = 0
 offset_left = -283.0
 offset_top = -2193.0
 offset_right = -211.0
 offset_bottom = -2121.0
-pivot_offset = Vector2(36, 36)
 focus_neighbor_left = NodePath("../../Floors/Floor21")
 focus_neighbor_top = NodePath(".")
 focus_neighbor_right = NodePath("../../Floors/Floor19")
@@ -3774,13 +3363,12 @@ focus_neighbor_bottom = NodePath("../../Requests/Floor20C1")
 floor_number = 20
 away = Vector2(0.70710665, -0.7071069)
 
-[node name="Floor21" type="Control" parent="Canvas/Floors" unique_id=374572370 instance=ExtResource("12_m51e2")]
-custom_minimum_size = Vector2(72, 72)
+[node name="Floor21" parent="Canvas/Floors" unique_id=374572370 instance=ExtResource("12_m51e2")]
+layout_mode = 0
 offset_left = -418.0
 offset_top = -2277.0
 offset_right = -346.0
 offset_bottom = -2205.0
-pivot_offset = Vector2(36, 36)
 focus_neighbor_left = NodePath("../../Requests/Floor21C1")
 focus_neighbor_top = NodePath("../../Floors/Floor22")
 focus_neighbor_right = NodePath("../../Floors/Floor20")
@@ -3788,13 +3376,12 @@ focus_neighbor_bottom = NodePath(".")
 floor_number = 21
 away = Vector2(0.81915194, -0.57357657)
 
-[node name="Floor22" type="Control" parent="Canvas/Floors" unique_id=1334771849 instance=ExtResource("12_m51e2")]
-custom_minimum_size = Vector2(72, 72)
+[node name="Floor22" parent="Canvas/Floors" unique_id=1334771849 instance=ExtResource("12_m51e2")]
+layout_mode = 0
 offset_left = -543.0
 offset_top = -2378.0
 offset_right = -471.0
 offset_bottom = -2306.0
-pivot_offset = Vector2(36, 36)
 focus_neighbor_left = NodePath("../../Requests/Floor22C1")
 focus_neighbor_top = NodePath("../../Floors/Floor23")
 focus_neighbor_right = NodePath("../../Floors/Floor21")
@@ -3802,13 +3389,12 @@ focus_neighbor_bottom = NodePath(".")
 floor_number = 22
 away = Vector2(0.8660253, -0.5000002)
 
-[node name="Floor23" type="Control" parent="Canvas/Floors" unique_id=392013289 instance=ExtResource("12_m51e2")]
-custom_minimum_size = Vector2(72, 72)
+[node name="Floor23" parent="Canvas/Floors" unique_id=392013289 instance=ExtResource("12_m51e2")]
+layout_mode = 0
 offset_left = -654.0
 offset_top = -2493.0
 offset_right = -582.0
 offset_bottom = -2421.0
-pivot_offset = Vector2(36, 36)
 focus_neighbor_left = NodePath("../../Requests/Floor23C1")
 focus_neighbor_top = NodePath("../../Floors/Floor24")
 focus_neighbor_right = NodePath("../../Floors/Floor22")
@@ -3816,8 +3402,9 @@ focus_neighbor_bottom = NodePath(".")
 floor_number = 23
 away = Vector2(0.9063077, -0.42261845)
 
-[node name="Floor24" type="Control" parent="Canvas/Floors" unique_id=36151724 instance=ExtResource("12_m51e2")]
+[node name="Floor24" parent="Canvas/Floors" unique_id=36151724 instance=ExtResource("12_m51e2")]
 custom_minimum_size = Vector2(84, 84)
+layout_mode = 0
 offset_left = -756.0
 offset_top = -2627.0
 offset_right = -672.0
@@ -3828,11 +3415,11 @@ focus_neighbor_top = NodePath(".")
 focus_neighbor_right = NodePath("../../Requests/Floor24C1")
 focus_neighbor_bottom = NodePath("../../Floors/Floor23")
 floor_number = 24
-chapter_end = true
 away = Vector2(-0.8191519, 0.5735767)
 
-[node name="Floor25" type="Control" parent="Canvas/Floors" unique_id=481402763 instance=ExtResource("12_m51e2")]
+[node name="Floor25" parent="Canvas/Floors" unique_id=481402763 instance=ExtResource("12_m51e2")]
 custom_minimum_size = Vector2(84, 84)
+layout_mode = 0
 offset_left = 28.0
 offset_top = -2322.0
 offset_right = 112.0
@@ -3843,16 +3430,14 @@ focus_neighbor_top = NodePath("../../Floors/Floor26")
 focus_neighbor_right = NodePath("../../Requests/Floor25C1")
 focus_neighbor_bottom = NodePath("../../Floors/Floor18")
 floor_number = 25
-chapter_end = true
 away = Vector2(-1, -8.742278e-08)
 
-[node name="Floor26" type="Control" parent="Canvas/Floors" unique_id=1029774204 instance=ExtResource("12_m51e2")]
-custom_minimum_size = Vector2(72, 72)
+[node name="Floor26" parent="Canvas/Floors" unique_id=1029774204 instance=ExtResource("12_m51e2")]
+layout_mode = 0
 offset_left = -76.0
 offset_top = -2476.0
 offset_right = -4.0
 offset_bottom = -2404.0
-pivot_offset = Vector2(36, 36)
 focus_neighbor_left = NodePath("../../Requests/Floor26C1")
 focus_neighbor_top = NodePath("../../Floors/Floor28")
 focus_neighbor_right = NodePath("../../Floors/Floor27")
@@ -3860,8 +3445,9 @@ focus_neighbor_bottom = NodePath("../../Floors/Floor25")
 floor_number = 26
 away = Vector2(1, 1.7484555e-07)
 
-[node name="Floor27" type="Control" parent="Canvas/Floors" unique_id=1874144242 instance=ExtResource("12_m51e2")]
+[node name="Floor27" parent="Canvas/Floors" unique_id=1874144242 instance=ExtResource("12_m51e2")]
 custom_minimum_size = Vector2(84, 84)
+layout_mode = 0
 offset_left = 105.0
 offset_top = -2567.0
 offset_right = 189.0
@@ -3872,16 +3458,14 @@ focus_neighbor_top = NodePath(".")
 focus_neighbor_right = NodePath(".")
 focus_neighbor_bottom = NodePath("../../Requests/Floor27C1")
 floor_number = 27
-chapter_end = true
 away = Vector2(-0.34202006, -0.9396927)
 
-[node name="Floor28" type="Control" parent="Canvas/Floors" unique_id=495996582 instance=ExtResource("12_m51e2")]
-custom_minimum_size = Vector2(72, 72)
+[node name="Floor28" parent="Canvas/Floors" unique_id=495996582 instance=ExtResource("12_m51e2")]
+layout_mode = 0
 offset_left = -36.0
 offset_top = -2676.0
 offset_right = 36.0
 offset_bottom = -2604.0
-pivot_offset = Vector2(36, 36)
 focus_neighbor_left = NodePath(".")
 focus_neighbor_top = NodePath("../../Floors/Floor29")
 focus_neighbor_right = NodePath("../../Requests/Floor28C1")
@@ -3889,13 +3473,12 @@ focus_neighbor_bottom = NodePath("../../Floors/Floor26")
 floor_number = 28
 away = Vector2(-1, -8.742278e-08)
 
-[node name="Floor29" type="Control" parent="Canvas/Floors" unique_id=87823112 instance=ExtResource("12_m51e2")]
-custom_minimum_size = Vector2(72, 72)
+[node name="Floor29" parent="Canvas/Floors" unique_id=87823112 instance=ExtResource("12_m51e2")]
+layout_mode = 0
 offset_left = -86.0
 offset_top = -2826.0
 offset_right = -14.0
 offset_bottom = -2754.0
-pivot_offset = Vector2(36, 36)
 focus_neighbor_left = NodePath("../../Requests/Floor29C1")
 focus_neighbor_top = NodePath("../../Floors/Floor30")
 focus_neighbor_right = NodePath(".")
@@ -3903,8 +3486,9 @@ focus_neighbor_bottom = NodePath("../../Floors/Floor28")
 floor_number = 29
 away = Vector2(1, 1.7484555e-07)
 
-[node name="Floor30" type="Control" parent="Canvas/Floors" unique_id=2143173710 instance=ExtResource("12_m51e2")]
+[node name="Floor30" parent="Canvas/Floors" unique_id=2143173710 instance=ExtResource("12_m51e2")]
 custom_minimum_size = Vector2(84, 84)
+layout_mode = 0
 offset_left = -42.0
 offset_top = -2982.0
 offset_right = 42.0
@@ -3915,5 +3499,4 @@ focus_neighbor_top = NodePath("../../Requests/Floor30C1")
 focus_neighbor_right = NodePath(".")
 focus_neighbor_bottom = NodePath("../../Floors/Floor29")
 floor_number = 30
-chapter_end = true
 away = Vector2(0.17364828, 0.9848077)

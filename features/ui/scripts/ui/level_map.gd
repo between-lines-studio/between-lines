@@ -25,6 +25,9 @@ enum Arrival { INTRO, UI_ONLY, INSTANT }
 const MAIN_MENU_SCENE := "res://features/ui/scenes/ui/menus/main_menu.tscn"
 const MainMenuScript := preload("res://features/ui/scripts/ui/main_menu.gd")
 const BASE_THEME := preload("res://features/ui/resources/themes/level_map_theme.tres")
+## The Overview button's icon when the overview is off and on.
+const OVERVIEW_OFF_ICON := preload("res://features/ui/assets/ui/icons/box_empty.png")
+const OVERVIEW_ON_ICON := preload("res://features/ui/assets/ui/icons/box_checked.png")
 const RAIL_WIDTH := 380.0
 ## The wider lift frame: the board's margins, left from the rail.
 const BOARD_MARGIN_LEFT := 72.0
@@ -40,8 +43,6 @@ const DEPART_TIME := 0.25
 const INTRO_UI_START := 2.0
 const BOARD_RISE := 16.0
 const INTRO_LIVE_TEXT := "Going up to the Floor Directory."
-## The last floor of each chapter off the trunk; once approved, its card points back to it.
-const BRANCH_TIPS: Array[int] = [13, 17, 24, 27]
 const REQUESTS_IN_ORDER_TEXT := "Requests run in order. Go to floor starts at C1."
 
 const NOBODY_TEXT := "Nobody is clocked in."
@@ -80,18 +81,15 @@ var _first_target := OfficeFloorMap.START
 @onready var _view: Control = %Viewport
 @onready var _map: OfficeFloorMap = %FloorMap
 @onready var _toolbar: HBoxContainer = %Toolbar
-@onready var _prev_button: OfficePaperButton = %PrevChapterButton
-@onready var _hub_button: OfficePaperButton = %HubButton
-@onready var _next_button: OfficePaperButton = %NextChapterButton
-@onready var _overview_button: OfficePaperButton = %OverviewButton
+@onready var _overview_button: Button = %OverviewButton
 @onready var _key: Control = %Key
 @onready var _hints: OfficeControlHints = %ControlHints
 @onready var _rail: PanelContainer = %Rail
 @onready var _branding: OfficeMenuBranding = %Branding
 @onready var _count_label: Label = %ApprovedCount
 @onready var _card: OfficeFloorCard = %FloorCard
-@onready var _go_button: OfficePaperButton = %GoButton
-@onready var _back_button: OfficePaperButton = %BackButton
+@onready var _go_button: Button = %GoButton
+@onready var _back_button: Button = %BackButton
 @onready var _click: AudioStreamPlayer = %ButtonClickSfx
 @onready var _status_note: OfficeStatusNote = %StatusNote
 @onready var _ride_host: OfficeLiftRideHost = %LiftRideHost
@@ -105,9 +103,6 @@ func _ready() -> void:
 	_map.challenge_selected.connect(_on_challenge_selected)
 	_map.enter_requested.connect(_on_enter_requested)
 	_map.overview_toggled.connect(_on_overview_toggled)
-	_prev_button.pressed.connect(_on_prev_chapter_pressed)
-	_hub_button.pressed.connect(_on_hub_pressed)
-	_next_button.pressed.connect(_on_next_chapter_pressed)
 	_overview_button.toggled.connect(_on_overview_button_toggled)
 	_go_button.pressed.connect(_on_go_pressed)
 	_back_button.pressed.connect(_on_back_pressed)
@@ -145,9 +140,6 @@ func _input(event: InputEvent) -> void:
 			_joypad = joypad
 			if _backdrop != null:
 				_backdrop.set_skip_joypad(joypad)
-			# The branch tips' "Next up" line names RB on a controller.
-			_refresh_descriptions()
-			_show_card(_selected)
 	if was_pointer and not OfficeUiStyle.pointer_mode():
 		_show_card(_selected)
 	_consume_intro_input(event)
@@ -162,12 +154,6 @@ func _unhandled_input(event: InputEvent) -> void:
 			_map.set_overview(false)
 		else:
 			_on_back_pressed()
-	elif _is_action(event, [&"ui_page_up", &"map_prev_chapter"]):
-		get_viewport().set_input_as_handled()
-		_jump_chapter(-1)
-	elif _is_action(event, [&"ui_page_down", &"map_next_chapter"]):
-		get_viewport().set_input_as_handled()
-		_jump_chapter(1)
 	elif _is_action(event, [&"ui_home", &"map_hub"]):
 		get_viewport().set_input_as_handled()
 		_map.centre_on(OfficeFloorMap.START, true)
@@ -183,13 +169,12 @@ static func _is_action(event: InputEvent, actions: Array[StringName]) -> bool:
 	return false
 
 
-## The hint band (level_map.md, Copy): five items, one keycap each, a controller cap for all.
+## The hint band (level_map.md, Copy): four items, one keycap each, a controller cap for all.
 static func control_rows() -> Array[Dictionary]:
 	return [
 		{"keys": ["ARROWS"], "joypad_keys": [OfficeIcons.DPAD], "label": "Move"},
 		{"keys": ["ENTER"], "joypad_keys": ["(A)"], "label": "Go"},
 		{"keys": ["ESC"], "joypad_keys": ["(B)"], "label": "Back"},
-		{"keys": ["PG UP/DN"], "joypad_keys": ["LB/RB"], "label": "Chapter"},
 		{"keys": ["Z"], "joypad_keys": ["(Y)"], "label": "Overview"},
 	]
 
@@ -234,26 +219,6 @@ static func first_focus_floor(profile: PlayerProfile, returning_from: int) -> in
 	return 0
 
 
-## Where Page Down (direction 1) or Page Up (-1) lands from a target's chapter: the first
-## floor of the next or previous chapter, wrapping 7 -> 1 and 1 -> 7. From START (chapter
-## 0) Page Down goes to chapter 1 and Page Up to chapter 7.
-static func chapter_jump_target(chapter: int, direction: int) -> int:
-	var chapters := FloorDirectory.chapter_count()
-	var target := chapter + direction
-	if chapter == 0:
-		target = 1 if direction > 0 else chapters
-	target = posmod(target - 1, chapters) + 1
-	return FloorDirectory.chapter_first_floor(target)
-
-
-## The chapter's last floor: 8, 13, 17, 24, 25, 27 and 30.
-static func is_chapter_end(floor_number: int) -> bool:
-	if not FloorDirectory.is_valid(floor_number):
-		return false
-	var chapter := FloorDirectory.chapter_for(floor_number)
-	return floor_number == FloorDirectory.chapter_last_floor(chapter)
-
-
 ## "3 of 30 approved", "All 30 approved", or "" with nobody clocked in.
 static func count_text(profile: PlayerProfile) -> String:
 	if profile == null:
@@ -294,18 +259,14 @@ static func refusal_text(result: Error, _floor_number: int, blocking: int) -> St
 	return LOAD_ERROR_TEXT
 
 
-## A floor's accessible description (level_map.md, Accessibility). A chapter end adds
-## "Last floor of Chapter {c}."; an approved branch tip adds the way back to the trunk
-## (chapter_end_note), naming RB when joypad.
+## A floor's accessible description (level_map.md, Accessibility): its objective and concept,
+## and why it can't be entered yet when it is locked or not ready.
 static func floor_description(
-	floor_number: int, state: OfficeFloorNode.Progress, blocking: int, joypad: bool = false
+	floor_number: int, state: OfficeFloorNode.Progress, blocking: int
 ) -> String:
-	var chapter := FloorDirectory.chapter_for(floor_number)
 	var text := (
-		"Chapter %d, %s. %s Concept: %s"
+		"%s Concept: %s"
 		% [
-			chapter,
-			FloorDirectory.chapter_title(chapter),
 			FloorDirectory.objective_for(floor_number),
 			FloorDirectory.concept_for(floor_number),
 		]
@@ -314,24 +275,7 @@ static func floor_description(
 		text += " " + OfficeFloorCard.note_for(state, blocking)
 	elif state == OfficeFloorNode.Progress.NOT_READY:
 		text += " " + NOT_READY_TEXT
-	if is_chapter_end(floor_number):
-		text += " Last floor of Chapter %d." % chapter
-	var trunk_line := chapter_end_note(floor_number, state, joypad)
-	if not trunk_line.is_empty():
-		text += " " + trunk_line
 	return text
-
-
-## "Next up: Floor 14, back on the trunk. PG DN or CH → goes there." for an approved branch tip
-## (13, 17, 24, 27); joypad names the RB button. "" otherwise.
-static func chapter_end_note(
-	floor_number: int, state: OfficeFloorNode.Progress, joypad: bool
-) -> String:
-	if state != OfficeFloorNode.Progress.APPROVED or floor_number not in BRANCH_TIPS:
-		return ""
-	var next := FloorDirectory.chapter_first_floor(FloorDirectory.chapter_for(floor_number) + 1)
-	var how := "RB goes there." if joypad else "PG DN or CH → goes there."
-	return "Next up: Floor %d, back on the trunk. %s" % [next, how]
 
 
 ## How the UI comes in (level_map.md, When the intro plays): never an intro with reduce_motion
@@ -347,13 +291,18 @@ static func arrival_for(
 	return Arrival.UI_ONLY
 
 
-## level_map_theme.tres with every text size up to 24 px scaled for large_text.
+## level_map_theme.tres with every text size up to 24 px scaled for large_text, and the
+## buttons' icon sizes with it.
 static func large_text_theme() -> Theme:
 	var large := BASE_THEME.duplicate() as Theme
 	for type: StringName in large.get_font_size_type_list():
 		for item: StringName in large.get_font_size_list(type):
 			var base_size := large.get_font_size(item, type)
 			large.set_font_size(item, type, OfficeUiStyle.text_size(base_size, true))
+	for type: StringName in large.get_constant_type_list():
+		if large.has_constant(&"icon_max_width", type):
+			var width := large.get_constant(&"icon_max_width", type)
+			large.set_constant(&"icon_max_width", type, OfficeUiStyle.text_size(width, true))
 	return large
 
 
@@ -464,21 +413,6 @@ func _on_back_pressed() -> void:
 		MainMenuScript.focus_on_open = &""
 
 
-func _on_prev_chapter_pressed() -> void:
-	_play_click()
-	_jump_chapter(-1)
-
-
-func _on_next_chapter_pressed() -> void:
-	_play_click()
-	_jump_chapter(1)
-
-
-func _on_hub_pressed() -> void:
-	_play_click()
-	_map.centre_on(OfficeFloorMap.START, true)
-
-
 func _on_overview_button_toggled(on: bool) -> void:
 	_play_click()
 	_map.set_overview(on)
@@ -487,16 +421,9 @@ func _on_overview_button_toggled(on: bool) -> void:
 func _on_overview_toggled(on: bool) -> void:
 	if _overview_button.button_pressed != on:
 		_overview_button.set_pressed_no_signal(on)
-	_overview_button.icon_id = OfficeIcons.BOX_CHECKED if on else OfficeIcons.BOX_EMPTY
+	_overview_button.icon = OVERVIEW_ON_ICON if on else OVERVIEW_OFF_ICON
 	_announce(OVERVIEW_ON_TEXT if on else OVERVIEW_OFF_TEXT)
 	overview_toggled.emit(on)
-
-
-func _jump_chapter(direction: int) -> void:
-	var chapter := 0
-	if _selected != OfficeFloorMap.START:
-		chapter = FloorDirectory.chapter_for(_selected.x)
-	_map.focus_target(Vector2i(chapter_jump_target(chapter, direction), 0))
 
 
 func _on_floor_selected(floor_number: int) -> void:
@@ -517,21 +444,7 @@ func _show_card(target: Vector2i) -> void:
 		_card.show_hub(hub_note(_profile))
 		return
 	var state: OfficeFloorNode.Progress = _states.get(target.x, OfficeFloorNode.Progress.LOCKED)
-	var extra := _card_extra(target.x, state)
-	_card.show_floor(target.x, state, _blocking(target.x), "", target.y, extra)
-
-
-## The lines a chapter end adds under its card note: "End of Chapter {c}" and, on an approved
-## branch tip, the way back to the trunk.
-func _card_extra(floor_number: int, state: OfficeFloorNode.Progress) -> String:
-	if not is_chapter_end(floor_number):
-		return ""
-	var chapter := FloorDirectory.chapter_for(floor_number)
-	var lines := PackedStringArray(["End of Chapter %d" % chapter])
-	var trunk_line := chapter_end_note(floor_number, state, _joypad)
-	if not trunk_line.is_empty():
-		lines.append(trunk_line)
-	return "\n".join(lines)
+	_card.show_floor(target.x, state, _blocking(target.x), "", target.y)
 
 
 ## Reads every floor's state from LevelProgress and the count from the profile. next_floor is
@@ -553,13 +466,12 @@ func _refresh_descriptions() -> void:
 		var state: OfficeFloorNode.Progress = _states[floor_number]
 		var blocking := _blocking(floor_number)
 		_map.set_description(
-			Vector2i(floor_number, 0), floor_description(floor_number, state, blocking, _joypad)
+			Vector2i(floor_number, 0), floor_description(floor_number, state, blocking)
 		)
-		var kinds := FloorDirectory.challenge_kinds_for(floor_number)
-		for index: int in range(1, kinds.size() + 1):
-			var kind_text := OfficeFloorCard.request_description(kinds[index - 1])
+		for index: int in range(1, FloorDirectory.challenge_kinds_for(floor_number).size() + 1):
+			var instruction := FloorDirectory.challenge_instruction(floor_number, index)
 			_map.set_description(
-				Vector2i(floor_number, index), "%s %s" % [kind_text, REQUESTS_IN_ORDER_TEXT]
+				Vector2i(floor_number, index), "%s %s" % [instruction, REQUESTS_IN_ORDER_TEXT]
 			)
 
 
@@ -576,12 +488,12 @@ func _active_profile() -> PlayerProfile:
 	return session.call(&"active_profile") as PlayerProfile
 
 
-## Tab and Shift+Tab run START -> floors 1-30 -> toolbar -> GO TO FLOOR -> BACK and wrap; a
+## Tab and Shift+Tab run START -> floors 1-30 -> OVERVIEW -> GO TO FLOOR -> BACK and wrap; a
 ## request tabs on as its floor does. Arrows on the map follow office_floor_map.tscn's focus
 ## neighbours; the buttons' arrows stay inside their own group.
 func _link_focus() -> void:
 	var order: Array[Control] = _map.tab_stops()
-	order.append_array([_prev_button, _hub_button, _next_button, _overview_button])
+	order.append(_overview_button)
 	order.append_array([_go_button, _back_button])
 	for index: int in order.size():
 		var control := order[index]
@@ -593,9 +505,11 @@ func _link_focus() -> void:
 			var request := _map.request_node(floor_number, index)
 			request.focus_next = floor_control.focus_next
 			request.focus_previous = floor_control.get_path()
-	for button: Control in [_prev_button, _hub_button, _next_button, _overview_button]:
-		button.focus_neighbor_top = button.get_path()
-		button.focus_neighbor_bottom = button.get_path()
+	for side: StringName in [
+		&"focus_neighbor_left", &"focus_neighbor_top", &"focus_neighbor_right"
+	]:
+		_overview_button.set(side, _overview_button.get_path())
+	_overview_button.focus_neighbor_bottom = _overview_button.get_path()
 	for button: Control in [_go_button, _back_button]:
 		button.focus_neighbor_left = button.get_path()
 		button.focus_neighbor_right = button.get_path()
@@ -603,8 +517,6 @@ func _link_focus() -> void:
 	_go_button.focus_neighbor_bottom = _back_button.get_path()
 	_back_button.focus_neighbor_top = _go_button.get_path()
 	_back_button.focus_neighbor_bottom = _back_button.get_path()
-	_prev_button.focus_neighbor_left = _prev_button.get_path()
-	_overview_button.focus_neighbor_right = _overview_button.get_path()
 
 
 func _play_click() -> void:

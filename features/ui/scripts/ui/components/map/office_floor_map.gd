@@ -3,7 +3,7 @@ extends Control
 
 ## The floor directory's climbing tree (level_map.md, "The tree"), laid out in
 ## office_floor_map.tscn: under Canvas sit the ledger, the trunk and branches, the connectors,
-## the chapter tags, the START hub, the 30 floors and their 120 requests at their canvas
+## the START hub, the 30 floors and their 120 requests at their canvas
 ## positions. Arrow keys follow each node's focus neighbours, set in the scene along the drawn
 ## connectors. This script moves the camera (Canvas's position and scale), shows states and
 ## asks to enter; the screen decides with LevelProgress.
@@ -57,10 +57,8 @@ var _pending_centre := NONE
 
 @onready var _canvas: Control = $Canvas
 @onready var _links: Node = $Canvas/Links
-@onready var _chapter_tags: Node = $Canvas/ChapterTags
-@onready var _hidden_in_overview: Array[CanvasItem] = [
-	$Canvas/Stubs, $Canvas/Twigs, $Canvas/ChapterTags, $Canvas/Requests
-]
+@onready
+var _hidden_in_overview: Array[CanvasItem] = [$Canvas/Stubs, $Canvas/Twigs, $Canvas/Requests]
 
 
 func _ready() -> void:
@@ -155,16 +153,13 @@ func focus_target(target: Vector2i, glide: bool = true) -> void:
 	node.grab_focus()
 
 
-## Shows each floor's state on the floor, its requests, its connector and its chapter tag.
+## Shows each floor's state on the floor, its requests, and its connector.
 func set_states(states: Dictionary[int, OfficeFloorNode.Progress], approved: int) -> void:
 	_states = states.duplicate()
 	for node: OfficeFloorNode in _nodes.values():
 		if node.floor_number > 0:
 			node.set_state(_state_of(node.floor_number))
 	_style_links()
-	for tag: Control in _chapter_tags.get_children():
-		var first: int = tag.get_meta(&"floor")
-		tag.get_node(^"Row/Lock").visible = _state_of(first) == OfficeFloorNode.Progress.LOCKED
 	_nodes[START].accessibility_name = (
 		"Start, Lift Lobby. %d of %d floors approved." % [approved, FloorDirectory.count()]
 	)

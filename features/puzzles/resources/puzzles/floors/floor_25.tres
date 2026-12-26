@@ -35,7 +35,7 @@ correction = "Change limit to 3."
 [resource]
 script = ExtResource("1_floor")
 floor_id = 25
-room_name = "B1, Core Systems"
+room_name = "B1 Core Systems"
 objective = "Restore the clearance system after finding its threshold misconfigured."
 concept = "Debug and integration. No new concept."
 challenges = Array[ExtResource("2_challenge")]([SubResource("Challenge_1"), SubResource("Challenge_2"), SubResource("Challenge_3"), SubResource("Challenge_4")])

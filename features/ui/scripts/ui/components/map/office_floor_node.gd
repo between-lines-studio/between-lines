@@ -21,8 +21,6 @@ const PRESS_SINK := 2.0
 @export var floor_number := 0
 ## 1-4 for C1-C4; 0 for a floor or the hub.
 @export var request_index := 0
-## The last floor of its chapter: larger, with a second paper_edge ring.
-@export var chapter_end := false
 ## Lifts on hover when its state can be entered (the hub never does).
 @export var lifts := true
 ## The side its focus tag and NEXT UP flag hang on, away from its requests; for a request,
@@ -60,15 +58,7 @@ func _ready() -> void:
 	focus_exited.connect(refresh_focus_ring)
 	if _number != null:
 		_number.text = "C%d" % request_index if request_index > 0 else "%02d" % floor_number
-	if chapter_end:
-		# The second ring sits 6 px out, so the focus ring moves out with it.
-		get_node(^"Body/EndRing").visible = true
-		var ring := _ring as Control
-		ring.offset_left -= 6.0
-		ring.offset_top -= 6.0
-		ring.offset_right += 6.0
-		ring.offset_bottom += 6.0
-	var reach := size.x * 0.5 + (6.0 if chapter_end else 0.0)
+	var reach := size.x * 0.5
 	if _tag != null:
 		_set_tag_text()
 		_hang(_tag, reach + 12.0)
@@ -176,9 +166,6 @@ func _set_tag_text() -> void:
 			"C%d %s · " % [request_index, OfficeFloorCard.request_kind(floor_number, request_index)]
 		)
 	(get_node(^"Tag/Lines/Title/Text") as Label).text = title
-	var extra := get_node(^"Tag/Lines/Extra") as Label
-	extra.text = "End of Chapter %d" % FloorDirectory.chapter_for(floor_number)
-	extra.visible = chapter_end
 
 
 ## Hangs item reach px from the centre towards away: its near edge (or its middle, on an

@@ -1,6 +1,6 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://features/ui/scripts/ui/components/office_floor_card.gd" id="1"]
+[ext_resource type="Script" path="res://features/ui/scripts/ui/components/map/office_floor_card.gd" id="1"]
 [ext_resource type="Texture2D" path="res://features/ui/assets/ui/map/glyph_lock.png" id="lock"]
 [ext_resource type="Texture2D" path="res://features/ui/assets/ui/map/glyph_open_dot.png" id="dot"]
 [ext_resource type="Texture2D" path="res://features/ui/assets/ui/map/glyph_forward.png" id="fwd"]
