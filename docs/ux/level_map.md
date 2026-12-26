@@ -363,6 +363,22 @@ word in Nunito Bold 14 `ink` (14.74): LOCKED, OPEN, NEXT UP, APPROVED, NOT READY
 sub-node + "C1-C4 · four requests" in Nunito 14 `ink`. Not focusable; its text is in the
 accessible description of the map (see Accessibility).
 
+### How it is built
+
+The screen is scenes, a Godot Theme and Blender art; no script builds or styles UI nodes.
+
+| Piece | File | What it holds |
+| --- | --- | --- |
+| Theme | `features/ui/resources/themes/level_map_theme.tres` | every map style as a type variation (`MapBoard`, `MapRail`, `FloorCard`, `TagNextUp`, `FloorNumber`, `RidePlate`, ...), with the font variations in `features/ui/resources/fonts/`. Applied on the `LevelMap` root only, so the shared menu components keep their own look. `large_text` swaps in a copy with sizes up to 24 px ×1.2 (`LevelMap.large_text_theme`) |
+| Screen | `features/ui/scenes/ui/menus/level_map.tscn` | rail, board, toolbar, KEY, hint band, status note, lift backdrop, dim, ink, intro skip plate and the overview announcer, laid out with anchors and containers |
+| Board | `features/ui/scenes/ui/components/office_floor_map.tscn` | the whole tree at its canvas positions: ledger, washes, trunk and boughs (tapered `Line2D`), stubs, connectors, twigs, chapter tags, START, 30 floors and 120 requests. Each stop's arrow neighbours are set in the scene. `OfficeFloorMap` only moves the camera, shows states and asks to enter |
+| Stops | `office_floor_node.tscn`, `office_request_node.tscn`, `office_map_hub.tscn` | one script, `OfficeFloorNode`, swaps each state's disc, badge and number style |
+| Card, KEY, ride plate | `office_floor_card.tscn`, `office_map_key.tscn`, `office_lift_ride_host.tscn` | the scripts only fill in text |
+| Art | `features/ui/assets/ui/map/*.png` | rendered from `art_source/ui/level_map/level_map_ui.blend` (run its `build_level_map_ui` text block to re-render). The START dial is still `level_map_hub.svg` |
+| Buttons | `features/ui/resources/themes/office_theme.tres` | the shared `OfficePaperButton` looks for every screen: `PaperButton`, `PaperButtonPrimary`, `PaperButtonPrimaryOnPaper`, `PaperButtonIcon`, `PaperButtonItem` and `PaperButtonItemPrimary` (styles, colours, font, focus rings, badge). It is the project theme (Project Settings, GUI, Theme, Custom), so buttons built in code get it too. Icons are `features/ui/assets/ui/icons/*.png`, rendered from `art_source/ui/office_icons/office_icons.blend` (text block `build_office_icons`). The button script picks the variation and draws only the focus rings, badge and ON/OFF word. GO TO FLOOR and BACK use the left-aligned item layout, like the main menu rail |
+
+To move a floor or reshape a branch, edit `office_floor_map.tscn` in the editor: the scene is the source of truth, and the connectors and neighbours next to it change by hand with it.
+
 ### Floor card (rail)
 
 Taped cream card, 332 px wide, 16 px padding (300 px text width), `ink` text unless stated, 4 px
@@ -1121,7 +1137,7 @@ Its comment says it comes from this file. It did not; this file only records it.
 
 ## Art needed (`ui-artist`)
 
-Most of the board is drawn in code, as the rest of the paper UI is (`OfficeIcons`, `StyleBoxFlat`). The curved trunk, boughs, bark stubs and board background (washes and ledger rules) are code-drawn too and need **no** art.
+As built, the map's discs, badges, glyphs, rings, line textures and ledger rule are PNGs rendered in Blender (see How it is built). The trunk, boughs, stubs and washes are `Line2D` nodes in `office_floor_map.tscn`.
 New files:
 
 | File | Size | Format | Use | Notes |

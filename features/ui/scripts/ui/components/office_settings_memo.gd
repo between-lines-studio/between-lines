@@ -41,7 +41,6 @@ const NOTE_GAP := 8.0
 const VERSION_GAP := 4.0
 const BACK_GAP := 24.0
 const TOGGLE_HEIGHT := 44.0
-const ICON_BOX := 20.0
 const BACK_SIZE := Vector2(150.0, 44.0)
 const TAPE_SIZE := Vector2(96.0, 24.0)
 const TAPE_ALPHA := 0.85
@@ -439,7 +438,6 @@ func _toggle_row(key: StringName, caption: String, description: String) -> Offic
 	button.action_id = key
 	button.surface = OfficePaperButton.Surface.PAPER
 	button.icon_at_left = true
-	button.icon_box = ICON_BOX
 	button.text_size = TOGGLE_TEXT_SIZE
 	button.custom_minimum_size.y = TOGGLE_HEIGHT
 	button.size_flags_horizontal = Control.SIZE_EXPAND_FILL

@@ -97,7 +97,7 @@ func _draw_extra() -> void:
 			CHEVRON_SIZE,
 			CHEVRON_SIZE
 		)
-		OfficeIcons.draw(self, chevron_icon(), chevron, content_color(), MIN_ICON_LINE)
+		draw_texture_rect(icon_texture(chevron_icon()), chevron, false, content_color())
 
 
 ## As wide as the caption needs, from MIN_WIDTH to MAX_WIDTH.

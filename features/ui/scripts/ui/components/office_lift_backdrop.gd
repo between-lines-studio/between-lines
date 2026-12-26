@@ -2,94 +2,49 @@ class_name OfficeLiftBackdrop
 extends SubViewportContainer
 
 ## The lift behind the floor directory (level_map.md, "Lift backdrop and arrival intro"): a
-## full-rect SubViewportContainer with its own 3D world holding one LiftRide, the ink dim over
-## it, the ink cover for the intro's first 0.2 s, and the intro's skip plate. It owns the
-## viewport's render mode (Rendering cost) and pauses the car while the window is out of focus.
-## It never decides when the intro plays or touches the board; the map does that.
+## full-rect SubViewportContainer with its own 3D world holding one LiftRide. Its ink dim, the
+## ink cover for the intro's first 0.2 s and the intro's skip plate are nodes of
+## level_map.tscn, set below. It owns the viewport's render mode (Rendering cost) and pauses the
+## car while the window is out of focus. It never decides when the intro plays or touches the
+## board; the map does that.
 
 ## Emitted on window focus out (true) and in (false), so the map can pause its own UI tween.
 signal paused_changed(paused: bool)
 
 const RIDE_SCENE := "res://features/world/scenes/office/lift_ride.tscn"
-## The ink dim over the parked car while picking (0 during the intro and the hand-off).
-const DIM_ALPHA := 0.55
-const SKIP_PLATE_BOTTOM := OfficeLiftRideHost.PLATE_BOTTOM
 ## Stick travel under this doesn't skip the intro.
 const SKIP_AXIS_DEADZONE := 0.5
 
-var dim: ColorRect
-var ink: ColorRect
-var skip_plate: PanelContainer
+## The ink dim over the parked car while picking (0 during the intro and the hand-off).
+@export var dim: ColorRect
+@export var ink: ColorRect
+@export var skip_plate: PanelContainer
+@export var skip_label: Label
 
-var _viewport: SubViewport
 var _ride: LiftRide
-var _skip_label: Label
 var _reduce_motion := false
 var _focus_out := false
 var _ink_tween: Tween
 ## The press that skipped the intro: its release is swallowed too (a click acts on release).
 var _skip_release: InputEvent
 
+@onready var _viewport: SubViewport = $LiftViewport
 
-## A backdrop with lift_ride.tscn in it, or null if the scene is missing or isn't a LiftRide
-## (the map then keeps OfficeDressing, with no intro and no error).
-static func create() -> OfficeLiftBackdrop:
-	if not ResourceLoader.exists(RIDE_SCENE):
-		return null
-	var scene := load(RIDE_SCENE) as PackedScene
-	if scene == null:
-		return null
-	var node := scene.instantiate()
+
+## Puts lift_ride.tscn in the viewport. False if it is missing or isn't a LiftRide: the map
+## then hides the backdrop and keeps OfficeDressing, with no intro and no error.
+func load_ride() -> bool:
+	var scene := load(RIDE_SCENE) as PackedScene if ResourceLoader.exists(RIDE_SCENE) else null
+	var node := scene.instantiate() if scene != null else null
 	if not node is LiftRide:
 		if node != null:
 			node.free()
-		return null
-	var backdrop := OfficeLiftBackdrop.new()
-	backdrop._ride = node as LiftRide
-	backdrop._viewport.add_child(backdrop._ride)
-	return backdrop
-
-
-## Puts the lift behind map (level_map.md, Backdrop node): LiftBackdrop and LiftDim under
-## everything, the intro ink and skip plate over everything, and hands the car to host. Returns
-## null when the ride fails, leaving OfficeDressing visible (no intro, no error).
-static func attach(map: Control, host: OfficeLiftRideHost) -> OfficeLiftBackdrop:
-	var dressing := map.get_node_or_null(^"OfficeDressing") as CanvasItem
-	var backdrop := create()
-	if dressing != null:
-		dressing.visible = backdrop == null
-	if backdrop == null:
-		return null
-	map.add_child(backdrop)
-	map.move_child(backdrop, 0)
-	map.add_child(backdrop.dim)
-	map.move_child(backdrop.dim, 1)
-	map.add_child(backdrop.ink)
-	map.add_child(backdrop.skip_plate)
-	host.use_backdrop(backdrop, backdrop.ride())
-	return backdrop
-
-
-## A 1 px paper_edge keyline just outside panel (level_map.md, Q18): it lifts the board and rail
-## edges off the lift behind them. right_only draws it on the rail's right edge alone.
-static func add_keyline(panel: Control, radius: int, right_only: bool) -> void:
-	var line := Panel.new()
-	line.name = "EdgeKeyline"
-	line.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	line.set_anchors_preset(Control.PRESET_FULL_RECT)
-	var style := StyleBoxFlat.new()
-	style.draw_center = false
-	style.border_color = OfficeUiStyle.PAPER_EDGE
-	style.anti_aliasing = true
-	if right_only:
-		style.border_width_right = 1
-		style.expand_margin_right = 1.0
-	else:
-		style.set_border_width_all(1)
-		style.set_expand_margin_all(1.0)
-		style.set_corner_radius_all(radius + 1)
-	line.add_theme_stylebox_override(&"panel", style)
-	panel.add_child(line)
+		return false
+	_ride = node as LiftRide
+	_viewport.add_child(_ride)
+	resized.connect(redraw)
+	set_reduce_motion(_reduce_motion)
+	return true
 
 
 ## The render mode the viewport should be in: live unless reduce_motion (one frame per
@@ -98,26 +53,6 @@ static func update_mode_for(reduce_motion: bool, focus_out: bool) -> SubViewport
 	if focus_out:
 		return SubViewport.UPDATE_DISABLED
 	return SubViewport.UPDATE_ONCE if reduce_motion else SubViewport.UPDATE_ALWAYS
-
-
-func _init() -> void:
-	name = "LiftBackdrop"
-	stretch = true
-	stretch_shrink = 1
-	mouse_filter = Control.MOUSE_FILTER_IGNORE
-	focus_mode = Control.FOCUS_NONE
-	set_anchors_preset(Control.PRESET_FULL_RECT)
-	_viewport = SubViewport.new()
-	_viewport.name = "LiftViewport"
-	_viewport.own_world_3d = true
-	_viewport.handle_input_locally = false
-	_viewport.gui_disable_input = true
-	add_child(_viewport)
-	dim = _full_rect("LiftDim", Color(OfficeUiStyle.INK, DIM_ALPHA))
-	ink = _full_rect("LiftInk", OfficeUiStyle.INK)
-	ink.visible = false
-	_build_skip_plate()
-	resized.connect(redraw)
 
 
 func _ready() -> void:
@@ -156,7 +91,7 @@ func redraw() -> void:
 ## The intro's 3D side: ink 1 -> 0 over the host's FADE_TIME, the skip plate from CUT_IN_TIME,
 ## and the car's ride from G to park_floor.
 func begin_intro(park_floor: int, joypad: bool) -> void:
-	_skip_label.text = OfficeLiftRideHost.skip_line(joypad)
+	skip_label.text = OfficeLiftRideHost.skip_line(joypad)
 	skip_plate.visible = false
 	ink.visible = true
 	ink.modulate.a = 1.0
@@ -184,11 +119,7 @@ func end_intro() -> void:
 
 
 func set_skip_joypad(joypad: bool) -> void:
-	_skip_label.text = OfficeLiftRideHost.skip_line(joypad)
-
-
-func set_large_text(enabled: bool) -> void:
-	OfficeUiStyle.apply_large_text(skip_plate, enabled)
+	skip_label.text = OfficeLiftRideHost.skip_line(joypad)
 
 
 ## During the intro the first press only skips: returns true for it and marks it handled. The
@@ -249,38 +180,6 @@ func _kill_ink() -> void:
 	if _ink_tween != null:
 		_ink_tween.kill()
 		_ink_tween = null
-
-
-func _full_rect(node_name: String, color: Color) -> ColorRect:
-	var rect := ColorRect.new()
-	rect.name = node_name
-	rect.color = color
-	rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	rect.set_anchors_preset(Control.PRESET_FULL_RECT)
-	return rect
-
-
-func _build_skip_plate() -> void:
-	skip_plate = PanelContainer.new()
-	skip_plate.name = "IntroSkipPlate"
-	skip_plate.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	skip_plate.anchor_left = 0.5
-	skip_plate.anchor_right = 0.5
-	skip_plate.anchor_top = 1.0
-	skip_plate.anchor_bottom = 1.0
-	skip_plate.grow_horizontal = Control.GROW_DIRECTION_BOTH
-	skip_plate.grow_vertical = Control.GROW_DIRECTION_BEGIN
-	skip_plate.offset_bottom = -SKIP_PLATE_BOTTOM
-	skip_plate.visible = false
-	skip_plate.add_theme_stylebox_override(&"panel", OfficeLiftRideHost.plate_style())
-	_skip_label = OfficeUiStyle.make_label(
-		"", OfficeUiStyle.QUIET_TEXT, OfficeUiStyle.BODY_FONT, OfficeLiftRideHost.BODY_SIZE, false
-	)
-	_skip_label.name = "Skip"
-	_skip_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_skip_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_skip_label.autowrap_mode = TextServer.AUTOWRAP_OFF
-	skip_plate.add_child(_skip_label)
 
 
 ## Whether event skips the intro: a key, mouse button, controller button or touch press, or a

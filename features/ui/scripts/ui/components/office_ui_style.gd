@@ -114,6 +114,11 @@ static func style_text(
 	_apply_text(control, base, text_size(base_size, large_text), caps)
 
 
+## Like style_text, but only the size: the font comes from the control's theme.
+static func style_text_size(control: Control, base_size: int, large_text: bool = false) -> void:
+	style_text(control, null, base_size, false, large_text)
+
+
 ## Rescales every control under root (root included) that was styled with style_text.
 static func apply_large_text(root: Node, large_text: bool) -> void:
 	if root is Control and root.has_meta(_TEXT_META):
@@ -127,7 +132,8 @@ static func apply_large_text(root: Node, large_text: bool) -> void:
 
 
 static func _apply_text(control: Control, base: Font, font_size: int, caps: bool) -> void:
-	control.add_theme_font_override(&"font", bold(base, font_size, caps))
+	if base != null:
+		control.add_theme_font_override(&"font", bold(base, font_size, caps))
 	control.add_theme_font_size_override(&"font_size", font_size)
 
 

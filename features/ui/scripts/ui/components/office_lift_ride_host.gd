@@ -8,17 +8,14 @@ extends Control
 ## handed_off with the preloaded scene, and the map calls FloorEntry.enter.
 ## With use_backdrop() it drives the map's own backdrop car instead (level_map.md, Hand-off into
 ## the floor ride): no ink fade-in, the ride continues from the parked floor, and a cancel parks
-## the car again rather than freeing it.
+## the car again rather than freeing it. Its stage, ink fade and ride plate are
+## office_lift_ride_host.tscn, styled by the map's theme.
 
 signal handed_off(floor_number: int, preloaded: PackedScene)
 signal cancelled(floor_number: int)
 
 const RIDE_SCENE := "res://features/world/scenes/office/lift_ride.tscn"
 const FADE_TIME := 0.2
-const PLATE_PADDING := 16.0
-const PLATE_BOTTOM := 24.0
-const TITLE_SIZE := 14
-const BODY_SIZE := 14
 const SKIP_KEYBOARD := "Press Enter or click to skip."
 const SKIP_JOYPAD := "Press (A) to skip."
 const BACK_KEYBOARD := "Esc goes back to the map."
@@ -36,50 +33,25 @@ var preload_enabled := true
 var _ride: LiftRide
 var _floor := 0
 var _reduce_motion := false
-var _large_text := false
 var _joypad := false
 var _active := false
 var _ending := false
-var _fade: ColorRect
-var _stage: SubViewportContainer
-var _stage_viewport: SubViewport
 var _fade_tween: Tween
-var _plate: PanelContainer
-var _title_label: Label
-var _live_label: Label
-var _skip_label: Label
-var _back_label: Label
-var _loading_label: Label
 var _preload_path := ""
 ## The map's LiftBackdrop car, or null when the host makes its own.
 var _backdrop_ride: LiftRide
 var _park := 0
 
-
-func _init() -> void:
-	name = "LiftRideHost"
-	visible = false
-	mouse_filter = Control.MOUSE_FILTER_STOP
-	set_anchors_preset(Control.PRESET_FULL_RECT)
-	# The 3D car renders in its own world into a texture, so it draws above the 2D map.
-	_stage = SubViewportContainer.new()
-	_stage.name = "Stage"
-	_stage.stretch = true
-	_stage.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_stage.set_anchors_preset(Control.PRESET_FULL_RECT)
-	add_child(_stage)
-	_stage_viewport = SubViewport.new()
-	_stage_viewport.name = "StageViewport"
-	_stage_viewport.own_world_3d = true
-	_stage_viewport.handle_input_locally = false
-	_stage.add_child(_stage_viewport)
-	_fade = ColorRect.new()
-	_fade.name = "Fade"
-	_fade.color = OfficeUiStyle.INK
-	_fade.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_fade.set_anchors_preset(Control.PRESET_FULL_RECT)
-	_build_plate()
-	add_child(_fade)
+## The 3D car renders in its own world into Stage, so it draws above the 2D map.
+@onready var _stage: SubViewportContainer = %Stage
+@onready var _stage_viewport: SubViewport = %StageViewport
+@onready var _fade: ColorRect = %Fade
+@onready var _plate: PanelContainer = %RidePlate
+@onready var _title_label: Label = %Title
+@onready var _live_label: Label = %Live
+@onready var _skip_label: Label = %Skip
+@onready var _back_label: Label = %Back
+@onready var _loading_label: Label = %Loading
 
 
 ## The ride plate's top line, "FLOOR 12 · RECORDS UPDATE" (the label is uppercase).
@@ -100,13 +72,12 @@ static func back_line(joypad: bool) -> String:
 
 
 ## Starts the ride to floor_number; the caller has already had OK from check_entry.
-func start(floor_number: int, reduce_motion: bool, large_text: bool, joypad: bool) -> void:
+func start(floor_number: int, reduce_motion: bool, joypad: bool) -> void:
 	_floor = floor_number
 	_reduce_motion = reduce_motion
 	_joypad = joypad
 	_active = true
 	_ending = false
-	set_large_text(large_text)
 	_title_label.text = title_line(floor_number)
 	# Live before the text, so the first line is announced.
 	_live_label.accessibility_live = AccessibilityServer.LIVE_POLITE
@@ -201,11 +172,6 @@ func cancel() -> void:
 		done.call()
 	else:
 		_fade_to(1.0, done)
-
-
-func set_large_text(enabled: bool) -> void:
-	_large_text = enabled
-	OfficeUiStyle.apply_large_text(_plate, enabled)
 
 
 func _input(event: InputEvent) -> void:
@@ -362,58 +328,3 @@ static func _collect_dropped(path: String) -> void:
 ## For tests: requests dropped and not yet collected.
 static func pending_drops() -> int:
 	return _dropped.size()
-
-
-## The ride plate's panel: sidebar paper with a paper-edge rule (also the intro's skip plate).
-static func plate_style() -> StyleBoxFlat:
-	var style := StyleBoxFlat.new()
-	style.bg_color = OfficeUiStyle.SIDEBAR
-	style.border_color = OfficeUiStyle.PAPER_EDGE
-	style.set_border_width_all(1)
-	style.set_corner_radius_all(6)
-	style.set_content_margin_all(PLATE_PADDING)
-	return style
-
-
-func _build_plate() -> void:
-	_plate = PanelContainer.new()
-	_plate.name = "RidePlate"
-	_plate.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_plate.anchor_left = 0.5
-	_plate.anchor_right = 0.5
-	_plate.anchor_top = 1.0
-	_plate.anchor_bottom = 1.0
-	_plate.grow_horizontal = Control.GROW_DIRECTION_BOTH
-	_plate.grow_vertical = Control.GROW_DIRECTION_BEGIN
-	_plate.offset_bottom = -PLATE_BOTTOM
-	_plate.add_theme_stylebox_override(&"panel", plate_style())
-	add_child(_plate)
-	var column := VBoxContainer.new()
-	column.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	column.add_theme_constant_override(&"separation", 4)
-	_plate.add_child(column)
-	_title_label = _plate_label(
-		column, OfficeUiStyle.CREAM, OfficeUiStyle.DISPLAY_FONT, TITLE_SIZE, true
-	)
-	_title_label.name = "Title"
-	_title_label.uppercase = true
-	_live_label = _plate_label(column, OfficeUiStyle.CREAM, OfficeUiStyle.BODY_FONT, BODY_SIZE)
-	_live_label.name = "Live"
-	_skip_label = _plate_label(column, OfficeUiStyle.QUIET_TEXT, OfficeUiStyle.BODY_FONT, BODY_SIZE)
-	_skip_label.name = "Skip"
-	_back_label = _plate_label(column, OfficeUiStyle.QUIET_TEXT, OfficeUiStyle.BODY_FONT, BODY_SIZE)
-	_back_label.name = "Back"
-	_loading_label = _plate_label(column, OfficeUiStyle.CREAM, OfficeUiStyle.BODY_FONT, BODY_SIZE)
-	_loading_label.name = "Loading"
-	_loading_label.accessibility_live = AccessibilityServer.LIVE_POLITE
-	_loading_label.visible = false
-
-
-func _plate_label(
-	parent: Control, color: Color, base: Font, base_size: int, caps: bool = false
-) -> Label:
-	var label := OfficeUiStyle.make_label("", color, base, base_size, caps)
-	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	label.autowrap_mode = TextServer.AUTOWRAP_OFF
-	parent.add_child(label)
-	return label

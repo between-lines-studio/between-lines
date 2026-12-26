@@ -22,7 +22,6 @@ const HEADING_TEXT_SIZE := 14
 const BODY_TEXT_SIZE := 14
 const BUTTON_TEXT_SIZE := 17
 const BUTTON_HEIGHT := 44.0
-const ICON_BOX := 20.0
 const RULE_HEIGHT := 2.0
 
 var _reduced_motion := false
@@ -249,7 +248,6 @@ func _button(caption: String, action: StringName, icon: StringName) -> OfficePap
 	button.action_id = action
 	button.icon_id = icon
 	button.icon_at_left = true
-	button.icon_box = ICON_BOX
 	button.surface = OfficePaperButton.Surface.PAPER
 	button.text_size = BUTTON_TEXT_SIZE
 	button.custom_minimum_size.y = BUTTON_HEIGHT

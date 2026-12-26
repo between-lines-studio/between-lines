@@ -1,0 +1,83 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://features/ui/scripts/ui/components/office_floor_node.gd" id="1"]
+[ext_resource type="Texture2D" path="res://features/ui/assets/ui/map/level_map_hub.svg" id="hub"]
+[ext_resource type="Texture2D" path="res://features/ui/assets/ui/map/disc_shadow.png" id="shadow"]
+[ext_resource type="Texture2D" path="res://features/ui/assets/ui/map/ring_focus.png" id="focus"]
+
+[node name="Start" type="Control"]
+custom_minimum_size = Vector2(120, 120)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 120.0
+offset_bottom = 120.0
+pivot_offset = Vector2(60, 60)
+focus_mode = 2
+mouse_default_cursor_shape = 2
+accessibility_description = "Each approved floor opens the next. Key: locked is a dashed circle with a lock, open is a paper circle with a dot, next up is red with an arrow, approved has a green inner ring and a check, not ready is hatched with an out-of-order sign."
+script = ExtResource("1")
+lifts = false
+
+[node name="Shadow" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 4.0
+offset_bottom = 4.0
+mouse_filter = 2
+texture = ExtResource("shadow")
+expand_mode = 1
+
+[node name="Body" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Disc" type="TextureRect" parent="Body"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+texture = ExtResource("hub")
+expand_mode = 1
+
+[node name="Plate" type="PanelContainer" parent="Body"]
+custom_minimum_size = Vector2(96, 28)
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -48.0
+offset_top = 6.0
+offset_right = 48.0
+offset_bottom = 34.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_type_variation = &"HubPlate"
+
+[node name="Text" type="Label" parent="Body/Plate"]
+layout_mode = 2
+theme_type_variation = &"HubPlateText"
+text = "START"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="FocusRing" type="TextureRect" parent="Body"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -8.0
+offset_top = -8.0
+offset_right = 8.0
+offset_bottom = 8.0
+mouse_filter = 2
+texture = ExtResource("focus")
+expand_mode = 1
