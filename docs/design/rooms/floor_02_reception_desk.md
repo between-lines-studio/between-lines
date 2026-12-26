@@ -6,8 +6,9 @@
 | Room shell and lighting | `room_shell_lounge.tscn` (`RoomShellLounge`), `lighting_afternoon.tscn` (`LightingAfternoon`, lamps tinted cool white #e8f0ff in the floor scene), `PreviewCamera`, `Flicker` (keep as is) |
 | Theme | `features/world/resources/office/themes/floor_02_reception_desk.tres` (walls white #ebf0f7, tiles cool grey, trim blue #668db0) |
 | Concept | Reassignment |
-| Status | Approved and built (floor-checker 0 errors, quality review passed). Fix round 1 after the room-critic (4.0): a floor-only blue for the rug and arrows (R8), and outlined, raised counter captions (R10) |
-| Test | `features/world/tests/unit/objects/test_floor_02_props.gd` |
+| Floor manager | Hana (`hana.tscn`, node `Hana` at the floor root, scale 1.34, `seated` and `using_computer` on) types at a laptop in her own cubicle, at (4.1, 0.12, -3.6), facing the camera. `Props/ManagerCubicle` at (4.1, 0, -2.9), scale 1.5, copies floor 1's `DirectorCubicle`: desk, chair, back and side partitions, folder and laptop. Added 2026-12-26 by user request |
+| Status | Approved and built (floor-checker 0 errors, quality review passed). Fix round 1 after the room-critic (4.0): a floor-only blue for the rug and arrows (R8), and outlined, raised counter captions (R10). The guest counter became a sign-in monitor (`guest_monitor`) on 2026-12-26 by user request |
+| Test | `features/world/tests/unit/objects/test_floor_02_props.gd` (not in the repository yet, checked 2026-12-26) |
 
 ## Story
 
@@ -24,7 +25,7 @@ Each step of the floor-2 challenges, as the player does it, and the physical spo
 | Challenge | Step | Object or spot | World position | Starting state |
 | --- | --- | --- | --- | --- |
 | obstacle | "a lobby sign flickers; follow the floor markings to the counter" | `RoomShellLounge/Decor/CompanySign` flickers (existing `Flicker` player); `FloorMarkings/Arrow1`-`10`, blue chevrons from the lift to the front of the counter | arrows along z 0.9 from x -5.8 to -1.0, then up the centre line at x 0 from z 0.9 to -0.7 | flickering; arrows always on |
-| C1 `guests = 2`, `guests = 5` | "set the counter to two, then update it to five" | `Reception/GuestCounter` (the visitor counter, UI-02) on the centre of the counter, caption "G" | (0, 1.32, -1.63) | shows "0" |
+| C1 `guests = 2`, `guests = 5` | "set the counter to two, then update it to five" | `Reception/GuestCounter` (the visitor counter, a sign-in monitor headed "GUESTS", UI-02) on the centre of the counter | (0, 1.32, -1.63) | shows "0" |
 | C2 `badges = 1` | "set one badge on the counter" | take a badge from `CheckIn/BadgeTable`, tap it on `Reception/BadgeReader` (on the way), set it in `Reception/BadgeTray`, the long tray marked "B" on the counter's left half | supply (-4.2, 0.45, -0.5); reader (-2.625, 0, -1.55); tray (-1.35, 1.34, -1.63) | supply 5 badges; tray empty, showing its "B" |
 | C2 `badges = 4` | "replace it with four" | the one badge goes back to the supply, and four badges lie side by side in the same tray | tray spots: see "Drop positions" | - |
 | C3 `chairs = 6`, `chairs = 3` | "set six chairs on the display, update the display to three" | `Waiting/ChairCounter` (UI-02) on the waiting table at the head of the chair row, caption "C" | (4.25, 0.45, -1.65) | shows "0" |
@@ -73,6 +74,7 @@ Native sizes from `measure_objects.gd`. Every group is placed at **scale 1.5**, 
 | `office_desk` | 1.46 × 0.90 × 0.74 | 2.19 × 1.35 × 1.11 | counter ledge on +Z: local x ±0.73, top y 0.89, z 0.09 to 0.41; counter anchor (0, 0.8825, 0.25); collision box 1.46 × 0.90 × 0.74 at local z 0.04. Materials `wood_warm`, `kraft_body`, `kraft_dark`, `wood_ink_trim`, `ink_outline`, `brass` |
 | `badge_reader` | 0.30 × 0.95 × 0.30 | 0.44 × 1.43 × 0.44 | floor-standing pedestal reader, panel facing +Z; no anchors; object scene `badge_reader.tscn` (box collision) |
 | `numeric_counter` | 0.58 × 0.38 × 0.22 | 0.86 × 0.56 × 0.32 | screen label anchor (0, 0.21, 0.065); flat top at y 0.368 |
+| `guest_monitor` | 0.56 × 0.43 × 0.30 | 0.84 × 0.65 × 0.45 | screen tilted back 30°; number area 0.34 × 0.219 at (0.057, 0.2253, -0.005), header band 0.45 × 0.056 at (0, 0.3564, -0.0789) |
 | `display_board` | 1.22 × 1.86 × 0.52 | 1.83 × 2.80 × 0.78 | z -0.30 to 0.22 (feet); label anchor y 1.06 |
 | `paper_tray` | 0.33 × 0.08 × 0.27 | 0.50 × 0.12 × 0.40 | contents anchor y 0.02; tall side on -Z |
 | `badge_token` | 0.13 × 0.02 × 0.20 | 0.195 × 0.03 × 0.30 | flat ID card, clip toward -Z |
@@ -137,7 +139,7 @@ wpppp                                              ppppp #  z +3.50
 | `>` `^` | floor arrows (the obstacle's path): along z 0.9 toward +X, then up the centre line toward the counter |
 | `B` `K` | reception board "VISITOR CHECK-IN" (UI-01); badge supply table with five badges (PRP-01) |
 | `R` | badge reader pedestal (SEC-01) at the counter's left end |
-| `D` `b` `n` `f` | long reception counter of two desks (FUR-01); badge tray "B" (C2); guest counter "G" (C1, UI-02) on the centre line; form counter "F" (C4, UI-02) |
+| `D` `b` `n` `f` | long reception counter of two desks (FUR-01); badge tray "B" (C2); guest monitor "GUESTS" (C1, UI-02) on the centre line; form counter "F" (C4, UI-02) |
 | `~` `L` `c` `V` `*` | blue rug; waiting table with the chair display "C" (C3, UI-02); three visitor chairs (FUR-02); floor lamp |
 
 ## Zones
@@ -146,7 +148,7 @@ wpppp                                              ppppp #  z +3.50
 | --- | --- | --- | --- | --- |
 | 1 Arrival | where the player steps out of the lift and picks up the path while the sign flickers | the elevator (wall feature) and the first floor arrows | the start of the arrow path; nothing else, so the lift front stays open | x -6.75 to -5.45, z 0.2 to 2.05 |
 | 2 Check-in | C2's start: badges are issued here; it is also the "reception board" | `CheckIn/DisplayBoard` "VISITOR CHECK-IN" | board, badge supply table in front of it with five badges | x -5.25 to -3.15, z -2.7 to 0.05 |
-| 3 Reception | the focal point: the visitor counter on the centre line, with every reassigned value except the chairs | the long reception counter (two desks) on the centre line under the floor board | counter, guest counter "G" in the middle, badge tray "B" on the left half, form counter "F" on the right half, badge reader at the left end, the arrow path ending in front | x -2.95 to 2.4, z -4.0 to -0.4 |
+| 3 Reception | the focal point: the visitor counter on the centre line, with every reassigned value except the chairs | the long reception counter (two desks) on the centre line under the floor board | counter, guest monitor "GUESTS" in the middle, badge tray "B" on the left half, form counter "F" on the right half, badge reader at the left end, the arrow path ending in front | x -2.95 to 2.4, z -4.0 to -0.4 |
 | 4 Waiting | C3: the seats and their display | the blue rug | rug, three visitor chairs in one row facing the room, the waiting table at the head of the row holding the chair display "C", floor lamp at the front end | x 2.8 to 5.6, z -2.25 to 2.85 |
 
 Zones are at least 0.4 m apart: Check-in to Reception 0.44 m (board edge x -3.29 to the reader x -2.85), Reception to Waiting 0.69 m (counter end x 2.21 to the rug x 2.89).
@@ -158,8 +160,7 @@ Every group is scaled 1.5 (`Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, x, y, z
 | Group (world origin) | Piece | Scene or model | Asset ID | Purpose | Local position | World centre | Turn | Faces | Collision |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | `Reception` (0, 0, -2.0) | `DeskLeft`, `DeskRight` | `office_desk.tscn`, bright finish (see Finishes) | FUR-01 | one long reception counter, focal point | (-0.74, 0, 0), (0.74, 0, 0) | x -1.11 and 1.11, z -2.0; together x -2.21 to 2.21, z -2.50 to -1.39 | 0° | counter ledge on +Z | yes |
-| | `GuestCounter` | `numeric_counter.tscn` | UI-02 | C1 the visitor counter ("guests"), on the centre line across the two ledges | (0, 0.8825, 0.25) | (0, 1.32, -1.63) | 0° | +Z | no |
-| | `GuestCounter/Caption` | `Label3D` (floor-owned child) | - | the letter "G", lying flat just above the counter's top, ink outline (see Captions) | (0, 0.39, 0) in the counter, rotated -90° about X | (0, 1.91, -1.63) | - | up | no |
+| | `GuestCounter` | `guest_monitor.tscn` | UI-02 | C1 the visitor counter ("guests"), a sign-in monitor whose `Title` reads "GUESTS" and `Text` shows the number, on the centre line across the two ledges | (0, 0.8825, 0.25) | (0, 1.32, -1.63) | 0° | +Z | no |
 | | `FormCounter` | `numeric_counter.tscn` | UI-02 | C4 the form counter ("forms") | (0.9, 0.8825, 0.25) | (1.35, 1.32, -1.63) | 0° | +Z | no |
 | | `FormCounter/Caption` | `Label3D` | - | "F", flat just above the counter's top, ink outline | (0, 0.39, 0), -90° about X | (1.35, 1.91, -1.63) | - | up | no |
 | | `BadgeTray` | `paper_tray.tscn`, scale (2, 1, 1) | drop spot | C2: the badge spot "on the counter", long enough for four badges side by side; starts empty | (-0.9, 0.8915, 0.25) | (-1.35, 1.34, -1.63); x -1.85 to -0.85 | 0° | tall side on -Z | no |
@@ -183,10 +184,10 @@ Counted things:
 
 - **Chairs:** exactly 3 `VisitorChair`s and no other chair, stool or bench in the room, so the real seats agree with C3's final value.
 - **Badges:** exactly 5 `badge_token`s, all on `BadgeTable` at the start; the badge tray starts empty. No other card, tag or token is in the room.
-- **Displays:** exactly 3 `numeric_counter`s, each with its own caption letter (G, F, C); one home per variable. Badges are counted by the tray, not by a display.
+- **Displays:** exactly 3: the `guest_monitor` titled "GUESTS" and 2 `numeric_counter`s with caption letters (F, C); one home per variable. Badges are counted by the tray, not by a display.
 - **Forms:** counted only by the form counter. No paper stacks, trays of forms or leaflets anywhere, so nothing on the floor looks like a pile of forms to count.
 
-**Captions.** Each caption is a `Label3D` named `Caption`, a child of its counter:
+**Captions.** The form and chair counters each have a `Label3D` named `Caption` as a child. The guest monitor has none: its screen carries the "GUESTS" title, and a flat letter would float over the tilted screen.
 
 | Setting | Value |
 | --- | --- |
@@ -220,7 +221,7 @@ Fit: the stretched tray's floor is about 0.63 wide; four badges at 0.15 pitch ta
 | Gaps between pieces | reader to counter 0.2 m (one group); chair to chair 0.18 m; chair backs to the right planters at least 0.39 m; lamp to the front chair 0.56 m and to the angled planter 0.52 m; waiting table to the tall bush planter 0.71 m |
 | Rug | extends 0.35 m past the chair backs and 0.48 m past the front chair; the waiting table sits on its back edge |
 | Focal point | the counter is centred on x = 0 under the floor board, between the matching pilasters, sconces and planters at x ±3.1; the guest counter is on the centre line, flanked by the tray (left) and the form counter (right) at matching distances (1.35 m). Only flat arrows lie between it and the camera |
-| Back-wall decor | the board (2.80 m tall at z -2.0) is clear of the banner and clock in the camera's sight lines, as on floor 1; the counter (1.88 m with captions) is under the floor board's bottom edge (1.73 m at the wall) in the camera's view, as in `mock_camera.png` |
+| Back-wall decor | the board (2.80 m tall at z -2.0) is clear of the banner and clock in the camera's sight lines, as on floor 1; the counter (1.96 m at the top of the guest monitor) is under the floor board's bottom edge (1.73 m at the wall) in the camera's view, as in `mock_camera.png` |
 | Labels | board text, the three displays and the four letters face the camera (+Z, or flat); the badges in the supply and the tray are flat and unhidden. Nothing stands in front of the chair display: the camera's sight line clears the chairs (1.18 m) by about 0.3 m |
 | Planters and walls | no piece overlaps a planter, the living wall, a window base or the elevator. Every collision box stays inside x -6.7 to 6.7, z -4.95 to 4.45 (closest: chair backs at x 5.26) |
 | Clear floor | the front half of the room (z 0 to 4.45), apart from the flat arrows and the lamp, is open: well over a third of the floor |
@@ -278,6 +279,7 @@ A Godot `Decal` is the alternative (no geometry, follows the floor exactly), but
 
 | Scene | From | Collision |
 | --- | --- | --- |
+| `guest_monitor.tscn` | `guest_monitor.glb` | none (it sits on the desk). `Text` (the live number, amber) and `Title` ("GUESTS", warm cream) are bold Fredoka `Label3D`s 3 mm in front of the screen, turned -30° about X |
 | `badge_reader.tscn` | the existing `badge_reader.glb` (SEC-01; also used on floors 9-10 and 12-13) | one `BoxShape3D` 0.30 × 0.95 × 0.30 centred at y 0.475. No `Text` label (the reader's light states belong to later floors' logic) |
 | `floor_arrow.tscn` | `floor_arrow.glb` | none (flat decor) |
 
@@ -296,12 +298,12 @@ A Godot `Decal` is the alternative (no geometry, follows the floor exactly), but
 | Badge reader role | The guide makes the reader a floor-2 prop but no challenge step uses it. It stands on the path from the supply to the tray, as the check-in point a badge passes. It stays decor-like (no logic here) |
 | Badge supply | five badges: more than any value C2 needs, so the supply never runs out and is never the answer |
 | Guest and visitor tokens | **not needed on floor 2.** Guests are a display value (C1), and no step places visitors. Floor 2 does not depend on floor 1's open visitor-sticker decision |
-| Displays and captions | One `numeric_counter` per displayed variable, each identified by one large flat letter (G, F, C), the same system as floor 1's tray letters; no small words. Starting text stays the scene default "0" |
+| Displays and captions | One display per variable. The guests use a sign-in monitor titled "GUESTS", because it counts visitors as they arrive (user request, 2026-12-26). The two `numeric_counter`s are each identified by one large flat letter (F, C), the same system as floor 1's tray letters. Starting text stays the scene default "0" |
 | Reception board text | "VISITOR\nCHECK-IN" (big, two lines, readable in the zoomed render). **Open question:** "RECEPTION" matches the guide's prop name but repeats the floor board. **Recommendation:** "VISITOR CHECK-IN" |
 | Floor arrows | Ten arrows, 0.8 m apart, from the lift to the counter front, with a turn at the centre line. They are part of the obstacle, so they are always visible; the flicker stays on the company sign. In the mock-up they washed out inside the afternoon sun patch; fix round 1 gives them the floor-only `paint_lobby_blue_floor` #3a5672 (see Finishes), which the critic tested as clear blue chevrons. Resolved |
-| Props test | Recommend a floor-2 props test like floor 1's: 3 visitor chairs and no other chair, 5 badges on the table and none in the tray, the 3 counters with captions G, F, C, the stretched tray empty, the reader at its spot, ten arrows, and no collision box outside the usable area or overlapping another |
+| Props test | Recommend a floor-2 props test like floor 1's: 3 visitor chairs and no other chair, 5 badges on the table and none in the tray, the guest monitor and the 2 counters with captions F, C, the stretched tray empty, the reader at its spot, ten arrows, and no collision box outside the usable area or overlapping another |
 | Lighting | `LightingAfternoon` with the floor's cool-white lamps is kept; no change |
 | Floor lamp position (fix round 1, optional) | The lamp stands 0.08 m off the rug's front edge (lamp z 2.12 to 2.68, rug to 2.04). Moving it onto the rug's front corner while keeping 0.3 m from chair 3 (which ends at z 1.56) would put its base across the rug's edge, which looks less settled than a lamp standing clear of it. **Decision:** accepted as built; the lamp marks the end of the row, as on floor 1 |
-| Desk seam (fix round 1) | The two desks meet under the guest counter with a 0.03 m gap. **Decision:** accepted; the counter display covers most of it, and the pair reads as one long counter |
+| Desk seam (fix round 1) | The two desks meet under the guest counter with a 0.03 m gap. **Decision:** accepted; the guest monitor covers most of it, and the pair reads as one long counter |
 | Paper and seats | No paper or seat-like decor is added in this or later rounds: forms and chairs are both counted on this floor |
 | R10 camera distance (open, user) | The user has not yet decided whether R10 is judged at the overview camera or at BLS-72's follow distance. Both floor-2 R10 scores were 3 for the same caption reason, and the critic's renders show the fixed captions reading at 4.5, 11.5 and 21 m, so this fix covers both |

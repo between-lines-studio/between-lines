@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" path="res://features/player/scenes/player/operations_manager.tscn" id="4_w1coh"]
 [ext_resource type="PackedScene" uid="uid://cytvqjodu0dij" path="res://features/world/scenes/objects/office_desk.tscn" id="5_office_desk"]
 [ext_resource type="PackedScene" uid="uid://bhesktxnd3r2h" path="res://features/world/scenes/objects/numeric_counter.tscn" id="6_numeric_counter"]
+[ext_resource type="PackedScene" uid="uid://1jchgvhw5w8p" path="res://features/world/scenes/objects/guest_monitor.tscn" id="35_guest_monitor"]
 [ext_resource type="FontFile" uid="uid://dp60b7s3umfia" path="res://features/ui/assets/fonts/fredoka.ttf" id="7_fredoka"]
 [ext_resource type="PackedScene" uid="uid://yr1wh1xlngmb" path="res://features/world/scenes/objects/paper_tray.tscn" id="8_paper_tray"]
 [ext_resource type="PackedScene" uid="uid://dm74ik2g6fikw" path="res://features/world/scenes/objects/badge_reader.tscn" id="9_badge_reader"]
@@ -19,6 +20,11 @@
 [ext_resource type="PackedScene" uid="uid://dsa4ragpwpae1" path="res://features/world/scenes/objects/visitor_chair.tscn" id="14_visitor_chair"]
 [ext_resource type="PackedScene" uid="uid://ddsdwt0x6i3kl" path="res://features/world/scenes/objects/floor_lamp.tscn" id="15_floor_lamp"]
 [ext_resource type="PackedScene" uid="uid://v3aqs3w7xlur" path="res://features/world/scenes/objects/floor_arrow.tscn" id="16_floor_arrow"]
+[ext_resource type="PackedScene" path="res://features/world/scenes/npcs/hana.tscn" id="30_hana"]
+[ext_resource type="PackedScene" path="res://features/world/scenes/objects/office_chair.tscn" id="31_office_chair"]
+[ext_resource type="PackedScene" path="res://features/world/scenes/objects/cubicle_partition.tscn" id="32_partition"]
+[ext_resource type="PackedScene" path="res://features/world/scenes/objects/file_folder.tscn" id="33_folder"]
+[ext_resource type="PackedScene" path="res://features/world/scenes/objects/laptop.tscn" id="34_laptop"]
 
 [sub_resource type="Animation" id="Animation_flicker"]
 resource_name = "flicker"
@@ -109,6 +115,11 @@ fov = 40.0
 libraries/ = SubResource("AnimationLibrary_flicker")
 autoplay = &"flicker"
 
+[node name="Hana" parent="." unique_id=1410150301 instance=ExtResource("30_hana")]
+transform = Transform3D(1.34, 0, 0, 0, 1.34, 0, 0, 0, 1.34, 4.1, 0.12, -3.6)
+seated = true
+using_computer = true
+
 [node name="Props" type="Node3D" parent="." unique_id=1320200101]
 
 [node name="Reception" type="Node3D" parent="Props" unique_id=1320200102]
@@ -120,18 +131,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.74, 0, 0)
 [node name="DeskRight" parent="Props/Reception" unique_id=1320200104 instance=ExtResource("5_office_desk")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.74, 0, 0)
 
-[node name="GuestCounter" parent="Props/Reception" unique_id=1320200105 instance=ExtResource("6_numeric_counter")]
+[node name="GuestCounter" parent="Props/Reception" unique_id=1320200105 instance=ExtResource("35_guest_monitor")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8825, 0.25)
-
-[node name="Caption" type="Label3D" parent="Props/Reception/GuestCounter" unique_id=1320200106]
-transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0.39, 0)
-pixel_size = 0.003
-modulate = Color(0.353, 0.196, 0.09, 1)
-outline_modulate = Color(0.353, 0.196, 0.09, 1)
-text = "G"
-font = ExtResource("7_fredoka")
-font_size = 64
-outline_size = 14
 
 [node name="FormCounter" parent="Props/Reception" unique_id=1320200107 instance=ExtResource("6_numeric_counter")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9, 0.8825, 0.25)
@@ -290,6 +291,27 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0085, -0.7)
 
 [node name="floor_arrow_body" parent="Props/FloorMarkings/Arrow10/Model" parent_id_path=PackedInt32Array(1320200139, 902716453) index="0" unique_id=1988305674]
 surface_material_override/0 = SubResource("StandardMaterial3D_paint_lobby_blue_floor")
+
+[node name="ManagerCubicle" type="Node3D" parent="Props" unique_id=1410150160]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 4.1, 0, -2.9)
+
+[node name="Desk" parent="Props/ManagerCubicle" unique_id=1410150161 instance=ExtResource("5_office_desk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="Chair" parent="Props/ManagerCubicle" unique_id=1410150162 instance=ExtResource("31_office_chair")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.5)
+
+[node name="PartitionBack" parent="Props/ManagerCubicle" unique_id=1410150163 instance=ExtResource("32_partition")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.04, 0, -0.92)
+
+[node name="PartitionSide" parent="Props/ManagerCubicle" unique_id=1410150164 instance=ExtResource("32_partition")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 0.76, 0, -0.27)
+
+[node name="FileFolder" parent="Props/ManagerCubicle" unique_id=1410150165 instance=ExtResource("33_folder")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 0.63, -0.05)
+
+[node name="Laptop" parent="Props/ManagerCubicle" unique_id=1410150166 instance=ExtResource("34_laptop")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.62, -0.14)
 
 [editable path="RoomShellLounge"]
 [editable path="LightingAfternoon"]
