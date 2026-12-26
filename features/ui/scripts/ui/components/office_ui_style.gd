@@ -126,6 +126,13 @@ static func apply_large_text(root: Node, large_text: bool) -> void:
 		apply_large_text(child, large_text)
 
 
+## Undoes style_text: the font, its size and the remembered style.
+static func clear_text(control: Control) -> void:
+	control.remove_meta(_TEXT_META)
+	control.remove_theme_font_override(&"font")
+	control.remove_theme_font_size_override(&"font_size")
+
+
 static func _apply_text(control: Control, base: Font, font_size: int, caps: bool) -> void:
 	control.add_theme_font_override(&"font", bold(base, font_size, caps))
 	control.add_theme_font_size_override(&"font_size", font_size)

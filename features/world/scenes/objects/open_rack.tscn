@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://bilt47vvtfjjj"]
+
+[ext_resource type="PackedScene" uid="uid://cjx12ps3jallg" path="res://features/world/assets/objects/open_rack.glb" id="1_or9d1"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_open_rack"]
+size = Vector3(1.23, 1.43, 0.47)
+
+[node name="OpenRack" type="Node3D" unique_id=1840417241]
+
+[node name="Model" parent="." unique_id=1840417242 instance=ExtResource("1_or9d1")]
+
+[node name="Body" type="StaticBody3D" parent="." unique_id=1840417243]
+
+[node name="Collision" type="CollisionShape3D" parent="Body" unique_id=1840417244]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.715, 0)
+shape = SubResource("BoxShape3D_open_rack")

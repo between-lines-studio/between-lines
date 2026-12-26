@@ -12,7 +12,7 @@ You review BETWEEN LINES assets. You did not make them, and you do not fix them.
 
 ## Evidence to use (characters)
 - **Source art:** the front and back SVGs of the whole cast. Compare them at full size, at gameplay size, on dark and in greyscale, as far as you can render them.
-- **Blender previews:** the temporary folder the technical artist names in its hand-back holds the 8 walk poses from the game camera, plus front and back stills. Previews aren't kept in the repository.
+- **Blender previews:** the temporary folder the technical artist names in its hand-back holds front, back, side, ±40° and back three-quarter stills, the 8 walk poses, idle, and a high 35° game view. Previews aren't kept in the repository.
 - **Export checks:** the `.glb` itself, plus the technical artist's hand-back. An existing `<source>/export_report.json` describes an older export, so don't rely on it for a changed character.
 - **Claims to verify:** the artists' `<id>_artist_report.md`, and existing approved art such as `features/ui/assets/characters/*_menu.svg`.
 
@@ -22,8 +22,12 @@ Cover every checklist item for each asset and for the group:
 - **No duplicates:** no accidental matches in head shape, hair, clothing silhouette or dominant colour.
 - **Readability:** works at gameplay size, on dark and in greyscale.
 - **Front/back consistency:** nothing jumps sides, and the back view has no face.
-- **Animation:** grounded, no tearing, the same across the cast, and the `.glb` uses STEP with changes every 3 frames.
-- **3D matches 2D:** no missing pieces, layering errors or mirroring.
+- **Animation:** grounded, no tearing, the same smooth layered-card walk and idle across the cast.
+- **Card matches the reference:** the layered card keeps the SVGs' palette and identity cues, with no missing parts or mirroring.
+- **Reads as layered cardboard:** solid kraft-walled slabs with raised art layers from every preview angle (front, back, side, ±40°, back three-quarter, game view), never a single flat or thin card. A character still a flat card on the runtime `CardboardThickness` fallback is a NOTE, not a pass.
+- **Same proportions as the OM and Pip:** head and torso about 0.11 m deep, arms about 0.068 m centred in the torso depth (not in front of the chest, no shoulder tabs), legs about 0.088 m inside the torso; from the side the head, arms and legs line up with the torso.
+- **Layers and edges:** kraft walls are clean with no gaps or z-fighting; the chin sits in front of the collar and chest details such as a badge stay visible.
+- **Walk grounded:** in the 8 walk poses the limbs swing forward and back, feet stay on the floor, and nothing tears or pokes through.
 
 ## Output
 - A table of PASS / FAIL / NOTE per asset per checklist item.

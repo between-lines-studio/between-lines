@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://gilyla8dslxi"]
+
+[ext_resource type="PackedScene" uid="uid://bfw51dvj4xio5" path="res://features/world/assets/objects/pallet.glb" id="1_pl2v6"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pallet"]
+size = Vector3(1.01, 0.14, 0.81)
+
+[node name="Pallet" type="Node3D" unique_id=1840417231]
+
+[node name="Model" parent="." unique_id=1840417232 instance=ExtResource("1_pl2v6")]
+
+[node name="Body" type="StaticBody3D" parent="." unique_id=1840417233]
+
+[node name="Collision" type="CollisionShape3D" parent="Body" unique_id=1840417234]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.07, 0)
+shape = SubResource("BoxShape3D_pallet")
