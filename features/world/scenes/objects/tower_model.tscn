@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://b5j70x0rdiam4"]
+
+[ext_resource type="PackedScene" uid="uid://bowial8e8cvlw" path="res://features/world/assets/objects/tower_model.glb" id="1_tm5q8"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_tm5q8"]
+size = Vector3(0.6, 1.3, 0.6)
+
+[node name="TowerModel" type="Node3D" unique_id=773120701]
+
+[node name="Model" parent="." unique_id=773120702 instance=ExtResource("1_tm5q8")]
+
+[node name="Body" type="StaticBody3D" parent="." unique_id=773120703]
+
+[node name="Collision" type="CollisionShape3D" parent="Body" unique_id=773120704]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.65, 0)
+shape = SubResource("BoxShape3D_tm5q8")

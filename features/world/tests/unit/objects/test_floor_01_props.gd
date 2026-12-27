@@ -1,6 +1,6 @@
 extends SceneTree
 
-## Headless test for floor 1's props (docs/design/rooms/floor_01_guest_area.md, revision 9).
+## Headless test for floor 1's props (docs/design/rooms/floor_01_guest_area.md, revision 14).
 ##
 ## Usage:
 ##   godot --headless --path . -s res://features/world/tests/unit/objects/test_floor_01_props.gd
@@ -18,7 +18,8 @@ const MIN_DOOR_GAP := 0.80
 const LEFT_DOOR := Vector2(0.90, 1.64)
 
 const COUNTS := {
-	"visitor_chair.tscn": 8,
+	"visitor_chair.tscn": 0,
+	"guest_armchair.tscn": 8,
 	"guest_token.tscn": 0,
 	"badge_token.tscn": 1,
 	"visitor_token.tscn": 1,
@@ -30,12 +31,28 @@ const COUNTS := {
 	"registration_counter.tscn": 3,
 	"display_board.tscn": 0,
 	"office_trolley.tscn": 1,
+	"low_table.tscn": 1,
+	"floor_lamp.tscn": 4,
+	"side_table.tscn": 3,
+	"refreshment_station.tscn": 1,
+	"welcome_sign.tscn": 0,
+	"welcome_mat.tscn": 1,
+	"tower_model.tscn": 1,
+	"table_plant.tscn": 2,
+	"storage_shelf.tscn": 1,
+	"rug.tscn": 2,
+	"office_desk.tscn": 0,
+	"office_chair.tscn": 0,
+	"cubicle_partition.tscn": 0,
+	"coat_stand.tscn": 1,
+	"brochure_stand.tscn": 1,
 }
 
 const TEXTS := {
 	"Props/Register/GuestTray/Title": "REGISTRATION",
 	"Props/Register/GuestTray/Caption": "COUNT",
 	"Props/Register/NumericCounter/Text": "--",
+	"Props/Welcome/WelcomeMat/Title": "WELCOME",
 }
 
 ## Chairs 1-8 in the order they are set out: the two sides, then the back.
@@ -58,26 +75,27 @@ const PROMPT_LABELS := {
 }
 
 const POSITIONS := {
-	"Props/Register/GuestTray": Vector3(-2.85, 0.90, -0.95),
-	"Props/Register/NumericCounter": Vector3(-2.40, 1.284, -0.884),
-	"Props/Reception/BadgeTray": Vector3(-1.530, 0.903, -1.1000),
-	"Props/Reception/VisitorTray": Vector3(-1.530, 0.900, 0.1300),
-	"Props/TokenSupply/BadgeToken": Vector3(-1.530, 0.900, -0.5975),
-	"Props/TokenSupply/VisitorToken": Vector3(-1.530, 0.900, 0.5800),
+	"Props/Register/GuestTray": Vector3(-4.2, 0.90, -0.95),
+	"Props/Register/NumericCounter": Vector3(-3.75, 1.284, -0.884),
+	"Props/Reception/BadgeTray": Vector3(-2.4975, 0.903, -0.95),
+	"Props/Reception/VisitorTray": Vector3(-1.7025, 0.900, -0.95),
+	"Props/TokenSupply/BadgeToken": Vector3(-3.0975, 0.903, -0.95),
+	"Props/TokenSupply/VisitorToken": Vector3(-1.1025, 0.900, -0.95),
 	"Props/Obstacle/OfficeTrolley": Vector3(-5.9, 0, 1.40),
 	"RoomShellLounge/RunConsole": Vector3(-0.5, 0, 2.9),
-	"Pip": Vector3(-5.2, 0, -1.3),
+	"Pip": Vector3(0.72, 0, 3.4),
+	"Props/Welcome/WelcomeMat": Vector3(-4.75, 0, 0.55),
+	"Props/Cloakroom/CoatStand": Vector3(-5.35, 0, -3.1),
+	"Props/Cloakroom/BrochureStand": Vector3(-3.955, 0, -3.1),
 }
 
-## Boxes that touch by design: panels set 5 mm into the desk they belong to, and the
-## Director's chair pushed under the desk.
+## Boxes that touch by design: panels set 5 mm into the desk they belong to.
 const ALLOWED_OVERLAPS: Array[String] = [
 	"Register/RegistrationDesk+Register/GuestTray",
 	"Reception/OfficeDesk+Reception/BadgeTray",
 	"Reception/OfficeDesk+Reception/VisitorTray",
 	"Reception/OfficeDesk+TokenSupply/BadgeToken",
 	"Reception/OfficeDesk+TokenSupply/VisitorToken",
-	"DirectorCubicle/Desk+DirectorCubicle/Chair",
 ]
 
 var _ran := false

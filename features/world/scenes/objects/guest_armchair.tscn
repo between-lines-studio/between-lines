@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://bgd8ynn5q51mr"]
+
+[ext_resource type="PackedScene" uid="uid://muklt0f26kus" path="res://features/world/assets/objects/guest_armchair.glb" id="1_ga3c8"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ga3c8"]
+size = Vector3(0.48, 0.79, 0.5)
+
+[node name="GuestArmchair" type="Node3D" unique_id=773120301]
+
+[node name="Model" parent="." unique_id=773120302 instance=ExtResource("1_ga3c8")]
+
+[node name="Body" type="StaticBody3D" parent="." unique_id=773120303]
+
+[node name="Collision" type="CollisionShape3D" parent="Body" unique_id=773120304]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.39, -0.02)
+shape = SubResource("BoxShape3D_ga3c8")

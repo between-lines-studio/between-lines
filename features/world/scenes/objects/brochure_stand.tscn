@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://bccwb0yxqlf4o"]
+
+[ext_resource type="PackedScene" uid="uid://cepei54o8lndm" path="res://features/world/assets/objects/brochure_stand.glb" id="1_bs2n9"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_bs2n9"]
+size = Vector3(0.4, 1, 0.3)
+
+[node name="BrochureStand" type="Node3D" unique_id=773120501]
+
+[node name="Model" parent="." unique_id=773120502 instance=ExtResource("1_bs2n9")]
+
+[node name="Body" type="StaticBody3D" parent="." unique_id=773120503]
+
+[node name="Collision" type="CollisionShape3D" parent="Body" unique_id=773120504]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("BoxShape3D_bs2n9")
