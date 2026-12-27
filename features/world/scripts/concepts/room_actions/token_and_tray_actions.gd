@@ -1,0 +1,219 @@
+class_name TokenAndTrayActions
+extends RefCounted
+
+## Handles removable/stackable token pickup, swapping, return, tray placement,
+## tray checking, and 3D token snapping inside a floor room.
+
+const ACTION := ConceptInteractionRegistry.InteractionAction
+
+const TRAY_DROP_SPOTS := {
+	"guest":
+	[
+		Vector3(-0.09, 0.025, 0.0),
+		Vector3(0.0, 0.025, 0.0),
+		Vector3(0.09, 0.025, 0.0),
+	],
+	"badge":
+	[
+		Vector3(-0.08, 0.02, -0.05),
+		Vector3(0.08, 0.02, -0.05),
+		Vector3(0.0, 0.02, 0.06),
+	],
+	"visitor":
+	[
+		Vector3(-0.08, 0.02, -0.04),
+		Vector3(0.08, 0.02, -0.04),
+		Vector3(0.0, 0.02, 0.05),
+	],
+}
+
+
+static func use_token(actions: RoomConceptActions, token_id: StringName) -> bool:
+	if actions._held_token_ids.has(token_id):
+		for held_id in actions._held_token_ids:
+			restore_token_home(actions, held_id)
+		actions._held_token_ids.clear()
+		var return_detail := "%s returned" % actions._get_object_label(token_id)
+		actions._record_interaction_order(token_id, &"return_token", return_detail)
+		actions.held_item_changed.emit(actions.get_held_item_label())
+		actions.show_custom_operation(token_id, return_detail)
+		actions.action_message_emitted.emit(token_id, return_detail, false)
+		return true
+
+	if actions._token_tray_by_id.has(token_id):
+		var tray_id := actions._token_tray_by_id[token_id] as StringName
+		remove_token_from_tray(actions, token_id, tray_id)
+
+	var kind := String(actions._token_kinds_by_id.get(token_id, ""))
+	var is_stackable := ObjectInteractionType.has_purpose(
+		token_id,
+		ObjectInteractionType.InteractionType.STACKABLE,
+		actions._get_visual_node(token_id)
+	)
+	var can_stack := (
+		not actions._held_token_ids.is_empty()
+		and is_stackable
+		and actions._get_held_token_kind() == kind
+	)
+	var was_holding := not actions._held_token_ids.is_empty() and not can_stack
+	if was_holding:
+		for prev_id in actions._held_token_ids:
+			restore_token_home(actions, prev_id)
+		actions._held_token_ids.clear()
+
+	actions._held_token_ids.append(token_id)
+	set_token_mesh_visible(actions, token_id, false)
+	var token_label := actions._get_object_label(token_id)
+	var obtain_detail := (
+		"Stacked %s (x%d)" % [token_label, actions._held_token_ids.size()]
+		if can_stack
+		else ("Swapped to %s" % token_label if was_holding else "%s obtained" % token_label)
+	)
+	if can_stack and not actions._recorded_steps.is_empty():
+		var last_step := actions._recorded_steps[actions._recorded_steps.size() - 1]
+		last_step["text"] = obtain_detail
+		last_step["action"] = &"stack_token"
+		actions.recorded_steps_changed.emit(actions.get_recorded_steps())
+	else:
+		var action_key := &"swap_token" if was_holding else &"pick_token"
+		actions._record_interaction_order(token_id, action_key, obtain_detail)
+	actions._reset_object_indicator_idle(token_id)
+	actions.token_picked_up.emit(token_id, kind)
+	actions.held_item_changed.emit(actions.get_held_item_label())
+	actions.show_custom_operation(token_id, obtain_detail)
+	actions.action_message_emitted.emit(token_id, obtain_detail, false)
+	return true
+
+
+static func use_tray(actions: RoomConceptActions, tray_id: StringName) -> bool:
+	var placed_list := actions._tray_tokens_by_id[tray_id] as Array
+	if actions._held_token_ids.is_empty():
+		return _use_tray_empty_hand(actions, tray_id, placed_list)
+
+	var expected_kind := String(actions._tray_kinds_by_id.get(tray_id, ""))
+	var held_kind := actions._get_held_token_kind()
+	if not expected_kind.is_empty() and held_kind != expected_kind:
+		var reason := "Needs %s token, holding %s" % [expected_kind, held_kind]
+		actions._concept_registry.concept_action_rejected.emit(tray_id, ACTION.SET_VALUE, reason)
+		actions.show_custom_operation(tray_id, "Only %s allowed" % expected_kind, true)
+		actions.action_message_emitted.emit(tray_id, reason, true)
+		return false
+
+	var batch := actions._held_token_ids.duplicate()
+	var next_count := placed_list.size() + batch.size()
+	if not actions._concept_registry.perform_player_action(tray_id, ACTION.SET_VALUE, next_count):
+		return false
+
+	actions._held_token_ids.clear()
+	for token_id in batch:
+		placed_list.append(token_id)
+		actions._token_tray_by_id[token_id] = tray_id
+		snap_token_into_tray(actions, token_id, tray_id, placed_list.size() - 1, expected_kind)
+		actions._reset_object_indicator_idle(token_id)
+	actions._apply_value_display(tray_id, str(next_count))
+	RoomActionHistory.update_display_counters(actions._display_counters, next_count)
+	var variable_name := String(actions._tray_variable_keys_by_id[tray_id])
+	var placed_label := (
+		"%s (x%d)" % [actions._get_object_label(batch[0]), batch.size()]
+		if batch.size() > 1
+		else actions._get_object_label(batch[0])
+	)
+	var place_detail := "%s placed\n └── %s = %d" % [placed_label, variable_name, next_count]
+	actions._record_interaction_order(tray_id, &"place_token", place_detail)
+	actions.show_custom_operation(tray_id, "%s placed" % placed_label)
+	actions.token_placed.emit(batch[batch.size() - 1], tray_id, next_count)
+	actions.held_item_changed.emit(actions.get_held_item_label())
+	actions.action_message_emitted.emit(tray_id, "%s = %d" % [variable_name, next_count], false)
+	return true
+
+
+static func _use_tray_empty_hand(
+	actions: RoomConceptActions, tray_id: StringName, placed_list: Array
+) -> bool:
+	if placed_list.is_empty():
+		var variable_key := actions._tray_variable_keys_by_id[tray_id] as StringName
+		var current := actions._concept_registry.get_concept_snapshot_by_key(variable_key)
+		var count := int(current.value_current) if current != null else 0
+		RoomActionHistory.update_display_counters(actions._display_counters, count)
+		var tray_label := actions._get_object_label(tray_id)
+		var check_detail := "%s checked\n └── %s = %d" % [tray_label, String(variable_key), count]
+		actions._record_interaction_order(tray_id, &"check_tray", check_detail)
+		actions.show_custom_operation(tray_id, "%s checked" % tray_label)
+		actions.action_message_emitted.emit(tray_id, check_detail, false)
+		return true
+
+	var last_token_id := placed_list[placed_list.size() - 1] as StringName
+	remove_token_from_tray(actions, last_token_id, tray_id)
+	actions._held_token_ids.append(last_token_id)
+	set_token_mesh_visible(actions, last_token_id, false)
+	actions._reset_object_indicator_idle(last_token_id)
+	var remove_count := actions.get_tray_token_count(tray_id)
+	var remove_var := String(actions._tray_variable_keys_by_id[tray_id])
+	var remove_detail := (
+		"%s obtained\n └── %s = %d"
+		% [actions._get_object_label(last_token_id), remove_var, remove_count]
+	)
+	actions._record_interaction_order(tray_id, &"remove_token", remove_detail)
+	actions.token_picked_up.emit(
+		last_token_id, String(actions._token_kinds_by_id.get(last_token_id, ""))
+	)
+	actions.held_item_changed.emit(actions.get_held_item_label())
+	actions.show_custom_operation(tray_id, "%s obtained" % actions._get_object_label(last_token_id))
+	return true
+
+
+static func remove_token_from_tray(
+	actions: RoomConceptActions, token_id: StringName, tray_id: StringName
+) -> void:
+	var placed_list := actions._tray_tokens_by_id[tray_id] as Array
+	placed_list.erase(token_id)
+	actions._token_tray_by_id.erase(token_id)
+	var next_count := placed_list.size()
+	actions._concept_registry.perform_player_action(tray_id, ACTION.SET_VALUE, next_count)
+	actions._apply_value_display(tray_id, str(next_count))
+	RoomActionHistory.update_display_counters(actions._display_counters, next_count)
+	actions.token_removed.emit(token_id, tray_id, next_count)
+
+
+static func snap_token_into_tray(
+	actions: RoomConceptActions,
+	token_id: StringName,
+	tray_id: StringName,
+	slot_index: int,
+	token_kind: String
+) -> void:
+	var token_node := actions._get_visual_node(token_id)
+	var tray_node := actions._get_visual_node(tray_id)
+	if token_node == null or tray_node == null:
+		return
+	set_token_mesh_visible(actions, token_id, true)
+	if not token_node.is_inside_tree() or not tray_node.is_inside_tree():
+		return
+	var spots: Array = TRAY_DROP_SPOTS.get(token_kind, [Vector3(0.0, 0.02, 0.0)])
+	var local_spot: Vector3 = spots[mini(slot_index, spots.size() - 1)]
+	token_node.global_position = tray_node.to_global(local_spot)
+
+
+static func restore_token_home(actions: RoomConceptActions, token_id: StringName) -> void:
+	var token_node := actions._get_visual_node(token_id)
+	if token_node == null or not actions._token_home_transforms.has(token_id):
+		return
+	var home_parent: Node = actions._token_home_parents.get(token_id, null)
+	if home_parent != null and is_instance_valid(home_parent):
+		if token_node.get_parent() != home_parent:
+			token_node.reparent(home_parent, false)
+	token_node.transform = actions._token_home_transforms[token_id]
+	set_token_mesh_visible(actions, token_id, true)
+
+
+static func set_token_mesh_visible(
+	actions: RoomConceptActions, token_id: StringName, is_visible: bool
+) -> void:
+	var token_node := actions._get_visual_node(token_id)
+	if token_node == null:
+		return
+	for child in token_node.get_children():
+		if child is InteractableObjectSlot:
+			continue
+		if child is Node3D:
+			(child as Node3D).visible = is_visible
