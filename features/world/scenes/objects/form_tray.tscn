@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://d0csnr511445c"]
+
+[ext_resource type="PackedScene" uid="uid://dwg67p8dchs03" path="res://features/world/assets/objects/form_tray.glb" id="1_model"]
+[ext_resource type="PackedScene" uid="uid://bv0ciqysedmw6" path="res://features/world/scenes/objects/registration_counter.tscn" id="2_count_plate"]
+
+[node name="FormTray" type="Node3D" unique_id=773121101]
+
+[node name="Model" parent="." unique_id=773121102 instance=ExtResource("1_model")]
+
+[node name="DropSpot1" type="Node3D" parent="." unique_id=773121103]
+transform = Transform3D(-0.866026, -0.469846, 0.17101, 0, 0.34202, 0.939693, -0.5, 0.813798, -0.296198, -0.181489, 0.137943, -0.032061)
+
+[node name="DropSpot2" type="Node3D" parent="." unique_id=773121104]
+transform = Transform3D(-0.866026, -0.469846, 0.17101, 0, 0.34202, 0.939693, -0.5, 0.813798, -0.296198, -0.081489, 0.137943, -0.032061)
+
+[node name="DropSpot3" type="Node3D" parent="." unique_id=773121105]
+transform = Transform3D(-0.866026, -0.469846, 0.17101, 0, 0.34202, 0.939693, -0.5, 0.813798, -0.296198, 0.018511, 0.137943, -0.032061)
+
+[node name="DropSpot4" type="Node3D" parent="." unique_id=773121106]
+transform = Transform3D(-0.866026, -0.469846, 0.17101, 0, 0.34202, 0.939693, -0.5, 0.813798, -0.296198, 0.118511, 0.137943, -0.032061)
+
+[node name="DropSpot5" type="Node3D" parent="." unique_id=773121107]
+transform = Transform3D(-0.866026, -0.469846, 0.17101, 0, 0.34202, 0.939693, -0.5, 0.813798, -0.296198, 0.218511, 0.137943, -0.032061)
+
+[node name="CountPlate" parent="." unique_id=773121108 instance=ExtResource("2_count_plate")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0.26, -0.12)

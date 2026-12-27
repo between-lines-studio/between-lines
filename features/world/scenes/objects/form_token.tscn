@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://c1gpl4fc1ekpq"]
+
+[ext_resource type="PackedScene" uid="uid://o4ns4bpa1v7i" path="res://features/world/assets/objects/form_token.glb" id="1_model"]
+
+[node name="FormToken" type="Node3D" unique_id=773121201]
+
+[node name="Model" parent="." unique_id=773121202 instance=ExtResource("1_model")]

@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://b3di88son3ft2"]
+
+[ext_resource type="PackedScene" uid="uid://cey7oesuux11s" path="res://features/world/assets/objects/step_ladder.glb" id="1_sl7d4"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_sl7d4"]
+size = Vector3(0.36, 1, 0.5)
+
+[node name="StepLadder" type="Node3D" unique_id=773120901]
+
+[node name="Model" parent="." unique_id=773120902 instance=ExtResource("1_sl7d4")]
+
+[node name="Body" type="StaticBody3D" parent="." unique_id=773120903]
+
+[node name="Collision" type="CollisionShape3D" parent="Body" unique_id=773120904]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("BoxShape3D_sl7d4")
