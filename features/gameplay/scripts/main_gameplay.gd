@@ -563,7 +563,7 @@ func _on_trace_pip_action_requested(step: TraceExecutionStep, is_match: bool) ->
 	_active_retrace_step = step
 	var target_pos := DEFAULT_PIP_HOME_POSITION
 	if _state_slots_by_id.has(step.object_id):
-		var state_slot := _state_slots_by_id[step.object_id] as ObjectStateVisualSlot
+		var state_slot := _state_slots_by_id[step.object_id] as ConceptObjectSlot
 		if is_instance_valid(state_slot):
 			target_pos = state_slot.global_position
 	_pip_actor.begin_step_action(target_pos, step, is_match)

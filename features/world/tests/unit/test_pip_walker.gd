@@ -62,7 +62,7 @@ func _test_pip_actor_walks_checks_and_emits_completion() -> void:
 
 func _test_state_visual_display_shows_changes_and_hides_when_idle() -> void:
 	var visualizer := ObjectStateVisualizer.new()
-	var slot := ObjectStateVisualSlot.new()
+	var slot := ConceptObjectSlot.new()
 	slot.object_id = &"numeric_counter"
 	slot.object_label = "Numeric Counter"
 	slot.initial_value_text = "0"
@@ -107,7 +107,7 @@ func _test_floor_state_binder_binds_interactables_dynamically() -> void:
 	var binder := WorldFloorStateBinder.new()
 	var bound := binder.bind_floor_from_interactables([interactable], visualizer)
 
-	_expect(bound.size() == 1, "binder must attach one ObjectStateVisualSlot")
+	_expect(bound.size() == 1, "binder must attach one ConceptObjectSlot")
 	_expect(visualizer.has_object(&"numeric_counter"), "visualizer must register bound object_id")
 	_expect(
 		visualizer.get_state_snapshot(&"numeric_counter").concept_key == &"variable",

@@ -1,7 +1,7 @@
 class_name WorldFloorStateBinder
 extends RefCounted
 
-## Dynamically binds ObjectStateVisualSlot + ObjectStateVisualDisplay to office
+## Dynamically binds ConceptObjectSlot + ObjectStateVisualDisplay to office
 ## props on any loaded floor so BLS-31 works uniformly across all levels without
 ## hardcoded scene paths. Reuses BLS-32 InteractableObjectSlot IDs when provided.
 
@@ -10,8 +10,8 @@ const DEFAULT_BADGE_HEIGHT := 1.9
 
 func bind_floor_from_interactables(
 	interactable_slots: Array[InteractableObjectSlot], visualizer: ObjectStateVisualizer
-) -> Array[ObjectStateVisualSlot]:
-	var state_slots: Array[ObjectStateVisualSlot] = []
+) -> Array[ConceptObjectSlot]:
+	var state_slots: Array[ConceptObjectSlot] = []
 	if visualizer == null:
 		return state_slots
 
@@ -31,8 +31,8 @@ func _attach_state_slot(
 	object_id: StringName,
 	object_label: String,
 	visualizer: ObjectStateVisualizer
-) -> ObjectStateVisualSlot:
-	var slot := ObjectStateVisualSlot.new()
+) -> ConceptObjectSlot:
+	var slot := ConceptObjectSlot.new()
 	slot.name = "RuntimeStateVisualSlot"
 	slot.object_id = object_id
 	slot.concept_key = _infer_concept_key(object_id)

@@ -1,7 +1,7 @@
 class_name ObjectStateVisualDisplay
 extends Node3D
 
-## Visual state listener that attaches to an ObjectStateVisualSlot and displays
+## Visual state listener that attaches to a ConceptObjectSlot and displays
 ## live variable values or stored data above the office object during execution.
 ## Unaffected objects stay hidden and still so only changing objects draw focus.
 
@@ -17,7 +17,7 @@ const STATE_COLORS := {
 	VISUAL_STATE.ERROR: Color(0.95, 0.30, 0.28, 0.98),
 }
 
-@export var state_slot: ObjectStateVisualSlot
+@export var state_slot: ConceptObjectSlot
 @export var badge_height: float = 1.9
 @export var show_when_idle: bool = false
 
@@ -54,11 +54,11 @@ func is_badge_visible() -> bool:
 	return _state_label.visible if _state_label != null else false
 
 
-func _resolve_slot() -> ObjectStateVisualSlot:
+func _resolve_slot() -> ConceptObjectSlot:
 	if state_slot != null:
 		return state_slot
-	if get_parent() is ObjectStateVisualSlot:
-		state_slot = get_parent() as ObjectStateVisualSlot
+	if get_parent() is ConceptObjectSlot:
+		state_slot = get_parent() as ConceptObjectSlot
 	return state_slot
 
 

@@ -150,15 +150,21 @@ func _test_floor_1_discovery_and_behaviors() -> void:
 		concept_registry.get_concept_snapshot_by_key(&"badges").value_current == 2,
 		"badges must remain 2 after rejected placement"
 	)
-	# Swapping held token records "Swapped to ..."
-	_expect(actions.use_object(&"guest_token_2"), "swapping to guest_token_2 must succeed")
-	var swap_entries := actions.get_object_order_entries(&"guest_token_2")
+	# Stacking same-kind tokens in hand (removable + stackable).
+	_expect(actions.use_object(&"guest_token_2"), "stacking guest_token_2 must succeed")
 	_expect(
-		swap_entries.size() == 1 and swap_entries[0]["text"] == "Swapped to Guest Token 2",
-		"swapping while holding another token must log Swapped to ..."
+		actions.get_held_item_label() == "Guest Token 1 (x2)",
+		"held label must show stacked count (x2)"
 	)
-	# Return guest token to supply.
-	_expect(actions.use_object(&"guest_token_2"), "using held token again must return it")
+	# Swapping to a different token kind logs "Swapped to ..."
+	_expect(actions.use_object(&"visitor_token_1"), "swapping to visitor_token_1 must succeed")
+	var swap_entries := actions.get_object_order_entries(&"visitor_token_1")
+	_expect(
+		swap_entries.size() == 1 and swap_entries[0]["text"] == "Swapped to Visitor Token 1",
+		"swapping while holding another kind must log Swapped to ..."
+	)
+	# Return held token to supply.
+	_expect(actions.use_object(&"visitor_token_1"), "using held token again must return it")
 	_expect(actions.get_held_token_id() == &"", "hand must be empty after return")
 
 	# Empty hand on filled tray picks up last badge and decrements count.
@@ -171,19 +177,33 @@ func _test_floor_1_discovery_and_behaviors() -> void:
 	_expect(counter_text.text == "1", "NumericCounter must update to 1")
 	actions.use_object(&"badge_token_2")
 
-	# C3: Count 4 visitor chairs without double-counting.
+	# C3: GROUP_COUNT uses [E] to +1 (even past 4 chairs -> 5) and [Q] to -1 (5 -> 4).
+	var orders_before_chairs := actions.get_recorded_steps().size()
+	_expect(actions.use_object(&"visitor_chair_1"), "counting visitor_chair_1 must succeed")
+	_expect(int(actions.confirm_group_count().get("count", 0)) == 1, "first Enter commits 1")
 	for chair_id in [
-		&"visitor_chair_1", &"visitor_chair_2", &"visitor_chair_3", &"visitor_chair_4"
+		&"visitor_chair_2", &"visitor_chair_3", &"visitor_chair_4", &"visitor_chair_4"
 	]:
 		_expect(actions.use_object(chair_id), "counting %s must succeed" % String(chair_id))
 	_expect(
+		actions.get_pending_group_count() == 5,
+		"E must allow counting past physical chair count (1 + 4 = 5)"
+	)
+	_expect(actions.return_held_items(), "Q must subtract 1 from pending group count")
+	_expect(actions.get_pending_group_count() == 4, "Q must decrement pending count from 5 to 4")
+	var confirmed_chairs := actions.confirm_group_count()
+	_expect(
+		int(confirmed_chairs.get("count", 0)) == 4, "confirm_group_count must commit chairs = 4"
+	)
+	_expect(
+		actions.get_recorded_steps().size() == orders_before_chairs + 2,
+		"two Enter confirmations must record 2 Action Orders total"
+	)
+	_expect(
 		concept_registry.get_concept_snapshot_by_key(&"chairs").value_current == 4,
-		"chairs must be 4 after counting all four"
+		"chairs must be 4 after confirming group count"
 	)
 	_expect(counter_text.text == "4", "NumericCounter must display 4")
-	_expect(
-		not actions.use_object(&"visitor_chair_1"), "already-counted chair must not double-count"
-	)
 	_expect(
 		(
 			interaction_registry.get_indicator_snapshot(&"visitor_chair_1").indicator_state
@@ -237,6 +257,38 @@ func _test_floor_1_discovery_and_behaviors() -> void:
 	_expect(actions.get_recorded_steps().is_empty(), "reset must clear recorded sidebar steps")
 	_expect(actions.get_tray_token_count(&"badge_tray") == 0, "reset must clear badge_tray")
 	_expect(actions.get_tray_token_count(&"visitor_tray") == 0, "reset must clear visitor_tray")
+
+	# Unlimited Undo / Redo + Return held item ([Q]).
+	_expect(actions.use_object(&"badge_token_1"), "pick badge_token_1 for history test")
+	_expect(actions.use_object(&"badge_token_2"), "stack badge_token_2 for history test")
+	_expect(actions.return_held_items(), "Q return must clear held stack")
+	_expect(actions.get_held_token_id() == &"", "hand must be empty after Q return")
+	var steps_after_return := actions.get_recorded_steps()
+	_expect(
+		(
+			not steps_after_return.is_empty()
+			and String(steps_after_return[steps_after_return.size() - 1]["text"]).contains(
+				"returned"
+			)
+		),
+		"Q return must appear in Action Order sidebar"
+	)
+	_expect(actions.apply_history_action(&"undo"), "undo #1 must restore held stack after Q")
+	_expect(actions.get_held_item_label() == "Badge Token 1 (x2)", "undo #1 must restore (x2)")
+	_expect(actions.apply_history_action(&"undo"), "undo #2 must drop back to (x1)")
+	_expect(actions.get_held_item_label() == "Badge Token 1", "undo #2 must restore (x1)")
+	_expect(actions.apply_history_action(&"undo"), "undo #3 must empty hand")
+	_expect(actions.get_held_token_id() == &"", "undo #3 must restore empty hand")
+	_expect(actions.apply_history_action(&"redo"), "redo #1 must re-pick badge_token_1")
+	_expect(actions.apply_history_action(&"redo"), "redo #2 must re-stack badge_token_2")
+	_expect(actions.get_held_item_label() == "Badge Token 1 (x2)", "redo #2 must restore (x2)")
+	_expect(actions.use_object(&"badge_tray"), "place stacked badges into tray")
+	_expect(actions.get_tray_token_count(&"badge_tray") == 2, "tray must hold 2 badges")
+	_expect(actions.apply_history_action(&"undo"), "undo tray drop must return stack to hand")
+	_expect(actions.get_tray_token_count(&"badge_tray") == 0, "tray must be empty after undo")
+	_expect(actions.apply_history_action(&"redo"), "redo tray drop must re-place 2 badges")
+	_expect(actions.get_tray_token_count(&"badge_tray") == 2, "tray must have 2 badges after redo")
+	actions.reset_room_objects()
 	_expect(
 		concept_registry.get_concept_snapshot_by_key(&"chairs").value_current == 0,
 		"reset must restore chairs to 0"

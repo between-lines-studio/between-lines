@@ -12,7 +12,9 @@ enum InteractionType {
 	CHECK_ONLY,
 	CHECK_AND_CONTAIN,
 	REMOVABLE,
+	STACKABLE,
 	TOGGLE_GATE,
+	GROUP_COUNT,
 	RUN_TRIGGER,
 }
 
@@ -46,17 +48,32 @@ static func classify(object_id: StringName, prop_node: Node3D = null) -> int:
 		return InteractionType.REMOVABLE
 	if id_lower.contains("gate") or id_lower.contains("reader"):
 		return InteractionType.TOGGLE_GATE
-	if (
-		id_lower.contains("board")
-		or id_lower.contains("chair")
-		or scene_file in ["display_board.tscn", "visitor_chair.tscn"]
-	):
+	if id_lower.contains("chair") or scene_file == "visitor_chair.tscn":
+		return InteractionType.GROUP_COUNT
+	if id_lower.contains("board") or scene_file == "display_board.tscn":
 		return InteractionType.CHECK_ONLY
 	return InteractionType.NONE
 
 
+static func classify_purposes(object_id: StringName, prop_node: Node3D = null) -> Array[int]:
+	var primary := classify(object_id, prop_node)
+	if primary == InteractionType.NONE:
+		return []
+	if primary == InteractionType.REMOVABLE:
+		return [InteractionType.REMOVABLE, InteractionType.STACKABLE]
+	return [primary]
+
+
+static func has_purpose(object_id: StringName, purpose: int, prop_node: Node3D = null) -> bool:
+	return classify_purposes(object_id, prop_node).has(purpose)
+
+
 static func is_input_needed(object_id: StringName, prop_node: Node3D = null) -> bool:
 	return classify(object_id, prop_node) == InteractionType.INPUT_NEEDED
+
+
+static func is_group_count(object_id: StringName, prop_node: Node3D = null) -> bool:
+	return classify(object_id, prop_node) == InteractionType.GROUP_COUNT
 
 
 static func get_type_name(interaction_type: int) -> String:
@@ -69,8 +86,12 @@ static func get_type_name(interaction_type: int) -> String:
 			return "check_and_contain"
 		InteractionType.REMOVABLE:
 			return "removable"
+		InteractionType.STACKABLE:
+			return "stackable"
 		InteractionType.TOGGLE_GATE:
 			return "toggle_gate"
+		InteractionType.GROUP_COUNT:
+			return "group_count"
 		InteractionType.RUN_TRIGGER:
 			return "run_trigger"
 		_:

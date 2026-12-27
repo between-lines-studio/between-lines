@@ -93,6 +93,7 @@ func _ready() -> void:
 	_registry.interaction_triggered.connect(_on_interaction_triggered)
 	_concept_actions.held_item_changed.connect(_on_held_item_changed)
 	_concept_actions.recorded_steps_changed.connect(_on_recorded_steps_changed)
+	_concept_actions.group_count_changed.connect(_on_group_count_changed)
 	_trace_runner.active_line_changed.connect(_on_trace_active_line_changed)
 	_trace_runner.pip_action_requested.connect(_on_trace_pip_action_requested)
 	_trace_runner.execution_finished.connect(_on_trace_execution_finished)
@@ -133,7 +134,6 @@ func _process(_delta: float) -> void:
 				_zoom_rig.set_follow_anchor_smooth(_player)
 	if _player == null or not is_instance_valid(_player):
 		return
-	_concept_actions.update_carried_token_visual(_player)
 	var moved_delta := _player.global_position - _last_player_position
 	var horizontal_move := Vector2(moved_delta.x, moved_delta.z)
 	if horizontal_move.length_squared() > 0.0001:
@@ -400,6 +400,8 @@ func _on_memo_action_requested(action: StringName) -> void:
 	if action == &"Menu":
 		LevelMap.open_reason = LevelMap.OpenReason.FROM_FLOOR
 		get_tree().change_scene_to_file(LEVEL_MAP_SCENE_PATH)
+	elif action == &"Undo":
+		_apply_room_history(&"undo")
 
 
 func _on_memo_language_changed(new_language: String) -> void:
@@ -432,6 +434,24 @@ func _handle_key_event(key_event: InputEventKey) -> void:
 		KEY_E:
 			if not _trace_runner.is_running() and (_pip_actor == null or not _pip_actor.is_busy()):
 				_registry.select_focused_object()
+		KEY_Q:
+			if not _trace_runner.is_running() and (_pip_actor == null or not _pip_actor.is_busy()):
+				if _concept_actions.return_held_items():
+					get_viewport().set_input_as_handled()
+		KEY_Z:
+			if _apply_room_history(&"undo"):
+				get_viewport().set_input_as_handled()
+		KEY_Y:
+			if key_event.ctrl_pressed and _apply_room_history(&"redo"):
+				get_viewport().set_input_as_handled()
+		KEY_ENTER, KEY_KP_ENTER:
+			var confirmed := _concept_actions.confirm_group_count()
+			if not confirmed.is_empty():
+				if not _prediction_session.is_locked():
+					_record_sequential_prediction_for_object(
+						confirmed["object_id"] as StringName, confirmed["count"]
+					)
+				get_viewport().set_input_as_handled()
 		KEY_C:
 			if not _camera_following_pip:
 				_zoom_controller.toggle_overview_mode()
@@ -439,6 +459,19 @@ func _handle_key_event(key_event: InputEventKey) -> void:
 			if _registry.get_focused_object_id() != &"":
 				_registry.clear_focus()
 				get_viewport().set_input_as_handled()
+
+
+func _apply_room_history(action: StringName) -> bool:
+	if _trace_runner.is_running() or (_pip_actor != null and _pip_actor.is_busy()):
+		return false
+	if not _concept_actions.apply_history_action(action):
+		return false
+	FloorPredictionOverlays.resync_predictions_from_room(
+		_prediction_session, _expected_steps, _concept_registry, _concept_actions
+	)
+	if _player != null and is_instance_valid(_player):
+		_update_proximity_focus()
+	return true
 
 
 func _handle_mouse_button_event(mouse_event: InputEventMouseButton) -> void:
@@ -528,7 +561,11 @@ func _find_bound_slot_for_node(node: Node) -> InteractableObjectSlot:
 
 
 func _measure_horizontal_clearance(slot: InteractableObjectSlot, origin: Vector3) -> float:
-	var bounds := _compute_visual_bounds(slot.visual_root)
+	var bounds := (
+		FloorPredictionOverlays.compute_world_aabb(slot.visual_root)
+		if slot.visual_root != null and is_instance_valid(slot.visual_root)
+		else AABB()
+	)
 	if bounds.size == Vector3.ZERO:
 		var center_offset := Vector2(
 			slot.global_position.x - origin.x, slot.global_position.z - origin.z
@@ -539,32 +576,8 @@ func _measure_horizontal_clearance(slot: InteractableObjectSlot, origin: Vector3
 	return Vector2(origin.x - clamped_x, origin.z - clamped_z).length()
 
 
-func _compute_visual_bounds(root: Node3D) -> AABB:
-	if root == null or not is_instance_valid(root):
-		return AABB()
-	var merged := AABB()
-	var has_bounds := false
-	var stack: Array[Node] = [root]
-	while not stack.is_empty():
-		var current: Node = stack.pop_back()
-		if current is VisualInstance3D:
-			var visual := current as VisualInstance3D
-			var world_aabb := visual.global_transform * visual.get_aabb()
-			merged = world_aabb if not has_bounds else merged.merge(world_aabb)
-			has_bounds = true
-		for child in current.get_children():
-			stack.append(child)
-	return merged if has_bounds else AABB()
-
-
 func _find_operations_manager(node: Node) -> OperationsManager:
-	if node is OperationsManager:
-		return node as OperationsManager
-	for child in node.get_children():
-		var found := _find_operations_manager(child)
-		if found != null:
-			return found
-	return null
+	return FloorPredictionOverlays.find_operations_manager(node)
 
 
 func _on_focus_changed(
@@ -594,10 +607,21 @@ func _on_interaction_triggered(snapshot: InteractionIndicatorSnapshot) -> void:
 	# Physical interactions (placing tokens in trays, checking empty trays for 0,
 	# counting chairs, stepping counters) directly record the player's prediction.
 	var handled := _concept_actions.use_object(snapshot.object_id)
-	if handled and not _prediction_session.is_locked():
+	if (
+		handled
+		and not _prediction_session.is_locked()
+		and (
+			_concept_actions.get_interaction_type(snapshot.object_id)
+			!= ObjectInteractionType.InteractionType.GROUP_COUNT
+		)
+	):
 		_record_prediction_from_interaction(snapshot.object_id)
 	if _player != null and is_instance_valid(_player):
 		_update_proximity_focus()
+
+
+func _on_group_count_changed(group_key: StringName, pending_count: int, is_active: bool) -> void:
+	_overlays.update_group_count_bubble(_player, group_key, pending_count, is_active)
 
 
 func _record_prediction_from_interaction(object_id: StringName) -> void:
@@ -614,25 +638,9 @@ func _record_prediction_from_interaction(object_id: StringName) -> void:
 
 
 func _record_sequential_prediction_for_object(object_id: StringName, value: Variant) -> void:
-	var matching_targets: Array[PredictionTarget] = []
-	for target in _prediction_session.get_targets():
-		var step_obj := (
-			_expected_steps[target.step_index].object_id
-			if target.step_index >= 0 and target.step_index < _expected_steps.size()
-			else target.object_id
-		)
-		if step_obj == object_id:
-			matching_targets.append(target)
-
-	for target in matching_targets:
-		if _prediction_session.get_entry(target.target_id) == null:
-			_prediction_session.record_prediction(target.target_id, value)
-			return
-	if not matching_targets.is_empty():
-		var last_target := matching_targets[matching_targets.size() - 1]
-		_prediction_session.record_prediction(last_target.target_id, value)
-		return
-	_prediction_session.record_prediction_by_object(object_id, value)
+	FloorPredictionOverlays.record_sequential_prediction(
+		_prediction_session, _expected_steps, object_id, value
+	)
 
 
 func _is_named_counter(object_id: StringName) -> bool:
@@ -695,16 +703,7 @@ func _ensure_run_console() -> void:
 
 
 func _find_run_console_slot(node: Node) -> InteractableObjectSlot:
-	if (
-		node is InteractableObjectSlot
-		and (node as InteractableObjectSlot).object_id == RUN_CONSOLE_OBJECT_ID
-	):
-		return node as InteractableObjectSlot
-	for child in node.get_children():
-		var found := _find_run_console_slot(child)
-		if found != null:
-			return found
-	return null
+	return FloorPredictionOverlays.find_run_console_slot(node, RUN_CONSOLE_OBJECT_ID)
 
 
 func _resolve_or_spawn_pip() -> void:
@@ -791,19 +790,9 @@ func _setup_floor_predictions() -> void:
 
 
 func _capture_recorded_object_values(recorded_steps: Array[Dictionary]) -> Dictionary:
-	var values: Dictionary = {}
-	for entry in recorded_steps:
-		var obj_id := entry.get("object_id", &"") as StringName
-		if obj_id == &"" or obj_id == RUN_CONSOLE_OBJECT_ID:
-			continue
-		var snap := _concept_registry.get_concept_snapshot(obj_id)
-		if snap != null:
-			values[obj_id] = snap.value_current
-		elif _concept_actions.get_prop_role(obj_id) == RoomConceptActions.PropRole.COUNTABLE:
-			var chairs_snap := _concept_registry.get_concept_snapshot_by_key(&"chairs")
-			if chairs_snap != null:
-				values[&"group_chairs"] = chairs_snap.value_current
-	return values
+	return FloorPredictionOverlays.capture_recorded_object_values(
+		recorded_steps, _concept_registry, _concept_actions, RUN_CONSOLE_OBJECT_ID
+	)
 
 
 func _build_player_retrace_steps(
@@ -823,7 +812,21 @@ func _build_player_retrace_steps(
 	# Retrace the exact objects in the player's Action Order (Order 1 -> Order 2 -> ...).
 	for entry in recorded_steps:
 		var raw_id := entry.get("object_id", &"") as StringName
-		if raw_id == &"" or raw_id == RUN_CONSOLE_OBJECT_ID:
+		var act := entry.get("action", &"") as StringName
+		if (
+			raw_id == &""
+			or raw_id == RUN_CONSOLE_OBJECT_ID
+			or (
+				act
+				in [
+					&"pick_token",
+					&"stack_token",
+					&"swap_token",
+					&"return_token",
+					&"cancel_group_count"
+				]
+			)
+		):
 			continue
 		var obj_id := (
 			&"group_chairs"
@@ -882,7 +885,7 @@ func _on_trace_pip_action_requested(step: TraceExecutionStep, is_match: bool) ->
 	if positions.has(step.object_id):
 		target_pos = positions[step.object_id]
 	elif _state_slots_by_id.has(step.object_id):
-		var state_slot := _state_slots_by_id[step.object_id] as ObjectStateVisualSlot
+		var state_slot := _state_slots_by_id[step.object_id] as ConceptObjectSlot
 		if is_instance_valid(state_slot):
 			target_pos = state_slot.global_position
 	_pip_actor.begin_step_action(target_pos, step, is_match)

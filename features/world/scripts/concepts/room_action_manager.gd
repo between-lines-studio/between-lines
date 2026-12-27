@@ -10,6 +10,7 @@ signal token_picked_up(token_object_id: StringName, token_kind: String)
 signal token_placed(token_object_id: StringName, tray_object_id: StringName, new_count: int)
 signal token_removed(token_object_id: StringName, tray_object_id: StringName, new_count: int)
 signal prop_counted(prop_object_id: StringName, group_key: StringName, new_count: int)
+signal group_count_changed(group_key: StringName, pending_count: int, is_active: bool)
 signal held_item_changed(item_label: String)
 signal recorded_steps_changed(steps: Array[Dictionary])
 signal operation_visualized(object_id: StringName, operation_text: String)
@@ -67,13 +68,17 @@ var _tray_variable_keys_by_id: Dictionary = {}
 var _countable_group_by_id: Dictionary = {}
 var _counted_prop_ids: Dictionary = {}
 var _display_counters: Array[Node3D] = []
-var _held_token_id: StringName = &""
+var _held_token_ids: Array[StringName] = []
 var _order_history_by_id: Dictionary = {}
 var _next_order_number: int = 1
 var _last_recorded_object_id: StringName = &""
 var _last_recorded_action_key: StringName = &""
 var _last_selected_object_id: StringName = &""
 var _recorded_steps: Array[Dictionary] = []
+var _pending_group_key: StringName = &""
+var _pending_group_anchor_id: StringName = &""
+var _pending_group_count: int = 0
+var _history: RoomActionHistory = RoomActionHistory.new()
 
 
 func _init(
@@ -88,28 +93,24 @@ func _init(
 	)
 
 
-func get_concept_registry() -> ConceptInteractionRegistry:
-	return _concept_registry
-
-
 func get_held_token_id() -> StringName:
-	return _held_token_id
+	return _held_token_ids[0] if not _held_token_ids.is_empty() else &""
 
 
-func get_held_token_kind() -> String:
-	if _held_token_id == &"":
+func _get_held_token_kind() -> String:
+	if _held_token_ids.is_empty():
 		return ""
-	return String(_token_kinds_by_id.get(_held_token_id, ""))
+	return String(_token_kinds_by_id.get(_held_token_ids[0], ""))
 
 
 func get_held_item_label() -> String:
-	if _held_token_id == &"":
+	if _held_token_ids.is_empty():
 		return "None"
-	if _slots_by_id.has(_held_token_id):
-		var slot := _slots_by_id[_held_token_id] as InteractableObjectSlot
-		if slot != null and is_instance_valid(slot) and not slot.object_label.is_empty():
-			return slot.object_label
-	return String(_held_token_id)
+	var first_id := _held_token_ids[0]
+	var base_label := _get_object_label(first_id)
+	if _held_token_ids.size() > 1:
+		return "%s (x%d)" % [base_label, _held_token_ids.size()]
+	return base_label
 
 
 func get_prop_role(object_id: StringName) -> int:
@@ -155,8 +156,88 @@ func get_recorded_steps() -> Array[Dictionary]:
 	return _recorded_steps.duplicate(true)
 
 
+func get_pending_group_count() -> int:
+	return _pending_group_count
+
+
+func confirm_group_count() -> Dictionary:
+	if _pending_group_key == &"":
+		return {}
+	_history.push_state(_capture_state())
+	var group_key := _pending_group_key
+	var anchor_id := _pending_group_anchor_id
+	var confirmed_count := _pending_group_count
+	_pending_group_key = &""
+	_pending_group_anchor_id = &""
+	_pending_group_count = 0
+
+	var group_snapshot := _concept_registry.get_concept_snapshot_by_key(group_key)
+	var target_obj_id := group_snapshot.object_id if group_snapshot != null else anchor_id
+	_concept_registry.apply_runtime_value(group_key, confirmed_count, true)
+	RoomActionHistory.update_display_counters(_display_counters, confirmed_count)
+	var detail := (
+		"Visitor Chairs\n └── %s = %d" % [String(group_key), confirmed_count]
+		if group_key == &"chairs"
+		else "%s\n └── %s = %d" % [_get_object_label(anchor_id), String(group_key), confirmed_count]
+	)
+	_record_interaction_order(anchor_id, StringName("group_count_%d" % _next_order_number), detail)
+	group_count_changed.emit(&"", 0, false)
+	action_message_emitted.emit(anchor_id, "%s = %d" % [String(group_key), confirmed_count], false)
+	return {
+		"object_id": target_obj_id,
+		"group_key": group_key,
+		"count": confirmed_count,
+	}
+
+
+func return_held_items() -> bool:
+	if not _held_token_ids.is_empty():
+		_history.push_state(_capture_state())
+		var first_id := _held_token_ids[0]
+		var label := get_held_item_label()
+		for held_id in _held_token_ids:
+			_restore_token_home(held_id)
+		_held_token_ids.clear()
+		var detail := "%s returned" % label
+		_record_interaction_order(first_id, &"return_token", detail)
+		held_item_changed.emit(get_held_item_label())
+		show_custom_operation(first_id, detail)
+		return true
+	if _pending_group_key != &"":
+		_history.push_state(_capture_state())
+		if _pending_group_count > 0:
+			_pending_group_count -= 1
+			_sync_chairs(_pending_group_key, _pending_group_count)
+			group_count_changed.emit(_pending_group_key, _pending_group_count, true)
+			return true
+		var anchor_id := _pending_group_anchor_id
+		var label := (
+			"Visitor Chairs" if _pending_group_key == &"chairs" else String(_pending_group_key)
+		)
+		_sync_chairs(_pending_group_key, 0)
+		_pending_group_key = &""
+		_pending_group_anchor_id = &""
+		_pending_group_count = 0
+		_record_interaction_order(anchor_id, &"cancel_group_count", "%s count cleared" % label)
+		group_count_changed.emit(&"", 0, false)
+		return true
+	return false
+
+
+func apply_history_action(action: StringName) -> bool:
+	var target_state := (
+		_history.undo(_capture_state())
+		if action == &"undo"
+		else (_history.redo(_capture_state()) if action == &"redo" else {})
+	)
+	if target_state.is_empty():
+		return false
+	_restore_state(target_state)
+	return true
+
+
 func is_object_focusable(object_id: StringName) -> bool:
-	if object_id == _held_token_id and _held_token_id != &"":
+	if _held_token_ids.has(object_id):
 		return false
 	if _token_tray_by_id.has(object_id):
 		return false
@@ -185,6 +266,7 @@ func use_object(object_id: StringName) -> bool:
 	if not _roles_by_id.has(object_id):
 		return false
 
+	var before_state := _capture_state()
 	_clear_previous_selected_highlight(object_id)
 
 	var handled := false
@@ -222,6 +304,8 @@ func use_object(object_id: StringName) -> bool:
 				object_id, &"interact", "%s used" % _get_object_label(object_id)
 			)
 
+	if handled:
+		_history.push_state(before_state)
 	if handled and role != PropRole.TOKEN:
 		_last_selected_object_id = object_id
 	elif handled:
@@ -230,13 +314,8 @@ func use_object(object_id: StringName) -> bool:
 	return handled
 
 
-func update_carried_token_visual(_carrier: Node3D) -> void:
-	# Taken tokens stay hidden until placed into a tray or returned home.
-	pass
-
-
 func reset_room_objects() -> void:
-	_held_token_id = &""
+	_held_token_ids.clear()
 	for token_id_variant in _token_home_transforms.keys():
 		var token_id := token_id_variant as StringName
 		_restore_token_home(token_id)
@@ -267,11 +346,16 @@ func reset_room_objects() -> void:
 	_last_recorded_object_id = &""
 	_last_recorded_action_key = &""
 	_recorded_steps.clear()
+	_pending_group_key = &""
+	_pending_group_anchor_id = &""
+	_pending_group_count = 0
+	_history.clear()
+	group_count_changed.emit(&"", 0, false)
 
 	_concept_registry.reset_all_concepts()
 	for counter_node in _display_counters:
-		_set_counter_label_text(counter_node, "0")
-	_update_display_counters(0)
+		RoomActionHistory.set_counter_label_text(counter_node, "0")
+	RoomActionHistory.update_display_counters(_display_counters, 0)
 	held_item_changed.emit(get_held_item_label())
 	recorded_steps_changed.emit(get_recorded_steps())
 
@@ -282,10 +366,12 @@ func set_counter_value(counter_id: StringName, next_value: int) -> bool:
 	var snapshot := _concept_registry.get_concept_snapshot(counter_id)
 	if snapshot == null:
 		return false
+	var before_state := _capture_state()
 	if not _concept_registry.apply_runtime_value(snapshot.concept_key, next_value, true):
 		return false
+	_history.push_state(before_state)
 	var counter_node := _get_visual_node(counter_id)
-	_set_counter_label_text(counter_node, str(next_value))
+	RoomActionHistory.set_counter_label_text(counter_node, str(next_value))
 	_apply_value_display(counter_id, str(next_value))
 	var detail := (
 		"%s\n └── %s = %d"
@@ -311,7 +397,7 @@ func retrace_object_value(object_id: StringName, target_value: Variant) -> void:
 				_interaction_registry.set_object_state(prop_id, INDICATOR_STATE.COMPLETE)
 			marked += 1
 		_concept_registry.apply_runtime_value(&"chairs", marked, true)
-		_update_display_counters(marked)
+		RoomActionHistory.update_display_counters(_display_counters, marked)
 		_record_interaction_order(
 			object_id,
 			StringName("retrace_chairs_%d" % _next_order_number),
@@ -341,7 +427,7 @@ func retrace_object_value(object_id: StringName, target_value: Variant) -> void:
 		var variable_key := _tray_variable_keys_by_id.get(object_id, object_id) as StringName
 		_concept_registry.apply_runtime_value(variable_key, placed_list.size(), true)
 		_apply_value_display(object_id, str(placed_list.size()))
-		_update_display_counters(placed_list.size())
+		RoomActionHistory.update_display_counters(_display_counters, placed_list.size())
 		var tray_label := _get_object_label(object_id)
 		var detail := "%s\n └── %s = %d" % [tray_label, String(variable_key), placed_list.size()]
 		_record_interaction_order(
@@ -353,7 +439,7 @@ func retrace_object_value(object_id: StringName, target_value: Variant) -> void:
 		var counter_snap := _concept_registry.get_concept_snapshot(object_id)
 		var counter_key := counter_snap.concept_key if counter_snap != null else object_id
 		_concept_registry.apply_runtime_value(counter_key, target_value, true)
-		_set_counter_label_text(_get_visual_node(object_id), str(target_value))
+		RoomActionHistory.set_counter_label_text(_get_visual_node(object_id), str(target_value))
 		_apply_value_display(object_id, str(target_value))
 		var counter_detail := (
 			"%s\n └── %s = %s"
@@ -378,13 +464,16 @@ func _clear_bindings() -> void:
 	_countable_group_by_id.clear()
 	_counted_prop_ids.clear()
 	_display_counters.clear()
-	_held_token_id = &""
+	_held_token_ids.clear()
 	_order_history_by_id.clear()
 	_next_order_number = 1
 	_last_recorded_object_id = &""
 	_last_recorded_action_key = &""
 	_last_selected_object_id = &""
 	_recorded_steps.clear()
+	_pending_group_key = &""
+	_pending_group_anchor_id = &""
+	_pending_group_count = 0
 
 
 func _classify_prop(object_id: StringName, prop_node: Node3D) -> int:
@@ -413,7 +502,7 @@ func _register_role_concept(slot: InteractableObjectSlot, role: int) -> void:
 
 	match role:
 		PropRole.TOKEN:
-			var kind := _extract_kind_prefix(object_id, "token")
+			var kind := RoomActionHistory.extract_kind_prefix(object_id, "token")
 			_token_kinds_by_id[object_id] = kind
 			if prop_node != null:
 				_token_home_parents[object_id] = prop_node.get_parent()
@@ -432,8 +521,8 @@ func _register_role_concept(slot: InteractableObjectSlot, role: int) -> void:
 				)
 			)
 		PropRole.TRAY:
-			var kind := _extract_kind_prefix(object_id, "tray")
-			var variable_key := _pluralize_kind(kind)
+			var kind := RoomActionHistory.extract_kind_prefix(object_id, "tray")
+			var variable_key := RoomActionHistory.pluralize_kind(kind)
 			_tray_kinds_by_id[object_id] = kind
 			_tray_variable_keys_by_id[object_id] = variable_key
 			_tray_tokens_by_id[object_id] = []
@@ -475,7 +564,9 @@ func _register_role_concept(slot: InteractableObjectSlot, role: int) -> void:
 			if not _concept_registry.has_concept_object(object_id):
 				var counter_key := object_id
 				if String(object_id).to_lower() != "numeric_counter":
-					var inferred := _pluralize_kind(_extract_kind_prefix(object_id, "counter"))
+					var inferred := RoomActionHistory.pluralize_kind(
+						RoomActionHistory.extract_kind_prefix(object_id, "counter")
+					)
 					if not _concept_registry.has_concept_key(inferred):
 						counter_key = inferred
 				_concept_registry.register_concept_object(
@@ -512,9 +603,10 @@ func _register_role_concept(slot: InteractableObjectSlot, role: int) -> void:
 
 
 func _use_token(token_id: StringName) -> bool:
-	if _held_token_id == token_id:
-		_restore_token_home(token_id)
-		_held_token_id = &""
+	if _held_token_ids.has(token_id):
+		for held_id in _held_token_ids:
+			_restore_token_home(held_id)
+		_held_token_ids.clear()
 		var return_detail := "%s returned" % _get_object_label(token_id)
 		_record_interaction_order(token_id, &"return_token", return_detail)
 		held_item_changed.emit(get_held_item_label())
@@ -526,20 +618,36 @@ func _use_token(token_id: StringName) -> bool:
 		var tray_id := _token_tray_by_id[token_id] as StringName
 		_remove_token_from_tray(token_id, tray_id)
 
-	var was_holding := _held_token_id != &""
+	var kind := String(_token_kinds_by_id.get(token_id, ""))
+	var is_stackable := ObjectInteractionType.has_purpose(
+		token_id, ObjectInteractionType.InteractionType.STACKABLE, _get_visual_node(token_id)
+	)
+	var can_stack := (
+		not _held_token_ids.is_empty() and is_stackable and _get_held_token_kind() == kind
+	)
+	var was_holding := not _held_token_ids.is_empty() and not can_stack
 	if was_holding:
-		_restore_token_home(_held_token_id)
+		for prev_id in _held_token_ids:
+			_restore_token_home(prev_id)
+		_held_token_ids.clear()
 
-	_held_token_id = token_id
+	_held_token_ids.append(token_id)
 	_set_token_mesh_visible(token_id, false)
 	var token_label := _get_object_label(token_id)
 	var obtain_detail := (
-		"Swapped to %s" % token_label if was_holding else "%s obtained" % token_label
+		"Stacked %s (x%d)" % [token_label, _held_token_ids.size()]
+		if can_stack
+		else ("Swapped to %s" % token_label if was_holding else "%s obtained" % token_label)
 	)
-	var action_key := &"swap_token" if was_holding else &"pick_token"
-	_record_interaction_order(token_id, action_key, obtain_detail)
+	if can_stack and not _recorded_steps.is_empty():
+		var last_step := _recorded_steps[_recorded_steps.size() - 1]
+		last_step["text"] = obtain_detail
+		last_step["action"] = &"stack_token"
+		recorded_steps_changed.emit(get_recorded_steps())
+	else:
+		var action_key := &"swap_token" if was_holding else &"pick_token"
+		_record_interaction_order(token_id, action_key, obtain_detail)
 	_reset_object_indicator_idle(token_id)
-	var kind := String(_token_kinds_by_id.get(token_id, ""))
 	token_picked_up.emit(token_id, kind)
 	held_item_changed.emit(get_held_item_label())
 	show_custom_operation(token_id, obtain_detail)
@@ -549,12 +657,12 @@ func _use_token(token_id: StringName) -> bool:
 
 func _use_tray(tray_id: StringName) -> bool:
 	var placed_list := _tray_tokens_by_id[tray_id] as Array
-	if _held_token_id == &"":
+	if _held_token_ids.is_empty():
 		if placed_list.is_empty():
 			var variable_key := _tray_variable_keys_by_id[tray_id] as StringName
 			var current := _concept_registry.get_concept_snapshot_by_key(variable_key)
 			var count := int(current.value_current) if current != null else 0
-			_update_display_counters(count)
+			RoomActionHistory.update_display_counters(_display_counters, count)
 			var tray_label := _get_object_label(tray_id)
 			var check_detail := (
 				"%s checked\n └── %s = %d" % [tray_label, String(variable_key), count]
@@ -565,7 +673,7 @@ func _use_tray(tray_id: StringName) -> bool:
 			return true
 		var last_token_id := placed_list[placed_list.size() - 1] as StringName
 		_remove_token_from_tray(last_token_id, tray_id)
-		_held_token_id = last_token_id
+		_held_token_ids.append(last_token_id)
 		_set_token_mesh_visible(last_token_id, false)
 		_reset_object_indicator_idle(last_token_id)
 		var remove_count := get_tray_token_count(tray_id)
@@ -581,7 +689,7 @@ func _use_tray(tray_id: StringName) -> bool:
 		return true
 
 	var expected_kind := String(_tray_kinds_by_id.get(tray_id, ""))
-	var held_kind := get_held_token_kind()
+	var held_kind := _get_held_token_kind()
 	if not expected_kind.is_empty() and held_kind != expected_kind:
 		var reason := "Needs %s token, holding %s" % [expected_kind, held_kind]
 		_concept_registry.concept_action_rejected.emit(tray_id, ACTION.SET_VALUE, reason)
@@ -589,25 +697,29 @@ func _use_tray(tray_id: StringName) -> bool:
 		action_message_emitted.emit(tray_id, reason, true)
 		return false
 
-	var token_id := _held_token_id
-	var next_count := placed_list.size() + 1
+	var batch := _held_token_ids.duplicate()
+	var next_count := placed_list.size() + batch.size()
 	if not _concept_registry.perform_player_action(tray_id, ACTION.SET_VALUE, next_count):
 		return false
 
-	placed_list.append(token_id)
-	_token_tray_by_id[token_id] = tray_id
-	_held_token_id = &""
-	_snap_token_into_tray(token_id, tray_id, placed_list.size() - 1, expected_kind)
-	_reset_object_indicator_idle(token_id)
+	_held_token_ids.clear()
+	for token_id in batch:
+		placed_list.append(token_id)
+		_token_tray_by_id[token_id] = tray_id
+		_snap_token_into_tray(token_id, tray_id, placed_list.size() - 1, expected_kind)
+		_reset_object_indicator_idle(token_id)
 	_apply_value_display(tray_id, str(next_count))
-	_update_display_counters(next_count)
+	RoomActionHistory.update_display_counters(_display_counters, next_count)
 	var variable_name := String(_tray_variable_keys_by_id[tray_id])
-	var place_detail := (
-		"%s placed\n └── %s = %d" % [_get_object_label(token_id), variable_name, next_count]
+	var placed_label := (
+		"%s (x%d)" % [_get_object_label(batch[0]), batch.size()]
+		if batch.size() > 1
+		else _get_object_label(batch[0])
 	)
+	var place_detail := "%s placed\n └── %s = %d" % [placed_label, variable_name, next_count]
 	_record_interaction_order(tray_id, &"place_token", place_detail)
-	show_custom_operation(tray_id, "%s placed" % _get_object_label(token_id))
-	token_placed.emit(token_id, tray_id, next_count)
+	show_custom_operation(tray_id, "%s placed" % placed_label)
+	token_placed.emit(batch[batch.size() - 1], tray_id, next_count)
 	held_item_changed.emit(get_held_item_label())
 	action_message_emitted.emit(tray_id, "%s = %d" % [variable_name, next_count], false)
 	return true
@@ -618,26 +730,21 @@ func _use_countable_prop(prop_id: StringName) -> bool:
 	var group_snapshot := _concept_registry.get_concept_snapshot_by_key(group_key)
 	if group_snapshot == null:
 		return false
-	if _counted_prop_ids.has(prop_id):
-		action_message_emitted.emit(prop_id, "Already counted", false)
-		return false
-	if not _concept_registry.perform_player_action(group_snapshot.object_id, ACTION.INCREMENT):
-		return false
-
-	_counted_prop_ids[prop_id] = true
-	if _interaction_registry != null and _interaction_registry.has_object(prop_id):
-		_interaction_registry.set_object_state(prop_id, INDICATOR_STATE.COMPLETE)
-	var updated := _concept_registry.get_concept_snapshot_by_key(group_key)
-	var new_count := int(updated.value_current)
-	_update_display_counters(new_count)
-	var count_detail := (
-		"%s counted\n └── %s = %d" % [_get_object_label(prop_id), String(group_key), new_count]
-	)
-	_record_interaction_order(prop_id, &"count_prop", count_detail)
-	show_custom_operation(prop_id, "%s counted" % _get_object_label(prop_id))
-	prop_counted.emit(prop_id, group_key, new_count)
-	action_message_emitted.emit(prop_id, "%s = %d" % [String(group_key), new_count], false)
+	if _pending_group_key != group_key:
+		_pending_group_key = group_key
+		_pending_group_anchor_id = prop_id
+		_pending_group_count = maxi(int(group_snapshot.value_current), 0)
+	_pending_group_count += 1
+	_sync_chairs(group_key, _pending_group_count)
+	prop_counted.emit(prop_id, group_key, _pending_group_count)
+	group_count_changed.emit(group_key, _pending_group_count, true)
 	return true
+
+
+func _sync_chairs(k: StringName, n: int) -> void:
+	RoomActionHistory.sync_group_highlights(
+		_countable_group_by_id, _counted_prop_ids, _interaction_registry, k, n
+	)
 
 
 func _use_counter_display(counter_id: StringName) -> bool:
@@ -659,7 +766,7 @@ func _use_counter_display(counter_id: StringName) -> bool:
 	var updated := _concept_registry.get_concept_snapshot(counter_id)
 	var next_value := int(updated.value_current)
 	var counter_node := _get_visual_node(counter_id)
-	_set_counter_label_text(counter_node, str(next_value))
+	RoomActionHistory.set_counter_label_text(counter_node, str(next_value))
 	_apply_value_display(counter_id, str(next_value))
 	var step_detail := (
 		"%s updated\n └── %s = %d"
@@ -677,7 +784,7 @@ func _remove_token_from_tray(token_id: StringName, tray_id: StringName) -> void:
 	var next_count := placed_list.size()
 	_concept_registry.perform_player_action(tray_id, ACTION.SET_VALUE, next_count)
 	_apply_value_display(tray_id, str(next_count))
-	_update_display_counters(next_count)
+	RoomActionHistory.update_display_counters(_display_counters, next_count)
 	token_removed.emit(token_id, tray_id, next_count)
 
 
@@ -737,10 +844,6 @@ func _clear_previous_selected_highlight(next_object_id: StringName) -> void:
 	if prev_snapshot != null and prev_snapshot.indicator_state == INDICATOR_STATE.SELECTED:
 		_interaction_registry.set_object_state(_last_selected_object_id, INDICATOR_STATE.IDLE)
 	_last_selected_object_id = &""
-
-
-func record_custom_step(object_id: StringName, action_key: StringName, detail_text: String) -> int:
-	return _record_interaction_order(object_id, action_key, detail_text)
 
 
 func _record_interaction_order(
@@ -804,22 +907,6 @@ func _apply_value_display(object_id: StringName, value_text: String) -> void:
 			(child as InteractionIndicatorVisual).set_value_display(value_text)
 
 
-func _update_display_counters(value: int) -> void:
-	for counter_node in _display_counters:
-		if not is_instance_valid(counter_node):
-			continue
-		if counter_node.name.to_lower() == "numericcounter":
-			_set_counter_label_text(counter_node, str(value))
-
-
-func _set_counter_label_text(counter_node: Node3D, value_text: String) -> void:
-	if counter_node == null or not is_instance_valid(counter_node):
-		return
-	var text_node := counter_node.get_node_or_null(^"Text")
-	if text_node is Label3D:
-		(text_node as Label3D).text = value_text
-
-
 func _get_visual_node(object_id: StringName) -> Node3D:
 	if not _slots_by_id.has(object_id):
 		return null
@@ -837,17 +924,77 @@ func _get_object_label(object_id: StringName) -> String:
 	return String(object_id)
 
 
-func _extract_kind_prefix(object_id: StringName, suffix_keyword: String) -> String:
-	var lower := String(object_id).to_lower()
-	var idx := lower.find("_%s" % suffix_keyword)
-	if idx > 0:
-		return lower.substr(0, idx)
-	return lower
+func _capture_state() -> Dictionary:
+	var concept_values: Dictionary = {}
+	for snap: ConceptObjectSnapshot in _concept_registry.get_all_snapshots():
+		if snap != null and snap.concept_key != &"":
+			concept_values[snap.concept_key] = snap.value_current
+	return {
+		"held": _held_token_ids.duplicate(),
+		"trays": _tray_tokens_by_id.duplicate(true),
+		"counted": _counted_prop_ids.duplicate(true),
+		"orders": _order_history_by_id.duplicate(true),
+		"steps": _recorded_steps.duplicate(true),
+		"next_order": _next_order_number,
+		"last_obj": _last_recorded_object_id,
+		"last_act": _last_recorded_action_key,
+		"pending_key": _pending_group_key,
+		"pending_anchor": _pending_group_anchor_id,
+		"pending_count": _pending_group_count,
+		"concepts": concept_values,
+	}
 
 
-func _pluralize_kind(kind: String) -> StringName:
-	if kind.is_empty():
-		return &"value"
-	if kind.ends_with("s"):
-		return StringName(kind)
-	return StringName("%ss" % kind)
+func _restore_state(state: Dictionary) -> void:
+	_held_token_ids.clear()
+	for tid in state.get("held", []):
+		_held_token_ids.append(tid as StringName)
+	_token_tray_by_id.clear()
+	for tok_var in _token_home_transforms.keys():
+		var tok_id := tok_var as StringName
+		_restore_token_home(tok_id)
+		if _held_token_ids.has(tok_id):
+			_set_token_mesh_visible(tok_id, false)
+	var trays_saved: Dictionary = state.get("trays", {})
+	for tray_var in _tray_tokens_by_id.keys():
+		var tray_id := tray_var as StringName
+		var placed := _tray_tokens_by_id[tray_id] as Array
+		placed.clear()
+		var kind := String(_tray_kinds_by_id.get(tray_id, ""))
+		for tok_var in trays_saved.get(tray_id, []):
+			var tok_id := tok_var as StringName
+			placed.append(tok_id)
+			_token_tray_by_id[tok_id] = tray_id
+			_snap_token_into_tray(tok_id, tray_id, placed.size() - 1, kind)
+		_apply_value_display(tray_id, str(placed.size()))
+	_counted_prop_ids = (state.get("counted", {}) as Dictionary).duplicate(true)
+	for slot_var in _slots_by_id.keys():
+		var sid := slot_var as StringName
+		var st := INDICATOR_STATE.COMPLETE if _counted_prop_ids.has(sid) else INDICATOR_STATE.IDLE
+		if _interaction_registry != null and _interaction_registry.has_object(sid):
+			_interaction_registry.set_object_state(sid, st)
+	_order_history_by_id = (state.get("orders", {}) as Dictionary).duplicate(true)
+	_recorded_steps.clear()
+	for entry in state.get("steps", []):
+		_recorded_steps.append(entry as Dictionary)
+	_next_order_number = int(state.get("next_order", 1))
+	_last_recorded_object_id = state.get("last_obj", &"") as StringName
+	_last_recorded_action_key = state.get("last_act", &"") as StringName
+	_pending_group_key = state.get("pending_key", &"") as StringName
+	_pending_group_anchor_id = state.get("pending_anchor", &"") as StringName
+	_pending_group_count = int(state.get("pending_count", 0))
+	var concepts_saved: Dictionary = state.get("concepts", {})
+	for key_var in concepts_saved.keys():
+		var ckey := key_var as StringName
+		_concept_registry.apply_runtime_value(ckey, concepts_saved[ckey], true)
+		var csnap := _concept_registry.get_concept_snapshot_by_key(ckey)
+		if (
+			csnap != null
+			and int(_roles_by_id.get(csnap.object_id, PropRole.NONE)) == PropRole.COUNTER_DISPLAY
+		):
+			RoomActionHistory.set_counter_label_text(
+				_get_visual_node(csnap.object_id), str(concepts_saved[ckey])
+			)
+	held_item_changed.emit(get_held_item_label())
+	recorded_steps_changed.emit(get_recorded_steps())
+	group_count_changed.emit(_pending_group_key, _pending_group_count, _pending_group_count > 0)
