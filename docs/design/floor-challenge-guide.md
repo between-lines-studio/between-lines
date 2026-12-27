@@ -8,7 +8,9 @@ Every challenge follows Read, Act, Run, Check. Guide adds a hint about where to 
 - **check_only:** Inspect or count only; records a check prediction without holding removable items.
 - **check_and_contain:** Holds placed removable items and can also be checked directly (including when empty, e.g., 0 items).
 - **removable:** Picked up and carried by the player to place into containers or stations.
+- **stackable:** Combines with emovable so matching items stack in hand (e.g. `Badge Token (x2)`) and drop into a container as one Action Order.
 - **toggle_gate:** Toggles an access or boolean gate/reader state.
+- **group_count:** Press `[E]` on each item in the group to tally a count in a thinking bubble, then press `Enter` to confirm as one Action Order.
 - **run_trigger:** Global `RunConsole` present on every floor; resets room objects to their initial state and runs Pip's shortest-path retrace.
 
 ## Chapter 1: Lobby and Administration
@@ -20,7 +22,7 @@ Every challenge follows Read, Act, Run, Check. Guide adds a hint about where to 
 | Objective | Open the visitor register and welcome the first guests. |
 | Concept | Variables and assignment. |
 | Props | Guest tokens, register board, reception counter. |
-| Items and purpose | DisplayBoard (check_only); NumericCounter (check_only); VisitorChair1-4 (check_only); GuestTray, BadgeTray, VisitorTray (check_and_contain); GuestToken1-3, BadgeToken1-3, VisitorToken1-3 (removable); RunConsole (run_trigger). |
+| Items and purpose | DisplayBoard (check_only); NumericCounter (check_only); VisitorChair1-4 (group_count); GuestTray, BadgeTray, VisitorTray (check_and_contain); GuestToken1-3, BadgeToken1-3, VisitorToken1-3 (removable, stackable); RunConsole (run_trigger). |
 | Obstacle | A delivery trolley blocks the main entrance. The player enters through the marked side door. |
 
 #### C1: Guided
@@ -70,7 +72,7 @@ visitors = 1
 | Objective | Keep visitor counts current as guests arrive. |
 | Concept | Reassignment practice. |
 | Props | Visitor counter, badge reader, reception board. |
-| Items and purpose | GuestCounter, FormCounter, ChairCounter (input_needed); BadgeReader (toggle_gate); BadgeTray (check_and_contain); BadgeToken1-5 (removable); RunConsole (run_trigger). |
+| Items and purpose | GuestCounter, FormCounter, ChairCounter (input_needed); BadgeReader (toggle_gate); BadgeTray (check_and_contain); BadgeToken1-5 (removable, stackable); RunConsole (run_trigger). |
 | Obstacle | A lobby sign flickers. Follow the floor markings to the counter. |
 
 #### C1: Act
@@ -125,7 +127,7 @@ forms = 5
 | Objective | Save an intake snapshot while the live visitor count changes. |
 | Concept | Assigning a value from another variable. |
 | Props | Sign-in cards, live counter, intake counter. |
-| Items and purpose | LiveCounter, IntakeCounter (input_needed); SignInCard1-3 (removable); RunConsole (run_trigger). |
+| Items and purpose | LiveCounter, IntakeCounter (input_needed); SignInCard1-3 (removable, stackable); RunConsole (run_trigger). |
 | Obstacle | A spill blocks the direct path. Use the dry strip around the desk. |
 
 #### C1: Act
@@ -183,7 +185,7 @@ visitors = 9
 | Objective | Add deliveries to existing stock. |
 | Concept | Addition. |
 | Props | Stock board, supply bins, delivery tokens. |
-| Items and purpose | DisplayBoard (check_only); TotalCounter (input_needed); StockBin, FormsBin, VisitorsBin, ArrivalsBin, TraysBin, PerTrayBin, ExtraBin (check_and_contain); ParcelToken1-7, VisitorToken1-2, NumberToken1-3 (removable); RunConsole (run_trigger). |
+| Items and purpose | DisplayBoard (check_only); TotalCounter (input_needed); StockBin, FormsBin, VisitorsBin, ArrivalsBin, TraysBin, PerTrayBin, ExtraBin (check_and_contain); ParcelToken1-7, VisitorToken1-2, NumberToken1-3 (removable, stackable); RunConsole (run_trigger). |
 | Obstacle | Boxes block the short aisle. Take the alternate aisle. |
 
 #### C1: Guided
@@ -240,7 +242,7 @@ total = trays + per_tray + extra
 | Objective | Calculate forms packed across boxes. |
 | Concept | Multiplication. |
 | Props | Form bundles, labeled boxes, total display. |
-| Items and purpose | TotalCounter (input_needed); BoxA, BoxB, BoxC, Tray1-5 (check_and_contain); Form1-12, Item1-10 (removable); RunConsole (run_trigger). |
+| Items and purpose | TotalCounter (input_needed); BoxA, BoxB, BoxC, Tray1-5 (check_and_contain); Form1-12, Item1-10 (removable, stackable); RunConsole (run_trigger). |
 | Obstacle | A stuck trolley narrows the route. Go around by the open walkway. |
 
 #### C1: Guided
@@ -298,7 +300,7 @@ total = trays * items_per_tray
 | Objective | Check invoices with base amounts and repeated fees. |
 | Concept | Order of operations. |
 | Props | Invoice board, fee tokens, base-value tiles, total display. |
-| Items and purpose | Board (check_only); TotalCounter (input_needed); BaseTile (check_and_contain); FeeToken1-3 (removable); RunConsole (run_trigger). |
+| Items and purpose | Board (check_only); TotalCounter (input_needed); BaseTile (check_and_contain); FeeToken1-3 (removable, stackable); RunConsole (run_trigger). |
 | Obstacle | Lights flicker by the board. Use the emergency-lit route. |
 
 #### C1: Guided
@@ -358,7 +360,7 @@ total = base * rate + extra
 | Objective | Resolve mismatched office totals. |
 | Concept | Arithmetic integration. No new concept. |
 | Props | Running-total board, delivery trays, stock cards. |
-| Items and purpose | Running-total board (check_only); Total counter (input_needed); Delivery trays (check_and_contain); Stock cards (removable); RunConsole (run_trigger). |
+| Items and purpose | Running-total board (check_only); Total counter (input_needed); Delivery trays (check_and_contain); Stock cards (removable, stackable); RunConsole (run_trigger). |
 | Obstacle | A maintenance cart narrows one aisle. Use the route around the records table. |
 
 #### C1: Act
@@ -418,7 +420,7 @@ total = base * copies - used
 | Objective | Find why an invoice requests too many pages. The work order requests three copies. |
 | Concept | Debugging a faulty numeric value. |
 | Props | Work order, copy dial, page stack, invoice display. |
-| Items and purpose | Work order, Invoice display (check_only); Copy dial (input_needed); Page stack (removable); RunConsole (run_trigger). |
+| Items and purpose | Work order, Invoice display (check_only); Copy dial (input_needed); Page stack (removable, stackable); RunConsole (run_trigger). |
 | Obstacle | A cart blocks the direct route. Use the side entrance. |
 
 #### C1: Act
@@ -480,7 +482,7 @@ pages = copies * pages_per_copy
 | Objective | Open the gate for a valid badge. |
 | Concept | Conditional tests. Comparisons are introduced as part of if. |
 | Props | Badge reader, badge tokens, gate indicator. |
-| Items and purpose | Badge reader (toggle_gate); Gate indicator (check_only); Badge tokens (removable); RunConsole (run_trigger). |
+| Items and purpose | Badge reader (toggle_gate); Gate indicator (check_only); Badge tokens (removable, stackable); RunConsole (run_trigger). |
 | Obstacle | A corridor light is out. Follow lit floor markers. |
 
 #### C1: Guided
@@ -620,7 +622,7 @@ else:
 | Objective | Send service tickets to the correct lane. |
 | Concept | elif. |
 | Props | Numbered tickets, three lane signs, routing board. |
-| Items and purpose | Three lane signs, Routing board (check_only); Numbered tickets (removable); RunConsole (run_trigger). |
+| Items and purpose | Three lane signs, Routing board (check_only); Numbered tickets (removable, stackable); RunConsole (run_trigger). |
 | Obstacle | Boxes narrow the route. Take the marked alternate aisle. |
 
 #### C1: Guided
@@ -844,7 +846,7 @@ if badge == 1 or escort == 1:
 | Objective | Process print jobs with a known number of repetitions. |
 | Concept | Counted for loop using range. |
 | Props | Copier, job cards, output counter. |
-| Items and purpose | Copier (check_only); Output counter (input_needed); Job cards (removable); RunConsole (run_trigger). |
+| Items and purpose | Copier (check_only); Output counter (input_needed); Job cards (removable, stackable); RunConsole (run_trigger). |
 | Obstacle | A service cart blocks the copier approach. Use the marked service path. |
 
 #### C1: Guided
@@ -906,7 +908,7 @@ for i in range(5):
 | Objective | Track a running total across repeated batches. |
 | Concept | Accumulator pattern. Reuses loops and addition. |
 | Props | Sorting trays, batch cards, running-total board. |
-| Items and purpose | Running-total board (check_only); Sorting trays (check_and_contain); Batch cards (removable); RunConsole (run_trigger). |
+| Items and purpose | Running-total board (check_only); Sorting trays (check_and_contain); Batch cards (removable, stackable); RunConsole (run_trigger). |
 | Obstacle | A cart blocks the direct route. Use the open aisle. |
 
 #### C1: Guided
@@ -968,7 +970,7 @@ for i in range(2):
 | Objective | Process parcels until none remain. |
 | Concept | while loop. |
 | Props | Parcel tokens, remaining-count display, dock markers. |
-| Items and purpose | Dock markers (check_only); Remaining-count display (input_needed); Parcel tokens (removable); RunConsole (run_trigger). |
+| Items and purpose | Dock markers (check_only); Remaining-count display (input_needed); Parcel tokens (removable, stackable); RunConsole (run_trigger). |
 | Obstacle | Dock lights flicker. Follow the emergency-lit strip. |
 
 #### C1: Guided
@@ -1105,7 +1107,7 @@ for i in range(copies):
 | Objective | Organize stock records as an ordered collection. |
 | Concept | Lists. |
 | Props | Labeled bins, stock card, filing shelf. |
-| Items and purpose | Labeled bins, Filing shelf (check_and_contain); Stock card (removable); RunConsole (run_trigger). |
+| Items and purpose | Labeled bins, Filing shelf (check_and_contain); Stock card (removable, stackable); RunConsole (run_trigger). |
 | Obstacle | Boxes block one aisle. Use the alternate shelf aisle. |
 
 #### C1: Guided
@@ -1155,7 +1157,7 @@ tickets = [1, 4, 3]
 | Objective | Retrieve a record from a specified position. |
 | Concept | List indexing. |
 | Props | Indexed drawer slots, stock card, retrieval tray. |
-| Items and purpose | Indexed drawer slots, Retrieval tray (check_and_contain); Stock card (removable); RunConsole (run_trigger). |
+| Items and purpose | Indexed drawer slots, Retrieval tray (check_and_contain); Stock card (removable, stackable); RunConsole (run_trigger). |
 | Obstacle | Light is out by the cabinets. Use the emergency lamp and open aisle. |
 
 #### C1: Guided
@@ -1209,7 +1211,7 @@ picked = folders[0]
 | Objective | Correct one stock entry without changing the others. |
 | Concept | Updating a list item. |
 | Props | Record slots, correction cards, update counter. |
-| Items and purpose | Record slots (check_and_contain); Update counter (input_needed); Correction cards (removable); RunConsole (run_trigger). |
+| Items and purpose | Record slots (check_and_contain); Update counter (input_needed); Correction cards (removable, stackable); RunConsole (run_trigger). |
 | Obstacle | A spill blocks one cabinet front. Use the adjacent drawer. |
 
 #### C1: Guided
@@ -1264,7 +1266,7 @@ picked = stock[1]
 | Objective | Add new stock records as deliveries arrive. |
 | Concept | append. |
 | Props | Incoming-record tray, stock slots, item tokens. |
-| Items and purpose | Incoming-record tray, Stock slots (check_and_contain); Item tokens (removable); RunConsole (run_trigger). |
+| Items and purpose | Incoming-record tray, Stock slots (check_and_contain); Item tokens (removable, stackable); RunConsole (run_trigger). |
 | Obstacle | A cart narrows the passage. Take the side aisle. |
 
 #### C1: Guided
@@ -1318,7 +1320,7 @@ stock.append(2)
 | Objective | Find the number of records in each collection. |
 | Concept | len. |
 | Props | Inventory rack, entry markers, count display. |
-| Items and purpose | Inventory rack (check_and_contain); Count display (input_needed); Entry markers (removable); RunConsole (run_trigger). |
+| Items and purpose | Inventory rack (check_and_contain); Count display (input_needed); Entry markers (removable, stackable); RunConsole (run_trigger). |
 | Obstacle | An alarm is noisy but leaves labels visible. Take the quiet side route. |
 
 #### C1: Guided
@@ -1372,7 +1374,7 @@ count = len(stock)
 | Objective | Visit every record and calculate the total quantity. |
 | Concept | for item in list. Reuses loops and accumulation. |
 | Props | Stock cards, labeled bins, running-total board. |
-| Items and purpose | Running-total board (check_only); Labeled bins (check_and_contain); Stock cards (removable); RunConsole (run_trigger). |
+| Items and purpose | Running-total board (check_only); Labeled bins (check_and_contain); Stock cards (removable, stackable); RunConsole (run_trigger). |
 | Obstacle | Lights flicker on the main aisle. Use the emergency-lit side route. |
 
 #### C1: Guided
@@ -1598,7 +1600,7 @@ Floors 26-30 are part of the campaign scope. They introduce syntax not supported
 | Objective | Package a repeated office routine as a reusable procedure. |
 | Concept | Defining and calling a function without parameters. |
 | Props | Procedure cards, task board, form bundles, result display. |
-| Items and purpose | Task board (check_only); Result display (input_needed); Procedure cards, Form bundles (removable); RunConsole (run_trigger). |
+| Items and purpose | Task board (check_only); Result display (input_needed); Procedure cards, Form bundles (removable, stackable); RunConsole (run_trigger). |
 | Obstacle | A service cart narrows the route. Use the marked walkway. |
 
 #### C1: Guided
@@ -1662,7 +1664,7 @@ total = next_batch() + next_batch()
 | Objective | Reuse one procedure with different job details. |
 | Concept | Function parameters, arguments, and returned values. |
 | Props | Job tickets, parameter cards, desk counter, result display. |
-| Items and purpose | Result display (check_only); Desk counter (input_needed); Job tickets, Parameter cards (removable); RunConsole (run_trigger). |
+| Items and purpose | Result display (check_only); Desk counter (input_needed); Job tickets, Parameter cards (removable, stackable); RunConsole (run_trigger). |
 | Obstacle | Delivery boxes narrow the direct path. Use the side aisle. |
 
 #### C1: Guided
@@ -1726,7 +1728,7 @@ total = invoice_total(10, 2, 3)
 | Objective | Find and update records by their named keys. |
 | Concept | Dictionaries and key-value pairs. |
 | Props | Labeled folders, directory board, record cards, retrieval tray. |
-| Items and purpose | Directory board (check_only); Labeled folders, Retrieval tray (check_and_contain); Record cards (removable); RunConsole (run_trigger). |
+| Items and purpose | Directory board (check_only); Labeled folders, Retrieval tray (check_and_contain); Record cards (removable, stackable); RunConsole (run_trigger). |
 | Obstacle | A spill blocks one cabinet front. Use the dry aisle. |
 
 #### C1: Guided
@@ -1782,7 +1784,7 @@ folders = stock["folders"]
 | Objective | Create reusable supply-bin objects that keep their own values. |
 | Concept | Classes, objects, attributes, and methods. |
 | Props | Class blueprint board, storage bins, item cards, worktable. |
-| Items and purpose | Class blueprint board (check_only); Storage bins, Worktable (check_and_contain); Item cards (removable); RunConsole (run_trigger). |
+| Items and purpose | Class blueprint board (check_only); Storage bins, Worktable (check_and_contain); Item cards (removable, stackable); RunConsole (run_trigger). |
 | Obstacle | A cart blocks the shortest route. Use the marked path between worktables. |
 
 #### C1: Guided
@@ -1862,7 +1864,7 @@ total = forms.items + badges.items
 | Objective | Trace a routine that repeats by calling itself until it reaches a stopping condition. |
 | Concept | Recursion, base cases, recursive calls, and call-stack tracing. |
 | Props | Record cards, call-stack board, archive shelves, result counter. |
-| Items and purpose | Call-stack board (check_only); Archive shelves (check_and_contain); Result counter (input_needed); Record cards (removable); RunConsole (run_trigger). |
+| Items and purpose | Call-stack board (check_only); Archive shelves (check_and_contain); Result counter (input_needed); Record cards (removable, stackable); RunConsole (run_trigger). |
 | Obstacle | An alarm interrupts the main aisle. Follow the emergency-lit route. |
 
 #### C1: Guided
