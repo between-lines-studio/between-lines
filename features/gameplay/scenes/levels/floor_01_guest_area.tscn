@@ -30,7 +30,6 @@
 [ext_resource type="PackedScene" uid="uid://bccwb0yxqlf4o" path="res://features/world/scenes/objects/brochure_stand.tscn" id="44_brochure_stand"]
 [ext_resource type="PackedScene" uid="uid://dpbop81q48hy3" path="res://features/world/scenes/objects/storage_shelf.tscn" id="45_storage_shelf"]
 [ext_resource type="PackedScene" uid="uid://b5j70x0rdiam4" path="res://features/world/scenes/objects/tower_model.tscn" id="46_tower_model"]
-[ext_resource type="PackedScene" uid="uid://bcoveplkndlkj" path="res://features/world/scenes/objects/table_plant.tscn" id="47_table_plant"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_front_holder"]
 size = Vector3(0.52, 0.5, 0.02)
@@ -95,24 +94,30 @@ fov = 40.0
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -4.5, 0, -0.95)
 
 [node name="RegistrationDesk" parent="Props/Register" unique_id=1310150170 instance=ExtResource("35_registration_desk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.07013059)
 
 [node name="GuestTray" parent="Props/Register" unique_id=1310150103 instance=ExtResource("36_registration_monitor")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 0.6, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.20000005, 0.6, -0.07013059)
 metadata/object_label = "Registration"
 
 [node name="NumericCounter" parent="Props/Register" unique_id=1310150107 instance=ExtResource("37_registration_counter")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0.856, 0.044)
 
+[node name="Model" parent="Props/Register/NumericCounter" index="0" unique_id=904518921]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.07013053)
+
 [node name="Text" parent="Props/Register/NumericCounter" index="1" unique_id=904518922]
+transform = Transform3D(1, 0, 0, 0, 0.8660254, 0.5, 0, -0.5, 0.8660254, 0, 0.009500027, -0.05363053)
 text = "--"
 
 [node name="Reception" type="Node3D" parent="Props" unique_id=1310150104]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -2.1, 0, -0.95)
 
 [node name="OfficeDesk" parent="Props/Reception" unique_id=1310150105 instance=ExtResource("35_registration_desk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.07013059)
 
 [node name="BadgeTray" parent="Props/Reception" unique_id=1310150130 instance=ExtResource("38_badge_stand")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.265, 0.602, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.265, 0.602, -0.07013059)
 metadata/object_label = "Badge Stand"
 
 [node name="Body" type="StaticBody3D" parent="Props/Reception/BadgeTray" unique_id=1310150171]
@@ -122,7 +127,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.32, 0.29)
 shape = SubResource("BoxShape3D_front_holder")
 
 [node name="VisitorTray" parent="Props/Reception" unique_id=1310150131 instance=ExtResource("39_visitor_sheet")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.265, 0.6, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.265, 0.6, -0.07013059)
 metadata/object_label = "Sign-in Sheet"
 
 [node name="Body" type="StaticBody3D" parent="Props/Reception/VisitorTray" unique_id=1310150174]
@@ -135,7 +140,7 @@ shape = SubResource("BoxShape3D_front_holder")
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -2.1, 0, -0.95)
 
 [node name="BadgeToken" parent="Props/TokenSupply" unique_id=1310150138 instance=ExtResource("21_badge_token")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.665, 0.602, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6650001, 0.602, -0.07013059)
 metadata/endless_supply = true
 
 [node name="Body" type="StaticBody3D" parent="Props/TokenSupply/BadgeToken" unique_id=1310150180]
@@ -145,7 +150,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.32, 0.29)
 shape = SubResource("BoxShape3D_front_supply")
 
 [node name="VisitorToken" parent="Props/TokenSupply" unique_id=1310150141 instance=ExtResource("22_visitor_token")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.665, 0.6, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6650001, 0.6, -0.07013059)
 metadata/endless_supply = true
 
 [node name="Body" type="StaticBody3D" parent="Props/TokenSupply/VisitorToken" unique_id=1310150184]
@@ -162,10 +167,7 @@ shape = SubResource("BoxShape3D_end_supply")
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -4.5, 0, -1.7)
 
 [node name="LampLeft" parent="Props/RegisterLamps" unique_id=1310150214 instance=ExtResource("17_floor_lamp")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9, 0, 0)
-
-[node name="LampRight" parent="Props/RegisterLamps" unique_id=1310150215 instance=ExtResource("17_floor_lamp")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8407459, 0, -0.48784888)
 
 [node name="Welcome" type="Node3D" parent="Props" unique_id=1310150204]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -4.75, 0, 0.55)
@@ -179,10 +181,11 @@ transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -4.6, 0, -3.1)
 transform = Transform3D(0.55, 0, 0, 0, 1, 0, 0, 0, 0.5, 0, 0, 0)
 
 [node name="rug_body" parent="Props/Cloakroom/CloakMat/Model" parent_id_path=PackedInt32Array(1310150217, 426682380) index="0" unique_id=1713339335]
+transform = Transform3D(1.0000001, 0, 0, 0, 1.0000001, 0, 0, 0, 1.0000001, 0, 0, -0.020317554)
 surface_material_override/1 = SubResource("StandardMaterial3D_kraft_body")
 
 [node name="CoatStand" parent="Props/Cloakroom" unique_id=1310150207 instance=ExtResource("43_coat_stand")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.22073603, 0, 0)
 
 [node name="BrochureStand" parent="Props/Cloakroom" unique_id=1310150208 instance=ExtResource("44_brochure_stand")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.43, 0, 0)
@@ -286,18 +289,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.3)
 
 [node name="FrontPlants" type="Node3D" parent="Props" unique_id=1310150226]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -0.5, 0, 2.9)
-
-[node name="SideTableLeft" parent="Props/FrontPlants" unique_id=1310150227 instance=ExtResource("14_side_table")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 0)
-
-[node name="SideTableRight" parent="Props/FrontPlants" unique_id=1310150228 instance=ExtResource("14_side_table")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 0)
-
-[node name="PlantLeft" parent="Props/FrontPlants" unique_id=1310150229 instance=ExtResource("47_table_plant")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0.4, 0)
-
-[node name="PlantRight" parent="Props/FrontPlants" unique_id=1310150230 instance=ExtResource("47_table_plant")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.4, 0)
 
 [node name="Obstacle" type="Node3D" parent="Props" unique_id=1310150117]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -5.9, 0, 1.4)
