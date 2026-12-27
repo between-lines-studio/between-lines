@@ -1,7 +1,141 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://c6v47i5movfrq"]
 
 [ext_resource type="Theme" uid="uid://cjjilikgyys42" path="res://features/ui/resources/themes/level_map_theme.tres" id="theme"]
 [ext_resource type="Script" path="res://features/ui/scripts/ui/components/map/floor_stop.gd" id="1"]
+
+[sub_resource type="Animation" id="open"]
+resource_name = "open"
+length = 0.22
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Challenges:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.16, 0.22),
+"transitions": PackedFloat32Array(0.6, 0.6, 1),
+"update": 0,
+"values": [Vector2(0.56, 0.56), Vector2(1.05, 1.05), Vector2(1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Challenges/C1:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.16),
+"transitions": PackedFloat32Array(0.6, 1),
+"update": 0,
+"values": [Vector2(0.76, 0.76), Vector2(1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Challenges/C2:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.16),
+"transitions": PackedFloat32Array(0.6, 1),
+"update": 0,
+"values": [Vector2(0.76, 0.76), Vector2(1, 1)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Challenges/C3:scale")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.16),
+"transitions": PackedFloat32Array(0.6, 1),
+"update": 0,
+"values": [Vector2(0.76, 0.76), Vector2(1, 1)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Challenges/C4:scale")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.16),
+"transitions": PackedFloat32Array(0.6, 1),
+"update": 0,
+"values": [Vector2(0.76, 0.76), Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="RESET"]
+resource_name = "RESET"
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Challenges:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Challenges/C1:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Challenges/C2:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Challenges/C3:scale")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Challenges/C4:scale")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="library"]
+_data = {
+&"RESET": SubResource("RESET"),
+&"open": SubResource("open")
+}
 
 [node name="FloorStop" type="Control" groups=["map_theme"]]
 layout_mode = 3
@@ -12,29 +146,97 @@ mouse_filter = 2
 theme = ExtResource("theme")
 script = ExtResource("1")
 
-[node name="Twig1" type="Line2D" parent="."]
-points = PackedVector2Array(36, 36, -3, -7.5)
+[node name="Challenges" type="Control" parent="."]
+anchors_preset = 0
+offset_left = 36.0
+offset_top = 36.0
+offset_right = 36.0
+offset_bottom = 36.0
+mouse_filter = 2
+
+[node name="Twig1" type="Line2D" parent="Challenges"]
+points = PackedVector2Array(0, 0, -40.8, -46.7)
 width = 3.0
 default_color = Color(0.7882, 0.6588, 0.4157, 1)
 antialiased = true
 
-[node name="Twig2" type="Line2D" parent="."]
-points = PackedVector2Array(36, 36, -20.2, 19.9)
+[node name="Twig2" type="Line2D" parent="Challenges"]
+points = PackedVector2Array(0, 0, -59.5, -17.4)
 width = 3.0
 default_color = Color(0.7882, 0.6588, 0.4157, 1)
 antialiased = true
 
-[node name="Twig3" type="Line2D" parent="."]
-points = PackedVector2Array(36, 36, -20.2, 52.1)
+[node name="Twig3" type="Line2D" parent="Challenges"]
+points = PackedVector2Array(0, 0, -59.5, 17.4)
 width = 3.0
 default_color = Color(0.7882, 0.6588, 0.4157, 1)
 antialiased = true
 
-[node name="Twig4" type="Line2D" parent="."]
-points = PackedVector2Array(36, 36, -3, 79.5)
+[node name="Twig4" type="Line2D" parent="Challenges"]
+points = PackedVector2Array(0, 0, -40.8, 46.7)
 width = 3.0
 default_color = Color(0.7882, 0.6588, 0.4157, 1)
 antialiased = true
+
+[node name="C1" type="Button" parent="Challenges"]
+layout_mode = 0
+offset_left = -74.9
+offset_top = -82.8
+offset_right = -32.9
+offset_bottom = -40.8
+pivot_offset = Vector2(21, 21)
+focus_neighbor_right = NodePath("../../Floor")
+focus_neighbor_left = NodePath(".")
+focus_neighbor_top = NodePath(".")
+focus_neighbor_bottom = NodePath("../C2")
+mouse_default_cursor_shape = 2
+theme_type_variation = &"ChallengeOpen"
+text = "1"
+
+[node name="C2" type="Button" parent="Challenges"]
+layout_mode = 0
+offset_left = -99.7
+offset_top = -44.0
+offset_right = -57.7
+offset_bottom = -2.0
+pivot_offset = Vector2(21, 21)
+focus_neighbor_right = NodePath("../../Floor")
+focus_neighbor_left = NodePath(".")
+focus_neighbor_top = NodePath("../C1")
+focus_neighbor_bottom = NodePath("../C3")
+mouse_default_cursor_shape = 2
+theme_type_variation = &"ChallengeOpen"
+text = "2"
+
+[node name="C3" type="Button" parent="Challenges"]
+layout_mode = 0
+offset_left = -99.7
+offset_top = 2.0
+offset_right = -57.7
+offset_bottom = 44.0
+pivot_offset = Vector2(21, 21)
+focus_neighbor_right = NodePath("../../Floor")
+focus_neighbor_left = NodePath(".")
+focus_neighbor_top = NodePath("../C2")
+focus_neighbor_bottom = NodePath("../C4")
+mouse_default_cursor_shape = 2
+theme_type_variation = &"ChallengeOpen"
+text = "3"
+
+[node name="C4" type="Button" parent="Challenges"]
+layout_mode = 0
+offset_left = -74.9
+offset_top = 40.8
+offset_right = -32.9
+offset_bottom = 82.8
+pivot_offset = Vector2(21, 21)
+focus_neighbor_right = NodePath("../../Floor")
+focus_neighbor_left = NodePath(".")
+focus_neighbor_top = NodePath("../C3")
+focus_neighbor_bottom = NodePath(".")
+mouse_default_cursor_shape = 2
+theme_type_variation = &"ChallengeOpen"
+text = "4"
 
 [node name="Backing" type="Panel" parent="."]
 layout_mode = 0
@@ -53,6 +255,7 @@ offset_right = 72
 offset_bottom = 72
 focus_mode = 2
 mouse_default_cursor_shape = 2
+focus_neighbor_left = NodePath("../Challenges/C2")
 theme_type_variation = &"FloorOpen"
 text = "01"
 
@@ -68,10 +271,10 @@ theme_type_variation = &"BadgeOpen"
 [node name="NextUpFlag" type="PanelContainer" parent="."]
 visible = false
 layout_mode = 0
-offset_left = 56
-offset_top = -10
-offset_right = 120
-offset_bottom = 10
+offset_left = 70
+offset_top = -14
+offset_right = 134
+offset_bottom = 6
 grow_horizontal = 2
 mouse_filter = 2
 theme_type_variation = &"NextUpFlag"
@@ -82,57 +285,16 @@ theme_type_variation = &"FlagText"
 text = "NEXT UP"
 horizontal_alignment = 1
 
-[node name="C1" type="Button" parent="."]
-layout_mode = 0
-offset_left = -36
-offset_top = -42
-offset_right = 4
-offset_bottom = -2
-focus_mode = 2
-mouse_default_cursor_shape = 2
-theme_type_variation = &"ChallengeOpen"
-text = "C1"
-
-[node name="C2" type="Button" parent="."]
-layout_mode = 0
-offset_left = -59
-offset_top = -5.5
-offset_right = -19
-offset_bottom = 34.5
-focus_mode = 2
-mouse_default_cursor_shape = 2
-theme_type_variation = &"ChallengeOpen"
-text = "C2"
-
-[node name="C3" type="Button" parent="."]
-layout_mode = 0
-offset_left = -59
-offset_top = 37.5
-offset_right = -19
-offset_bottom = 77.5
-focus_mode = 2
-mouse_default_cursor_shape = 2
-theme_type_variation = &"ChallengeOpen"
-text = "C3"
-
-[node name="C4" type="Button" parent="."]
-layout_mode = 0
-offset_left = -36
-offset_top = 74
-offset_right = 4
-offset_bottom = 114
-focus_mode = 2
-mouse_default_cursor_shape = 2
-theme_type_variation = &"ChallengeOpen"
-text = "C4"
+[node name="Animation" type="AnimationPlayer" parent="."]
+libraries/ = SubResource("library")
 
 [connection signal="focus_entered" from="Floor" to="." method="_on_button_focused" binds= [0]]
-[connection signal="pressed" from="Floor" to="." method="_on_button_pressed"]
-[connection signal="focus_entered" from="C1" to="." method="_on_button_focused" binds= [1]]
-[connection signal="pressed" from="C1" to="." method="_on_button_pressed"]
-[connection signal="focus_entered" from="C2" to="." method="_on_button_focused" binds= [2]]
-[connection signal="pressed" from="C2" to="." method="_on_button_pressed"]
-[connection signal="focus_entered" from="C3" to="." method="_on_button_focused" binds= [3]]
-[connection signal="pressed" from="C3" to="." method="_on_button_pressed"]
-[connection signal="focus_entered" from="C4" to="." method="_on_button_focused" binds= [4]]
-[connection signal="pressed" from="C4" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="Floor" to="." method="_on_button_pressed" binds= [0]]
+[connection signal="focus_entered" from="Challenges/C1" to="." method="_on_button_focused" binds= [1]]
+[connection signal="pressed" from="Challenges/C1" to="." method="_on_button_pressed" binds= [1]]
+[connection signal="focus_entered" from="Challenges/C2" to="." method="_on_button_focused" binds= [2]]
+[connection signal="pressed" from="Challenges/C2" to="." method="_on_button_pressed" binds= [2]]
+[connection signal="focus_entered" from="Challenges/C3" to="." method="_on_button_focused" binds= [3]]
+[connection signal="pressed" from="Challenges/C3" to="." method="_on_button_pressed" binds= [3]]
+[connection signal="focus_entered" from="Challenges/C4" to="." method="_on_button_focused" binds= [4]]
+[connection signal="pressed" from="Challenges/C4" to="." method="_on_button_pressed" binds= [4]]

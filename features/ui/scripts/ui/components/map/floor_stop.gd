@@ -2,8 +2,10 @@
 class_name FloorStop
 extends Control
 
-## One floor on the level map with its four challenges, C1 to C4. floor_stop.tscn has the
-## challenges on the left and floor_stop_right.tscn on the right. Each state's look is a style
+## One floor on the level map with four dots around it. When the floor is selected the dots open
+## into its challenges, numbered 1 to 120 like the office memo. The movement is the "open"
+## animation in the scene. floor_stop.tscn has the challenges on the left and
+## floor_stop_right.tscn on the right. Each state's look is a style
 ## in level_map_theme.tres (FloorOpen, ChallengeOpen, BadgeOpen); this script only picks it.
 
 ## A button took focus or was clicked: 0 is the floor itself, 1 to 4 a challenge.
@@ -21,14 +23,50 @@ const STYLE_NAMES: Array[String] = ["Locked", "Open", "NextUp", "Approved", "Not
 @export_range(0, 29) var came_from := 0
 
 var state := State.LOCKED
+var is_open := true
 
 ## The floor's button, then C1 to C4.
-@onready var buttons: Array[Button] = [$Floor, $C1, $C2, $C3, $C4]
+@onready var buttons: Array[Button] = [
+	$Floor, $Challenges/C1, $Challenges/C2, $Challenges/C3, $Challenges/C4
+]
 
 
-# This also runs in the editor (@tool), so the board shows the real floor numbers there.
+# This also runs in the editor (@tool), so the board shows the real numbers there, with every
+# floor open.
 func _ready() -> void:
 	$Floor.text = "%02d" % floor_number
+	_show_numbers()
+	if not Engine.is_editor_hint():
+		set_open(false, false)
+
+
+## 1 to 120 across the game, as on the office memo: Floor 2's first challenge is 5.
+func level_number(challenge: int) -> int:
+	return (floor_number - 1) * 4 + challenge
+
+
+func set_open(open: bool, animated: bool) -> void:
+	if open == is_open:
+		return
+	is_open = open
+	_show_numbers()
+	# A closed floor's dots can be clicked, but the arrow keys skip them.
+	for challenge: int in range(1, buttons.size()):
+		buttons[challenge].focus_mode = Control.FOCUS_ALL if open else Control.FOCUS_NONE
+	if open:
+		$Animation.play(&"open")
+	else:
+		$Animation.play_backwards(&"open")
+	if not animated:
+		$Animation.advance($Animation.current_animation_length)
+
+
+## Where a button is once the floor is open. 0 is the floor itself.
+func open_rect(challenge: int) -> Rect2:
+	var rect := Rect2(buttons[challenge].position, buttons[challenge].size)
+	if challenge > 0:
+		rect.position += $Challenges.position
+	return rect
 
 
 func show_state(new_state: State) -> void:
@@ -40,12 +78,18 @@ func show_state(new_state: State) -> void:
 	for index: int in buttons.size():
 		var button := buttons[index]
 		button.theme_type_variation = ("Challenge" if index > 0 else "Floor") + style
-		var title := "C%d" % index if index > 0 else FloorDirectory.title_for(floor_number)
-		button.accessibility_name = "Floor %d, %s, %s" % [floor_number, title, state_word]
+		var title := "Level %d" % level_number(index) if index > 0 else "Floor %d" % floor_number
+		var room := FloorDirectory.title_for(floor_number)
+		button.accessibility_name = "%s, %s, %s" % [title, room, state_word]
 
 
 func can_enter() -> bool:
 	return state != State.LOCKED and state != State.NOT_READY
+
+
+func _show_numbers() -> void:
+	for challenge: int in range(1, buttons.size()):
+		buttons[challenge].text = str(level_number(challenge)) if is_open else ""
 
 
 func _on_button_focused(challenge: int) -> void:
@@ -53,6 +97,9 @@ func _on_button_focused(challenge: int) -> void:
 
 
 # A click only selects; GO TO FLOOR enters. Enter and controller A enter straight away.
-func _on_button_pressed() -> void:
-	if not OfficeUiStyle.pointer_mode():
+func _on_button_pressed(challenge: int) -> void:
+	if not is_open:
+		buttons[0].grab_focus()
+		buttons[challenge].grab_focus()
+	elif not OfficeUiStyle.pointer_mode():
 		confirmed.emit()

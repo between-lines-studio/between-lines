@@ -11,10 +11,14 @@ or next, and what each floor teaches.
 
 ## What is on screen
 
-- **Left:** the SELECTED FLOOR card, GO TO FLOOR and BACK.
+- **Left:** the SELECTED FLOOR card, GO TO FLOOR and BACK. The card reads top to bottom: floor number
+  and level number, room name, state, concept, what to do. A last line appears only when the floor
+  can't be entered, and says why.
 - **Right:** one scrolling board. The tree starts at the lobby and climbs to Floor 30. Floors 1-9,
   14, 18, 25, 26 and 28-30 are the main trunk; 10-13, 15-17, 19-24 and 27 are side branches.
-  Every floor has its four challenges, C1 to C4, beside it.
+  Every floor has four dots beside it. Selecting the floor opens them into its four challenges, and
+  the floor that was open closes. The challenges are numbered 1 to 120, the same as on the office
+  memo.
 - The branches are only a drawing. They don't decide what is unlocked.
 
 There are no chapters, no overview zoom and no key card.
@@ -25,10 +29,11 @@ There are no chapters, no overview zoom and no key card.
 | --- | --- |
 | `features/ui/scenes/ui/menus/level_map.tscn` + `level_map.gd` | The whole screen: joins the board, card, buttons and lift ride |
 | `components/map/floor_tree.tscn` + `floor_tree.gd` | The board: where every floor and branch is, and scrolling |
-| `components/map/floor_stop.tscn` + `floor_stop.gd` | One floor with C1-C4 on its left, reused for every floor |
-| `components/map/floor_stop_right.tscn` | The same floor with C1-C4 on its right |
+| `components/map/floor_stop.tscn` + `floor_stop.gd` | One floor with its challenges on the left, reused for every floor. Its `open` animation opens the dots |
+| `components/map/floor_stop_right.tscn` | The same floor with its challenges on the right |
 | `components/map/floor_card.tscn` + `floor_card.gd` | The SELECTED FLOOR card |
 | `components/map/lift_ride_host.tscn` + `lift_ride_host.gd` | Plays the lift ride and loads the floor meanwhile |
+| `features/ui/resources/level_tasks.tres` | One short line for each of the 120 levels, shown on the card |
 | `features/ui/resources/themes/level_map_theme.tres` | Every colour, font and texture on the map |
 
 The theme is set on the root of every map scene, so each one shows its design when opened alone.
@@ -37,8 +42,11 @@ uses to swap the theme.
 
 The art is in `features/ui/assets/ui/map/` and `features/ui/assets/ui/buttons/`, made in Blender
 from `art_source/ui/`. The elevator behind the board is a still picture, `lift_background.webp`,
-rendered from `lift_ride.tscn`. The card's text comes from `features/puzzles/resources/puzzles/floors/`,
-read through `FloorDirectory`.
+rendered from `lift_ride.tscn`. The card's room name, concept
+and floor objective come from `features/puzzles/resources/puzzles/floors/`, read through
+`FloorDirectory`. A level's task is a short line in `level_tasks.tres`; the office memo has the full
+steps. The short line sets up the problem and never gives away values, steps or the result. When a
+challenge changes, check its line there too, and keep it under about 50 characters.
 
 **To move a floor,** move its node in `floor_tree.tscn`, then edit the points of the `To..` lines
 that touch it. **To change a look,** edit the style in the theme.
@@ -63,7 +71,7 @@ GO TO FLOOR is disabled for a floor that can't be entered, and the card says why
 
 | Input | Result |
 | --- | --- |
-| Click | Selects a floor or challenge |
+| Click | Selects a floor and opens it, or selects a challenge |
 | Mouse wheel | Scrolls the board |
 | Up / Down | Next or previous floor along the branch |
 | Left / Right | The floor's challenges, or a side branch where the tree forks |
@@ -72,7 +80,8 @@ GO TO FLOOR is disabled for a floor that can't be entered, and the card says why
 
 A challenge opens its floor; starting at one challenge isn't possible yet. When the map opens it
 selects the floor just left if it isn't approved yet, otherwise the next floor. The large text
-setting scales the theme's text, and reduced motion turns off the scroll animation and shortens the
+setting scales the theme's text, and reduced motion turns off the scroll and
+opening animations and shortens the
 ride.
 
 ## Lift ride (transition into a floor)

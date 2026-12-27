@@ -2,7 +2,8 @@ class_name FloorTree
 extends ScrollContainer
 
 ## The scrolling board of 30 floors. floor_tree.tscn places every floor and draws the branches;
-## this script shows each floor's state, moves the selection ring and scrolls to a floor.
+## this script shows each floor's state, opens the selected one, moves the selection ring and
+## scrolls to a floor.
 
 signal selected(stop: FloorStop, challenge: int)
 signal confirmed(stop: FloorStop)
@@ -12,6 +13,8 @@ const RING_MARGIN := Vector2(8.0, 8.0)
 const LOCKED_BRANCH := Color(1.0, 1.0, 1.0, 0.45)
 
 var reduce_motion := false
+
+var _open_stop: FloorStop
 
 @onready var _floors: Control = %Floors
 @onready var _branches: Control = %Branches
@@ -76,9 +79,14 @@ static func _state_of(profile: PlayerProfile, floor_number: int, next_up: int) -
 
 
 func _on_stop_selected(challenge: int, stop: FloorStop) -> void:
-	var button := stop.buttons[challenge]
-	_ring.size = button.size + RING_MARGIN * 2.0
-	_ring.global_position = button.global_position - RING_MARGIN
+	if stop != _open_stop:
+		if _open_stop != null:
+			_open_stop.set_open(false, not reduce_motion)
+		_open_stop = stop
+		stop.set_open(true, not reduce_motion)
+	var rect := stop.open_rect(challenge)
+	_ring.size = rect.size + RING_MARGIN * 2.0
+	_ring.global_position = stop.global_position + rect.position - RING_MARGIN
 	if not OfficeUiStyle.pointer_mode():
 		scroll_to(stop, true)
 	selected.emit(stop, challenge)
