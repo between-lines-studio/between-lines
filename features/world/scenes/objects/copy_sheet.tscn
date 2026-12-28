@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://2vfutk2pr1vy"]
+
+[ext_resource type="PackedScene" uid="uid://dvkfkfbou7owg" path="res://features/world/assets/objects/copy_sheet.glb" id="1_model"]
+[ext_resource type="FontFile" uid="uid://dp60b7s3umfia" path="res://features/ui/assets/fonts/fredoka.ttf" id="2_fredoka"]
+
+[sub_resource type="FontVariation" id="FontVariation_bold"]
+base_font = ExtResource("2_fredoka")
+variation_opentype = {
+2003265652: 700.0
+}
+
+[sub_resource type="FontVariation" id="FontVariation_condensed"]
+base_font = ExtResource("2_fredoka")
+variation_opentype = {
+2003265652: 700.0,
+2003072104: 75.0
+}
+
+[node name="CopySheet" type="Node3D" unique_id=1912280201]
+
+[node name="Model" parent="." unique_id=1912280202 instance=ExtResource("1_model")]
+
+[node name="Text" type="Label3D" parent="." unique_id=1912280203]
+transform = Transform3D(1, 0, 0, 0, 0.5, 0.8660254, 0, -0.8660254, 0.5, 0, 0.006062, 0.0035)
+pixel_size = 0.0024
+double_sided = false
+modulate = Color(0.165, 0.169, 0.149, 1)
+text = "0"
+font = SubResource("FontVariation_bold")
+font_size = 128
+outline_size = 0
+
+[node name="Caption" type="Label3D" parent="." unique_id=1912280204]
+transform = Transform3D(1, 0, 0, 0, 0.5, 0.8660254, 0, -0.8660254, 0.5, 0, -0.0484, 0.184)
+pixel_size = 0.0018
+double_sided = false
+modulate = Color(0.353, 0.196, 0.09, 1)
+text = "COPY"
+font = SubResource("FontVariation_condensed")
+font_size = 64
+outline_size = 0
