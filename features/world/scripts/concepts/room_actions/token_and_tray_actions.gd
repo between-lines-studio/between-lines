@@ -8,7 +8,7 @@ const ACTION := ConceptInteractionRegistry.InteractionAction
 const ENDLESS_SUPPLY_META := &"endless_supply"
 ## Tray drops, take-backs and chair moves only stage a count; Pip checks the confirm.
 const UNCONFIRMED_ACTIONS: Array[StringName] = [
-	&"place_token", &"remove_token", &"count_prop", &"put_away_prop"
+	&"place_token", &"remove_token", &"count_prop", &"put_away_prop", &"step_counter"
 ]
 const STACK_STEP := 0.022
 const MAX_STACK_LAYERS := 3
@@ -172,23 +172,34 @@ static func _use_tray_empty_hand(
 	return true
 
 
-## A tray's or set-out chairs' count only reaches its variable once the player holds E
-## to confirm it.
+## A tray's, set-out chairs' or tap counter's count only reaches its variable once the
+## player holds E to confirm it.
 static func needs_confirm(actions: RoomConceptActions, object_id: StringName) -> bool:
 	match actions.get_prop_role(object_id):
 		RoomConceptActions.PropRole.TRAY:
 			return true
 		RoomConceptActions.PropRole.COUNTABLE, RoomConceptActions.PropRole.SPARE_STORE:
 			return not actions._spare_prop_ids.is_empty()
+		RoomConceptActions.PropRole.COUNTER_DISPLAY:
+			var node := actions._get_visual_node(object_id)
+			return node != null and bool(node.get_meta(RoomConceptActions.TAP_COUNT_META, false))
 	return false
 
 
 ## The count holding E would confirm, and the variable it goes to.
 static func pending_count(actions: RoomConceptActions, object_id: StringName) -> Dictionary:
-	if actions.get_prop_role(object_id) == RoomConceptActions.PropRole.TRAY:
+	var role := actions.get_prop_role(object_id)
+	if role == RoomConceptActions.PropRole.TRAY:
 		return {
 			"variable": String(actions._tray_variable_keys_by_id[object_id]),
 			"count": actions.get_tray_token_count(object_id),
+		}
+	if role == RoomConceptActions.PropRole.COUNTER_DISPLAY:
+		var snap := actions._concept_registry.get_concept_snapshot(object_id)
+		var value: Variant = snap.value_current if snap != null else null
+		return {
+			"variable": String(snap.concept_key) if snap != null else String(object_id),
+			"count": int(value) if typeof(value) in [TYPE_INT, TYPE_FLOAT] else 0,
 		}
 	var group_key := actions._countable_group_by_id.get(object_id, &"chairs") as StringName
 	return {"variable": String(group_key), "count": actions._counted_prop_ids.size()}
@@ -198,6 +209,12 @@ static func confirm_count(actions: RoomConceptActions, object_id: StringName) ->
 	actions._history.push_state(RoomRetrace.capture_state(actions))
 	var pending := pending_count(actions, object_id)
 	var count := int(pending["count"])
+	if actions.get_prop_role(object_id) == RoomConceptActions.PropRole.COUNTER_DISPLAY:
+		# An untouched counter still shows "--", so confirming 0 must write it.
+		actions._concept_registry.apply_runtime_value(StringName(pending["variable"]), count, true)
+		RoomActionHistory.set_counter_label_text(actions._get_visual_node(object_id), str(count))
+		actions._apply_value_display(object_id, str(count))
+		RoomActionHistory.update_display_counters(actions._display_counters, count)
 	var result := "%s = %d" % [pending["variable"], count]
 	var detail := "%s confirmed\n └── %s" % [actions._get_object_label(object_id), result]
 	actions._record_interaction_order(object_id, &"confirm_count", detail)

@@ -36,6 +36,8 @@ const SPARE_PROP_META := &"spare_prop"
 const VARIABLE_KEY_META := &"variable_key"
 ## Makes a prop open the number input instead of acting on E (e.g. chairs that are typed).
 const TYPED_INPUT_META := &"typed_input"
+## Makes a counter count up on E and confirm on a held E instead of taking typed input.
+const TAP_COUNT_META := &"tap_count"
 
 var _concept_registry: ConceptInteractionRegistry = null
 var _interaction_registry: WorldInteractionRegistry = null
@@ -255,6 +257,8 @@ func _refine_interaction_types() -> void:
 		var node := _get_visual_node(prop_id)
 		if node != null and node.get_meta(TYPED_INPUT_META, false):
 			_interaction_types_by_id[prop_id] = INTERACTION.INPUT_NEEDED
+		if node != null and node.get_meta(TAP_COUNT_META, false):
+			_interaction_types_by_id[prop_id] = INTERACTION.CHECK_AND_CONTAIN
 	if _spare_prop_ids.is_empty():
 		return
 	for prop_id: StringName in _countable_group_by_id:

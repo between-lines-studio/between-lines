@@ -322,12 +322,20 @@ func _test_floor_1_count_follows_the_challenges() -> void:
 	var count := floor_root.get_node(^"Props/Register/NumericCounter/Text") as Label3D
 	_expect(count.text == "--", "the register must start blank")
 	_expect(
-		(
-			actions.get_interaction_type(&"guest_counter")
-			== ObjectInteractionType.InteractionType.INPUT_NEEDED
-		),
-		"the registration screen must take a typed value"
+		TokenAndTrayActions.needs_confirm(actions, &"guest_counter"),
+		"the registration screen counts on E and confirms on a held E"
 	)
+	actions.use_object(&"guest_counter")
+	_expect(
+		TokenAndTrayActions.pending_count(actions, &"guest_counter")["count"] == 1,
+		"a tap at the registration screen adds a guest"
+	)
+	actions.apply_history_action(&"undo")
+	_expect(
+		TokenAndTrayActions.confirm_count(actions, &"guest_counter") == 0,
+		"undoing the tap leaves 0 guests to confirm"
+	)
+	_expect(count.text == "0", "confirming 0 writes it on the register")
 	_expect(actions.set_counter_value(&"guest_counter", 3), "typing 3 must be accepted")
 	_expect(count.text == "3", "the register must show the typed 3")
 	_expect(actions.set_counter_value(&"guest_counter", 0), "typing 0 must be accepted")

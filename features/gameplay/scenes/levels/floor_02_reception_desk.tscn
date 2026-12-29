@@ -169,6 +169,7 @@ shape = SubResource("BoxShape3D_front_supply")
 [node name="GuestCounter" parent="Props/Reception" unique_id=1320200105 instance=ExtResource("35_guest_monitor")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0.12)
 metadata/code_variable = "guests"
+metadata/tap_count = true
 
 [node name="Body" type="StaticBody3D" parent="Props/Reception/GuestCounter" unique_id=1320200167]
 

@@ -13,6 +13,7 @@ In the challenges a badge is a number. `badges` on Floor 1 is how many badges ar
 ## Interactable item purpose key
 
 - **input_needed:** Opens the numeric input UI so the player can enter and confirm a predicted value.
+- **tap_count:** A counter that adds one on each E, steps back on Z, and takes its value only when E is held to confirm it.
 - **check_only:** Inspect or count only; records a check prediction without holding removable items.
 - **check_and_contain:** Holds placed removable items and can also be checked directly (including when empty, e.g., 0 items).
 - **removable:** Picked up and carried by the player to place into containers or stations.
@@ -32,7 +33,7 @@ In the challenges a badge is a number. `badges` on Floor 1 is how many badges ar
 | Objective | Open the visitor register and welcome the first guests.                                 |
 | Concept   | Variables and assignment.                                                               |
 | Props     | Registration screen with a counter, badges, visitor stickers, guest chairs.             |
-| Items and purpose | GuestCounter, the registration screen (input_needed); NumericCounter (check_only); BadgeTray, VisitorTray (check_and_contain); BadgeToken, VisitorToken (removable, endless_supply); VisitorChair1-8 (check_and_contain: E sets a chair out, holding E confirms the count); RunConsole (run_trigger). |
+| Items and purpose | GuestCounter, the registration screen (tap_count: E adds a guest, Z undoes, holding E confirms the count); NumericCounter (check_only); BadgeTray, VisitorTray (check_and_contain); BadgeToken, VisitorToken (removable, endless_supply); VisitorChair1-8 (check_and_contain: E sets a chair out, holding E confirms the count); RunConsole (run_trigger). |
 | Obstacle  | A delivery trolley blocks the left lift door. The player enters through the right door. |
 
 **Story: Opening Day.** It's opening morning at ByteWorks, and your first day as Operations Manager. A delivery trolley is stuck across the left lift door, so you step out through the right one. Pip is waiting inside to host the guest area and check your work each time you press RUN. A model of the ByteWorks tower stands in the corner, showing the floors you'll climb. The visitor register is blank and the doors open in a few minutes. Get the guest area ready, then welcome the first visitor.
@@ -51,7 +52,7 @@ guests = 0
 
 **Pip, on RUN:** Right: "guests is 0, and the register finally shows a number instead of a blank. That's a match!" Wrong: "The code says guests = 0, but the register doesn't match yet. Did you open it on the screen?"
 
-**Steps:** Read the request. The guide points to the registration screen. Press E at it, type 0 in the input field and confirm. The register changes from blank to 0. Run the code and check the counter.
+**Steps:** Read the request. The guide points to the registration screen. No guests have arrived, so hold E at it to confirm `guests = 0` (a tap of E adds a guest, Z undoes it). The register changes from blank to 0. Run the code and check the counter.
 
 #### C2: Act
 
@@ -112,7 +113,7 @@ visitors = 1
 | Objective | Keep visitor counts current as guests arrive.                    |
 | Concept   | Reassignment practice.                                           |
 | Props     | Visitor counter, badge reader, reception board.                  |
-| Items and purpose | GuestCounter (input_needed); BadgeTray, FormTray (check_and_contain); BadgeToken, FormToken (removable, endless_supply); BadgeReader (toggle_gate); ChairDolly and VisitorChair1-6 (spare_chairs); RunConsole (run_trigger). |
+| Items and purpose | GuestCounter (tap_count: E adds a guest, Z undoes, holding E confirms the count); BadgeTray, FormTray (check_and_contain); BadgeToken, FormToken (removable, endless_supply); BadgeReader (toggle_gate); ChairDolly and VisitorChair1-6 (spare_chairs); RunConsole (run_trigger). |
 | Obstacle  | A lobby sign flickers. Follow the floor markings to the counter. |
 
 **Story: The Morning Rush.** The doors downstairs are open, and every guest signed in on the guest floor comes up here next. Reception is ByteWorks' front desk: Ana, the receptionist, sits at the centre of the counter typing at her laptop and runs the floor. The company sign above the desk keeps flickering (maintenance says "after lunch"), so new arrivals follow the blue floor arrows from the lift, past the check-in board and the badge reader, to the counter. Every number on this desk shows what is true right now. When something changes, the old number is wiped and the new one goes up. Nothing is added on top.
@@ -134,7 +135,7 @@ guests = 5
 
 **Pip, on RUN:** Right: "guests was 2, then it became 5. The 2 is gone, and the counter shows 5. That's reassignment!" Wrong: "The last line says guests = 5. What does the counter show? Only the newest value stays."
 
-**Steps:** Set the counter to two, then update it to five. Run and check which value remains.
+**Steps:** Tap E at the guest monitor twice and hold E to confirm `guests = 2`, then tap three more times and hold E to confirm `guests = 5`. Run and check which value remains.
 
 #### C2: Act
 

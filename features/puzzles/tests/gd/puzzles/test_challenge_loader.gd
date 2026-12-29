@@ -122,10 +122,8 @@ func _check_floor_1_pip_lines() -> void:
 			context + "an Explain question belongs on Explain challenges only"
 		)
 		_check(not String(data.get("ending", "")).is_empty(), context + "missing the floor ending")
-	for challenge_id in [1, 3]:
+	for challenge_id in [1, 2, 3, 4]:
 		var steps := String(Loader.load_challenge(1, challenge_id, "python").get("instruction", ""))
-		_check(
-			steps.contains("type"), "Floor 1 C%d steps must say to type the value" % challenge_id
-		)
+		_check(steps.contains("hold E"), "Floor 1 C%d steps must say to hold E" % challenge_id)
 	var later := Loader.load_challenge(2, 1, "python")
 	_check(String(later.get("pip_right", "")).is_empty(), "floors without lines stay empty")

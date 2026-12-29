@@ -100,6 +100,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.07013059)
 [node name="GuestCounter" parent="Props/Register" unique_id=1310150103 instance=ExtResource("36_registration_monitor")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.20000005, 0.6, -0.07013059)
 metadata/object_label = "Registration"
+metadata/tap_count = true
 
 [node name="NumericCounter" parent="Props/Register" unique_id=1310150107 instance=ExtResource("37_registration_counter")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0.856, 0.044)
