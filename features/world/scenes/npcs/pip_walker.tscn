@@ -5,7 +5,7 @@
 
 [node name="PipExecutionActor" type="Node3D"]
 script = ExtResource("1_pip_actor")
-walk_speed = 2.4
+walk_speed = 3.5
 face_camera_when_idle = true
 
 [node name="Visual" parent="." instance=ExtResource("2_pip_glb")]

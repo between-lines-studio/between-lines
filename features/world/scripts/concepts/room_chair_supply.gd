@@ -178,3 +178,44 @@ static func _can_animate(model: Node3D) -> bool:
 		return false
 	var settings := model.get_node_or_null(^"/root/UserSettings")
 	return settings == null or not bool(settings.get(&"reduce_motion"))
+
+
+## Sets chairs to a typed count: the first count spare chairs are set out and the rest
+## put away; without spares the chairs are lit instead.
+static func set_chair_count(room: RoomConceptActions, prop_id: StringName, count: int) -> bool:
+	var group_key := room._countable_group_by_id[prop_id] as StringName
+	var before := RoomRetrace.capture_state(room)
+	if count < 0 or not room._concept_registry.apply_runtime_value(group_key, count, true):
+		return false
+	room._history.push_state(before)
+	if room._spare_prop_ids.is_empty():
+		room._sync_chairs(group_key, count)
+	var index := 0
+	for chair_id: StringName in room._countable_group_by_id:
+		if room._countable_group_by_id[chair_id] != group_key or room._spare_prop_ids.is_empty():
+			continue
+		var set_out := index < count
+		index += 1
+		if set_out == room._counted_prop_ids.has(chair_id):
+			continue
+		if set_out:
+			room._counted_prop_ids[chair_id] = true
+		else:
+			room._counted_prop_ids.erase(chair_id)
+			room._reset_object_indicator_idle(chair_id)
+		if not room._spare_prop_ids.has(chair_id):
+			continue
+		if set_out:
+			set_spare_shown(room, chair_id, true)
+			animate_set_down(room, chair_id)
+		else:
+			animate_put_away(room, chair_id)
+	RoomActionHistory.update_display_counters(room._display_counters, count)
+	sync_chair_props(room, count)
+	var detail := "Chairs set\n └── %s = %d" % [String(group_key), count]
+	room._record_interaction_order(
+		prop_id, StringName("set_chairs_%d" % room._next_order_number), detail
+	)
+	room.show_custom_operation(prop_id, "%s = %d" % [String(group_key), count])
+	room.prop_counted.emit(prop_id, group_key, count)
+	return true

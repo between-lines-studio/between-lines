@@ -63,7 +63,10 @@ func _test_floor_1_discovery_and_behaviors() -> void:
 	actions.bind_room_slots(slots)
 
 	# Role classification check across Floor 1 props.
-	_expect(actions.get_prop_role(&"guest_tray") == ROLE.TRAY, "GuestTray must be TRAY")
+	_expect(
+		actions.get_prop_role(&"guest_counter") == ROLE.COUNTER_DISPLAY,
+		"the registration screen must be a counter"
+	)
 	_expect(actions.get_prop_role(&"badge_tray") == ROLE.TRAY, "BadgeTray must be TRAY")
 	_expect(actions.get_prop_role(&"visitor_tray") == ROLE.TRAY, "VisitorTray must be TRAY")
 	_expect(actions.get_prop_role(&"badge_token") == ROLE.TOKEN, "BadgeToken must be TOKEN")
@@ -205,23 +208,23 @@ func _test_floor_1_discovery_and_behaviors() -> void:
 	)
 	_expect(counter_text.text == "1", "NumericCounter must display 1")
 
-	# Single active blue highlight: selecting numeric_counter clears guest_tray's blue highlight.
-	interaction_registry.focus_object(&"guest_tray")
+	# Single active blue highlight: selecting numeric_counter clears guest_counter's blue highlight.
+	interaction_registry.focus_object(&"guest_counter")
 	interaction_registry.select_focused_object()
-	_expect(actions.use_object(&"guest_tray"), "using guest_tray must succeed")
+	_expect(actions.use_object(&"guest_counter"), "using guest_counter must succeed")
 	_expect(
 		(
-			interaction_registry.get_indicator_snapshot(&"guest_tray").indicator_state
+			interaction_registry.get_indicator_snapshot(&"guest_counter").indicator_state
 			== INDICATOR_STATE.SELECTED
 		),
-		"guest_tray must be SELECTED after press"
+		"guest_counter must be SELECTED after press"
 	)
 	interaction_registry.focus_object(&"numeric_counter")
 	interaction_registry.select_focused_object()
 	_expect(actions.use_object(&"numeric_counter"), "using numeric_counter must succeed")
 	_expect(
 		(
-			interaction_registry.get_indicator_snapshot(&"guest_tray").indicator_state
+			interaction_registry.get_indicator_snapshot(&"guest_counter").indicator_state
 			== INDICATOR_STATE.IDLE
 		),
 		"previous blue highlight must clear when newer object is interacted"
@@ -229,7 +232,7 @@ func _test_floor_1_discovery_and_behaviors() -> void:
 	_expect(
 		(
 			actions.get_object_order_number(&"numeric_counter")
-			== actions.get_object_order_number(&"guest_tray") + 1
+			== actions.get_object_order_number(&"guest_counter") + 1
 		),
 		"numeric_counter must receive next sequential order number"
 	)
@@ -313,20 +316,46 @@ func _test_floor_1_count_follows_the_challenges() -> void:
 	var labels := {}
 	for slot in slots:
 		labels[slot.object_id] = slot.object_label
-	_expect(labels.get(&"guest_tray") == "Registration", "the screen must read Registration")
+	_expect(labels.get(&"guest_counter") == "Registration", "the screen must read Registration")
 	_expect(labels.get(&"badge_token") == "Badge Token", "unlabelled props keep their name")
 
 	var count := floor_root.get_node(^"Props/Register/NumericCounter/Text") as Label3D
 	_expect(count.text == "--", "the register must start blank")
-	actions.use_object(&"guest_tray")
-	_expect(count.text == "0", "using the registration screen must show 0 guests")
+	_expect(
+		(
+			actions.get_interaction_type(&"guest_counter")
+			== ObjectInteractionType.InteractionType.INPUT_NEEDED
+		),
+		"the registration screen must take a typed value"
+	)
+	_expect(actions.set_counter_value(&"guest_counter", 3), "typing 3 must be accepted")
+	_expect(count.text == "3", "the register must show the typed 3")
+	_expect(actions.set_counter_value(&"guest_counter", 0), "typing 0 must be accepted")
+	_expect(count.text == "0", "the register must show the typed 0")
+	_expect(
+		actions._concept_registry.get_concept_snapshot_by_key(&"guests").value_current == 0,
+		"the typed value must be stored in guests"
+	)
 	for badge_id: StringName in [&"badge_token", &"badge_token"]:
 		actions.use_object(badge_id)
 		actions.use_object(&"badge_tray")
 	_expect(count.text == "2", "two badges must show 2")
-	for index in 4:
-		actions.use_object(&"visitor_chair_1")
+	_expect(
+		(
+			actions.get_interaction_type(&"visitor_chair_1")
+			== ObjectInteractionType.InteractionType.INPUT_NEEDED
+		),
+		"the chairs must take a typed value"
+	)
+	_expect(actions.set_counter_value(&"visitor_chair_1", 6), "typing 6 chairs must work")
+	_expect(actions._counted_prop_ids.size() == 6, "typing 6 must set out six chairs")
+	_expect(actions.set_counter_value(&"visitor_chair_1", 4), "typing 4 chairs must work")
 	_expect(count.text == "4", "four chairs must show 4")
+	_expect(actions._counted_prop_ids.size() == 4, "typing 4 must put two chairs away")
+	_expect(
+		actions._concept_registry.get_concept_snapshot_by_key(&"chairs").value_current == 4,
+		"the typed value must be stored in chairs"
+	)
 	actions.use_object(&"visitor_token")
 	actions.use_object(&"visitor_tray")
 	_expect(count.text == "1", "one visitor must show 1")

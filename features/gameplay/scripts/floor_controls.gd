@@ -305,8 +305,14 @@ func _on_counter_input_confirmed(object_id: StringName, raw_value: String) -> vo
 	var parsed: Variant = PredictionExecutionBridge.parse_predicted_value(raw_value, "int")
 	if typeof(parsed) == TYPE_INT and _concept_actions.set_counter_value(object_id, int(parsed)):
 		_last_counter_input_by_id[object_id] = str(int(parsed))
+		var is_chair := (
+			_concept_actions.get_prop_role(object_id) == RoomConceptActions.PropRole.COUNTABLE
+		)
 		FloorPredictionSync.record_sequential_prediction(
-			_prediction_session, _expected_steps, object_id, int(parsed)
+			_prediction_session,
+			_expected_steps,
+			&"group_chairs" if is_chair else object_id,
+			int(parsed)
 		)
 
 

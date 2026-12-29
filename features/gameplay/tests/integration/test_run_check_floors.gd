@@ -83,10 +83,16 @@ func _test_floor_1() -> void:
 		untouched["wrong"] == [{"variable": "guests", "expected": 0, "actual": null}],
 		"floor 1 C1 must report guests as missing"
 	)
-	actions.use_object(&"guest_tray")
-	_expect(_passes(1), "floor 1 C1: using the registration screen sets guests = 0")
+	actions.set_counter_value(&"guest_counter", 3)
+	_expect(not _passes(1), "floor 1 C1 must fail when 3 is typed")
+	actions.set_counter_value(&"guest_counter", 0)
+	_expect(_passes(1), "floor 1 C1: typing 0 at the registration screen sets guests = 0")
 	_place(actions, &"badge_token", &"badge_tray", 2)
 	_expect(_passes(2), "floor 1 C2: two badges")
+	actions.set_counter_value(&"visitor_chair_1", 3)
+	_expect(not _passes(3), "floor 1 C3 must fail when 3 chairs are typed")
+	actions.set_counter_value(&"visitor_chair_1", 4)
+	_expect(_passes(3), "floor 1 C3: typing 4 at the chairs sets chairs = 4")
 	_place(actions, &"visitor_token", &"visitor_tray", 1)
 	_expect(_passes(4), "floor 1 C4: one visitor sticker")
 

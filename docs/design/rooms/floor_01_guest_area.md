@@ -39,7 +39,7 @@
 | Group (world origin) | Piece | Local position | World centre | Turn | Notes |
 | --- | --- | --- | --- | --- | --- |
 | `Register` (**-4.5**, 0, -0.95), was (-3.15, 0, -0.95) | `RegistrationDesk` | (0, 0, 0) | x -5.7 to -3.3, z -1.37 to -0.53 | 0° | unchanged inside the group |
-| | `GuestTray` | (0.2, 0.6, 0) | (-4.2, 0.90, -0.95) | 0° | its front panel now spans x -5.7 to -3.525 |
+| | `GuestCounter` | (0.2, 0.6, 0) | (-4.2, 0.90, -0.95) | 0° | its front panel now spans x -5.7 to -3.525 |
 | | `NumericCounter` | (0.5, 0.856, 0.044) | (-3.75, 1.284, -0.884) | 0° | |
 | `Reception` (**-2.1**, 0, -0.95), was (-1.53, 0, -0.17) | `OfficeDesk` | (0, 0, 0) | x -3.3 to -0.9, z -1.37 to -0.53; meets the station flush at x -3.3 | **0°** (was -90°) | sage end on the left, against the station; faces +Z |
 | | `BadgeTray` | (**-0.265**, 0.602, **0**) (fix round 2; was -0.535) | (-2.4975, 0.903, -0.95) | 0° | right of the badges, beside the sheet. Was (0, 0.602, -0.62) before the amendment |
@@ -89,7 +89,7 @@ Every piece is now reached face-on from the one place the player already works, 
 
 | Path | Old | New |
 | --- | --- | --- |
-| `Props/Register/GuestTray` | (-2.85, 0.90, -0.95) | (-4.2, 0.90, -0.95) |
+| `Props/Register/GuestCounter` | (-2.85, 0.90, -0.95) | (-4.2, 0.90, -0.95) |
 | `Props/Register/NumericCounter` | (-2.40, 1.284, -0.884) | (-3.75, 1.284, -0.884) |
 | `Props/Reception/BadgeTray` | (-1.530, 0.903, -1.1000) | (-2.4975, 0.903, -0.95) (fix round 2; the amendment had -2.9025) |
 | `Props/Reception/VisitorTray` | (-1.530, 0.900, 0.1300) | (-1.7025, 0.900, -0.95) |
@@ -176,11 +176,11 @@ The badge stand and the sign-in sheet start empty, and the two supplies sit on t
 
 | Challenge | Step | Object or spot | World position | Starting state |
 | --- | --- | --- | --- | --- |
-| all | pick up a token | `TokenSupply/BadgeToken` left of the badge stand, `TokenSupply/VisitorToken` right of the sign-in sheet. Each is an endless supply: taking one leaves it in place | (-3.0975, 0.90, -0.95) and (-1.1025, 0.90, -0.95) (amendment, fix round 2) | one endless badge supply, one endless sticker supply |
-| C1 `guests = 0` | use the registration screen with empty hands | `Register/GuestTray`, the registration monitor headed "REGISTRATION" | (-4.2, 0.90, -0.95) | screen on, count blank ("--"); using it sets "0" |
+| all | pick up a token | `TokenSupply/BadgeToken` left of the badge stand, `TokenSupply/VisitorToken` right of the sign-in sheet. Each is an endless supply: taking one leaves it in place | (-3.0975, 0.90, -0.77) and (-1.1025, 0.90, -0.77), moved to the counter's front edge so they are within reach (amendment, fix round 2) | one endless badge supply, one endless sticker supply |
+| C1 `guests = 0` | press E at the registration screen, type 0 in the input field and confirm | `Register/GuestCounter`, the registration monitor headed "REGISTRATION" | (-4.2, 0.90, -0.95) | screen on, count blank ("--"); the typed value shows on the counter |
 | C1-C4 | check the counter | `Register/NumericCounter`, the count module in the screen beside "COUNT"; the room's only number display | (-3.75, 1.28, -0.88) | "--", then 0 guests, 2 badges, 4 chairs, 1 visitor |
 | C2 `badges = 2` | place two badges by the counter | `Reception/BadgeTray`, the badge stand; badges hang on its hooks | (-2.4975, 0.90, -0.95) | three empty hooks |
-| C3 `chairs = 4` | set out four visitor chairs | `Seating/VisitorChair1`-`8` (`guest_armchair`): use the chair on the rug once per chair; use a placed one to put it away | spots in Layout | **1 chair shows** (`VisitorChair1`); `2`-`8` hidden |
+| C3 `chairs = 4` | press E at a chair, type 4 in the input field and confirm | `Seating/VisitorChair1`-`8` (`guest_armchair`, `typed_input`): the typed count sets that many chairs out, in order | spots in Layout | **1 chair shows** (`VisitorChair1`); `2`-`8` hidden |
 | C4 `visitors = 1` | place one visitor sticker | `Reception/VisitorTray`, the sign-in sheet with three dashed circles | (-1.7025, 0.90, -0.95) | three empty circles |
 
 The screen faces +Z, tilted back 30°. In play the camera follows the player at 11.5 m, held inside the room; **C** gives a 21.4 m overview. The count is unobstructed from every work spot; only the open task panel covers it while the player is at the chairs.
@@ -331,7 +331,7 @@ Every group is scaled 1.5 (`Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, x, y, z
 | Group (world origin) | Piece | Scene or model | Asset ID | Purpose | Local position | World centre and extent | Turn | Faces | Collision | Status |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | `Register` (-4.5, 0, -0.95) **amended** | `RegistrationDesk` | `registration_desk.tscn` | FUR-01 variant | carries the station; sage end is an accent | (0, 0, 0) | x -5.7 to -3.3, z -1.37 to -0.53 | 0° | +Z | yes | **move** (amendment) |
-| | `GuestTray` | `registration_monitor.tscn`, prompt "Registration"; no direct child named `Text` | UI-01 | C1 screen | (0.2, 0.6, 0) | (-4.2, 0.90, -0.95) | 0° | +Z, tilted back 30° | front panel only | moves with the group |
+| | `GuestCounter` | `registration_monitor.tscn`, prompt "Registration"; no direct child named `Text` | UI-01 | C1 screen | (0.2, 0.6, 0) | (-4.2, 0.90, -0.95) | 0° | +Z, tilted back 30° | front panel only | moves with the group |
 | | `NumericCounter` | `registration_counter.tscn`, `Text` "--" | UI-02 | the live count | (0.5, 0.856, 0.044) | (-3.75, 1.28, -0.88) | 0° | +Z, tilted | no | moves with the group |
 | `Reception` (-2.1, 0, -0.95) **amended** | `OfficeDesk` | `registration_desk.tscn` | FUR-01 variant | hand-out counter, 0.90 m high, in line with the station | (0, 0, 0) | x -3.3 to -0.9, z -1.37 to -0.53 | **0°** | +Z | yes | **move and turn** (amendment) |
 | | `BadgeTray` | `badge_stand.tscn`, prompt "Badge Stand", floor-owned `Body` (`FrontCollision`) | drop spot | C2 | (-0.265, 0.602, 0) | (-2.4975, 0.903, -0.95) | 0° | +Z | front panel | **move** (amendment, fix round 2) |

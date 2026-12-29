@@ -49,8 +49,8 @@ const COUNTS := {
 }
 
 const TEXTS := {
-	"Props/Register/GuestTray/Title": "REGISTRATION",
-	"Props/Register/GuestTray/Caption": "COUNT",
+	"Props/Register/GuestCounter/Title": "REGISTRATION",
+	"Props/Register/GuestCounter/Caption": "COUNT",
 	"Props/Register/NumericCounter/Text": "--",
 	"Props/Welcome/WelcomeMat/Title": "WELCOME",
 }
@@ -69,18 +69,18 @@ const CHAIR_FACINGS: Array[Vector3] = [
 
 const PROMPT_LABELS := {
 	"Props/Seating/VisitorChair1": "Visitor Chairs",
-	"Props/Register/GuestTray": "Registration",
+	"Props/Register/GuestCounter": "Registration",
 	"Props/Reception/BadgeTray": "Badge Stand",
 	"Props/Reception/VisitorTray": "Sign-in Sheet",
 }
 
 const POSITIONS := {
-	"Props/Register/GuestTray": Vector3(-4.2, 0.90, -0.95),
+	"Props/Register/GuestCounter": Vector3(-4.2, 0.90, -0.95),
 	"Props/Register/NumericCounter": Vector3(-3.75, 1.284, -0.884),
 	"Props/Reception/BadgeTray": Vector3(-2.4975, 0.903, -0.95),
 	"Props/Reception/VisitorTray": Vector3(-1.7025, 0.900, -0.95),
-	"Props/TokenSupply/BadgeToken": Vector3(-3.0975, 0.903, -0.95),
-	"Props/TokenSupply/VisitorToken": Vector3(-1.1025, 0.900, -0.95),
+	"Props/TokenSupply/BadgeToken": Vector3(-3.0975, 0.903, -0.77),
+	"Props/TokenSupply/VisitorToken": Vector3(-1.1025, 0.900, -0.77),
 	"Props/Obstacle/OfficeTrolley": Vector3(-5.9, 0, 1.40),
 	"RoomShellLounge/RunConsole": Vector3(-0.5, 0, 2.9),
 	"Pip": Vector3(0.72, 0, 3.4),
@@ -91,7 +91,7 @@ const POSITIONS := {
 
 ## Boxes that touch by design: panels set 5 mm into the desk they belong to.
 const ALLOWED_OVERLAPS: Array[String] = [
-	"Register/RegistrationDesk+Register/GuestTray",
+	"Register/RegistrationDesk+Register/GuestCounter",
 	"Reception/OfficeDesk+Reception/BadgeTray",
 	"Reception/OfficeDesk+Reception/VisitorTray",
 	"Reception/OfficeDesk+TokenSupply/BadgeToken",
@@ -152,7 +152,7 @@ func _check_nodes(floor_scene: Node, failures: Array[String]) -> void:
 		var node := floor_scene.get_node_or_null(path)
 		if node == null or node.get_meta(&"object_label", "") != PROMPT_LABELS[path]:
 			failures.append("%s should be labelled '%s'" % [path, PROMPT_LABELS[path]])
-	if floor_scene.has_node("Props/Register/GuestTray/Text"):
+	if floor_scene.has_node("Props/Register/GuestCounter/Text"):
 		failures.append("the registration screen must have no Text child, or the count starts at 0")
 	for path: String in ["BadgeTray", "VisitorTray"]:
 		for index in range(1, 4):

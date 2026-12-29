@@ -88,6 +88,7 @@ static func retrace_object_value(
 			actions._get_visual_node(object_id), str(target_value)
 		)
 		actions._apply_value_display(object_id, str(target_value))
+		RoomActionHistory.update_display_counters(actions._display_counters, int(target_value))
 		var counter_detail := (
 			"%s\n └── %s = %s"
 			% [actions._get_object_label(object_id), String(counter_key), str(target_value)]

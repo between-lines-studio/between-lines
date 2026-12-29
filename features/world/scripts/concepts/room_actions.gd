@@ -34,6 +34,8 @@ const INTERACTION := ObjectInteractionType.InteractionType
 const SPARE_PROP_META := &"spare_prop"
 ## Overrides a tray's automatic kind + "s" variable name.
 const VARIABLE_KEY_META := &"variable_key"
+## Makes a prop open the number input instead of acting on E (e.g. chairs that are typed).
+const TYPED_INPUT_META := &"typed_input"
 
 var _concept_registry: ConceptInteractionRegistry = null
 var _interaction_registry: WorldInteractionRegistry = null
@@ -248,10 +250,15 @@ func _refine_interaction_types() -> void:
 	for counter_id: StringName in _counter_mirror_keys:
 		if _get_mirrored_snapshot(counter_id) != null:
 			_interaction_types_by_id[counter_id] = INTERACTION.CHECK_ONLY
+	for prop_id: StringName in _slots_by_id:
+		var node := _get_visual_node(prop_id)
+		if node != null and node.get_meta(TYPED_INPUT_META, false):
+			_interaction_types_by_id[prop_id] = INTERACTION.INPUT_NEEDED
 	if _spare_prop_ids.is_empty():
 		return
 	for prop_id: StringName in _countable_group_by_id:
-		_interaction_types_by_id[prop_id] = INTERACTION.CHECK_AND_CONTAIN
+		if _interaction_types_by_id[prop_id] != INTERACTION.INPUT_NEEDED:
+			_interaction_types_by_id[prop_id] = INTERACTION.CHECK_AND_CONTAIN
 	for store_id in _spare_stores:
 		_interaction_types_by_id[store_id] = INTERACTION.CHECK_AND_CONTAIN
 
@@ -313,6 +320,8 @@ func reset_room_objects() -> void:
 
 
 func set_counter_value(counter_id: StringName, next_value: int) -> bool:
+	if _countable_group_by_id.has(counter_id):
+		return RoomChairSupply.set_chair_count(self, counter_id, next_value)
 	var snapshot := _concept_registry.get_concept_snapshot(counter_id)
 	if snapshot == null or _get_mirrored_snapshot(counter_id) != null:
 		return false
@@ -322,6 +331,7 @@ func set_counter_value(counter_id: StringName, next_value: int) -> bool:
 	_history.push_state(before_state)
 	RoomActionHistory.set_counter_label_text(_get_visual_node(counter_id), str(next_value))
 	_apply_value_display(counter_id, str(next_value))
+	RoomActionHistory.update_display_counters(_display_counters, next_value)
 	var detail := (
 		"%s\n └── %s = %d"
 		% [_get_object_label(counter_id), String(snapshot.concept_key), next_value]
