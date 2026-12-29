@@ -1,0 +1,94 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://features/ui/scripts/ui/hud/action_order_sidebar.gd" id="1_script"]
+[ext_resource type="FontFile" path="res://features/ui/assets/fonts/fredoka.ttf" id="2_fredoka"]
+[ext_resource type="FontFile" path="res://features/ui/assets/fonts/nunito.ttf" id="3_nunito"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_card"]
+bg_color = Color(0.96, 0.93, 0.85, 0.96)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.35, 0.2, 0.09, 0.9)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_header"]
+content_margin_left = 14.0
+content_margin_top = 10.0
+content_margin_right = 14.0
+content_margin_bottom = 10.0
+bg_color = Color(0.24, 0.14, 0.07, 0.96)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+
+[node name="ActionOrderSidebar" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+anchor_left = 0.72
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 64.0
+offset_right = -16.0
+offset_bottom = -16.0
+mouse_filter = 2
+script = ExtResource("1_script")
+
+[node name="Card" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_card")
+
+[node name="Outer" type="VBoxContainer" parent="Card"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Header" type="PanelContainer" parent="Card/Outer"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_header")
+
+[node name="Title" type="Label" parent="Card/Outer/Header"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.98, 0.94, 0.86, 1)
+theme_override_fonts/font = ExtResource("2_fredoka")
+theme_override_font_sizes/font_size = 20
+text = "Action Order"
+
+[node name="BodyMargin" type="MarginContainer" parent="Card/Outer"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+
+[node name="BodyStack" type="VBoxContainer" parent="Card/Outer/BodyMargin"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="EmptyLabel" type="Label" parent="Card/Outer/BodyMargin/BodyStack"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.45, 0.36, 0.28, 1)
+theme_override_fonts/font = ExtResource("3_nunito")
+theme_override_font_sizes/font_size = 15
+text = "No actions yet"
+
+[node name="Scroll" type="ScrollContainer" parent="Card/Outer/BodyMargin/BodyStack"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="StepsList" type="VBoxContainer" parent="Card/Outer/BodyMargin/BodyStack/Scroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6

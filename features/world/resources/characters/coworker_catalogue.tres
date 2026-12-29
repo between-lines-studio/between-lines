@@ -1,8 +1,8 @@
-[gd_resource type="Resource" script_class="CoworkerCatalogue" format=3]
+[gd_resource type="Resource" script_class="CoworkerCatalogue" format=3 uid="uid://20tidwik2why"]
 
-[ext_resource type="Script" path="res://features/world/scripts/characters/coworker_avoided_look.gd" id="1_hlffk"]
-[ext_resource type="Script" path="res://features/world/scripts/characters/coworker_catalogue.gd" id="2_tw7tv"]
-[ext_resource type="Script" path="res://features/world/scripts/characters/coworker_style.gd" id="3_kkfyh"]
+[ext_resource type="Script" uid="uid://d0frmli6b1qis" path="res://features/world/scripts/characters/coworker_avoided_look.gd" id="1_hlffk"]
+[ext_resource type="Script" uid="uid://4v5biri00nut" path="res://features/world/scripts/characters/coworker_catalogue.gd" id="2_tw7tv"]
+[ext_resource type="Script" uid="uid://cknwv78g6u8j0" path="res://features/world/scripts/characters/coworker_style.gd" id="3_kkfyh"]
 
 [sub_resource type="Resource" id="Resource_xsyu3"]
 resource_name = "Red tie on a brick shirt"

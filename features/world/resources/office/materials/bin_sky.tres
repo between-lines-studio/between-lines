@@ -1,0 +1,6 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://cqdc7i3ab44gx"]
+
+[resource]
+resource_name = "bin_sky"
+albedo_color = Color(0.561, 0.69, 0.816, 1)
+roughness = 0.9

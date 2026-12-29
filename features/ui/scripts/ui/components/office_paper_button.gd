@@ -1,3 +1,4 @@
+@tool
 class_name OfficePaperButton
 extends Button
 
@@ -7,6 +8,7 @@ extends Button
 ## This script only picks the variation for the button's role and layout, keeps text and icon
 ## size in step with large_text, and draws what a theme can't: the two focus rings (a 2 px ink
 ## line inside a 3 px tape ring), an unread badge and a state word at the right edge.
+## It is a @tool script, so scenes show the button in the editor.
 
 signal activated(action: StringName)
 signal click_requested
@@ -81,6 +83,8 @@ static var _icons: Dictionary[StringName, Texture2D] = {}
 
 ## The content margins a subclass asked for (content_margins), as last applied.
 var _margins := Vector2(-1.0, -1.0)
+## True while the editor saves the scene.
+var _saving := false
 
 
 ## The icon's texture, or null for an empty or unknown name.
@@ -111,8 +115,18 @@ func _ready() -> void:
 func _notification(what: int) -> void:
 	# OfficeUiStyle.apply_large_text changes the font size override, which lands here; the
 	# icon and any subclass margins follow it.
-	if what == NOTIFICATION_THEME_CHANGED and is_node_ready():
+	if not is_node_ready():
+		return
+	if what == NOTIFICATION_THEME_CHANGED and not _saving:
 		_fit_to_text_size()
+	# _ready sets the text and icon sizes; keep them out of the scene the editor saves.
+	elif what == NOTIFICATION_EDITOR_PRE_SAVE:
+		_saving = true
+		OfficeUiStyle.clear_text(self)
+		remove_theme_constant_override(&"icon_max_width")
+	elif what == NOTIFICATION_EDITOR_POST_SAVE:
+		_saving = false
+		OfficeUiStyle.style_text_size(self, text_size)
 
 
 ## True while large_text has scaled the caption up.

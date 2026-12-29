@@ -9,7 +9,7 @@ Use this self-contained skill for any visual creation or adaptation for BETWEEN 
 
 ## Visual identity
 
-Between Lines is a warm, storybook office where code is made tangible through office work. The dominant scene style is a compact, readable, low-poly 3D office with simplified geometry, warm wood, terracotta and honey floors, dark walnut trim, cream paper, and soft amber light. Characters are friendly small paper-doll/chibi figures with clear silhouettes, expressive faces, simple clothing, and restrained outlines. Keep props recognizable at gameplay camera distance; use purposeful wear and handcrafted details sparingly.
+Between Lines is a warm, storybook office where code is made tangible through office work. The dominant scene style is a compact, readable, low-poly 3D office with simplified geometry, warm wood, terracotta and honey floors, dark walnut trim, cream paper, and soft amber light. Characters are friendly small chibi layered cardboard figures with clear silhouettes, expressive faces, simple clothing, and restrained outlines. Keep props recognizable at gameplay camera distance; use purposeful wear and handcrafted details sparingly.
 
 The interface is a legible office workstation layered over the world: dark brown panels, cream text and paper, muted tan controls, teal information/action controls, and yellow tape highlights. It should feel tactile and administrative, not like a generic sci-fi HUD. UI and world share warm materials, dark ink outlines, soft down-right shadows, and compact rounded forms, while maintaining contrast and clear separation.
 
@@ -17,7 +17,7 @@ Promotional/title art may use deep indigo night, glowing golden paths, a large d
 
 ## Shader direction
 
-Use shaders as a restrained extension of the established materials and lighting. The supplied project examples use soft contact shadows for paper-doll characters, broad warm lamp pools, a shared intro grade, and layered sky/window views with clouds, weather, city lights, and parallax. Preserve these roles: ambient world shaders establish time/weather, soft shadows ground cutouts and props, and the intro grade is a scene-level treatment rather than a default filter for every screen.
+Use shaders as a restrained extension of the established materials and lighting. The supplied project examples use soft contact shadows for the characters, broad warm lamp pools, a shared intro grade, and layered sky/window views with clouds, weather, city lights, and parallax. Preserve these roles: ambient world shaders establish time/weather, soft shadows ground cutouts and props, and the intro grade is a scene-level treatment rather than a default filter for every screen.
 
 Keep normal office materials matte and readable. Shader color, grain, dither, outlines, or glow must support the kraft, paper, wood, ink, and brass palette rather than wash it out. Avoid strong distortion, noisy animated textures, conspicuous scanlines, neon rims, or effects that compete with faces, labels, code, or interaction states. Prefer a static material or authored texture when it gives the same result more simply. Animated effects should be subtle, purposeful, and stable at the intended camera distance.
 

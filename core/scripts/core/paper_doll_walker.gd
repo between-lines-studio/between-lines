@@ -14,6 +14,8 @@ const IDLE_ANIMATION := &"idle"
 @export_range(0.1, 3.0, 0.05) var walk_animation_speed := 1.3
 ## How far the flat cutout turns toward its sideways heading. Below 90 so it never goes edge-on.
 @export_range(0.0, 80.0, 1.0) var side_turn_degrees := 24.0
+## Face the actual heading instead of side_turn_degrees; for modelled 3D figures, not flat cards.
+@export var turn_to_heading := false
 @export_range(1.0, 30.0, 0.5) var turn_speed := 12.0
 ## Closest this character lets another character's feet come to its own, in metres.
 @export_range(0.0, 1.0, 0.01) var personal_space := 0.4
@@ -40,6 +42,7 @@ var _animated := false
 
 
 func _ready() -> void:
+	CardboardThickness.thicken_visual(_visual)
 	# The GLB clips import as one-shots.
 	for animation_name: StringName in [WALK_ANIMATION, IDLE_ANIMATION]:
 		if not _animation_player.has_animation(animation_name):
@@ -158,6 +161,10 @@ func _hold_rest_pose() -> void:
 
 
 func _face(direction: Vector2) -> void:
+	if turn_to_heading:
+		# The front faces +Z, so toward the camera (+y) is 0 and away is PI.
+		_target_yaw = atan2(direction.x, direction.y)
+		return
 	var side_turn := signf(direction.x) * deg_to_rad(side_turn_degrees)
 	_target_yaw = PI - side_turn if direction.y < 0.0 else side_turn
 

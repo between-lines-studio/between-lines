@@ -1,3 +1,4 @@
+@tool
 class_name OfficeControlHints
 extends GridContainer
 
@@ -73,9 +74,10 @@ func _ready() -> void:
 
 
 func _notification(what: int) -> void:
-	# The keyboard layout may change while the game runs; relabel the physical keys.
+	# The keyboard layout may change while the game runs; relabel the physical keys. Deferred:
+	# the tree is busy sending this notification, so adding or removing children now fails.
 	if what == NOTIFICATION_APPLICATION_FOCUS_IN and is_node_ready():
-		_rebuild()
+		_rebuild.call_deferred()
 
 
 ## The rows the main menu footer shows (main_menu_rework.md, Footer).

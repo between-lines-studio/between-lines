@@ -10,7 +10,7 @@ description: "Create, prepare, import, organize, and review visual assets for BE
 - [Asset production](references/asset-production.md) covers the request brief, creation method, export preparation, ownership, variations, and completion checks.
 - [Godot integration](references/godot-integration.md) covers Godot 4.7 imports, node selection, SpriteFrames, reusable scenes, materials, and preview validation.
 
-Use this self-contained skill whenever producing, converting, importing, replacing, or validating visual assets for BETWEEN LINES. Its style requirements capture the look shown in the ZIP supplied for this skill's creation: warm storybook office scenes, paper-doll characters, tactile office props, and dark, cream, and gold interface surfaces.
+Use this self-contained skill whenever producing, converting, importing, replacing, or validating visual assets for BETWEEN LINES. Its style requirements capture the look shown in the ZIP supplied for this skill's creation: warm storybook office scenes, chibi 3D toon characters, tactile office props, and dark, cream, and gold interface surfaces.
 
 ## Before production
 

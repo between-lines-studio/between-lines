@@ -9,7 +9,7 @@ BETWEEN LINES sounds like a friendly, busy office built from warm wood, paper, t
 - **Room and movement:** soft shoe steps on tile or carpet, chair creaks, distant coworker murmur, ventilation, clock tick, plant/water details when relevant.
 - **Feedback:** concise, tonal signals layered with recognizable physical sounds such as a stamp, card placement, or small bell.
 
-Keep transients rounded, mids clear, and low end restrained. Use a small family of related tones and room textures rather than many unrelated samples. Sound should support the visual qualities: dark ink outlines, cream paper, warm timber, amber light, and approachable paper-doll characters.
+Keep transients rounded, mids clear, and low end restrained. Use a small family of related tones and room textures rather than many unrelated samples. Sound should support the visual qualities: dark ink outlines, cream paper, warm timber, amber light, and approachable chibi toon characters.
 
 ## Priority and mood
 

@@ -1,6 +1,6 @@
 # Character Audio
 
-Character audio should make coworkers feel present without turning the office into a crowd scene. The reference characters are compact, expressive paper-cutout employees, so vocal and movement sounds should be warm, small, and stylized rather than realistic or theatrical.
+Character audio should make coworkers feel present without turning the office into a crowd scene. The reference characters are compact, expressive chibi toon employees, so vocal and movement sounds should be warm, small, and stylized rather than realistic or theatrical.
 
 ## Voices and speech
 

@@ -17,6 +17,10 @@ const STATE_COLORS := {
 	INDICATOR_STATE.ERROR: Color(0.95, 0.30, 0.28, 0.95),
 }
 
+const OPERATION_READOUT_DURATION := 1.45
+const OPERATION_READOUT_RISE := 0.36
+const OPERATION_READOUT_OFFSET_Y := 0.34
+
 @export var object_slot: InteractableObjectSlot
 @export var outline_thickness: float = 0.045
 @export var outline_alpha_min: float = 0.22
@@ -28,6 +32,12 @@ const STATE_COLORS := {
 var _outline_material: StandardMaterial3D = null
 var _outline_base_color: Color = STATE_COLORS[INDICATOR_STATE.FOCUSED]
 var _prompt_label: Label3D = null
+var _operation_label: Label3D = null
+var _operation_elapsed: float = 0.0
+var _operation_active: bool = false
+var _operation_base_color: Color = Color(1.0, 0.96, 0.78, 1.0)
+var _operation_last_text: String = ""
+var _value_display: String = ""
 var _fade_time: float = 0.0
 var _is_fading: bool = false
 
@@ -45,14 +55,27 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
-	if not _is_fading or _outline_material == null:
-		return
-	_fade_time += delta * outline_fade_speed
-	var wave := 0.5 + 0.5 * sin(_fade_time)
-	var alpha := lerpf(outline_alpha_min, outline_alpha_max, wave)
-	_outline_material.albedo_color = Color(
-		_outline_base_color.r, _outline_base_color.g, _outline_base_color.b, alpha
-	)
+	if _is_fading and _outline_material != null:
+		_fade_time += delta * outline_fade_speed
+		var wave := 0.5 + 0.5 * sin(_fade_time)
+		var alpha := lerpf(outline_alpha_min, outline_alpha_max, wave)
+		_outline_material.albedo_color = Color(
+			_outline_base_color.r, _outline_base_color.g, _outline_base_color.b, alpha
+		)
+
+	if _operation_active and _operation_label != null:
+		_operation_elapsed += delta
+		var progress := clampf(_operation_elapsed / OPERATION_READOUT_DURATION, 0.0, 1.0)
+		_operation_label.position = Vector3(
+			0.0, prompt_height + OPERATION_READOUT_OFFSET_Y + progress * OPERATION_READOUT_RISE, 0.0
+		)
+		var alpha := 1.0 - maxf(0.0, (progress - 0.55) / 0.45)
+		_operation_label.modulate = Color(
+			_operation_base_color.r, _operation_base_color.g, _operation_base_color.b, alpha
+		)
+		if progress >= 1.0:
+			_operation_active = false
+			_operation_label.visible = false
 
 
 func _resolve_slot() -> InteractableObjectSlot:
@@ -82,6 +105,52 @@ func _build_indicator_nodes() -> void:
 	_prompt_label.no_depth_test = true
 	_prompt_label.visible = show_prompt_when_idle
 	add_child(_prompt_label)
+
+	_build_operation_label()
+
+
+func show_operation_readout(
+	operation_text: String, tint: Color = Color(1.0, 0.96, 0.78, 1.0)
+) -> void:
+	_operation_last_text = operation_text
+	if _operation_label == null or operation_text.is_empty():
+		return
+	_operation_base_color = tint
+	_operation_elapsed = 0.0
+	_operation_active = true
+	_operation_label.text = operation_text
+	_operation_label.position = Vector3(0.0, prompt_height + OPERATION_READOUT_OFFSET_Y, 0.0)
+	_operation_label.modulate = Color(tint.r, tint.g, tint.b, 1.0)
+	_operation_label.visible = true
+
+
+func get_last_operation_text() -> String:
+	return _operation_last_text
+
+
+func _build_operation_label() -> void:
+	_operation_label = Label3D.new()
+	_operation_label.name = "OperationReadoutLabel"
+	_operation_label.position = Vector3(0.0, prompt_height + OPERATION_READOUT_OFFSET_Y, 0.0)
+	_operation_label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	_operation_label.font_size = 20
+	_operation_label.outline_size = 5
+	_operation_label.outline_modulate = Color(0.12, 0.10, 0.09, 0.95)
+	_operation_label.no_depth_test = true
+	_operation_label.render_priority = 3
+	_operation_label.visible = false
+	add_child(_operation_label)
+
+
+func set_value_display(value_text: String) -> void:
+	_value_display = value_text
+	var slot_resolved := _resolve_slot()
+	if slot_resolved != null and slot_resolved.get_last_indicator_snapshot() != null:
+		_on_indicator_visual_updated(slot_resolved.get_last_indicator_snapshot())
+
+
+func get_value_display() -> String:
+	return _value_display
 
 
 func _on_indicator_visual_updated(snapshot: InteractionIndicatorSnapshot) -> void:
@@ -114,9 +183,9 @@ func _format_world_prompt(snapshot: InteractionIndicatorSnapshot) -> String:
 		return "Locked - %s" % reason
 	if snapshot.indicator_state == INDICATOR_STATE.IN_USE:
 		return "In use - %s" % label_display
-	if snapshot.prompt_input_hint.is_empty():
-		return label_display
-	return "[%s] %s" % [snapshot.prompt_input_hint, label_display]
+	if not _value_display.is_empty():
+		return "%s: %s" % [label_display, _value_display]
+	return label_display
 
 
 func _apply_visual_root_outline(tint: Color, enabled: bool) -> void:
