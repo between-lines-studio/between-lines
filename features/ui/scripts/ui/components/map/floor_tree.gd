@@ -9,8 +9,9 @@ signal selected(stop: FloorStop, challenge: int)
 signal confirmed(stop: FloorStop)
 
 const SCROLL_TIME := 0.18
-const RING_MARGIN := Vector2(8.0, 8.0)
-const LOCKED_BRANCH := Color(1.0, 1.0, 1.0, 0.45)
+
+## The tint of a branch to a floor that can't be entered yet.
+@export var locked_branch_tint: Color
 
 var reduce_motion := false
 
@@ -39,7 +40,7 @@ func show_progress(profile: PlayerProfile) -> void:
 	for stop: FloorStop in _floors.get_children():
 		stop.show_state(_state_of(profile, stop.floor_number, next_up))
 		var branch: Line2D = _branches.get_child(stop.floor_number - 1)
-		branch.modulate = Color.WHITE if stop.can_enter() else LOCKED_BRANCH
+		branch.modulate = Color.WHITE if stop.can_enter() else locked_branch_tint
 
 
 func focus_floor(floor_number: int) -> void:
@@ -85,8 +86,8 @@ func _on_stop_selected(challenge: int, stop: FloorStop) -> void:
 		_open_stop = stop
 		stop.set_open(true, not reduce_motion)
 	var rect := stop.open_rect(challenge)
-	_ring.size = rect.size + RING_MARGIN * 2.0
-	_ring.global_position = stop.global_position + rect.position - RING_MARGIN
+	_ring.size = rect.size
+	_ring.global_position = stop.global_position + rect.position
 	if not OfficeUiStyle.pointer_mode():
 		scroll_to(stop, true)
 	selected.emit(stop, challenge)

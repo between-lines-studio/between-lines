@@ -267,7 +267,7 @@ The level map's lift ride (`docs/ux/level_map.md`, "Lift ride") instances `eleva
 | Rule | |
 | --- | --- |
 | Placement | both are modelled in `elevator.glb`'s coordinates (car centred at x -7.695, z 0.9; doors at x -7.0), so they drop in at the origin with no offset |
-| Materials | reused existing materials only, kept inside the `.glb` like the elevator's: `Office_Elevator*` (`Frame`, `Brass`, `Indicator`, `Amber`, `Door`, `Shaft`), plus `Office_FloorTileLight`, `Office_Walls`, `Office_Trim` and `Office_UpperWalls` for the landing corridor. Their textures are embedded, so the corridor uses the Blender colours, not the room `.tres` files |
+| Materials | the cardboard parts use `Office_Lift*` (`Door`, `Car`, `Frame` with `office_corrugated`; `Brass` with `office_paper_grain`), UV-mapped at 1.1 per metre like the room walls. On import they are replaced by the `.tres` files of the same name in `resources/office/materials/`, so change colours there and keep the Blender ones in step. The rest stay inside the `.glb`: `Office_Elevator*` (`Indicator`, `Amber`, `Glass`, `Shaft`, `Number`, `NumberDark`), plus `Office_FloorTileLight`, `Office_Walls`, `Office_Trim` and `Office_UpperWalls` for the landing corridor, which uses the Blender colours, not the room `.tres` files. `lift_ride.tscn` sets the same `Office_Lift*.tres` files, plus `CarCeiling`, `CarFloor`, `Carpet` and `CarpetInner`, on its `elevator.glb` parts |
 | Edges | every piece keeps the "Soft structural edges" bevel (width 0.03 or 0.3 × its thinnest side, 3 segments) |
 | No text | the indicator number and the landing number are `Label3D`s added in Godot |
 
@@ -278,18 +278,20 @@ The level map's lift ride (`docs/ux/level_map.md`, "Lift ride") instances `eleva
 | `Header` | 0.06 × 0.30 × 1.60 at (-7.22, 2.22, 0.90) | static; the inside face over the doors, in front of the lintel, covering the top 8 cm of the leaves |
 | `Header_IndicatorWindow` | 0.012 × 0.20 × 0.36 at (-7.256, 2.22, 0.90) | static; the floor number `Label3D` goes 1 cm in front of it (x about -7.272) |
 | `Header_ArrowPlate` | 0.012 × 0.20 × 0.14 at (-7.256, 2.22, 0.59) | static dark backing (`Office_ElevatorIndicator`), so the lit amber arrows stand out |
-| `Header_ArrowUp`, `Header_ArrowDown` | 0.08 wide × 0.06 tall triangles at y 2.265 and 2.175 | material swaps on and off (`Office_ElevatorAmber` when lit) |
+| `Header_ArrowUp`, `Header_ArrowDown` | 0.08 wide × 0.06 tall triangles at y 2.265 and 2.175 | material swaps on and off (`Office_ElevatorArrowOff.tres`, or `Office_ElevatorLit.tres` when lit) |
 | `ButtonPanel` | 0.24 × 0.60 × 0.04 at (-7.32, 1.20, 1.64) | static; on the right-hand side wall next to the doors |
-| `ButtonPanel_Button01`-`30` (no `25`), `ButtonPanel_ButtonG`, `ButtonPanel_ButtonB1` | radius 0.018, 3 columns × 11 rows, 0.07 × 0.05 apart, bottom-up and left to right as seen from inside: B1, G, 1-24, 26-30 (Floor 25 is B1) | floors `Office_ElevatorIndicator`, G and B1 `Office_ElevatorAmber`. Named by their text: `lift_ride.gd` adds each number as a `Label3D` (`ButtonText<text>`, cream on dark, ink on amber) and lights the target floor's button with the lit-arrow material from the cut-in until arrival |
+| `ButtonPanel_Button01`-`30` (no `25`), `ButtonPanel_ButtonG`, `ButtonPanel_ButtonB1` | radius 0.018, 3 columns × 11 rows, 0.07 × 0.05 apart, bottom-up and left to right as seen from inside: B1, G, 1-24, 26-30 (Floor 25 is B1) | floors `Office_ElevatorIndicator`, G and B1 `Office_ElevatorAmber`. Named by their text. Their numbers are the `ButtonPanel_Number*` meshes below; `lift_ride.gd` lights the target floor's button with `Office_ElevatorLit.tres` from the cut-in until arrival |
 | `ButtonPanel_Upper` | 0.24 × 0.22 × 0.03 at (-7.32, 1.64, 1.645), above the floor buttons | static brass plate with `ButtonPanel_SpeakerSlot00`-`03` (grille), `ButtonPanel_ButtonAlarm` (amber) and `ButtonPanel_KeySwitch` with `ButtonPanel_KeySlot` |
 | `ButtonPanel_Lower` | 0.24 × 0.20 × 0.03 at (-7.32, 0.77, 1.645), below the floor buttons | static brass plate with `ButtonPanel_ButtonDoorOpen` / `ButtonPanel_ButtonDoorClose` and their amber `ButtonPanel_Glyph*` triangles (◀▶, ▶◀) |
 | `Handrail_Left`, `Handrail_Right` | radius 0.019 brass bars at y 0.95, 5.5 cm off each side wall, on `Handrail_*Bracket00`-`01` | static; same height as the elevator's back `Elevator_CarRail`; the right one stops before the button panel |
-| `Wall_PanelLeftLower`, `Wall_PanelRight*` | 1 cm raised panels (`Office_ElevatorDoor`), upper y 1.10-2.22 (right wall only) and lower y 0.26-0.82 | static |
-| `Window_WallBelow`, `Window_WallAbove`, `Window_WallBack`, `Window_WallFront` | the left car wall rebuilt around a 0.85 × 1.02 opening (x -8.10 to -7.25, y 1.08-2.10), `Office_ElevatorCar` | static; replace `elevator.glb`'s `Elevator_CarSide01`, which `lift_ride.gd` hides |
+| `Wall_PanelLeftLower`, `Wall_PanelRight*` | 1 cm raised panels (`Office_LiftDoor`), upper y 1.10-2.22 (right wall only) and lower y 0.26-0.82 | static |
+| `Window_WallBelow`, `Window_WallAbove`, `Window_WallBack`, `Window_WallFront` | the left car wall rebuilt around a 0.85 × 1.02 opening (x -8.10 to -7.25, y 1.08-2.10), `Office_LiftCar` | static; replace `elevator.glb`'s `Elevator_CarSide01`, which `lift_ride.tscn` hides |
 | `Window_FrameTop`, `Window_FrameBack`, `Window_FrameFront`, `Window_Mullion`, `Window_Sill`, `Window_Glass` | 4 cm dark frame, centre mullion, brass sill, `Office_ElevatorGlass` pane | static; the city behind is the `OutsideView` quad and `lift_outside_view.gdshader`, not part of the model |
 | `Wall_KickPlateLeft`, `Wall_KickPlateRight` | 1.11 × 0.15 brass plates at the foot of each side wall | static |
 | `Wall_CapacityPlate`, `Wall_CapacityPlateInset` | 0.16 × 0.10 brass plate on the right wall at (-7.58, 1.62) | static; its "8 PERSONS / 630 KG" text is the `CapacityText` `Label3D` in `lift_ride.tscn` |
 | `Ceiling_CameraBase`, `Ceiling_CameraDome` | radius 0.05 base and 0.04 dome in the front-left ceiling corner | static |
+
+The button numbers are `ButtonPanel_Number01`-`30` (no `25`), `ButtonPanel_NumberG` and `ButtonPanel_NumberB1`: flat Fredoka meshes 1.5 mm in front of the buttons, 11 mm tall, unlit, cream (`Office_ElevatorNumber`) or dark on the amber G and B1 (`Office_ElevatorNumberDark`, also used while a button is lit). If you move a button in Blender, move its number too.
 
 There are no `PocketCover` meshes: from the ride camera, fully open leaves end up entirely behind the jambs and car walls.
 
@@ -309,7 +311,7 @@ There are no `PocketCover` meshes: from the ride camera, fully open leaves end u
 | `Landing_CorridorBaseboard` | 0.02 × 0.10 × 2.60 on the back wall (`Office_Trim`) | slides with the band |
 | `Landing_CorridorCeiling` | 1.00 × 0.04 × 2.68 at y 2.77 (`Office_UpperWalls`) | slides with the band |
 
-The `elevator.glb` door leaves are solid boxes with the glass on their outside face, so the band cannot be seen through closed doors from inside the car.
+The car door leaves are solid boxes with the glass on their outside face, so the band cannot be seen through closed doors from inside the car.
 
 Wall decor follows the Between Lines demo's back-wall layout. Sign text is a `Label3D` in the room shell scenes, not part of the mesh; each floor sets its own text.
 
@@ -429,7 +431,7 @@ The floor, wall and window modules (`floor` and every `walls_*` and `windows_*` 
 
 | Topic | Rule |
 | --- | --- |
-| Which models | `floor`, `walls_*` and `windows_*` extract their materials here (`materials/extract=1` in each `.glb.import`). The elevator and every decor model keep their materials inside the `.glb`, so change those in Blender. Any material that ends up in a room model is extracted here too, even a decor-style one such as an LED; keep glowing details in decor models |
+| Which models | `floor`, `walls_*` and `windows_*` extract their materials here (`materials/extract=1` in each `.glb.import`). The elevator and every decor model keep their materials inside the `.glb` (the lift ride's car uses the `Office_Lift*.tres` files), so change those in Blender. Any material that ends up in a room model is extracted here too, even a decor-style one such as an LED; keep glowing details in decor models |
 | Source of truth | the `.tres` files. A re-export from Blender does not overwrite them, so change a material's texture, roughness or base color in its `.tres`. Floor themes still recolor them at runtime. |
 | What they add to the `.glb` | the Godot-only settings below; their colors, textures and roughness match the `.glb` |
 | Anisotropic filtering | `Office_FloorTileLight`, `Office_FloorTileDark`, `Office_Walls`, `Office_Wainscot` and `Office_Pilaster` use **Linear Mipmap Anisotropic**. It keeps the floor checker and paper grain sharp at the camera's steep angle. Everything else keeps the default **Linear Mipmaps**. |

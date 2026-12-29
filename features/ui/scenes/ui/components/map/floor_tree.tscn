@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://d8jemgeqi3u2" path="res://features/ui/scripts/ui/components/map/floor_tree.gd" id="1"]
 [ext_resource type="Texture2D" uid="uid://dqol2p5l0jre6" path="res://features/ui/assets/ui/map/ledger_rule.png" id="ledger"]
-[ext_resource type="PackedScene" path="res://features/ui/scenes/ui/components/map/floor_stop.tscn" id="left"]
+[ext_resource type="PackedScene" path="res://features/ui/scenes/ui/components/map/floor_stop_left.tscn" id="left"]
 [ext_resource type="Texture2D" uid="uid://b875xow0dglsq" path="res://features/ui/assets/ui/map/level_map_hub.svg" id="lobby"]
 [ext_resource type="PackedScene" path="res://features/ui/scenes/ui/components/map/floor_stop_right.tscn" id="right"]
 [ext_resource type="Texture2D" uid="uid://dogkaar1tilpi" path="res://features/ui/assets/ui/map/ring_focus.png" id="ring"]
@@ -25,6 +25,7 @@ offset_bottom = 600.0
 theme = ExtResource("theme")
 horizontal_scroll_mode = 0
 script = ExtResource("1")
+locked_branch_tint = Color(1, 1, 1, 0.45)
 
 [node name="Canvas" type="Control" parent="." unique_id=319848111]
 custom_minimum_size = Vector2(776, 4220)
@@ -586,9 +587,22 @@ offset_bottom = 170.0
 floor_number = 30
 came_from = 29
 
-[node name="SelectionRing" type="TextureRect" parent="Canvas" unique_id=1417217489]
+[node name="SelectionRing" type="Control" parent="Canvas" unique_id=1417217489]
 unique_name_in_owner = true
 layout_mode = 0
+mouse_filter = 2
+
+[node name="Picture" type="TextureRect" parent="Canvas/SelectionRing"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -8.0
+offset_top = -8.0
+offset_right = 8.0
+offset_bottom = 8.0
+grow_horizontal = 2
+grow_vertical = 2
 mouse_filter = 2
 texture = ExtResource("ring")
 expand_mode = 1

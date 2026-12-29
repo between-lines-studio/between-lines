@@ -175,9 +175,10 @@ vec3 facade(float lx, float ny, float column, vec3 body) {
 	return pane_color(column * 13.0 + storey * 7.1 + cell * 1.7, lit_share, fy, body);
 }
 
-void fragment() {
-	float x = local_pos.x * SCALE;
-	float y = local_pos.y * SCALE + STREET_DROP;
+// The whole view at one point of the quad.
+vec3 view_at(vec2 p, float time) {
+	float x = p.x * SCALE;
+	float y = p.y * SCALE + STREET_DROP;
 
 	// Sky, with a paper sun and its soft glow.
 	float sky_y = y + height * SKY_RATE;
@@ -187,7 +188,7 @@ void fragment() {
 	paint(color, sun_d, sun, 0.12);
 
 	// Clouds, at most one per cell and never crossing its edge, shaded underneath.
-	vec2 cp = vec2(x + TIME * cloud_drift, y + height * CLOUD_RATE);
+	vec2 cp = vec2(x + time * cloud_drift, y + height * CLOUD_RATE);
 	vec2 cc = floor(cp / CLOUD_CELL);
 	float ch = cc.x * 7.3 + cc.y * 13.7;
 	if (cc.y >= 1.0 && hash(ch) < 0.55) {
@@ -339,5 +340,16 @@ void fragment() {
 		}
 	}
 
-	ALBEDO = color;
+	return color;
+}
+
+// Averages four points inside each pixel, so the keylines have smooth edges.
+void fragment() {
+	vec2 dx = dFdx(local_pos);
+	vec2 dy = dFdy(local_pos);
+	ALBEDO = 0.25 * (
+			view_at(local_pos + 0.125 * dx + 0.375 * dy, TIME)
+			+ view_at(local_pos - 0.375 * dx + 0.125 * dy, TIME)
+			+ view_at(local_pos - 0.125 * dx - 0.375 * dy, TIME)
+			+ view_at(local_pos + 0.375 * dx - 0.125 * dy, TIME));
 }

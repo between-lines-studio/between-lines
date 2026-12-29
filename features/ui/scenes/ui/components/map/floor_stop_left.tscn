@@ -137,7 +137,7 @@ _data = {
 &"open": SubResource("open")
 }
 
-[node name="FloorStop" type="Control" groups=["map_theme"]]
+[node name="FloorStopLeft" type="Control" groups=["map_theme"]]
 layout_mode = 3
 anchors_preset = 0
 offset_right = 72.0

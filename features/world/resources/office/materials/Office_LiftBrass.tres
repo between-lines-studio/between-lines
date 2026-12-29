@@ -1,0 +1,10 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://dhceq2twnein0"]
+
+[ext_resource type="Texture2D" uid="uid://6mrnhwn70nr5" path="res://features/world/assets/environments/office/textures/office_paper_grain.png" id="1_vdxsf"]
+
+[resource]
+resource_name = "Office_LiftBrass"
+albedo_color = Color(0.7882353, 0.63529414, 0.2901961, 1)
+albedo_texture = ExtResource("1_vdxsf")
+roughness = 0.95
+texture_filter = 5

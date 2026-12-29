@@ -1,0 +1,6 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://ckdhptvy0x2io"]
+
+[resource]
+resource_name = "Office_ElevatorArrowOff"
+albedo_color = Color(0.22745098, 0.16470589, 0.101960786, 1)
+roughness = 0.9

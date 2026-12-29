@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://ni6i7x334jum"]
+
+[resource]
+resource_name = "Office_ElevatorLit"
+albedo_color = Color(1, 0.706, 0.227, 1)
+emission_enabled = true
+emission = Color(1, 0.706, 0.227, 1)
+emission_energy_multiplier = 1.4

@@ -1,0 +1,10 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://cgrwx2mies0nj"]
+
+[ext_resource type="Texture2D" uid="uid://um0o2u53ut0g" path="res://features/world/assets/environments/office/textures/office_corrugated.png" id="1_d1jrf"]
+
+[resource]
+resource_name = "Office_LiftFrame"
+albedo_color = Color(0.2088, 0.1737, 0.1473, 1)
+albedo_texture = ExtResource("1_d1jrf")
+roughness = 0.95
+texture_filter = 5

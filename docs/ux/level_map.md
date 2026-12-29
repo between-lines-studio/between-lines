@@ -29,7 +29,7 @@ There are no chapters, no overview zoom and no key card.
 | --- | --- |
 | `features/ui/scenes/ui/menus/level_map.tscn` + `level_map.gd` | The whole screen: joins the board, card, buttons and lift ride |
 | `components/map/floor_tree.tscn` + `floor_tree.gd` | The board: where every floor and branch is, and scrolling |
-| `components/map/floor_stop.tscn` + `floor_stop.gd` | One floor with its challenges on the left, reused for every floor. Its `open` animation opens the dots |
+| `components/map/floor_stop_left.tscn` + `floor_stop.gd` | One floor with its challenges on the left, reused for every floor. Its `open` animation opens the dots |
 | `components/map/floor_stop_right.tscn` | The same floor with its challenges on the right |
 | `components/map/floor_card.tscn` + `floor_card.gd` | The SELECTED FLOOR card |
 | `components/map/lift_ride_host.tscn` + `lift_ride_host.gd` | Plays the lift ride and loads the floor meanwhile |
@@ -117,11 +117,10 @@ I inspected it in Godot. It contains:
 - the indicator panel. The floor number is the amber `ElevatorFloorNumber` `Label3D` from the room
   shells.
 
-The materials are the shared `Office_Elevator*` set. A lift-shaft view from outside was rejected:
-it shows mostly empty shaft and the player never sees the car they will step out of.
+A lift-shaft view from outside was rejected: it shows mostly empty shaft and the player never sees the car they will step out of.
 
 - **Scene:** `features/world/scenes/office/lift_ride.tscn`, owned by world. It is a `Node3D` that
-  instances `elevator.glb` unchanged, plus the new interior pieces below. It has its own
+  instances `elevator.glb` unchanged, plus the interior pieces below. It has its own
   `Camera3D` and light. `lift_ride_host.tscn` plays it on top of the map and removes it afterwards.
 - **Camera** (checked in renders from `lift_ride.tscn` at 1280×720): x -8.15 (0.08 m from the back
   wall), height **1.40 m**, z 0.9, facing the doors, pitched **up 7°**, vertical FOV **84**. During
@@ -133,13 +132,22 @@ it shows mostly empty shaft and the player never sees the car they will step out
   travel sway, hum and bumps, and the stop jolt at ARRIVE before the doors open. All of it is on
   the `ShakePivot` parent, so it never touches this pitch tween. With `reduce_motion` the doors stay closed, the tilt does not happen, and there is
   no shake.
-- **Travel cue:** the car doors in `elevator.glb` are opaque from inside, so nothing is seen
+- **Look:** the car uses the same cardboard as the rooms, at the same size. The `Office_Lift*.tres`
+  materials put `office_corrugated.png` on the doors, walls, frame and ceiling, and
+  `office_paper_grain.png` on the brass, floor and carpet. `lift_ride.tscn` sets them on the parts of
+  `elevator.glb`, so the elevators on the floors keep their own look.
+  `RideViewport` smooths edges with 4x MSAA, and the window shader
+  averages four points per pixel. After changing the car's look, re-render `lift_background.webp`
+  (1920x1080, doors shut at G, camera pitch 3.5 and yaw 10) so the map still matches.
+- **Travel cue:** the car doors are opaque from inside, so nothing is seen
   passing. Travel is shown by the indicator stepping and the lit arrow (`Header_ArrowUp`, or
   `Header_ArrowDown` for Floor 25, G → B1), plus the motor sound once it exists. The target floor's
   button on the panel lights from the cut-in and goes out on arrival.
+  The button numbers are part of `lift_car_interior.glb`, and the arrow and lit colours are
+  `Office_ElevatorArrowOff.tres` and `Office_ElevatorLit.tres`. The script only picks what is lit.
 - **Side window:** the car's left wall has a glass window (`lift_car_interior.glb`'s `Window_*`
-  pieces), which replaces `elevator.glb`'s `Elevator_CarSide01`; `lift_ride.gd` hides that
-  wall, so `elevator.glb` itself is unchanged. Just behind the glass, the `OutsideView` quad draws a flat city with `lift_outside_view.gdshader`: sky, far and near
+  pieces); `lift_ride.tscn` hides `elevator.glb`'s wall on that side
+  (`Elevator_CarSide01`). Just behind the glass, the `OutsideView` quad draws a flat city with `lift_outside_view.gdshader`: sky, far and near
   blocks with lit windows, the street and the ground under it. Its `height` parameter (metres
   above the street, `LiftFloors.outside_height_for`: floor × 3 m, B1 at −24 m) slides from 0 to the
   target over the travel beat (sine ease), so going up the city drops past the window into sky
@@ -168,7 +176,7 @@ it shows mostly empty shaft and the player never sees the car they will step out
 | --- | --- | --- | --- | --- | --- |
 | 0 | Cut in | 0.20 s | map fades to the car interior, doors open, landing at G, indicator "G" | — | ride plate: "Taking the lift to Floor {n}." (live) and the skip lines |
 | 1 | Doors close | 0.50 s | both leaves slide to centre, ease-in-out | `lift_door_close` | — |
-| 2 | Travel | 1.20 s | doors stay shut; the indicator steps from G to the target and the direction arrow is lit; **start jolt** at the start, then travel sway, hum and bumps on `ShakePivot` (Shake) | `lift_motor_loop` (fades in 0.15 s, out 0.2 s) | indicator |
+| 2 | Travel | 1.20 s | doors stay shut; the indicator steps from G to the target and the direction arrow is lit; **start jolt** at the start, then travel sway, hum and bumps on `ShakePivot` | `lift_motor_loop` (fades in 0.15 s, out 0.2 s) | indicator |
 | 3 | Arrive | 0.30 s | indicator holds the target with its amber ▲/▼ arrow switched off; **stop jolt** at the start, settled within 0.30 s, before the doors open | `lift_ding` | the floor-name plate is already up |
 | 4 | Doors open | 0.40 s | car leaves and the landing's `Landing_DoorBackLeft/Right` slide apart together; the camera tilts down to −12° onto the open doorway and corridor floor | `lift_door_open` | — |
 | 5 | Hand-off | 0.20 s | fade to `ink`, then `FloorEntry.enter` | — | — |
@@ -221,8 +229,8 @@ only when the scene visibly changes". The cues are short, warm and mechanical, n
   in the settings memo (`sfx_volume`, 0-100) applies. At 0 the ride is silent and is still fully
   readable from the picture.
 - No cue may raise its own volume above the bus or bypass it.
-- **Ships silent (decided):** the ride plays each cue only if its file exists, and skips it
-  silently otherwise.
+- **Where they live:** each lift cue is an `AudioStreamPlayer` node in `lift_ride.tscn`;
+  `lift_ride.gd` only times them.
 
 ### Sound is never the only cue
 
@@ -241,12 +249,6 @@ only when the scene visibly changes". The cues are short, warm and mechanical, n
 - Text cues are at least 14 px and stay at most the board's size, and `large_text` applies to the
   plate.
 - The ride never runs for a refused floor, so a locked floor gives no false sense of progress.
-
-## Lift backdrop and arrival intro
-
-Not used any more. The map used to have the 3D lift parked behind it and an intro ride on first
-opening. The code for it (`play_intro`, `set_idle`, `set_backdrop_framing`) is still in
-`lift_ride.gd`, and its full spec is in this file at commit `f8ac9c2`.
 
 ## Open questions
 

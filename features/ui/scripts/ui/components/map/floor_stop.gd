@@ -4,7 +4,7 @@ extends Control
 
 ## One floor on the level map with four dots around it. When the floor is selected the dots open
 ## into its challenges, numbered 1 to 120 like the office memo. The movement is the "open"
-## animation in the scene. floor_stop.tscn has the challenges on the left and
+## animation in the scene. floor_stop_left.tscn has the challenges on the left and
 ## floor_stop_right.tscn on the right. Each state's look is a style
 ## in level_map_theme.tres (FloorOpen, ChallengeOpen, BadgeOpen); this script only picks it.
 

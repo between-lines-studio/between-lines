@@ -1,0 +1,10 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://4yutr85umui"]
+
+[ext_resource type="Texture2D" uid="uid://um0o2u53ut0g" path="res://features/world/assets/environments/office/textures/office_corrugated.png" id="1_m12wt"]
+
+[resource]
+resource_name = "Office_LiftCarCeiling"
+albedo_color = Color(0.3319, 0.2484, 0.1737, 1)
+albedo_texture = ExtResource("1_m12wt")
+roughness = 0.95
+texture_filter = 5

@@ -63,11 +63,10 @@ func _input(event: InputEvent) -> void:
 	if _ending or event.is_echo():
 		return
 	if event.is_action_pressed(&"ui_cancel"):
-		_ride.cancel()
 		close()
 		cancelled.emit()
 	elif event.is_action_pressed(&"ui_accept") or OfficeUiStyle.is_left_press(event):
-		_ride.skip()
+		_ride.stop()
 		_finish()
 
 

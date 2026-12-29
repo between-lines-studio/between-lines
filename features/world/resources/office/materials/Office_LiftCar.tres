@@ -1,0 +1,10 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://cblgtvfpfymt7"]
+
+[ext_resource type="Texture2D" uid="uid://um0o2u53ut0g" path="res://features/world/assets/environments/office/textures/office_corrugated.png" id="1_03d1d"]
+
+[resource]
+resource_name = "Office_LiftCar"
+albedo_color = Color(0.4901, 0.3671, 0.244, 1)
+albedo_texture = ExtResource("1_03d1d")
+roughness = 0.95
+texture_filter = 5

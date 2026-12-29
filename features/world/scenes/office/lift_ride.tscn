@@ -6,6 +6,20 @@
 [ext_resource type="PackedScene" uid="uid://b3gp5mfgxkyju" path="res://features/world/assets/environments/office/modules/lift_shaft_landing.glb" id="4_landing"]
 [ext_resource type="FontFile" uid="uid://dp60b7s3umfia" path="res://features/ui/assets/fonts/fredoka.ttf" id="5_fredoka"]
 [ext_resource type="Shader" uid="uid://behn8b0by2kmo" path="res://features/world/resources/office/lift_outside_view.gdshader" id="6_outside"]
+[ext_resource type="AudioStream" uid="uid://ed3fwf7a88oc" path="res://shared/assets/audio/sfx/lift_door_close.wav" id="7_close"]
+[ext_resource type="AudioStream" uid="uid://vw46gjjixmkj" path="res://shared/assets/audio/sfx/lift_motor_loop.wav" id="8_motor"]
+[ext_resource type="AudioStream" uid="uid://kvbpiytyvv31" path="res://shared/assets/audio/sfx/lift_ding.wav" id="9_ding"]
+[ext_resource type="AudioStream" uid="uid://dlv6m4c4cmlw4" path="res://shared/assets/audio/sfx/lift_door_open.wav" id="10_open"]
+[ext_resource type="Material" uid="uid://ckdhptvy0x2io" path="res://features/world/resources/office/materials/Office_ElevatorArrowOff.tres" id="11_arrow"]
+[ext_resource type="Material" uid="uid://ni6i7x334jum" path="res://features/world/resources/office/materials/Office_ElevatorLit.tres" id="12_lit"]
+[ext_resource type="Material" uid="uid://cgrwx2mies0nj" path="res://features/world/resources/office/materials/Office_LiftFrame.tres" id="14_frame"]
+[ext_resource type="Material" uid="uid://dhceq2twnein0" path="res://features/world/resources/office/materials/Office_LiftBrass.tres" id="15_brass"]
+[ext_resource type="Material" uid="uid://dr8gwsakatybi" path="res://features/world/resources/office/materials/Office_LiftDoor.tres" id="16_door"]
+[ext_resource type="Material" uid="uid://kc34ajxmsgql" path="res://features/world/resources/office/materials/Office_LiftCarFloor.tres" id="17_carfloor"]
+[ext_resource type="Material" uid="uid://dj3p65nbxod2p" path="res://features/world/resources/office/materials/Office_LiftCarpet.tres" id="18_carpet"]
+[ext_resource type="Material" uid="uid://d2h1qqrr1vsb5" path="res://features/world/resources/office/materials/Office_LiftCarpetInner.tres" id="19_carpetinner"]
+[ext_resource type="Material" uid="uid://cblgtvfpfymt7" path="res://features/world/resources/office/materials/Office_LiftCar.tres" id="20_car"]
+[ext_resource type="Material" uid="uid://4yutr85umui" path="res://features/world/resources/office/materials/Office_LiftCarCeiling.tres" id="21_carceiling"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_outside"]
 render_priority = 0
@@ -47,10 +61,81 @@ tonemap_mode = 2
 
 [node name="LiftRide" type="Node3D" unique_id=494984163]
 script = ExtResource("1_ride")
+lit_material = ExtResource("12_lit")
 
 [node name="Elevator" parent="." unique_id=510565866 instance=ExtResource("2_elevator")]
 
+[node name="Elevator_ElevatorJamb" parent="Elevator" index="0" unique_id=1457442185]
+surface_material_override/0 = ExtResource("14_frame")
+
+[node name="Elevator_ElevatorJambTrim" parent="Elevator" index="1" unique_id=1296171993]
+surface_material_override/0 = ExtResource("15_brass")
+
+[node name="Elevator_ElevatorJamb_001" parent="Elevator" index="2" unique_id=1345041747]
+surface_material_override/0 = ExtResource("14_frame")
+
+[node name="Elevator_ElevatorJambTrim_001" parent="Elevator" index="3" unique_id=1488174591]
+surface_material_override/0 = ExtResource("15_brass")
+
+[node name="Elevator_ElevatorLintel" parent="Elevator" index="4" unique_id=1965951264]
+surface_material_override/0 = ExtResource("14_frame")
+
+[node name="Elevator_ElevatorDoorLeaf" parent="Elevator" index="5" unique_id=1075848237]
+surface_material_override/0 = ExtResource("16_door")
+
+[node name="Elevator_ElevatorDoorEdgeTrim" parent="Elevator" index="7" unique_id=58488145]
+surface_material_override/0 = ExtResource("15_brass")
+
+[node name="Elevator_ElevatorDoorEdgeTrim_001" parent="Elevator" index="8" unique_id=2028201992]
+surface_material_override/0 = ExtResource("15_brass")
+
+[node name="Elevator_ElevatorDoorLeaf_001" parent="Elevator" index="9" unique_id=1867837821]
+surface_material_override/0 = ExtResource("16_door")
+
+[node name="Elevator_ElevatorDoorEdgeTrim_002" parent="Elevator" index="11" unique_id=687822040]
+surface_material_override/0 = ExtResource("15_brass")
+
+[node name="Elevator_ElevatorDoorEdgeTrim_003" parent="Elevator" index="12" unique_id=1326371133]
+surface_material_override/0 = ExtResource("15_brass")
+
+[node name="Elevator_ElevatorCallPlate" parent="Elevator" index="14" unique_id=1298120831]
+surface_material_override/0 = ExtResource("15_brass")
+
+[node name="Elevator_ElevatorThreshold" parent="Elevator" index="16" unique_id=1574433817]
+surface_material_override/0 = ExtResource("15_brass")
+
+[node name="Elevator_CarFloor" parent="Elevator" index="17" unique_id=111653824]
+surface_material_override/0 = ExtResource("17_carfloor")
+
+[node name="Elevator_CarCarpet" parent="Elevator" index="18" unique_id=2034108073]
+surface_material_override/0 = ExtResource("18_carpet")
+
+[node name="Elevator_CarCarpetInner" parent="Elevator" index="19" unique_id=926423246]
+surface_material_override/0 = ExtResource("19_carpetinner")
+
+[node name="Elevator_CarBack" parent="Elevator" index="20" unique_id=560086029]
+surface_material_override/0 = ExtResource("20_car")
+
+[node name="Elevator_CarSide00" parent="Elevator" index="21" unique_id=1385951686]
+surface_material_override/0 = ExtResource("20_car")
+
+[node name="Elevator_CarSide01" parent="Elevator" index="22" unique_id=2069528407]
+visible = false
+surface_material_override/0 = ExtResource("20_car")
+
+[node name="Elevator_CarCeiling" parent="Elevator" index="23" unique_id=1910577551]
+surface_material_override/0 = ExtResource("21_carceiling")
+
+[node name="Elevator_CarRail" parent="Elevator" index="25" unique_id=2095230671]
+surface_material_override/0 = ExtResource("15_brass")
+
 [node name="LiftCarInterior" parent="." unique_id=137254360 instance=ExtResource("3_interior")]
+
+[node name="Header_ArrowUp" parent="LiftCarInterior" index="3" unique_id=1204048160]
+surface_material_override/0 = ExtResource("11_arrow")
+
+[node name="Header_ArrowDown" parent="LiftCarInterior" index="4" unique_id=805293575]
+surface_material_override/0 = ExtResource("11_arrow")
 
 [node name="LiftShaftLanding" parent="." unique_id=913182911 instance=ExtResource("4_landing")]
 
@@ -116,3 +201,26 @@ omni_range = 1.6
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=533261136]
 environment = SubResource("Environment_ride")
+
+[node name="LiftDoorClose" type="AudioStreamPlayer" parent="." unique_id=1701009944]
+unique_name_in_owner = true
+stream = ExtResource("7_close")
+bus = &"SFX"
+
+[node name="LiftMotorLoop" type="AudioStreamPlayer" parent="." unique_id=1868986819]
+unique_name_in_owner = true
+stream = ExtResource("8_motor")
+bus = &"SFX"
+
+[node name="LiftDing" type="AudioStreamPlayer" parent="." unique_id=841410925]
+unique_name_in_owner = true
+stream = ExtResource("9_ding")
+bus = &"SFX"
+
+[node name="LiftDoorOpen" type="AudioStreamPlayer" parent="." unique_id=1731051703]
+unique_name_in_owner = true
+stream = ExtResource("10_open")
+bus = &"SFX"
+
+[editable path="Elevator"]
+[editable path="LiftCarInterior"]
