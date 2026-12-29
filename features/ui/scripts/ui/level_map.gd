@@ -12,6 +12,8 @@ const LOAD_ERROR_NOTE := "That floor's files are missing. Try another floor."
 
 var _profile: PlayerProfile
 var _selected: FloorStop
+## The challenge to open, 1 to 4. Choosing the floor itself opens its first one.
+var _challenge := 1
 
 @onready var _tree: FloorTree = %FloorTree
 @onready var _card: FloorCard = %FloorCard
@@ -76,6 +78,7 @@ static func large_text_theme() -> Theme:
 
 func _on_floor_selected(stop: FloorStop, challenge: int) -> void:
 	_selected = stop
+	_challenge = maxi(challenge, 1)
 	_go_button.disabled = not stop.can_enter()
 	_card.show_floor(stop, LevelProgress.blocking_floor(_profile, stop.floor_number), challenge)
 
@@ -94,7 +97,7 @@ func _go_to_selected_floor() -> void:
 
 
 func _on_ride_finished(floor_number: int, floor_scene: PackedScene) -> void:
-	if FloorEntry.enter(get_tree(), _profile, floor_number, floor_scene) != OK:
+	if FloorEntry.enter(get_tree(), _profile, floor_number, floor_scene, _challenge) != OK:
 		_ride.close()
 		_card.show_note(LOAD_ERROR_NOTE)
 

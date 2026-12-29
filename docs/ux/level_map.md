@@ -78,7 +78,8 @@ GO TO FLOOR is disabled for a floor that can't be entered, and the card says why
 | Enter, Space, A | Goes to the selected floor |
 | Esc, B | Back to the main menu |
 
-A challenge opens its floor; starting at one challenge isn't possible yet. When the map opens it
+Entering from a challenge opens its floor with that challenge on the office memo (Tab shows the
+memo). Entering from the floor itself opens its first challenge. When the map opens it
 selects the floor just left if it isn't approved yet, otherwise the next floor. The large text
 setting scales the theme's text, and reduced motion turns off the scroll and
 opening animations and shortens the
@@ -255,5 +256,4 @@ only when the scene visibly changes". The cues are short, warm and mechanical, n
 1. **Unlock rule:** floors unlock one after another in `LevelProgress`, which currently opens every
    floor for testing. `FloorDirectory.PREREQUISITES` is only a proposal.
 2. **Progress per challenge:** only whole floors are recorded as approved today.
-3. **Starting at a chosen challenge** isn't possible yet.
-4. **Pause menu:** until one exists, `FloorEntry` watches for Esc or B inside a floor.
+3. **Pause menu:** until one exists, `FloorEntry` watches for Esc or B inside a floor.

@@ -22,6 +22,7 @@ const ROOM_ZOOM_MAX_DISTANCE := 21.4
 const ROOM_HALF_EXTENTS := Vector2(7.5, 5.2)
 
 var floor_number: int = 1
+var challenge_number: int = 1
 var language_id: String = "python"
 
 var _binder: WorldFloorInteractableBinder = WorldFloorInteractableBinder.new()
@@ -46,9 +47,15 @@ var _memo_panel: Control = null
 var _sidebar_open: bool = false
 
 
-func setup(p_floor_root: Node, p_floor_number: int = 1, p_language_id: String = "python") -> void:
+func setup(
+	p_floor_root: Node,
+	p_floor_number: int = 1,
+	p_language_id: String = "python",
+	p_challenge_number: int = 1
+) -> void:
 	_floor_root = p_floor_root
 	floor_number = maxi(p_floor_number, 1)
+	challenge_number = maxi(p_challenge_number, 1)
 	language_id = p_language_id if not p_language_id.is_empty() else "python"
 
 
@@ -206,7 +213,7 @@ func _setup_sidebar_overlay() -> void:
 	if _memo_panel == null:
 		return
 	root_control.add_child(_memo_panel)
-	_memo_panel.call(&"load_challenge", floor_number, 1, language_id)
+	_memo_panel.call(&"load_challenge", floor_number, challenge_number, language_id)
 	if _memo_panel.has_signal(&"action_requested"):
 		_memo_panel.connect(&"action_requested", _on_memo_action_requested)
 	# Start collapsed so player sees the full office floor with hidden cursor.

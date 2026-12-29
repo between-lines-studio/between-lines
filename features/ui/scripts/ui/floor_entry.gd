@@ -4,7 +4,7 @@ extends Node
 ## The menus' one way into a floor. It asks LevelProgress.try_enter, which decides and
 ## changes scene, and remembers the floor so the floor directory can focus it on return.
 ##
-## Until a pause menu exists (level_map.md, open question 4), it also puts a small watcher
+## Until a pause menu exists (level_map.md, open question 3), it also puts a small watcher
 ## on the tree root, outside the current scene: Esc or controller B inside the entered floor
 ## returns to the floor directory. The watcher is root's first child, and Godot delivers
 ## _unhandled_input in reverse tree order, so it sees ui_cancel only after the floor's nodes
@@ -23,6 +23,7 @@ static var last_entered_floor := 0
 ## The scene file this watcher returns from, and whether that scene has loaded yet.
 var _floor_scene := ""
 var _floor_number := 1
+var _challenge_number := 1
 var _language_id := "python"
 var _floor_seen := false
 
@@ -30,9 +31,14 @@ var _floor_seen := false
 ## Enters floor_number for profile through LevelProgress.try_enter and returns its result.
 ## On OK the scene is changing and the Esc watcher is in place; on anything else nothing
 ## changed: no scene change, no watcher, last_entered_floor kept. preloaded is the floor's
-## scene loaded ahead (the lift ride preloads it); null loads it from file.
+## scene loaded ahead (the lift ride preloads it); null loads it from file. challenge_number
+## (1 to 4) is the challenge the office memo opens on.
 static func enter(
-	tree: SceneTree, profile: PlayerProfile, floor_number: int, preloaded: PackedScene = null
+	tree: SceneTree,
+	profile: PlayerProfile,
+	floor_number: int,
+	preloaded: PackedScene = null,
+	challenge_number: int = 1
 ) -> Error:
 	var result := LevelProgress.try_enter(tree, profile, floor_number, preloaded)
 	if result != OK:
@@ -43,19 +49,25 @@ static func enter(
 		var profile_lang: Variant = profile.get(&"language")
 		if profile_lang is String and not (profile_lang as String).is_empty():
 			resolved_language = profile_lang as String
-	watch(tree, FloorDirectory.scene_for(floor_number), floor_number, resolved_language)
+	var scene_path := FloorDirectory.scene_for(floor_number)
+	watch(tree, scene_path, floor_number, resolved_language, challenge_number)
 	return OK
 
 
 ## Puts the Esc watcher for scene_path on root, at index 0, at the end of the frame. Any
 ## watcher already there is replaced, so there is never more than one.
 static func watch(
-	tree: SceneTree, scene_path: String, floor_number: int = 1, language_id: String = "python"
+	tree: SceneTree,
+	scene_path: String,
+	floor_number: int = 1,
+	language_id: String = "python",
+	challenge_number: int = 1
 ) -> void:
 	var watcher := FloorEntry.new()
 	watcher.name = WATCHER_NAME
 	watcher._floor_scene = scene_path
 	watcher._floor_number = maxi(floor_number, 1)
+	watcher._challenge_number = maxi(challenge_number, 1)
 	watcher._language_id = language_id if not language_id.is_empty() else "python"
 	_attach.call_deferred(tree.root, watcher)
 
@@ -107,7 +119,7 @@ func _attach_floor_runtime(floor_scene: Node) -> void:
 		return
 	var runtime := FloorSessionRuntime.new()
 	runtime.name = RUNTIME_NODE_NAME
-	runtime.setup(floor_scene, _floor_number, _language_id)
+	runtime.setup(floor_scene, _floor_number, _language_id, _challenge_number)
 	floor_scene.add_child(runtime)
 
 
