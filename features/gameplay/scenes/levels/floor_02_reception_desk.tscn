@@ -84,6 +84,9 @@ interactive_objects = Array[NodePath]([NodePath("Props/Reception/GuestCounter"),
 [node name="RoomShellLounge" parent="." unique_id=356300786 instance=ExtResource("1_room_shell_lounge")]
 room_theme = ExtResource("2_floor_02_reception_desk")
 
+[node name="Floor" parent="RoomShellLounge" index="0" unique_id=1046565696]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0003836155, 0.013261318, -0.007083893)
+
 [node name="Header" parent="RoomShellLounge/Decor/FloorBoard" parent_id_path=PackedInt32Array(356300786, 1384187638) index="3" unique_id=547107837]
 text = "FLOOR 2  ·  RECEPTION DESK"
 font_size = 40

@@ -327,10 +327,16 @@ func _test_floor_1_count_follows_the_challenges() -> void:
 	)
 	actions.use_object(&"guest_counter")
 	_expect(
-		TokenAndTrayActions.pending_count(actions, &"guest_counter")["count"] == 1,
-		"a tap at the registration screen adds a guest"
+		TokenAndTrayActions.pending_count(actions, &"guest_counter")["count"] == 0,
+		"the first tap at the blank registration screen opens it at 0"
 	)
+	_expect(count.text == "0", "the first tap shows 0 on the register at once")
+	actions.use_object(&"guest_counter")
+	_expect(count.text == "1", "a second tap adds a guest and shows 1")
 	actions.apply_history_action(&"undo")
+	_expect(count.text == "0", "undo puts the register back to 0")
+	actions.apply_history_action(&"undo")
+	_expect(count.text == "--", "undoing every tap leaves the register blank again")
 	_expect(
 		TokenAndTrayActions.confirm_count(actions, &"guest_counter") == 0,
 		"undoing the tap leaves 0 guests to confirm"

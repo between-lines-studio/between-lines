@@ -13,7 +13,7 @@ In the challenges a badge is a number. `badges` on Floor 1 is how many badges ar
 ## Interactable item purpose key
 
 - **input_needed:** Opens the numeric input UI so the player can enter and confirm a predicted value.
-- **tap_count:** A counter that adds one on each E, steps back on Z, and takes its value only when E is held to confirm it.
+- **tap_count:** A counter that adds one on each E (a blank one opens at 0 on its first E), steps back on Z, and takes its value only when E is held to confirm it.
 - **check_only:** Inspect or count only; records a check prediction without holding removable items.
 - **check_and_contain:** Holds placed removable items and can also be checked directly (including when empty, e.g., 0 items).
 - **removable:** Picked up and carried by the player to place into containers or stations.
@@ -33,7 +33,7 @@ In the challenges a badge is a number. `badges` on Floor 1 is how many badges ar
 | Objective | Open the visitor register and welcome the first guests.                                 |
 | Concept   | Variables and assignment.                                                               |
 | Props     | Registration screen with a counter, badges, visitor stickers, guest chairs.             |
-| Items and purpose | GuestCounter, the registration screen (tap_count: E adds a guest, Z undoes, holding E confirms the count); NumericCounter (check_only); BadgeTray, VisitorTray (check_and_contain); BadgeToken, VisitorToken (removable, endless_supply); VisitorChair1-8 (check_and_contain: E sets a chair out, holding E confirms the count); RunConsole (run_trigger). |
+| Items and purpose | GuestCounter, the registration screen (tap_count: the first E opens the blank register at 0, each E after adds a guest, Z undoes, holding E confirms the count); NumericCounter (check_only); BadgeTray, VisitorTray (check_and_contain); BadgeToken, VisitorToken (removable, endless_supply); VisitorChair1-8 (check_and_contain: E sets a chair out, holding E confirms the count); RunConsole (run_trigger). |
 | Obstacle  | A delivery trolley blocks the left lift door. The player enters through the right door. |
 
 **Story: Opening Day.** It's opening morning at ByteWorks, and your first day as Operations Manager. A delivery trolley is stuck across the left lift door, so you step out through the right one. Pip is waiting inside to host the guest area and check your work each time you press RUN. A model of the ByteWorks tower stands in the corner, showing the floors you'll climb. The visitor register is blank and the doors open in a few minutes. Get the guest area ready, then welcome the first visitor.

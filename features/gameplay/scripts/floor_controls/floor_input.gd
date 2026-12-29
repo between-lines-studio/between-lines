@@ -193,7 +193,7 @@ static func step_confirm_hold(rt: FloorSessionRuntime, delta: float) -> void:
 		return
 	var tray_id := rt._confirm_hold_tray
 	rt._confirm_hold_tray = &""
-	rt._overlays.hide_hold_progress()
+	rt._overlays.confirm_hold_progress()
 	rt._on_count_confirmed(tray_id)
 
 

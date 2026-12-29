@@ -120,8 +120,7 @@ static func use_tray(actions: RoomConceptActions, tray_id: StringName) -> bool:
 			actions._token_tray_by_id[token_id] = tray_id
 			snap_token_into_tray(actions, token_id, tray_id, placed_list.size() - 1, expected_kind)
 		actions._reset_object_indicator_idle(token_id)
-	actions._apply_value_display(tray_id, str(next_count))
-	RoomActionHistory.update_display_counters(actions._display_counters, next_count)
+	actions._show_value(tray_id, next_count)
 	var variable_name := String(actions._tray_variable_keys_by_id[tray_id])
 	var placed_label := (
 		"%s (x%d)" % [actions._get_object_label(batch[0]), batch.size()]
@@ -212,9 +211,8 @@ static func confirm_count(actions: RoomConceptActions, object_id: StringName) ->
 	if actions.get_prop_role(object_id) == RoomConceptActions.PropRole.COUNTER_DISPLAY:
 		# An untouched counter still shows "--", so confirming 0 must write it.
 		actions._concept_registry.apply_runtime_value(StringName(pending["variable"]), count, true)
-		RoomActionHistory.set_counter_label_text(actions._get_visual_node(object_id), str(count))
-		actions._apply_value_display(object_id, str(count))
-		RoomActionHistory.update_display_counters(actions._display_counters, count)
+		actions._show_value(object_id, count)
+	actions._pulse_value(object_id)
 	var result := "%s = %d" % [pending["variable"], count]
 	var detail := "%s confirmed\n └── %s" % [actions._get_object_label(object_id), result]
 	actions._record_interaction_order(object_id, &"confirm_count", detail)
@@ -233,8 +231,7 @@ static func remove_token_from_tray(
 		remove_last_copy(actions, tray_id)
 	var next_count := placed_list.size()
 	actions._concept_registry.perform_player_action(tray_id, ACTION.SET_VALUE, next_count)
-	actions._apply_value_display(tray_id, str(next_count))
-	RoomActionHistory.update_display_counters(actions._display_counters, next_count)
+	actions._show_value(tray_id, next_count)
 	actions.token_removed.emit(token_id, tray_id, next_count)
 
 

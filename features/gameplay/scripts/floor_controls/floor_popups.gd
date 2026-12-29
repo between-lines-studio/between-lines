@@ -78,6 +78,12 @@ func show_hold_progress(screen_position: Vector2, ratio: float) -> void:
 		_hold_ring.show_at(screen_position, ratio)
 
 
+func confirm_hold_progress() -> void:
+	if _hold_ring != null:
+		var settings := _hold_ring.get_node_or_null(^"/root/UserSettings")
+		_hold_ring.play_confirmed(settings != null and bool(settings.get(&"reduce_motion")))
+
+
 func hide_hold_progress() -> void:
 	if _hold_ring != null:
 		_hold_ring.visible = false

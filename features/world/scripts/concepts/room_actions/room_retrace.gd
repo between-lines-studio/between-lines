@@ -71,8 +71,7 @@ static func retrace_object_value(
 		var tray_snap := actions._concept_registry.get_concept_snapshot(object_id)
 		var registry_key := tray_snap.concept_key if tray_snap != null else variable_key
 		actions._concept_registry.apply_runtime_value(registry_key, placed_list.size(), true)
-		actions._apply_value_display(object_id, str(placed_list.size()))
-		RoomActionHistory.update_display_counters(actions._display_counters, placed_list.size())
+		actions._show_value(object_id, placed_list.size())
 		var tray_label := actions._get_object_label(object_id)
 		var detail := "%s\n └── %s = %d" % [tray_label, String(variable_key), placed_list.size()]
 		actions._record_interaction_order(
@@ -84,11 +83,7 @@ static func retrace_object_value(
 		var counter_snap := actions._concept_registry.get_concept_snapshot(object_id)
 		var counter_key := counter_snap.concept_key if counter_snap != null else object_id
 		actions._concept_registry.apply_runtime_value(counter_key, target_value, true)
-		RoomActionHistory.set_counter_label_text(
-			actions._get_visual_node(object_id), str(target_value)
-		)
-		actions._apply_value_display(object_id, str(target_value))
-		RoomActionHistory.update_display_counters(actions._display_counters, int(target_value))
+		actions._show_value(object_id, int(target_value))
 		var counter_detail := (
 			"%s\n └── %s = %s"
 			% [actions._get_object_label(object_id), String(counter_key), str(target_value)]
@@ -116,7 +111,21 @@ static func capture_state(actions: RoomConceptActions) -> Dictionary:
 		"pending_anchor": actions._pending_group_anchor_id,
 		"pending_count": actions._pending_group_count,
 		"concepts": concept_values,
+		"displays": _capture_displays(actions),
 	}
+
+
+## What each counter shows (its number and its prompt), so undo puts back "--" or a count
+## that only reached the register.
+static func _capture_displays(actions: RoomConceptActions) -> Dictionary:
+	var displays: Dictionary = {}
+	for object_id: StringName in actions._roles_by_id:
+		if actions.get_prop_role(object_id) == RoomConceptActions.PropRole.COUNTER_DISPLAY:
+			displays[object_id] = [
+				RoomActionHistory.get_counter_label_text(actions._get_visual_node(object_id)),
+				actions._get_value_display(object_id),
+			]
+	return displays
 
 
 static func restore_state(actions: RoomConceptActions, state: Dictionary) -> void:
@@ -173,17 +182,13 @@ static func restore_state(actions: RoomConceptActions, state: Dictionary) -> voi
 	for key_var in concepts_saved.keys():
 		var ckey := key_var as StringName
 		actions._concept_registry.apply_runtime_value(ckey, concepts_saved[ckey], true)
-		var csnap := actions._concept_registry.get_concept_snapshot_by_key(ckey)
-		if (
-			csnap != null
-			and (
-				int(actions._roles_by_id.get(csnap.object_id, RoomConceptActions.PropRole.NONE))
-				== RoomConceptActions.PropRole.COUNTER_DISPLAY
-			)
-		):
-			RoomActionHistory.set_counter_label_text(
-				actions._get_visual_node(csnap.object_id), str(concepts_saved[ckey])
-			)
+	var displays_saved: Dictionary = state.get("displays", {})
+	for counter_id: StringName in displays_saved:
+		var shown: Array = displays_saved[counter_id]
+		RoomActionHistory.set_counter_label_text(
+			actions._get_visual_node(counter_id), String(shown[0])
+		)
+		actions._apply_value_display(counter_id, String(shown[1]))
 	actions.held_item_changed.emit(actions.get_held_item_label())
 	actions.recorded_steps_changed.emit(actions.get_recorded_steps())
 	actions.group_count_changed.emit(

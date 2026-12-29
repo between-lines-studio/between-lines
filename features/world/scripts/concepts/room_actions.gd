@@ -300,6 +300,8 @@ func reset_room_objects() -> void:
 	for slot_var in _slots_by_id.keys():
 		var slot_id := slot_var as StringName
 		_reset_object_indicator_idle(slot_id)
+		if get_prop_role(slot_id) == PropRole.COUNTER_DISPLAY:
+			_apply_value_display(slot_id, "")
 		var slot := _slots_by_id[slot_id] as InteractableObjectSlot
 		if slot != null and is_instance_valid(slot):
 			for child in slot.get_children():
@@ -337,9 +339,7 @@ func set_counter_value(counter_id: StringName, next_value: int) -> bool:
 	if not _concept_registry.apply_runtime_value(snapshot.concept_key, next_value, true):
 		return false
 	_history.push_state(before_state)
-	RoomActionHistory.set_counter_label_text(_get_visual_node(counter_id), str(next_value))
-	_apply_value_display(counter_id, str(next_value))
-	RoomActionHistory.update_display_counters(_display_counters, next_value)
+	_show_value(counter_id, next_value)
 	var detail := (
 		"%s\n └── %s = %d"
 		% [_get_object_label(counter_id), String(snapshot.concept_key), next_value]
@@ -444,11 +444,13 @@ func _use_counter_display(counter_id: StringName) -> bool:
 		show_custom_operation(counter_id, copy_label)
 		action_message_emitted.emit(counter_id, copy_detail, false)
 		return true
-	if not _concept_registry.perform_player_action(counter_id, ACTION.INCREMENT):
+	# A blank counter opens at 0 on its first tap; later taps count up from there.
+	if _is_counter_blank(counter_id):
+		_concept_registry.apply_runtime_value(snapshot.concept_key, 0, true)
+	elif not _concept_registry.perform_player_action(counter_id, ACTION.INCREMENT):
 		return false
 	var next_val := int(_concept_registry.get_concept_snapshot(counter_id).value_current)
-	RoomActionHistory.set_counter_label_text(_get_visual_node(counter_id), str(next_val))
-	_apply_value_display(counter_id, str(next_val))
+	_show_value(counter_id, next_val)
 	var step_detail := (
 		"%s updated\n └── %s = %d"
 		% [_get_object_label(counter_id), String(snapshot.concept_key), next_val]
@@ -456,6 +458,12 @@ func _use_counter_display(counter_id: StringName) -> bool:
 	_record_interaction_order(counter_id, &"step_counter", step_detail)
 	show_custom_operation(counter_id, "%s updated" % _get_object_label(counter_id))
 	return true
+
+
+## No number written yet: its own label (if any) is not a number and nothing showed a value.
+func _is_counter_blank(counter_id: StringName) -> bool:
+	var own_text := RoomActionHistory.get_counter_label_text(_get_visual_node(counter_id))
+	return _get_value_display(counter_id).is_empty() and not own_text.is_valid_int()
 
 
 ## The variable a counter display copies on use, or null when it copies nothing.
@@ -540,6 +548,38 @@ func _record_interaction_order(
 	)
 	recorded_steps_changed.emit(get_recorded_steps())
 	return assigned
+
+
+## Writes a prop's number on its own label, its count plate and prompt, and the register.
+func _show_value(object_id: StringName, value: int) -> void:
+	if get_prop_role(object_id) == PropRole.COUNTER_DISPLAY:
+		RoomActionHistory.set_counter_label_text(_get_visual_node(object_id), str(value))
+	_apply_value_display(object_id, str(value))
+	RoomActionHistory.update_display_counters(_display_counters, value)
+
+
+## Pops the numbers a confirm just wrote, so the player sees the value lock in.
+func _pulse_value(object_id: StringName) -> void:
+	var node := _get_visual_node(object_id)
+	var shown: Array[Node3D] = []
+	if node != null:
+		shown.append(node.get_node_or_null(^"CountPlate") as Node3D)
+		if get_prop_role(object_id) == PropRole.COUNTER_DISPLAY:
+			shown.append(node)
+	for counter_node in _display_counters:
+		if counter_node != node and counter_node.name.to_lower() == "numericcounter":
+			shown.append(counter_node)
+	for shown_node in shown:
+		RoomActionHistory.pulse_counter_label(shown_node)
+
+
+func _get_value_display(object_id: StringName) -> String:
+	var slot := _slots_by_id.get(object_id) as InteractableObjectSlot
+	if slot != null and is_instance_valid(slot):
+		for child in slot.get_children():
+			if child is InteractionIndicatorVisual:
+				return (child as InteractionIndicatorVisual).get_value_display()
+	return ""
 
 
 func _apply_value_display(object_id: StringName, value_text: String) -> void:
