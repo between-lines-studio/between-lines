@@ -1,28 +1,68 @@
 class_name LevelProgress
 extends RefCounted
 
-## Decides which floors a profile may enter, and is the only way into a floor. Floor 1 is
-## always open. Floor n opens once floor n - 1 is approved. Reading progress never creates
-## floor records. With no profile, floor 1 is open and every other floor is locked.
+## Decides which floors and levels a profile may enter, and is the only way into a floor.
+## Floor 1 is always open. Floor n opens once floor n - 1 is approved, and a floor's challenges
+## open one after another. dev_access can open more while developing. Reading progress never
+## creates floor records. With no profile, only Level 1 is open.
 
 const SESSION_PATH := ^"/root/ProfileSession"
+const CHALLENGES_PER_FLOOR := 4
+## The approved levels, kept on the profile object until profiles save them. A finished floor is
+## already saved, through complete_floor.
+const LEVELS_META := &"approved_levels"
+
+## Levels opened for development, from dev_access.tres.
+static var dev_access: DevAccess = preload(
+	"res://features/progression/resources/progression/dev_access.tres"
+)
+
+
+## 1 to 120 across the game, as on the office memo: Floor 2's first challenge is 5.
+static func level_number(floor_number: int, challenge: int) -> int:
+	return (floor_number - 1) * CHALLENGES_PER_FLOOR + challenge
+
 
 ## Whether the profile may enter the floor. False for a number outside the FloorDirectory.
-# static func is_unlocked(profile: PlayerProfile, floor_number: int) -> bool:
-# 	if not FloorDirectory.is_valid(floor_number):
-# 		return false
-# 	if floor_number == 1:
-# 		return true
-# 	return is_approved(profile, floor_number - 1)
-
-
-static func is_unlocked(_profile: PlayerProfile, floor_number: int) -> bool:
+static func is_unlocked(profile: PlayerProfile, floor_number: int) -> bool:
 	if not FloorDirectory.is_valid(floor_number):
 		return false
-	return true
+	if floor_number == 1 or is_approved(profile, floor_number - 1):
+		return true
+	for challenge: int in range(1, CHALLENGES_PER_FLOOR + 1):
+		if dev_access.opens_level(level_number(floor_number, challenge)):
+			return true
+	return false
 
 
-## temporary unlocked all levels for testing
+## Whether the profile may play the challenge, 1 to 4: every level before it is approved.
+static func is_level_unlocked(profile: PlayerProfile, floor_number: int, challenge: int) -> bool:
+	if (
+		not FloorDirectory.is_valid(floor_number)
+		or challenge not in range(1, CHALLENGES_PER_FLOOR + 1)
+	):
+		return false
+	if dev_access.opens_level(level_number(floor_number, challenge)):
+		return true
+	if is_approved(profile, floor_number):
+		return true
+	var floor_open := floor_number == 1 or is_approved(profile, floor_number - 1)
+	return floor_open and challenge <= next_challenge(profile, floor_number)
+
+
+## Whether the challenge is approved. Every challenge on an approved floor is.
+static func is_level_approved(profile: PlayerProfile, floor_number: int, challenge: int) -> bool:
+	if is_approved(profile, floor_number):
+		return true
+	return _approved_levels(profile).has(level_number(floor_number, challenge))
+
+
+## The floor's first challenge that isn't approved, or 0 when they all are.
+static func next_challenge(profile: PlayerProfile, floor_number: int) -> int:
+	for challenge: int in range(1, CHALLENGES_PER_FLOOR + 1):
+		if not is_level_approved(profile, floor_number, challenge):
+			return challenge
+	return 0
 
 
 ## Whether the profile has the floor approved. Doesn't create a record.
@@ -114,6 +154,38 @@ static func mark_approved(profile: PlayerProfile, floor_number: int) -> bool:
 	return true
 
 
+## Marks one level approved, which opens the next, and approves the floor once all four are.
+## Doesn't save. Returns false for a null profile or an invalid number.
+static func mark_level_approved(profile: PlayerProfile, floor_number: int, challenge: int) -> bool:
+	if profile == null or not FloorDirectory.is_valid(floor_number):
+		return false
+	if challenge not in range(1, CHALLENGES_PER_FLOOR + 1):
+		return false
+	if not is_level_approved(profile, floor_number, challenge):
+		var levels := _approved_levels(profile)
+		levels.append(level_number(floor_number, challenge))
+		profile.set_meta(LEVELS_META, levels)
+	if next_challenge(profile, floor_number) == 0:
+		mark_approved(profile, floor_number)
+	return true
+
+
+## Call when the player solves a level; FloorEntry.complete_level calls it for the level being
+## played. The fourth one completes and saves the floor. Refuses a locked level with
+## ERR_UNAUTHORIZED, and otherwise returns what complete_floor would.
+static func complete_level(
+	profile: PlayerProfile, floor_number: int, challenge: int, session: Node = null
+) -> Error:
+	if profile == null or not FloorDirectory.is_valid(floor_number):
+		return ERR_INVALID_PARAMETER
+	if not is_level_unlocked(profile, floor_number, challenge):
+		return ERR_UNAUTHORIZED
+	mark_level_approved(profile, floor_number, challenge)
+	if is_approved(profile, floor_number):
+		return complete_floor(profile, floor_number, session)
+	return OK
+
+
 ## Call when every required challenge on the floor is done. Approves the floor on the active
 ## profile and saves it. Refuses, changing nothing, with ERR_INVALID_PARAMETER for an invalid
 ## number or a profile that isn't the session's active one, and ERR_UNCONFIGURED when there
@@ -132,6 +204,10 @@ static func complete_floor(
 	mark_approved(profile, floor_number)
 	var saved: Error = session.call(&"save_active")
 	return saved
+
+
+static func _approved_levels(profile: PlayerProfile) -> Array:
+	return profile.get_meta(LEVELS_META, []) if profile != null else []
 
 
 static func _autoload_session() -> Node:

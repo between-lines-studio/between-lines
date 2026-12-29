@@ -1,0 +1,6 @@
+[gd_resource type="Resource" script_class="DevAccess" format=3 uid="uid://balvcw8r37vyx"]
+
+[ext_resource type="Script" uid="uid://e0a4ej6c4sdl" path="res://features/progression/scripts/progression/dev_access.gd" id="1"]
+
+[resource]
+script = ExtResource("1")

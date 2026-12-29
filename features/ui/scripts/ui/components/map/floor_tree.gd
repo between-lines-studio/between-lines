@@ -9,13 +9,18 @@ signal selected(stop: FloorStop, challenge: int)
 signal confirmed(stop: FloorStop)
 
 const SCROLL_TIME := 0.18
+## How many floors past the next one stay clear of the fog.
+const CLEAR_FLOORS_AHEAD := 2
 
-## The tint of a branch to a floor that can't be entered yet.
+## The tint of a branch to a floor the player hasn't reached yet, and to one in the fog.
 @export var locked_branch_tint: Color
+@export var fog_branch_tint: Color
 
 var reduce_motion := false
 
 var _open_stop: FloorStop
+var _approval: Tween
+var _approval_stops: Array[FloorStop] = []
 
 @onready var _floors: Control = %Floors
 @onready var _branches: Control = %Branches
@@ -38,9 +43,45 @@ func stop_for(floor_number: int) -> FloorStop:
 func show_progress(profile: PlayerProfile) -> void:
 	var next_up := LevelProgress.next_floor(profile)
 	for stop: FloorStop in _floors.get_children():
-		stop.show_state(_state_of(profile, stop.floor_number, next_up))
-		var branch: Line2D = _branches.get_child(stop.floor_number - 1)
-		branch.modulate = Color.WHITE if stop.can_enter() else locked_branch_tint
+		var number := stop.floor_number
+		var state := _state_of(profile, number, next_up)
+		var fogged := (
+			not LevelProgress.is_unlocked(profile, number) and number > next_up + CLEAR_FLOORS_AHEAD
+		)
+		stop.show_progress(state, _challenge_states(profile, number, state), fogged)
+		var branch: Line2D = _branches.get_child(number - 1)
+		if state == FloorStop.State.APPROVED or state == FloorStop.State.NEXT_UP:
+			branch.modulate = Color.WHITE
+		else:
+			branch.modulate = fog_branch_tint if fogged else locked_branch_tint
+	if _open_stop != null:
+		_open_stop.set_open(not _open_stop.is_fogged, false)
+
+
+## The moment after a floor is approved: its stamp lands, the path to the next floor brightens
+## and that floor lights up. next_floor is 0 when there is none.
+func play_approval(approved_floor: int, next_floor: int) -> void:
+	if reduce_motion:
+		return
+	_approval_stops = [stop_for(approved_floor)]
+	_approval_stops[0].play_moment(&"approve")
+	if next_floor == 0:
+		return
+	_approval_stops.append(stop_for(next_floor))
+	_approval_stops[1].play_moment(&"light_up")
+	var branch: Line2D = _branches.get_child(next_floor - 1)
+	branch.modulate = locked_branch_tint
+	_approval = create_tween()
+	_approval.tween_property(branch, ^"modulate", Color.WHITE, 0.3).set_delay(0.25)
+
+
+## Skips to the end of play_approval.
+func finish_approval() -> void:
+	for stop: FloorStop in _approval_stops:
+		stop.finish_moment()
+	_approval_stops.clear()
+	if _approval != null and _approval.is_valid():
+		_approval.custom_step(1.0)
 
 
 func focus_floor(floor_number: int) -> void:
@@ -77,6 +118,25 @@ static func _state_of(profile: PlayerProfile, floor_number: int, next_up: int) -
 	if not LevelProgress.is_unlocked(profile, floor_number):
 		return FloorStop.State.LOCKED
 	return FloorStop.State.NEXT_UP if floor_number == next_up else FloorStop.State.OPEN
+
+
+static func _challenge_states(
+	profile: PlayerProfile, floor_number: int, floor_state: FloorStop.State
+) -> Array[FloorStop.State]:
+	var states: Array[FloorStop.State] = []
+	var next := LevelProgress.next_challenge(profile, floor_number)
+	for challenge: int in range(1, LevelProgress.CHALLENGES_PER_FLOOR + 1):
+		if floor_state == FloorStop.State.NOT_READY:
+			states.append(floor_state)
+		elif LevelProgress.is_level_approved(profile, floor_number, challenge):
+			states.append(FloorStop.State.APPROVED)
+		elif not LevelProgress.is_level_unlocked(profile, floor_number, challenge):
+			states.append(FloorStop.State.LOCKED)
+		elif floor_state == FloorStop.State.NEXT_UP and challenge == next:
+			states.append(FloorStop.State.NEXT_UP)
+		else:
+			states.append(FloorStop.State.OPEN)
+	return states
 
 
 func _on_stop_selected(challenge: int, stop: FloorStop) -> void:

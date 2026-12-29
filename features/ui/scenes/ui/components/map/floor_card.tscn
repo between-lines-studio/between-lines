@@ -5,9 +5,9 @@
 [ext_resource type="Resource" path="res://features/ui/resources/level_tasks.tres" id="tasks"]
 
 [node name="FloorCard" type="PanelContainer" groups=["map_theme"]]
-custom_minimum_size = Vector2(332, 0)
+custom_minimum_size = Vector2(332, 250)
 offset_right = 332.0
-offset_bottom = 224.0
+offset_bottom = 250.0
 mouse_filter = 2
 theme_type_variation = &"FloorCard"
 theme = ExtResource("theme")
@@ -43,8 +43,8 @@ unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"CardTitle"
 text = "Floor name"
-clip_text = true
-text_overrun_behavior = 3
+autowrap_mode = 2
+max_lines_visible = 2
 
 [node name="Tag" type="Button" parent="Column"]
 unique_name_in_owner = true
@@ -54,6 +54,16 @@ focus_mode = 0
 mouse_filter = 2
 theme_type_variation = &"TagOpen"
 text = "OPEN"
+
+[node name="Note" type="Label" parent="Column"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"CardNote"
+accessibility_live = 1
+text = "Why it can't be entered."
+autowrap_mode = 3
+text_overrun_behavior = 3
+max_lines_visible = 5
 
 [node name="Concept" type="Label" parent="Column"]
 unique_name_in_owner = true
@@ -72,16 +82,6 @@ text = "What to do on this level."
 autowrap_mode = 3
 text_overrun_behavior = 3
 max_lines_visible = 3
-
-[node name="Note" type="Label" parent="Column"]
-unique_name_in_owner = true
-layout_mode = 2
-theme_type_variation = &"CardBody"
-accessibility_live = 1
-text = "Why it can't be entered."
-autowrap_mode = 3
-text_overrun_behavior = 3
-max_lines_visible = 5
 
 [node name="TapeHolder" type="Control" parent="."]
 layout_mode = 2

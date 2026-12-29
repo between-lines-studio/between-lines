@@ -26,7 +26,7 @@ stream = ExtResource("click")
 bus = &"SFX"
 
 [node name="LiftBackground" type="TextureRect" parent="."]
-self_modulate = Color(0.6, 0.55, 0.5, 1)
+self_modulate = Color(0.42, 0.38, 0.35, 1)
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -182,14 +182,19 @@ theme_override_constants/margin_bottom = 24
 [node name="Column" type="VBoxContainer" parent="Rail/Margin"]
 layout_mode = 2
 mouse_filter = 2
-theme_override_constants/separation = 0
+theme_override_constants/separation = 28
 
-[node name="StampHolder" type="Control" parent="Rail/Margin/Column"]
+[node name="Header" type="VBoxContainer" parent="Rail/Margin/Column"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="StampHolder" type="Control" parent="Rail/Margin/Column/Header"]
 custom_minimum_size = Vector2(0, 32)
 layout_mode = 2
 mouse_filter = 2
 
-[node name="Stamp" type="PanelContainer" parent="Rail/Margin/Column/StampHolder"]
+[node name="Stamp" type="PanelContainer" parent="Rail/Margin/Column/Header/StampHolder"]
 layout_mode = 0
 offset_left = 0
 offset_top = 0
@@ -200,71 +205,46 @@ pivot_offset = Vector2(72, 15)
 mouse_filter = 2
 theme_type_variation = &"BrandStamp"
 
-[node name="Text" type="Label" parent="Rail/Margin/Column/StampHolder/Stamp"]
+[node name="Text" type="Label" parent="Rail/Margin/Column/Header/StampHolder/Stamp"]
 layout_mode = 2
 theme_type_variation = &"BrandText"
 text = "BYTEWORKS INC."
 
-[node name="TitleGap" type="Control" parent="Rail/Margin/Column"]
-custom_minimum_size = Vector2(0, 12)
-layout_mode = 2
-mouse_filter = 2
-
-[node name="Title" type="Label" parent="Rail/Margin/Column"]
+[node name="Title" type="Label" parent="Rail/Margin/Column/Header"]
 layout_mode = 2
 theme_type_variation = &"RailTitle"
 text = "FLOOR DIRECTORY"
 
-[node name="HeadingGap" type="Control" parent="Rail/Margin/Column"]
-custom_minimum_size = Vector2(0, 24)
-layout_mode = 2
-mouse_filter = 2
-
-[node name="HeadingRow" type="HBoxContainer" parent="Rail/Margin/Column"]
-layout_mode = 2
-mouse_filter = 2
-
-[node name="Heading" type="Label" parent="Rail/Margin/Column/HeadingRow"]
-layout_mode = 2
-size_flags_horizontal = 3
-theme_type_variation = &"RailHeading"
-text = "SELECTED FLOOR"
-
-[node name="ApprovedCount" type="Label" parent="Rail/Margin/Column/HeadingRow"]
+[node name="ApprovedCount" type="Label" parent="Rail/Margin/Column/Header"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"RailCount"
 text = "0 of 30 approved"
 
-[node name="CardGap" type="Control" parent="Rail/Margin/Column"]
-custom_minimum_size = Vector2(0, 16)
-layout_mode = 2
-mouse_filter = 2
-
-[node name="FloorCard" parent="Rail/Margin/Column" instance=ExtResource("card")]
-unique_name_in_owner = true
-layout_mode = 2
-
-[node name="Spacer" type="Control" parent="Rail/Margin/Column"]
-custom_minimum_size = Vector2(0, 16)
+[node name="Selected" type="VBoxContainer" parent="Rail/Margin/Column"]
 layout_mode = 2
 size_flags_vertical = 3
 mouse_filter = 2
+theme_override_constants/separation = 12
 
-[node name="GoButton" type="Button" parent="Rail/Margin/Column"]
+[node name="Heading" type="Label" parent="Rail/Margin/Column/Selected"]
+layout_mode = 2
+theme_type_variation = &"RailHeading"
+text = "SELECTED FLOOR"
+
+[node name="FloorCard" parent="Rail/Margin/Column/Selected" instance=ExtResource("card")]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+
+[node name="GoButton" type="Button" parent="Rail/Margin/Column/Selected"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 60)
 layout_mode = 2
 mouse_default_cursor_shape = 2
-theme_type_variation = &"MapRailButton"
+theme_type_variation = &"MapGoButton"
 text = "GO TO FLOOR"
 icon = ExtResource("go")
 alignment = 0
-
-[node name="ButtonGap" type="Control" parent="Rail/Margin/Column"]
-custom_minimum_size = Vector2(0, 12)
-layout_mode = 2
-mouse_filter = 2
 
 [node name="BackButton" type="Button" parent="Rail/Margin/Column"]
 unique_name_in_owner = true
@@ -283,7 +263,7 @@ layout_mode = 1
 
 [connection signal="selected" from="Board/Column/FloorTree" to="." method="_on_floor_selected"]
 [connection signal="confirmed" from="Board/Column/FloorTree" to="." method="_on_floor_confirmed"]
-[connection signal="pressed" from="Rail/Margin/Column/GoButton" to="." method="_go_to_selected_floor"]
+[connection signal="pressed" from="Rail/Margin/Column/Selected/GoButton" to="." method="_go_to_selected_floor"]
 [connection signal="pressed" from="Rail/Margin/Column/BackButton" to="." method="_on_back_pressed"]
 [connection signal="finished" from="LiftRideHost" to="." method="_on_ride_finished"]
 [connection signal="cancelled" from="LiftRideHost" to="." method="_on_ride_cancelled"]

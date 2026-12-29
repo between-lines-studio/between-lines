@@ -10,9 +10,13 @@ const MainMenu := preload("res://features/ui/scripts/ui/main_menu.gd")
 const MAP_THEME := preload("res://features/ui/resources/themes/level_map_theme.tres")
 const LOAD_ERROR_NOTE := "That floor's files are missing. Try another floor."
 
+## The floor being played, if it wasn't approved yet when the player entered it, otherwise 0.
+## The map celebrates it if it is approved on return.
+static var _floor_in_progress := 0
+
 var _profile: PlayerProfile
 var _selected: FloorStop
-## The challenge to open, 1 to 4. Choosing the floor itself opens its first one.
+## The challenge to open, 1 to 4. Choosing the floor itself opens its next one.
 var _challenge := 1
 
 @onready var _tree: FloorTree = %FloorTree
@@ -31,16 +35,18 @@ func _ready() -> void:
 	_show_hints()
 	_settings.connect(&"setting_changed", _on_setting_changed)
 	_apply_settings()
-	_tree.show_progress(_profile)
-	_approved_count.text = (
-		"%d of %d approved" % [LevelProgress.approved_count(_profile), FloorDirectory.count()]
-	)
+	_show_progress()
 	# The board has its size only after the first layout.
 	await get_tree().process_frame
 	_tree.focus_floor(first_floor(_profile, FloorEntry.last_entered_floor))
+	if LevelProgress.is_approved(_profile, _floor_in_progress):
+		_tree.play_approval(_floor_in_progress, LevelProgress.next_floor(_profile))
+	_floor_in_progress = 0
 
 
 func _input(event: InputEvent) -> void:
+	if event.is_pressed():
+		_tree.finish_approval()
 	OfficeUiStyle.track_focus_ring(event, get_tree())
 	var device := MainMenu.input_device_of(event)
 	if device != OfficeControlHints.InputDevice.NONE:
@@ -52,6 +58,26 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed(&"ui_cancel"):
 		get_viewport().set_input_as_handled()
 		_on_back_pressed()
+
+
+## Developer keys, never in a release build: F9 opens or locks every level, F10 opens or locks the
+## selected level, F11 approves it. They last until the game closes.
+func _unhandled_key_input(event: InputEvent) -> void:
+	if not OS.is_debug_build() or not event.is_pressed() or event.is_echo():
+		return
+	var access := LevelProgress.dev_access
+	match (event as InputEventKey).keycode:
+		KEY_F9:
+			access.unlock_all = not access.unlock_all
+		KEY_F10:
+			access.toggle_level(_selected.level_number(_challenge))
+		KEY_F11:
+			LevelProgress.mark_level_approved(_profile, _selected.floor_number, _challenge)
+		_:
+			return
+	_show_progress()
+	var focused := _selected.buttons.find(get_viewport().gui_get_focus_owner())
+	_on_floor_selected(_selected, maxi(focused, 0))
 
 
 ## The floor to select on opening: the one just left if it isn't approved yet, otherwise the
@@ -76,10 +102,19 @@ static func large_text_theme() -> Theme:
 	return large
 
 
+func _show_progress() -> void:
+	_tree.show_progress(_profile)
+	_approved_count.text = (
+		"%d of %d approved" % [LevelProgress.approved_count(_profile), FloorDirectory.count()]
+	)
+
+
 func _on_floor_selected(stop: FloorStop, challenge: int) -> void:
 	_selected = stop
-	_challenge = maxi(challenge, 1)
-	_go_button.disabled = not stop.can_enter()
+	_challenge = challenge
+	if challenge == 0:
+		_challenge = maxi(LevelProgress.next_challenge(_profile, stop.floor_number), 1)
+	_go_button.disabled = not stop.can_enter(_challenge)
 	_card.show_floor(stop, LevelProgress.blocking_floor(_profile, stop.floor_number), challenge)
 
 
@@ -89,6 +124,8 @@ func _on_floor_confirmed(_stop: FloorStop) -> void:
 
 func _go_to_selected_floor() -> void:
 	_click.play()
+	if not _selected.can_enter(_challenge):
+		return
 	match LevelProgress.check_entry(_profile, _selected.floor_number):
 		OK:
 			_ride.start(_selected.floor_number, _tree.reduce_motion, _joypad_hints.visible)
@@ -100,6 +137,8 @@ func _on_ride_finished(floor_number: int, floor_scene: PackedScene) -> void:
 	if FloorEntry.enter(get_tree(), _profile, floor_number, floor_scene, _challenge) != OK:
 		_ride.close()
 		_card.show_note(LOAD_ERROR_NOTE)
+	elif not LevelProgress.is_approved(_profile, floor_number):
+		_floor_in_progress = floor_number
 
 
 func _on_ride_cancelled() -> void:

@@ -26,6 +26,7 @@ theme = ExtResource("theme")
 horizontal_scroll_mode = 0
 script = ExtResource("1")
 locked_branch_tint = Color(1, 1, 1, 0.45)
+fog_branch_tint = Color(1, 1, 1, 0.2)
 
 [node name="Canvas" type="Control" parent="." unique_id=319848111]
 custom_minimum_size = Vector2(776, 4220)
@@ -290,21 +291,22 @@ joint_mode = 2
 antialiased = true
 
 [node name="Lobby" type="TextureRect" parent="Canvas" unique_id=1982743536]
+self_modulate = Color(0.74, 0.7, 0.64, 1)
 layout_mode = 0
-offset_left = 328.0
-offset_top = 4010.0
-offset_right = 448.0
-offset_bottom = 4130.0
+offset_left = 342.0
+offset_top = 4024.0
+offset_right = 434.0
+offset_bottom = 4116.0
 mouse_filter = 2
 texture = ExtResource("lobby")
 expand_mode = 1
 
 [node name="Plate" type="PanelContainer" parent="Canvas/Lobby" unique_id=66188446]
 layout_mode = 0
-offset_left = 12.0
-offset_top = 116.0
-offset_right = 108.0
-offset_bottom = 144.0
+offset_left = -2.0
+offset_top = 94.0
+offset_right = 94.0
+offset_bottom = 122.0
 mouse_filter = 2
 theme_type_variation = &"HubPlate"
 
@@ -313,6 +315,26 @@ layout_mode = 2
 theme_type_variation = &"HubPlateText"
 text = "LOBBY"
 horizontal_alignment = 1
+
+[node name="SelectionRing" type="Control" parent="Canvas" unique_id=1417217489]
+unique_name_in_owner = true
+layout_mode = 0
+mouse_filter = 2
+
+[node name="Picture" type="TextureRect" parent="Canvas/SelectionRing"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -8.0
+offset_top = -8.0
+offset_right = 8.0
+offset_bottom = 8.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("ring")
+expand_mode = 1
 
 [node name="Floors" type="Control" parent="Canvas" unique_id=1295256505]
 unique_name_in_owner = true
@@ -586,23 +608,3 @@ offset_right = 424.0
 offset_bottom = 170.0
 floor_number = 30
 came_from = 29
-
-[node name="SelectionRing" type="Control" parent="Canvas" unique_id=1417217489]
-unique_name_in_owner = true
-layout_mode = 0
-mouse_filter = 2
-
-[node name="Picture" type="TextureRect" parent="Canvas/SelectionRing"]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -8.0
-offset_top = -8.0
-offset_right = 8.0
-offset_bottom = 8.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-texture = ExtResource("ring")
-expand_mode = 1

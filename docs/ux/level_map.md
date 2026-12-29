@@ -11,17 +11,43 @@ or next, and what each floor teaches.
 
 ## What is on screen
 
-- **Left:** the SELECTED FLOOR card, GO TO FLOOR and BACK. The card reads top to bottom: floor number
-  and level number, room name, state, concept, what to do. A last line appears only when the floor
-  can't be entered, and says why.
+- **Left:** the title and approved count, then the SELECTED FLOOR card with GO TO FLOOR right under
+  it. BACK is alone at the bottom. The card reads top to bottom: floor number and level number, room name, state, why it
+  can't be entered (only then, in red), concept, what to do. Its minimum height keeps
+  GO TO FLOOR in one place for nearly every floor.
 - **Right:** one scrolling board. The tree starts at the lobby and climbs to Floor 30. Floors 1-9,
   14, 18, 25, 26 and 28-30 are the main trunk; 10-13, 15-17, 19-24 and 27 are side branches.
   Every floor has four dots beside it. Selecting the floor opens them into its four challenges, and
   the floor that was open closes. The challenges are numbered 1 to 120, the same as on the office
-  memo.
+  memo, and climb from bottom to top like the floors.
 - The branches are only a drawing. They don't decide what is unlocked.
 
 There are no chapters, no overview zoom and no key card.
+
+## Hierarchy
+
+**What the player should notice, in order:**
+
+1. The next level and GO TO FLOOR.
+2. The selected floor's room name and state.
+3. The bright path and approved floors.
+4. Locked floors, the lobby, BACK, the title and the key hints.
+
+Yellow means "next", "selected" or "go", and nothing else on the board or buttons uses it. Red is only
+for the line that says why a floor can't be entered. Keep the room name the biggest text.
+
+**What is drawn on top of what.** Godot draws nodes in tree order, so a lower node covers a higher one.
+There is no `z_index`; keep it that way, because it would also draw over the lift ride.
+
+| Scene | From back to front |
+| --- | --- |
+| `level_map.tscn` | LiftBackground, Board, Rail, LiftRideHost |
+| `floor_tree.tscn` | Ledger, Branches, Lobby, SelectionRing, Floors |
+| `floor_stop_left.tscn` | Challenges, Backing, Floor, Badge, NextUpFlag |
+
+**How the left side is built.** `Header`, then `Selected` (heading, card and GO TO FLOOR), then
+BackButton. `Selected` takes the free height, which pushes BACK to the bottom. The containers'
+separation makes the gaps, so there are no empty spacer nodes.
 
 ## Files
 
@@ -55,7 +81,7 @@ that touch it. **To change a look,** edit the style in the theme.
 
 `FloorTree` works out each floor's state and `FloorStop` picks the matching theme styles
 (`Floor…`, `Challenge…`, `Badge…`, `Tag…`). Each state also has its own badge and word, so colour is
-never the only sign. The challenges show their floor's state until progress is saved per challenge.
+never the only sign.
 
 | State | When | Can enter |
 | --- | --- | --- |
@@ -65,7 +91,48 @@ never the only sign. The challenges show their floor's state until progress is s
 | Approved | the floor is approved | yes |
 | Not ready | Floors 26-30, whose cards can't run in the game yet | no |
 
-GO TO FLOOR is disabled for a floor that can't be entered, and the card says why.
+GO TO FLOOR is disabled for a floor or challenge that can't be entered, and the card says why.
+
+## Progress on the map
+
+- **Challenges:** green with a tick is approved, yellow is next, cream is open and dark is locked. On
+  a closed floor they are four small dots in the same colours.
+- **Path:** bright up to the next floor, dim after it.
+- **Fog:** the two floors after the next one stay clear. Later locked floors are dimmed and show only
+  their number; the card says "Not reached yet".
+- **Approval moment:** coming back from a floor that was just approved, its stamp lands, the path
+  brightens and the next floor lights up. It takes under a second, any key or click skips it, and
+  reduced motion turns it off. The animations are `approve` and `light_up` in `floor_stop_left.tscn`.
+
+## Unlocking levels
+
+A new profile has only Level 1 open. Solving a level opens the next one, and solving a floor's fourth
+level approves the floor and opens the next floor.
+
+**For gameplay:** call this once, when the player solves the level they are in:
+
+```gdscript
+FloorEntry.complete_level()
+```
+
+It knows which level was entered from the map and returns `OK`, or an error when the floor wasn't
+opened from a menu. Nothing calls it yet. The map shows the result when the player comes back.
+
+Approved floors are saved in the profile. Single levels are only remembered until the game closes,
+because profiles don't store them yet; the place to add that is `LevelProgress._approved_levels`
+and `mark_level_approved`.
+
+**For testing,** open levels in one of two ways. Exported release builds ignore both.
+
+- In `features/progression/resources/progression/dev_access.tres`, tick `unlock_all`, or add level
+  numbers (1 to 120) to `unlocked_levels`. Reset it before committing.
+- On the level map, until the game closes:
+
+| Key | Result |
+| --- | --- |
+| F9 | Opens every level, or locks them again |
+| F10 | Opens or locks the selected level |
+| F11 | Approves the selected level, to see the next one open |
 
 ## Controls
 
@@ -79,7 +146,7 @@ GO TO FLOOR is disabled for a floor that can't be entered, and the card says why
 | Esc, B | Back to the main menu |
 
 Entering from a challenge opens its floor with that challenge on the office memo (Tab shows the
-memo). Entering from the floor itself opens its first challenge. When the map opens it
+memo). Entering from the floor itself opens its next challenge. When the map opens it
 selects the floor just left if it isn't approved yet, otherwise the next floor. The large text
 setting scales the theme's text, and reduced motion turns off the scroll and
 opening animations and shortens the
@@ -253,7 +320,7 @@ only when the scene visibly changes". The cues are short, warm and mechanical, n
 
 ## Open questions
 
-1. **Unlock rule:** floors unlock one after another in `LevelProgress`, which currently opens every
-   floor for testing. `FloorDirectory.PREREQUISITES` is only a proposal.
-2. **Progress per challenge:** only whole floors are recorded as approved today.
+1. **Unlock rule:** levels and floors unlock one after another. `FloorDirectory.PREREQUISITES` is
+   only a proposal.
+2. **Saving progress per level:** only whole floors are saved in the profile today.
 3. **Pause menu:** until one exists, `FloorEntry` watches for Esc or B inside a floor.

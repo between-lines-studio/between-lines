@@ -9,12 +9,9 @@
 [ext_resource type="Texture2D" uid="uid://6l5an23si53d" path="res://features/ui/assets/ui/buttons/paper_button_secondary_hover.png" id="btn_hover"]
 [ext_resource type="Texture2D" uid="uid://dapj7s7b1amfy" path="res://features/ui/assets/ui/buttons/paper_button_secondary_normal.png" id="btn_normal"]
 [ext_resource type="Texture2D" uid="uid://dhgfg2ucr8x4i" path="res://features/ui/assets/ui/buttons/paper_button_secondary_pressed.png" id="btn_pressed"]
-[ext_resource type="Texture2D" uid="uid://n4m4dors5pax" path="res://features/ui/assets/ui/map/request_refused.png" id="chal_locked"]
-[ext_resource type="Texture2D" uid="uid://dxnoc8se0tlg3" path="res://features/ui/assets/ui/map/request_open.png" id="chal_open"]
 [ext_resource type="Texture2D" uid="uid://duerysjst582f" path="res://features/ui/assets/ui/map/tag_locked_frame.png" id="dash"]
 [ext_resource type="Texture2D" uid="uid://dmsdhyaukebhq" path="res://features/ui/assets/ui/map/disc_approved.png" id="disc_approved"]
 [ext_resource type="Texture2D" uid="uid://byxdj5d6h0v3m" path="res://features/ui/assets/ui/map/disc_locked.png" id="disc_locked"]
-[ext_resource type="Texture2D" uid="uid://cqrcel3sbeh4p" path="res://features/ui/assets/ui/map/disc_next_up.png" id="disc_next_up"]
 [ext_resource type="Texture2D" uid="uid://djb11axx7fvpd" path="res://features/ui/assets/ui/map/disc_not_ready.png" id="disc_not_ready"]
 [ext_resource type="Texture2D" uid="uid://chd2hbcop0hcs" path="res://features/ui/assets/ui/map/disc_open.png" id="disc_open"]
 [ext_resource type="FontVariation" path="res://features/ui/resources/fonts/fredoka_bold.tres" id="fb"]
@@ -52,7 +49,7 @@ border_width_left = 2
 border_width_top = 2
 border_width_right = 2
 border_width_bottom = 2
-border_color = Color(0.9608, 0.7843, 0.2588, 1)
+border_color = Color(0.4196, 0.3529, 0.2706, 1)
 corner_radius_top_left = 6
 corner_radius_top_right = 6
 corner_radius_bottom_right = 6
@@ -63,15 +60,107 @@ corner_radius_bottom_left = 6
 [sub_resource type="StyleBoxFlat" id="tape"]
 bg_color = Color(0.9608, 0.7843, 0.2588, 1)
 
-[sub_resource type="StyleBoxTexture" id="chal_open_hover"]
-texture = ExtResource("chal_open")
-modulate_color = Color(1.08, 1.08, 1.08, 1)
+[sub_resource type="StyleBoxFlat" id="chal_approved_hover"]
+bg_color = Color(0.2064, 0.5358, 0.2767, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.9843, 0.9529, 0.8627, 1)
+corner_radius_top_left = 23
+corner_radius_top_right = 23
+corner_radius_bottom_right = 23
+corner_radius_bottom_left = 23
+shadow_color = Color(0.0784, 0.051, 0.0275, 1)
+shadow_size = 1
+shadow_offset = Vector2(0, 4)
 
-[sub_resource type="StyleBoxTexture" id="chal_open"]
-texture = ExtResource("chal_open")
+[sub_resource type="StyleBoxFlat" id="chal_approved"]
+bg_color = Color(0.1843, 0.4784, 0.2471, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.9843, 0.9529, 0.8627, 1)
+corner_radius_top_left = 23
+corner_radius_top_right = 23
+corner_radius_bottom_right = 23
+corner_radius_bottom_left = 23
+shadow_color = Color(0.0784, 0.051, 0.0275, 1)
+shadow_size = 1
+shadow_offset = Vector2(0, 4)
 
-[sub_resource type="StyleBoxTexture" id="chal_locked"]
-texture = ExtResource("chal_locked")
+[sub_resource type="StyleBoxFlat" id="chal_locked"]
+bg_color = Color(0.2078, 0.1608, 0.1137, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.4902, 0.3922, 0.2745, 1)
+corner_radius_top_left = 23
+corner_radius_top_right = 23
+corner_radius_bottom_right = 23
+corner_radius_bottom_left = 23
+
+[sub_resource type="StyleBoxFlat" id="chal_next_hover"]
+bg_color = Color(1, 0.8588, 0.4, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.9843, 0.9529, 0.8627, 1)
+corner_radius_top_left = 23
+corner_radius_top_right = 23
+corner_radius_bottom_right = 23
+corner_radius_bottom_left = 23
+shadow_color = Color(0.0784, 0.051, 0.0275, 1)
+shadow_size = 1
+shadow_offset = Vector2(0, 4)
+
+[sub_resource type="StyleBoxFlat" id="chal_next"]
+bg_color = Color(0.9608, 0.7843, 0.2588, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.9843, 0.9529, 0.8627, 1)
+corner_radius_top_left = 23
+corner_radius_top_right = 23
+corner_radius_bottom_right = 23
+corner_radius_bottom_left = 23
+shadow_color = Color(0.0784, 0.051, 0.0275, 1)
+shadow_size = 1
+shadow_offset = Vector2(0, 4)
+
+[sub_resource type="StyleBoxFlat" id="chal_open_hover"]
+bg_color = Color(1, 1, 0.94, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.7882, 0.6588, 0.4157, 1)
+corner_radius_top_left = 23
+corner_radius_top_right = 23
+corner_radius_bottom_right = 23
+corner_radius_bottom_left = 23
+shadow_color = Color(0.0784, 0.051, 0.0275, 1)
+shadow_size = 1
+shadow_offset = Vector2(0, 4)
+
+[sub_resource type="StyleBoxFlat" id="chal_open"]
+bg_color = Color(0.9843, 0.9529, 0.8627, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.7882, 0.6588, 0.4157, 1)
+corner_radius_top_left = 23
+corner_radius_top_right = 23
+corner_radius_bottom_right = 23
+corner_radius_bottom_left = 23
+shadow_color = Color(0.0784, 0.051, 0.0275, 1)
+shadow_size = 1
+shadow_offset = Vector2(0, 4)
 
 [sub_resource type="StyleBoxTexture" id="floor_approved_hover"]
 texture = ExtResource("disc_approved")
@@ -110,11 +199,12 @@ shadow_offset = Vector2(0, 3)
 texture = ExtResource("disc_locked")
 
 [sub_resource type="StyleBoxTexture" id="floor_next_up_hover"]
-texture = ExtResource("disc_next_up")
-modulate_color = Color(1.08, 1.08, 1.08, 1)
+texture = ExtResource("disc_open")
+modulate_color = Color(1.06, 0.92, 0.42, 1)
 
 [sub_resource type="StyleBoxTexture" id="floor_next_up"]
-texture = ExtResource("disc_next_up")
+texture = ExtResource("disc_open")
+modulate_color = Color(0.98, 0.83, 0.31, 1)
 
 [sub_resource type="StyleBoxTexture" id="floor_not_ready"]
 texture = ExtResource("disc_not_ready")
@@ -151,12 +241,12 @@ content_margin_left = 6.0
 content_margin_top = 2.0
 content_margin_right = 6.0
 content_margin_bottom = 2.0
-bg_color = Color(0.8902, 0.7843, 0.5882, 1)
+bg_color = Color(0.2078, 0.1608, 0.1137, 1)
 border_width_left = 2
 border_width_top = 2
 border_width_right = 2
 border_width_bottom = 2
-border_color = Color(0.1686, 0.1137, 0.0627, 1)
+border_color = Color(0.4196, 0.3529, 0.2706, 1)
 corner_radius_top_left = 6
 corner_radius_top_right = 6
 corner_radius_bottom_right = 6
@@ -175,6 +265,79 @@ corner_radius_bottom_right = 10
 corner_radius_bottom_left = 10
 shadow_color = Color(0.102, 0.07059, 0.04314, 0.4196)
 shadow_size = 6
+shadow_offset = Vector2(0, 5)
+
+[sub_resource type="StyleBoxFlat" id="go_disabled"]
+content_margin_left = 22.0
+content_margin_top = 4.0
+content_margin_right = 20.0
+content_margin_bottom = 4.0
+bg_color = Color(0.2078, 0.1608, 0.1137, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.4196, 0.3529, 0.2706, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="go_hover"]
+content_margin_left = 22.0
+content_margin_top = 4.0
+content_margin_right = 20.0
+content_margin_bottom = 4.0
+bg_color = Color(1, 0.8627, 0.4196, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.9843, 0.9529, 0.8627, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+shadow_color = Color(0.07843, 0.05098, 0.02745, 1)
+shadow_size = 1
+shadow_offset = Vector2(0, 5)
+
+[sub_resource type="StyleBoxFlat" id="go_pressed"]
+content_margin_left = 22.0
+content_margin_top = 6.0
+content_margin_right = 20.0
+content_margin_bottom = 2.0
+bg_color = Color(0.8588, 0.6627, 0.1647, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.9843, 0.9529, 0.8627, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+shadow_color = Color(0.07843, 0.05098, 0.02745, 1)
+shadow_size = 1
+shadow_offset = Vector2(0, 2)
+
+[sub_resource type="StyleBoxFlat" id="go_normal"]
+content_margin_left = 22.0
+content_margin_top = 4.0
+content_margin_right = 20.0
+content_margin_bottom = 4.0
+bg_color = Color(0.9608, 0.7843, 0.2588, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.9843, 0.9529, 0.8627, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+shadow_color = Color(0.07843, 0.05098, 0.02745, 1)
+shadow_size = 1
 shadow_offset = Vector2(0, 5)
 
 [sub_resource type="StyleBoxFlat" id="hint_band"]
@@ -233,6 +396,7 @@ expand_margin_left = 2.0
 expand_margin_top = 2.0
 expand_margin_right = 2.0
 expand_margin_bottom = 8.0
+modulate_color = Color(0.54, 0.44, 0.35, 1)
 
 [sub_resource type="StyleBoxTexture" id="button_item_pressed"]
 content_margin_left = 22.0
@@ -248,6 +412,7 @@ expand_margin_left = 2.0
 expand_margin_top = 2.0
 expand_margin_right = 2.0
 expand_margin_bottom = 8.0
+modulate_color = Color(0.36, 0.29, 0.23, 1)
 
 [sub_resource type="StyleBoxTexture" id="button_item_normal"]
 content_margin_left = 22.0
@@ -263,6 +428,7 @@ expand_margin_left = 2.0
 expand_margin_top = 2.0
 expand_margin_right = 2.0
 expand_margin_bottom = 8.0
+modulate_color = Color(0.42, 0.34, 0.27, 1)
 
 [sub_resource type="StyleBoxFlat" id="flag"]
 content_margin_left = 6.0
@@ -320,7 +486,7 @@ content_margin_left = 8.0
 content_margin_top = 4.0
 content_margin_right = 8.0
 content_margin_bottom = 4.0
-bg_color = Color(0.7529, 0.2235, 0.1686, 1)
+bg_color = Color(0.9608, 0.7843, 0.2588, 1)
 corner_radius_top_left = 4
 corner_radius_top_right = 4
 corner_radius_bottom_right = 4
@@ -367,7 +533,7 @@ BadgeOpen/styles/panel = SubResource("badge_open")
 BrandStamp/base_type = &"PanelContainer"
 BrandStamp/styles/panel = SubResource("brand_stamp")
 BrandText/base_type = &"Label"
-BrandText/colors/font_color = Color(0.9608, 0.7843, 0.2588, 1)
+BrandText/colors/font_color = Color(0.6588, 0.5843, 0.4784, 1)
 BrandText/font_sizes/font_size = 14
 BrandText/fonts/font = ExtResource("fbc")
 BrandText/styles/normal = SubResource("zero")
@@ -381,6 +547,11 @@ CardConcept/colors/font_color = Color(0.5412, 0.3529, 0.2039, 1)
 CardConcept/font_sizes/font_size = 14
 CardConcept/fonts/font = ExtResource("nb")
 CardConcept/styles/normal = SubResource("zero")
+CardNote/base_type = &"Label"
+CardNote/colors/font_color = Color(0.7529, 0.2235, 0.1686, 1)
+CardNote/font_sizes/font_size = 14
+CardNote/fonts/font = ExtResource("nb")
+CardNote/styles/normal = SubResource("zero")
 CardNumber/base_type = &"Label"
 CardNumber/colors/font_color = Color(0.5412, 0.3529, 0.2039, 1)
 CardNumber/font_sizes/font_size = 14
@@ -395,21 +566,27 @@ CardTape/base_type = &"Panel"
 CardTape/styles/panel = SubResource("tape")
 CardTitle/base_type = &"Label"
 CardTitle/colors/font_color = Color(0.1686, 0.1137, 0.06275, 1)
-CardTitle/font_sizes/font_size = 22
+CardTitle/font_sizes/font_size = 26
 CardTitle/fonts/font = ExtResource("fb")
 CardTitle/styles/normal = SubResource("zero")
 ChallengeApproved/base_type = &"ChallengeButton"
-ChallengeApproved/styles/hover = SubResource("chal_open_hover")
-ChallengeApproved/styles/hover_pressed = SubResource("chal_open")
-ChallengeApproved/styles/normal = SubResource("chal_open")
-ChallengeApproved/styles/pressed = SubResource("chal_open")
+ChallengeApproved/colors/font_color = Color(0.9843, 0.9529, 0.8627, 1)
+ChallengeApproved/colors/font_focus_color = Color(0.9843, 0.9529, 0.8627, 1)
+ChallengeApproved/colors/font_hover_color = Color(0.9843, 0.9529, 0.8627, 1)
+ChallengeApproved/colors/font_hover_pressed_color = Color(0.9843, 0.9529, 0.8627, 1)
+ChallengeApproved/colors/font_pressed_color = Color(0.9843, 0.9529, 0.8627, 1)
+ChallengeApproved/styles/hover = SubResource("chal_approved_hover")
+ChallengeApproved/styles/hover_pressed = SubResource("chal_approved")
+ChallengeApproved/styles/normal = SubResource("chal_approved")
+ChallengeApproved/styles/pressed = SubResource("chal_approved")
 ChallengeButton/base_type = &"Button"
 ChallengeButton/colors/font_color = Color(0.1686, 0.1137, 0.0627, 1)
 ChallengeButton/colors/font_focus_color = Color(0.1686, 0.1137, 0.0627, 1)
 ChallengeButton/colors/font_hover_color = Color(0.1686, 0.1137, 0.0627, 1)
 ChallengeButton/colors/font_hover_pressed_color = Color(0.1686, 0.1137, 0.0627, 1)
 ChallengeButton/colors/font_pressed_color = Color(0.1686, 0.1137, 0.0627, 1)
-ChallengeButton/font_sizes/font_size = 16
+ChallengeButton/colors/twig_color = Color(0.7882, 0.6588, 0.4157, 1)
+ChallengeButton/font_sizes/font_size = 18
 ChallengeButton/fonts/font = ExtResource("fbc")
 ChallengeButton/styles/focus = SubResource("zero")
 ChallengeLocked/base_type = &"ChallengeButton"
@@ -418,21 +595,24 @@ ChallengeLocked/colors/font_focus_color = Color(0.6588, 0.5843, 0.4784, 1)
 ChallengeLocked/colors/font_hover_color = Color(0.6588, 0.5843, 0.4784, 1)
 ChallengeLocked/colors/font_hover_pressed_color = Color(0.6588, 0.5843, 0.4784, 1)
 ChallengeLocked/colors/font_pressed_color = Color(0.6588, 0.5843, 0.4784, 1)
+ChallengeLocked/colors/twig_color = Color(0.4196, 0.3294, 0.2275, 1)
 ChallengeLocked/styles/hover = SubResource("chal_locked")
 ChallengeLocked/styles/hover_pressed = SubResource("chal_locked")
 ChallengeLocked/styles/normal = SubResource("chal_locked")
 ChallengeLocked/styles/pressed = SubResource("chal_locked")
 ChallengeNextUp/base_type = &"ChallengeButton"
-ChallengeNextUp/styles/hover = SubResource("chal_open_hover")
-ChallengeNextUp/styles/hover_pressed = SubResource("chal_open")
-ChallengeNextUp/styles/normal = SubResource("chal_open")
-ChallengeNextUp/styles/pressed = SubResource("chal_open")
+ChallengeNextUp/colors/twig_color = Color(0.9608, 0.7843, 0.2588, 1)
+ChallengeNextUp/styles/hover = SubResource("chal_next_hover")
+ChallengeNextUp/styles/hover_pressed = SubResource("chal_next")
+ChallengeNextUp/styles/normal = SubResource("chal_next")
+ChallengeNextUp/styles/pressed = SubResource("chal_next")
 ChallengeNotReady/base_type = &"ChallengeButton"
 ChallengeNotReady/colors/font_color = Color(0.6588, 0.5843, 0.4784, 1)
 ChallengeNotReady/colors/font_focus_color = Color(0.6588, 0.5843, 0.4784, 1)
 ChallengeNotReady/colors/font_hover_color = Color(0.6588, 0.5843, 0.4784, 1)
 ChallengeNotReady/colors/font_hover_pressed_color = Color(0.6588, 0.5843, 0.4784, 1)
 ChallengeNotReady/colors/font_pressed_color = Color(0.6588, 0.5843, 0.4784, 1)
+ChallengeNotReady/colors/twig_color = Color(0.4196, 0.3294, 0.2275, 1)
 ChallengeNotReady/styles/hover = SubResource("chal_locked")
 ChallengeNotReady/styles/hover_pressed = SubResource("chal_locked")
 ChallengeNotReady/styles/normal = SubResource("chal_locked")
@@ -476,11 +656,11 @@ FloorLocked/styles/hover_pressed = SubResource("floor_locked")
 FloorLocked/styles/normal = SubResource("floor_locked")
 FloorLocked/styles/pressed = SubResource("floor_locked")
 FloorNextUp/base_type = &"FloorButton"
-FloorNextUp/colors/font_color = Color(0.9843, 0.9529, 0.8627, 1)
-FloorNextUp/colors/font_focus_color = Color(0.9843, 0.9529, 0.8627, 1)
-FloorNextUp/colors/font_hover_color = Color(0.9843, 0.9529, 0.8627, 1)
-FloorNextUp/colors/font_hover_pressed_color = Color(0.9843, 0.9529, 0.8627, 1)
-FloorNextUp/colors/font_pressed_color = Color(0.9843, 0.9529, 0.8627, 1)
+FloorNextUp/colors/font_color = Color(0.1686, 0.1137, 0.0627, 1)
+FloorNextUp/colors/font_focus_color = Color(0.1686, 0.1137, 0.0627, 1)
+FloorNextUp/colors/font_hover_color = Color(0.1686, 0.1137, 0.0627, 1)
+FloorNextUp/colors/font_hover_pressed_color = Color(0.1686, 0.1137, 0.0627, 1)
+FloorNextUp/colors/font_pressed_color = Color(0.1686, 0.1137, 0.0627, 1)
 FloorNextUp/styles/hover = SubResource("floor_next_up_hover")
 FloorNextUp/styles/hover_pressed = SubResource("floor_next_up")
 FloorNextUp/styles/normal = SubResource("floor_next_up")
@@ -503,34 +683,55 @@ HintText/styles/normal = SubResource("hint_text")
 HubPlate/base_type = &"PanelContainer"
 HubPlate/styles/panel = SubResource("plate")
 HubPlateText/base_type = &"Label"
-HubPlateText/colors/font_color = Color(0.9843, 0.9529, 0.8627, 1)
+HubPlateText/colors/font_color = Color(0.7882, 0.7059, 0.5412, 1)
 HubPlateText/font_sizes/font_size = 16
 HubPlateText/fonts/font = ExtResource("fbc")
 HubPlateText/styles/normal = SubResource("zero")
 KeyCap/base_type = &"Label"
-KeyCap/colors/font_color = Color(0.1686, 0.1137, 0.0627, 1)
+KeyCap/colors/font_color = Color(0.7882, 0.7059, 0.5412, 1)
 KeyCap/font_sizes/font_size = 16
 KeyCap/fonts/font = ExtResource("nbc")
 KeyCap/styles/normal = SubResource("keycap")
-MapBoard/base_type = &"Panel"
+MapBoard/base_type = &"PanelContainer"
 MapBoard/styles/panel = SubResource("board")
+MapGoButton/base_type = &"MapRailButton"
+MapGoButton/colors/font_color = Color(0.1686, 0.1137, 0.0627, 1)
+MapGoButton/colors/font_disabled_color = Color(0.6588, 0.5843, 0.4784, 1)
+MapGoButton/colors/font_focus_color = Color(0.1686, 0.1137, 0.0627, 1)
+MapGoButton/colors/font_hover_color = Color(0.1686, 0.1137, 0.0627, 1)
+MapGoButton/colors/font_hover_pressed_color = Color(0.1686, 0.1137, 0.0627, 1)
+MapGoButton/colors/font_pressed_color = Color(0.1686, 0.1137, 0.0627, 1)
+MapGoButton/colors/icon_disabled_color = Color(0.6588, 0.5843, 0.4784, 1)
+MapGoButton/colors/icon_focus_color = Color(0.1686, 0.1137, 0.0627, 1)
+MapGoButton/colors/icon_hover_color = Color(0.1686, 0.1137, 0.0627, 1)
+MapGoButton/colors/icon_hover_pressed_color = Color(0.1686, 0.1137, 0.0627, 1)
+MapGoButton/colors/icon_normal_color = Color(0.1686, 0.1137, 0.0627, 1)
+MapGoButton/colors/icon_pressed_color = Color(0.1686, 0.1137, 0.0627, 1)
+MapGoButton/constants/icon_max_width = 22
+MapGoButton/font_sizes/font_size = 21
+MapGoButton/fonts/font = ExtResource("fbc")
+MapGoButton/styles/disabled = SubResource("go_disabled")
+MapGoButton/styles/hover = SubResource("go_hover")
+MapGoButton/styles/hover_pressed = SubResource("go_pressed")
+MapGoButton/styles/normal = SubResource("go_normal")
+MapGoButton/styles/pressed = SubResource("go_pressed")
 MapHintBand/base_type = &"PanelContainer"
 MapHintBand/styles/panel = SubResource("hint_band")
 MapRail/base_type = &"PanelContainer"
 MapRail/styles/panel = SubResource("rail")
 MapRailButton/base_type = &"Button"
-MapRailButton/colors/font_color = Color(0.1686, 0.1137, 0.0627, 1)
-MapRailButton/colors/font_disabled_color = Color(0.1686, 0.1137, 0.0627, 1)
-MapRailButton/colors/font_focus_color = Color(0.1686, 0.1137, 0.0627, 1)
-MapRailButton/colors/font_hover_color = Color(0.1686, 0.1137, 0.0627, 1)
-MapRailButton/colors/font_hover_pressed_color = Color(0.1686, 0.1137, 0.0627, 1)
-MapRailButton/colors/font_pressed_color = Color(0.1686, 0.1137, 0.0627, 1)
-MapRailButton/colors/icon_disabled_color = Color(0.1686, 0.1137, 0.0627, 1)
-MapRailButton/colors/icon_focus_color = Color(0.1686, 0.1137, 0.0627, 1)
-MapRailButton/colors/icon_hover_color = Color(0.1686, 0.1137, 0.0627, 1)
-MapRailButton/colors/icon_hover_pressed_color = Color(0.1686, 0.1137, 0.0627, 1)
-MapRailButton/colors/icon_normal_color = Color(0.1686, 0.1137, 0.0627, 1)
-MapRailButton/colors/icon_pressed_color = Color(0.1686, 0.1137, 0.0627, 1)
+MapRailButton/colors/font_color = Color(0.9843, 0.9529, 0.8627, 1)
+MapRailButton/colors/font_disabled_color = Color(0.9843, 0.9529, 0.8627, 1)
+MapRailButton/colors/font_focus_color = Color(0.9843, 0.9529, 0.8627, 1)
+MapRailButton/colors/font_hover_color = Color(0.9843, 0.9529, 0.8627, 1)
+MapRailButton/colors/font_hover_pressed_color = Color(0.9843, 0.9529, 0.8627, 1)
+MapRailButton/colors/font_pressed_color = Color(0.9843, 0.9529, 0.8627, 1)
+MapRailButton/colors/icon_disabled_color = Color(0.9843, 0.9529, 0.8627, 1)
+MapRailButton/colors/icon_focus_color = Color(0.9843, 0.9529, 0.8627, 1)
+MapRailButton/colors/icon_hover_color = Color(0.9843, 0.9529, 0.8627, 1)
+MapRailButton/colors/icon_hover_pressed_color = Color(0.9843, 0.9529, 0.8627, 1)
+MapRailButton/colors/icon_normal_color = Color(0.9843, 0.9529, 0.8627, 1)
+MapRailButton/colors/icon_pressed_color = Color(0.9843, 0.9529, 0.8627, 1)
 MapRailButton/constants/h_separation = 14
 MapRailButton/constants/icon_max_width = 17
 MapRailButton/font_sizes/font_size = 17
@@ -549,7 +750,7 @@ RailCount/font_sizes/font_size = 14
 RailCount/fonts/font = ExtResource("nb")
 RailCount/styles/normal = SubResource("zero")
 RailHeading/base_type = &"Label"
-RailHeading/colors/font_color = Color(0.9608, 0.7843, 0.2588, 1)
+RailHeading/colors/font_color = Color(0.7882, 0.7059, 0.5412, 1)
 RailHeading/font_sizes/font_size = 14
 RailHeading/fonts/font = ExtResource("fbc")
 RailHeading/styles/normal = SubResource("zero")
@@ -558,7 +759,7 @@ RailTitle/colors/font_color = Color(0.9843, 0.9529, 0.8627, 1)
 RailTitle/colors/font_shadow_color = Color(0.102, 0.07059, 0.04314, 1)
 RailTitle/constants/shadow_offset_x = 0
 RailTitle/constants/shadow_offset_y = 3
-RailTitle/font_sizes/font_size = 30
+RailTitle/font_sizes/font_size = 22
 RailTitle/fonts/font = ExtResource("fb")
 RailTitle/styles/normal = SubResource("zero")
 RidePlate/base_type = &"PanelContainer"
@@ -589,8 +790,8 @@ TagLocked/colors/icon_normal_color = Color(0.1686, 0.1137, 0.0627, 1)
 TagLocked/icons/icon = ExtResource("glyph_lock")
 TagLocked/styles/normal = SubResource("tag_locked")
 TagNextUp/base_type = &"CardTag"
-TagNextUp/colors/font_color = Color(0.9843, 0.9529, 0.8627, 1)
-TagNextUp/colors/icon_normal_color = Color(0.9843, 0.9529, 0.8627, 1)
+TagNextUp/colors/font_color = Color(0.1686, 0.1137, 0.0627, 1)
+TagNextUp/colors/icon_normal_color = Color(0.1686, 0.1137, 0.0627, 1)
 TagNextUp/icons/icon = ExtResource("glyph_forward")
 TagNextUp/styles/normal = SubResource("tag_next_up")
 TagNotReady/base_type = &"CardTag"

@@ -19,6 +19,8 @@ const RUNTIME_NODE_NAME := &"FloorSessionRuntime"
 ## The floor most recently entered from a menu this session, or 0. The floor directory
 ## focuses it when the player comes back.
 static var last_entered_floor := 0
+## The challenge entered with it, 1 to 4, or 0.
+static var last_entered_challenge := 0
 
 ## The scene file this watcher returns from, and whether that scene has loaded yet.
 var _floor_scene := ""
@@ -32,18 +34,24 @@ var _floor_seen := false
 ## On OK the scene is changing and the Esc watcher is in place; on anything else nothing
 ## changed: no scene change, no watcher, last_entered_floor kept. preloaded is the floor's
 ## scene loaded ahead (the lift ride preloads it); null loads it from file. challenge_number
-## (1 to 4) is the challenge the office memo opens on.
+## (1 to 4) is the challenge the office memo opens on, or 0 for the floor's next one. A locked
+## challenge is refused with ERR_UNAUTHORIZED.
 static func enter(
 	tree: SceneTree,
 	profile: PlayerProfile,
 	floor_number: int,
 	preloaded: PackedScene = null,
-	challenge_number: int = 1
+	challenge_number: int = 0
 ) -> Error:
+	if challenge_number == 0:
+		challenge_number = maxi(LevelProgress.next_challenge(profile, floor_number), 1)
+	elif not LevelProgress.is_level_unlocked(profile, floor_number, challenge_number):
+		return ERR_UNAUTHORIZED
 	var result := LevelProgress.try_enter(tree, profile, floor_number, preloaded)
 	if result != OK:
 		return result
 	last_entered_floor = floor_number
+	last_entered_challenge = challenge_number
 	var resolved_language := "python"
 	if profile != null:
 		var profile_lang: Variant = profile.get(&"language")
@@ -52,6 +60,17 @@ static func enter(
 	var scene_path := FloorDirectory.scene_for(floor_number)
 	watch(tree, scene_path, floor_number, resolved_language, challenge_number)
 	return OK
+
+
+## THE GAMEPLAY HOOK: call FloorEntry.complete_level() once when the player solves the level
+## they are in. It approves the level and opens the next one; the map shows it on return.
+## Returns OK, or ERR_INVALID_PARAMETER when the floor wasn't entered from a menu.
+static func complete_level() -> Error:
+	var tree := Engine.get_main_loop() as SceneTree
+	var session := tree.root.get_node(LevelProgress.SESSION_PATH)
+	return LevelProgress.complete_level(
+		session.call(&"active_profile"), last_entered_floor, last_entered_challenge
+	)
 
 
 ## Puts the Esc watcher for scene_path on root, at index 0, at the end of the frame. Any
