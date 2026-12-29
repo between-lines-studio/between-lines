@@ -91,20 +91,45 @@ func show_result(
 	all_matched: bool,
 	expected_steps: Array[TraceExecutionStep],
 	first_mismatch_step: int,
-	offer_next: bool = false
+	offer_next: bool = false,
+	pip_line: String = "",
+	explain_question: String = ""
 ) -> void:
 	if _result_modal == null:
 		return
-	_offers_next = offer_next
-	_result_modal.set_buttons("RETRY", "NEXT" if offer_next else "QUIT")
+	# A right run goes on: to the Explain question's reflection, the next challenge or the end.
+	_offers_next = all_matched and (offer_next or not explain_question.is_empty())
+	var confirm := "QUIT"
+	if all_matched and not explain_question.is_empty():
+		confirm = "CONTINUE"
+	elif offer_next:
+		confirm = "NEXT"
+	_result_modal.set_buttons("RETRY", confirm)
+	var said := 'Pip: "%s"' % pip_line if not pip_line.is_empty() else ""
 	if all_matched:
-		_result_modal.set_message(
-			"CORRECT!", "No tracing errors found. Your prediction matched the code."
+		var body := (
+			said
+			if not said.is_empty()
+			else "No tracing errors found. Your prediction matched the code."
 		)
+		if not explain_question.is_empty():
+			body += '\n\nPip asks: "%s"\nThink it over, then continue.' % explain_question
+		_result_modal.set_message("CORRECT!", body)
 	else:
+		var hint := _format_expected_feedback(expected_steps, first_mismatch_step)
 		_result_modal.set_message(
-			"NOT QUITE!", _format_expected_feedback(expected_steps, first_mismatch_step)
+			"NOT QUITE!", said + "\n\n" + hint if not said.is_empty() else hint
 		)
+	_result_modal.open()
+
+
+## The card after a floor's last challenge: Pip's closing line, then back to the map.
+func show_ending(ending: String) -> void:
+	if _result_modal == null:
+		return
+	_offers_next = false
+	_result_modal.set_buttons("RETRY", "QUIT")
+	_result_modal.set_message("FLOOR COMPLETE", 'Pip: "%s"' % ending)
 	_result_modal.open()
 
 

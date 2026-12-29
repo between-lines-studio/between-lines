@@ -123,6 +123,8 @@ static func on_interaction_triggered(
 		rt._overlays.open_input(snapshot.object_id, snapshot.object_label, "int", placeholder)
 		return
 	var handled := rt._concept_actions.use_object(snapshot.object_id)
+	if handled:
+		mark_acting(rt)
 	if (
 		handled
 		and not rt._prediction_session.is_locked()
@@ -143,3 +145,9 @@ static func on_interaction_triggered(
 			)
 	if rt._player != null and is_instance_valid(rt._player):
 		rt._update_proximity_focus()
+
+
+## The task panel moves from READ to ACT on the player's first action.
+static func mark_acting(rt: FloorSessionRuntime) -> void:
+	if rt._memo_panel != null and String(rt._memo_panel.get(&"phase")) == "READ":
+		rt._memo_panel.call(&"set_phase", "ACT")

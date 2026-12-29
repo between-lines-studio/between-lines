@@ -9,26 +9,39 @@
 [sub_resource type="Resource" id="Challenge_1"]
 script = ExtResource("2_challenge")
 mode = "Guided"
-instruction = "Read the request. The guide points to the registration screen. Use it to open the register. The count changes from blank to 0. Run the code and check the counter."
+instruction = "Read the request. The guide points to the registration screen. Press E at it, type 0 in the input field and confirm. The register changes from blank to 0. Run the code and check the counter."
 expected = {"guests":0}
+pip_request = "Morning, boss! Nobody's signed in yet, but the register can't just be blank. Open it on the registration screen and start our guest count at zero."
+pip_right = "guests is 0, and the register finally shows a number instead of a blank. That's a match!"
+pip_wrong = "The code says guests = 0, but the register doesn't match yet. Did you open it on the screen?"
 
 [sub_resource type="Resource" id="Challenge_2"]
 script = ExtResource("2_challenge")
 mode = "Act"
 instruction = "Read the badge request. Place two badge tokens by the counter. Run and check."
 expected = {"badges":2}
+pip_request = "Two people are expected first thing. Every visitor needs a badge, or the readers upstairs won't let them through. Could you put two badges by the counter?"
+pip_right = "Two badges on the stand, and badges is 2. Spot on!"
+pip_wrong = "The code asks for badges = 2. Look at the stand: how many badges are really on it?"
 
 [sub_resource type="Resource" id="Challenge_3"]
 script = ExtResource("2_challenge")
 mode = "Act"
-instruction = "Set out four visitor chairs. Use the chair on the rug once for each one; use a placed chair to put it away. Run and compare the displayed count."
+instruction = "Press E at the chair on the rug, type 4 in the input field and confirm; that many chairs are set out. Run and compare the displayed count."
 expected = {"chairs":4}
+pip_request = "Note from the Director: 'Guests shouldn't have to stand. Four chairs, please.' Let's set them out and make sure our records agree."
+pip_right = "Four chairs, and the record says 4. The Director will be pleased."
+pip_wrong = "The code says chairs = 4, but that's not what's set out. Count the chairs again."
 
 [sub_resource type="Resource" id="Challenge_4"]
 script = ExtResource("2_challenge")
 mode = "Explain"
 instruction = "Place one visitor token. Run and check. Explain what the assignment stores and where."
 expected = {"visitors":1}
+pip_request = "Here they come, our very first visitor! Put one visitor sticker down so the office knows."
+pip_right = "One visitor, and the counter says 1. The office knows they're here!"
+pip_wrong = "The code says visitors = 1, but the counter shows a different number. Let's check the sign-in sheet again."
+explain_question = "Before we go up, tell me: when you ran that last line, what did the office store, and where?"
 
 [resource]
 script = ExtResource("1_floor")
@@ -36,6 +49,7 @@ floor_id = 1
 room_name = "Guest Area"
 objective = "Open the visitor register and welcome the first guests."
 concept = "Variables and assignment."
+ending = "Register's open, badges are out, chairs are set out, and our first visitor is in. Reception's next: Ana runs the desk up there, and it gets busy!"
 challenges = Array[ExtResource("2_challenge")]([SubResource("Challenge_1"), SubResource("Challenge_2"), SubResource("Challenge_3"), SubResource("Challenge_4")])
 python = ExtResource("python")
 javascript = ExtResource("javascript")

@@ -198,12 +198,19 @@ func show_result_modal(
 	if rt._player != null:
 		rt._player.set_input_enabled(false)
 	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
+	var challenge := rt.current_challenge()
+	var question := String(challenge.get("explain_question", "")) if all_matched else ""
+	var goes_on := rt.has_next_challenge() or not String(challenge.get("ending", "")).is_empty()
 	rt._overlays.show_result(
 		all_matched,
 		rt._expected_steps,
 		first_mismatch_step,
-		all_matched and rt.has_next_challenge()
+		all_matched and goes_on,
+		String(challenge.get("pip_right" if all_matched else "pip_wrong", "")),
+		question
 	)
+	if not question.is_empty() and rt._memo_panel != null:
+		rt._memo_panel.call(&"set_phase", "EXPLAIN")
 
 
 func reset_for_retry(rt: FloorSessionRuntime) -> void:

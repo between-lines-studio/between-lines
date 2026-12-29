@@ -60,5 +60,10 @@ static func load_challenge(floor_id: int, challenge_id: int, language_id: String
 		"expected": challenge.expected.duplicate(true),
 		"before_fix": challenge.before_fix.duplicate(true),
 		"correction": challenge.correction,
+		"pip_request": challenge.pip_request,
+		"pip_right": challenge.pip_right,
+		"pip_wrong": challenge.pip_wrong,
+		"explain_question": challenge.explain_question,
+		"ending": floor_data.ending,
 		"requires_extended_interpreter": floor_id > 25,
 	}

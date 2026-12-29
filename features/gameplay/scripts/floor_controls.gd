@@ -309,6 +309,7 @@ func _on_counter_input_confirmed(object_id: StringName, raw_value: String) -> vo
 	var parsed: Variant = PredictionExecutionBridge.parse_predicted_value(raw_value, "int")
 	if typeof(parsed) == TYPE_INT and _concept_actions.set_counter_value(object_id, int(parsed)):
 		_last_counter_input_by_id[object_id] = str(int(parsed))
+		FloorInputHandler.mark_acting(self)
 		var is_chair := (
 			_concept_actions.get_prop_role(object_id) == RoomConceptActions.PropRole.COUNTABLE
 		)
@@ -339,6 +340,11 @@ func _on_result_modal_quit() -> void:
 	get_tree().change_scene_to_file(LEVEL_MAP_SCENE_PATH)
 
 
+## The data of the challenge being played: its code, expected values and Pip's lines.
+func current_challenge() -> Dictionary:
+	return CHALLENGE_LOADER.load_challenge(floor_number, challenge_id, language_id)
+
+
 ## Whether the floor has a challenge after the one being played.
 func has_next_challenge() -> bool:
 	return not (
@@ -348,7 +354,11 @@ func has_next_challenge() -> bool:
 
 func _on_result_modal_next() -> void:
 	if not has_next_challenge():
-		_on_result_modal_quit()
+		var ending := String(current_challenge().get("ending", ""))
+		if ending.is_empty():
+			_on_result_modal_quit()
+		else:
+			_overlays.show_ending.call_deferred(ending)
 		return
 	challenge_id += 1
 	if _memo_panel != null and _memo_panel.has_method(&"load_challenge"):
