@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://357m06a35cd3"]
+
+[ext_resource type="PackedScene" uid="uid://ckpobl2io523o" path="res://features/world/assets/objects/pen_box.glb" id="1_model"]
+
+[node name="PenBox" type="Node3D" unique_id=1940500301]
+
+[node name="Model" parent="." unique_id=1940500302 instance=ExtResource("1_model")]

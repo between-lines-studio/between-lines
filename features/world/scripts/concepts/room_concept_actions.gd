@@ -14,6 +14,7 @@ signal held_item_changed(item_label: String)
 signal recorded_steps_changed(steps: Array[Dictionary])
 signal operation_visualized(object_id: StringName, operation_text: String)
 signal action_message_emitted(object_id: StringName, message: String, is_error: bool)
+signal value_entry_requested(object_id: StringName, label: String, current_value: int)
 
 enum PropRole {
 	NONE,
@@ -23,6 +24,7 @@ enum PropRole {
 	COUNTER_DISPLAY,
 	GATE,
 	INFO_BOARD,
+	SPARE_STORE,
 }
 
 const CONCEPT_KIND := ConceptObjectSnapshot.ConceptKind
@@ -56,7 +58,8 @@ const MAX_STACK_LAYERS := 3
 
 ## Marks a countable prop that stays hidden until the player sets it out.
 const SPARE_PROP_META := &"spare_prop"
-const PLAYER_CLEARANCE := 0.8
+## Overrides a tray's automatic kind + "s" variable name.
+const VARIABLE_KEY_META := &"variable_key"
 const DROP_HEIGHT := 0.7
 const DROP_SECONDS := 0.5
 const LIFT_SECONDS := 0.18
@@ -78,9 +81,11 @@ var _tray_variable_keys_by_id: Dictionary = {}
 var _countable_group_by_id: Dictionary = {}
 var _counted_prop_ids: Dictionary = {}
 var _spare_prop_ids: Array[StringName] = []
+var _spare_stores: Array[StringName] = []
 var _prop_tweens: Dictionary = {}
 var _player_node: Node3D = null
 var _display_counters: Array[Node3D] = []
+var _counter_mirror_keys: Dictionary = {}
 var _held_token_id: StringName = &""
 var _order_history_by_id: Dictionary = {}
 var _next_order_number: int = 1
@@ -168,6 +173,8 @@ func get_recorded_steps() -> Array[Dictionary]:
 func is_object_focusable(object_id: StringName) -> bool:
 	if object_id == _held_token_id and _held_token_id != &"":
 		return false
+	if _is_held_twin(object_id):
+		return false
 	if _token_tray_by_id.has(object_id):
 		return false
 	if _spare_prop_ids.has(object_id) and not _counted_prop_ids.has(object_id):
@@ -176,6 +183,14 @@ func is_object_focusable(object_id: StringName) -> bool:
 	if visual_node != null and not visual_node.visible:
 		return false
 	return true
+
+
+## Aiming straight at a held endless supply selects it so the piece can be put back;
+## the nearest-piece fallback keeps using is_object_focusable.
+func is_object_aimable(object_id: StringName) -> bool:
+	if object_id == _held_token_id and _held_token_id != &"" and _is_endless(object_id):
+		return true
+	return is_object_focusable(object_id)
 
 
 func bind_room_slots(slots: Array[InteractableObjectSlot]) -> void:
@@ -188,6 +203,7 @@ func bind_room_slots(slots: Array[InteractableObjectSlot]) -> void:
 		var role := _classify_prop(slot.object_id, prop_node)
 		_roles_by_id[slot.object_id] = role
 		_register_role_concept(slot, role)
+	RoomChairSupply.sync_chair_props(self, 0)
 
 
 func use_object(object_id: StringName) -> bool:
@@ -207,6 +223,8 @@ func use_object(object_id: StringName) -> bool:
 			handled = _use_countable_prop(object_id)
 		PropRole.COUNTER_DISPLAY:
 			handled = _use_counter_display(object_id)
+		PropRole.SPARE_STORE:
+			handled = RoomChairSupply.use_spare_store(self, object_id)
 		PropRole.GATE:
 			var before_gate := _concept_registry.get_concept_snapshot(object_id)
 			var was_open := bool(before_gate.value_current) if before_gate != null else false
@@ -266,6 +284,7 @@ func reset_room_objects() -> void:
 	for spare_id in _spare_prop_ids:
 		_stop_prop_tween(spare_id)
 		_set_spare_shown(spare_id, false)
+	RoomChairSupply.sync_chair_props(self, 0)
 
 	if _last_selected_object_id != &"":
 		_reset_object_indicator_idle(_last_selected_object_id)
@@ -277,6 +296,8 @@ func reset_room_objects() -> void:
 	_recorded_steps.clear()
 
 	_concept_registry.reset_all_concepts()
+	for counter_id: StringName in _counter_mirror_keys:
+		_set_counter_label_text(_get_visual_node(counter_id), "0")
 	_update_display_counters(0)
 	held_item_changed.emit(get_held_item_label())
 	recorded_steps_changed.emit(get_recorded_steps())
@@ -296,8 +317,10 @@ func _clear_bindings() -> void:
 	_countable_group_by_id.clear()
 	_counted_prop_ids.clear()
 	_spare_prop_ids.clear()
+	_spare_stores.clear()
 	_prop_tweens.clear()
 	_display_counters.clear()
+	_counter_mirror_keys.clear()
 	_held_token_id = &""
 	_order_history_by_id.clear()
 	_next_order_number = 1
@@ -312,7 +335,9 @@ func _classify_prop(object_id: StringName, prop_node: Node3D) -> int:
 	var scene_file := prop_node.scene_file_path.get_file().to_lower() if prop_node != null else ""
 
 	var role := PropRole.NONE
-	if id_lower.contains("token") or scene_file.contains("token"):
+	if id_lower.contains("dolly") or scene_file == "chair_dolly.tscn":
+		role = PropRole.SPARE_STORE
+	elif id_lower.contains("token") or scene_file.contains("token"):
 		role = PropRole.TOKEN
 	elif id_lower.contains("tray") or scene_file == "paper_tray.tscn":
 		role = PropRole.TRAY
@@ -353,16 +378,25 @@ func _register_role_concept(slot: InteractableObjectSlot, role: int) -> void:
 			)
 		PropRole.TRAY:
 			var kind := _extract_kind_prefix(object_id, "tray")
-			var variable_key := _pluralize_kind(kind)
+			var key_meta := String(
+				prop_node.get_meta(VARIABLE_KEY_META, "") if prop_node != null else ""
+			)
+			var variable_key := (
+				StringName(key_meta) if not key_meta.is_empty() else _pluralize_kind(kind)
+			)
 			_tray_kinds_by_id[object_id] = kind
 			_tray_variable_keys_by_id[object_id] = variable_key
 			_tray_tokens_by_id[object_id] = []
 			_tray_copies_by_id[object_id] = []
+			# Two challenges can each name a container the same; the registry needs unique keys.
+			var registry_key := (
+				object_id if _concept_registry.has_concept_key(variable_key) else variable_key
+			)
 			_concept_registry.register_concept_object(
 				ConceptObjectSnapshot.new(
 					object_id,
 					CONCEPT_KIND.VARIABLE,
-					variable_key,
+					registry_key,
 					slot.object_label,
 					"int",
 					0,
@@ -396,6 +430,8 @@ func _register_role_concept(slot: InteractableObjectSlot, role: int) -> void:
 		PropRole.COUNTER_DISPLAY:
 			if prop_node != null:
 				_display_counters.append(prop_node)
+			var mirror_kind := _extract_kind_prefix(object_id, "counter")
+			_counter_mirror_keys[object_id] = _pluralize_kind(mirror_kind)
 			if not _concept_registry.has_concept_object(object_id):
 				_concept_registry.register_concept_object(
 					ConceptObjectSnapshot.new(
@@ -428,6 +464,8 @@ func _register_role_concept(slot: InteractableObjectSlot, role: int) -> void:
 					false
 				)
 			)
+		PropRole.SPARE_STORE:
+			_spare_stores.append(object_id)
 
 
 func _use_token(token_id: StringName) -> bool:
@@ -440,6 +478,9 @@ func _use_token(token_id: StringName) -> bool:
 		show_custom_operation(token_id, return_detail)
 		action_message_emitted.emit(token_id, return_detail, false)
 		return true
+
+	if _is_held_twin(token_id):
+		return false
 
 	if _token_tray_by_id.has(token_id):
 		var tray_id := _token_tray_by_id[token_id] as StringName
@@ -471,7 +512,7 @@ func _use_tray(tray_id: StringName) -> bool:
 	if _held_token_id == &"":
 		if placed_list.is_empty():
 			var variable_key := _tray_variable_keys_by_id[tray_id] as StringName
-			var current := _concept_registry.get_concept_snapshot_by_key(variable_key)
+			var current := _concept_registry.get_concept_snapshot(tray_id)
 			var count := int(current.value_current) if current != null else 0
 			_update_display_counters(count)
 			var tray_label := _get_object_label(tray_id)
@@ -541,7 +582,7 @@ func _use_countable_prop(prop_id: StringName) -> bool:
 	if group_snapshot == null:
 		return false
 	if not _spare_prop_ids.is_empty():
-		return _use_chair_supply(prop_id, group_snapshot)
+		return RoomChairSupply.use_chair_supply(self, prop_id, group_snapshot)
 	if _counted_prop_ids.has(prop_id):
 		action_message_emitted.emit(prop_id, "Already counted", false)
 		return false
@@ -554,6 +595,7 @@ func _use_countable_prop(prop_id: StringName) -> bool:
 	var updated := _concept_registry.get_concept_snapshot_by_key(group_key)
 	var new_count := int(updated.value_current)
 	_update_display_counters(new_count)
+	RoomChairSupply.sync_chair_props(self, new_count)
 	var count_detail := (
 		"%s counted\n └── %s = %d" % [_get_object_label(prop_id), String(group_key), new_count]
 	)
@@ -562,62 +604,6 @@ func _use_countable_prop(prop_id: StringName) -> bool:
 	prop_counted.emit(prop_id, group_key, new_count)
 	action_message_emitted.emit(prop_id, "%s = %d" % [String(group_key), new_count], false)
 	return true
-
-
-func _use_chair_supply(prop_id: StringName, group: ConceptObjectSnapshot) -> bool:
-	var putting_away := _spare_prop_ids.has(prop_id)
-	var target_id := prop_id
-	if not putting_away and _counted_prop_ids.has(prop_id):
-		target_id = _find_free_spare()
-		if target_id == &"":
-			var all_out := _counted_prop_ids.size() > _spare_prop_ids.size()
-			var reason := "No more chairs" if all_out else "Step back to make room"
-			show_custom_operation(prop_id, reason, true)
-			action_message_emitted.emit(prop_id, reason, true)
-			return false
-
-	var action := ACTION.DECREMENT if putting_away else ACTION.INCREMENT
-	if not _concept_registry.perform_player_action(group.object_id, action):
-		return false
-
-	if putting_away:
-		_counted_prop_ids.erase(target_id)
-		_reset_object_indicator_idle(target_id)
-		_animate_put_away(target_id)
-	else:
-		_counted_prop_ids[target_id] = true
-		if target_id != prop_id:
-			_set_spare_shown(target_id, true)
-		_animate_set_down(target_id)
-
-	var new_count := _counted_prop_ids.size()
-	_update_display_counters(new_count)
-	for id: StringName in _countable_group_by_id:
-		if not _spare_prop_ids.has(id):
-			_apply_value_display(id, str(new_count))
-	var summary := "Chair put away" if putting_away else "Chair placed"
-	_record_interaction_order(
-		target_id,
-		&"put_away_prop" if putting_away else &"count_prop",
-		"%s\n └── %s = %d" % [summary, String(group.concept_key), new_count]
-	)
-	show_custom_operation(prop_id, summary)
-	prop_counted.emit(target_id, group.concept_key, new_count)
-	action_message_emitted.emit(prop_id, "%s = %d" % [String(group.concept_key), new_count], false)
-	return true
-
-
-func _find_free_spare() -> StringName:
-	for spare_id in _spare_prop_ids:
-		if _counted_prop_ids.has(spare_id):
-			continue
-		var node := _get_visual_node(spare_id)
-		if _player_node != null and is_instance_valid(_player_node):
-			var offset := node.global_position - _player_node.global_position
-			if Vector2(offset.x, offset.z).length() < PLAYER_CLEARANCE:
-				continue
-		return spare_id
-	return &""
 
 
 func _set_spare_shown(prop_id: StringName, shown: bool) -> void:
@@ -692,29 +678,46 @@ func _use_counter_display(counter_id: StringName) -> bool:
 	var snapshot := _concept_registry.get_concept_snapshot(counter_id)
 	if snapshot == null:
 		return false
-	# Standalone named counters (e.g. GuestCounter) step on interact;
-	# shared NumericCounter inspects its current value.
-	if String(counter_id).to_lower() == "numeric_counter":
+	# Named counters step; NumericCounter and variable mirrors inspect.
+	var mirror_key := _counter_mirror_keys.get(counter_id, &"") as StringName
+	var mirrored := _concept_registry.get_concept_snapshot_by_key(mirror_key)
+	if String(counter_id).to_lower() == "numeric_counter" or mirrored != null:
 		_concept_registry.perform_player_action(counter_id, ACTION.INSPECT)
 		var inspect_detail := "%s checked" % _get_object_label(counter_id)
-		_record_interaction_order(counter_id, &"check_counter", inspect_detail)
+		var log_detail := inspect_detail
+		if mirrored != null:
+			var value := int(mirrored.value_current)
+			_concept_registry.perform_player_action(counter_id, ACTION.SET_VALUE, value)
+			_set_counter_label_text(_get_visual_node(counter_id), str(value))
+			log_detail += "\n └── %s = %d" % [String(mirror_key), value]
+		_record_interaction_order(counter_id, &"check_counter", log_detail)
 		show_custom_operation(counter_id, inspect_detail)
-		action_message_emitted.emit(counter_id, inspect_detail, false)
+		action_message_emitted.emit(counter_id, log_detail, false)
 		return true
 
-	if not _concept_registry.perform_player_action(counter_id, ACTION.INCREMENT):
+	value_entry_requested.emit(
+		counter_id, _get_object_label(counter_id), int(snapshot.value_current)
+	)
+	return true
+
+
+## Sets a named counter to the value the player typed. Returns false for an
+## unknown counter, a mirror display, or a value the counter rejects.
+func set_counter_value(counter_id: StringName, value: int) -> bool:
+	if int(_roles_by_id.get(counter_id, -1)) != PropRole.COUNTER_DISPLAY:
+		return false
+	var mirror_key := _counter_mirror_keys.get(counter_id, &"") as StringName
+	if _concept_registry.get_concept_snapshot_by_key(mirror_key) != null:
+		return false
+	if not _concept_registry.perform_player_action(counter_id, ACTION.SET_VALUE, value):
 		return false
 	var updated := _concept_registry.get_concept_snapshot(counter_id)
-	var next_value := int(updated.value_current)
-	var counter_node := _get_visual_node(counter_id)
-	_set_counter_label_text(counter_node, str(next_value))
-	_apply_value_display(counter_id, str(next_value))
-	var step_detail := (
-		"%s updated\n └── %s = %d"
-		% [_get_object_label(counter_id), String(snapshot.concept_key), next_value]
-	)
-	_record_interaction_order(counter_id, &"step_counter", step_detail)
-	show_custom_operation(counter_id, "%s updated" % _get_object_label(counter_id))
+	_set_counter_label_text(_get_visual_node(counter_id), str(value))
+	_apply_value_display(counter_id, str(value))
+	var label := _get_object_label(counter_id)
+	var detail := "%s set\n └── %s = %d" % [label, String(updated.concept_key), value]
+	_record_interaction_order(counter_id, &"set_counter", detail)
+	show_custom_operation(counter_id, "%s set" % label)
 	return true
 
 
@@ -748,6 +751,18 @@ func _snap_token_into_tray(
 	var spots: Array = TRAY_DROP_SPOTS.get(token_kind, [Vector3(0.0, 0.02, 0.0)])
 	var local_spot: Vector3 = spots[mini(slot_index, spots.size() - 1)]
 	token_node.global_position = tray_node.to_global(local_spot)
+
+
+## A finite held piece cannot swap with one of its own kind: its fixed home may sit
+## above a stack spot that has since been taken, so it would float.
+func _is_held_twin(token_id: StringName) -> bool:
+	return (
+		_held_token_id != &""
+		and token_id != _held_token_id
+		and _token_kinds_by_id.has(token_id)
+		and String(_token_kinds_by_id[token_id]) == get_held_token_kind()
+		and not _is_endless(_held_token_id)
+	)
 
 
 func _is_endless(token_id: StringName) -> bool:

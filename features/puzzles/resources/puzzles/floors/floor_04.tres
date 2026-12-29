@@ -9,26 +9,26 @@
 [sub_resource type="Resource" id="Challenge_1"]
 script = ExtResource("2_challenge")
 mode = "Guided"
-instruction = "The guide highlights the stock board. Place three tokens, add two delivery tokens, Run, and Check."
-expected = {"stock":5}
+instruction = "The guide highlights the paper shelf. Stack three reams on it, then carry the two delivered reams from the trolley and stack them on top without clearing the shelf. Run and Check."
+expected = {"paper_reams":5}
 
 [sub_resource type="Resource" id="Challenge_2"]
 script = ExtResource("2_challenge")
 mode = "Act"
-instruction = "Set four forms, add three, then Run and check the total."
-expected = {"forms":7}
+instruction = "At the forms clerk's desk, put four forms in the form tray, then stack three more from the pad on top. Run and Check."
+expected = {"visitor_forms":7}
 
 [sub_resource type="Resource" id="Challenge_3"]
 script = ExtResource("2_challenge")
 mode = "Act"
-instruction = "Set two visitor tokens and three arrival tokens. Combine the two counts, Run, and Check."
-expected = {"total":5}
+instruction = "Shelve two boxes of pens on the pen row and three boxes of staples on the staple row. Count both, then stack five empty boxes in the received tray on the counter. Leave the pens and staples where they are. Run and Check."
+expected = {"pen_boxes":2,"staple_boxes":3,"boxes_delivered":5}
 
 [sub_resource type="Resource" id="Challenge_4"]
 script = ExtResource("2_challenge")
 mode = "Explain"
-instruction = "Place each value at its station, combine them in order, Run, and Check. Explain which values contributed to the result."
-expected = {"total":6}
+instruction = "Put two folders on the folder shelf. Stack the three folders from the delivery box on top, then the one found behind the trolley. Run and Check. Explain where each folder came from."
+expected = {"manila_folders":6}
 
 [resource]
 script = ExtResource("1_floor")

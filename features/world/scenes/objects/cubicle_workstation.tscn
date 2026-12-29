@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://b4dkvl45ab4f3"]
+
+[ext_resource type="PackedScene" uid="uid://cytvqjodu0dij" path="res://features/world/scenes/objects/office_desk.tscn" id="1_desk"]
+[ext_resource type="PackedScene" uid="uid://db1opy57oufaf" path="res://features/world/scenes/objects/office_chair.tscn" id="2_chair"]
+[ext_resource type="PackedScene" path="res://features/world/scenes/objects/cubicle_partition.tscn" id="3_partition"]
+[ext_resource type="PackedScene" uid="uid://bcoveplkndlkj" path="res://features/world/scenes/objects/table_plant.tscn" id="4_plant"]
+
+[node name="CubicleWorkstation" type="Node3D" unique_id=1860400101]
+
+[node name="Desk" parent="." unique_id=1860400102 instance=ExtResource("1_desk")]
+
+[node name="Chair" parent="." unique_id=1860400103 instance=ExtResource("2_chair")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.55)
+
+[node name="PartitionBack" parent="." unique_id=1860400104 instance=ExtResource("3_partition")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.04, 0, -0.92)
+
+[node name="PartitionSide" parent="." unique_id=1860400105 instance=ExtResource("3_partition")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -0.76, 0, -0.27)
+
+[node name="DeskPlant" parent="." unique_id=1860400106 instance=ExtResource("4_plant")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 0.63, -0.05)
+
+[node name="SeatPoint" type="Marker3D" parent="." unique_id=1860400107]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, -0.5333)

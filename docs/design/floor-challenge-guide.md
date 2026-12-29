@@ -2,18 +2,26 @@ Below is the integrated version with the floor theme, concept, props, obstacle, 
 
 Every challenge follows Read, Act, Run, Check. Guide adds a hint about where to start, without giving the answer. Explain is a question after checking. Debug starts with an incorrect result, then asks the player to locate and fix the faulty value. Floors 1-25 use the current game subset. Floors 26-30 introduce concepts in campaign scope that require interpreter support before they can run.
 
+## Lore: ByteWorks badges
+
+Every person inside ByteWorks wears a badge: a flat ID card on a clip. It says who they are and which floors they may enter. Staff keep theirs; visitors are handed one at registration on Floor 1 when they sign in, and hand it back on the way out.
+
+A badge is how the building knows who is where. Badge readers at gates and checkpoints read it and decide whether the door opens: a valid badge passes, a missing or wrong one does not. Some doors also let a visitor through without a valid badge when a staff member escorts them. That is why opening day starts with putting badges out: until the guest area has badges ready, no visitor can go anywhere past the lobby.
+
+In the challenges a badge is a number. `badges` on Floor 1 is how many badges are ready at the counter. `badge` at a reader is the badge being shown: `1` is a valid badge and `0` is no badge; other values are badges the reader does not accept as `1`, such as a visitor badge that needs another lane.
+
 ## Chapter 1: Lobby and Administration
 
 ### Floor 1: Guest Area
 
-| Detail    | Description                                                                                  |
-| --------- | -------------------------------------------------------------------------------------------- |
-| Objective | Open the visitor register and welcome the first guests.                                      |
-| Concept   | Variables and assignment.                                                                    |
-| Props     | Registration screen with a counter, badges, visitor stickers, guest chairs.                  |
-| Obstacle  | A delivery trolley blocks the left lift door. The player enters through the right door.      |
+| Detail    | Description                                                                             |
+| --------- | --------------------------------------------------------------------------------------- |
+| Objective | Open the visitor register and welcome the first guests.                                 |
+| Concept   | Variables and assignment.                                                               |
+| Props     | Registration screen with a counter, badges, visitor stickers, guest chairs.             |
+| Obstacle  | A delivery trolley blocks the left lift door. The player enters through the right door. |
 
-**Story: Opening Day.** It's opening morning at ByteWorks, and your first day as Operations Manager. A delivery trolley is stuck across the left lift door, so you step out through the right one. Pip is waiting inside, and the Director is watching from the corner cubicle. The visitor register is blank and the doors open in a few minutes. Get the guest area ready, then welcome the first visitor.
+**Story: Opening Day.** It's opening morning at ByteWorks, and your first day as Operations Manager. A delivery trolley is stuck across the left lift door, so you step out through the right one. Pip is waiting inside to host the guest area and check your work each time you press RUN. A model of the ByteWorks tower stands in the corner, showing the floors you'll climb. The visitor register is blank and the doors open in a few minutes. Get the guest area ready, then welcome the first visitor.
 
 #### C1: Guided
 
@@ -27,13 +35,15 @@ guests = 0
 
 **Expected:** guests is 0.
 
+**Pip, on RUN:** Right: "guests is 0, and the register finally shows a number instead of a blank. That's a match!" Wrong: "The code says guests = 0, but the register doesn't match yet. Did you open it on the screen?"
+
 **Steps:** Read the request. The guide points to the registration screen. Use it to open the register. The count changes from blank to 0. Run the code and check the counter.
 
 #### C2: Act
 
-**Story:** Two badges are needed before the doors open.
+**Story:** Two badges are needed before the doors open. Without a badge, a visitor can't get past the lobby.
 
-**Pip:** "Two people are expected first thing. Can you put two badges by the counter?"
+**Pip:** "Two people are expected first thing. Every visitor needs a badge, or the readers upstairs won't let them through. Could you put two badges by the counter?"
 
 ```python
 badges = 2
@@ -41,13 +51,15 @@ badges = 2
 
 **Expected:** badges is 2.
 
+**Pip, on RUN:** Right: "Two badges on the stand, and badges is 2. Spot on!" Wrong: "The code asks for badges = 2. Look at the stand: how many badges are really on it?"
+
 **Steps:** Read the badge request. Place two badge tokens by the counter. Run and check.
 
 #### C3: Act
 
-**Story:** The Director checks the seating.
+**Story:** The Director has left a note on the registration screen about the seating.
 
-**Director:** "Guests shouldn't have to stand. I asked for four chairs. Count them, and make sure our records agree."
+**Pip:** "Note from the Director: 'Guests shouldn't have to stand. Four chairs, please.' Let's set them out and make sure our records agree."
 
 ```python
 chairs = 4
@@ -55,13 +67,15 @@ chairs = 4
 
 **Expected:** chairs is 4.
 
+**Pip, on RUN:** Right: "Four chairs, and the record says 4. The Director will be pleased." Wrong: "The code says chairs = 4, but that's not what's set out. Count the chairs again."
+
 **Steps:** Set out four visitor chairs. Use the chair on the rug once for each one; use a placed chair to put it away. Run and compare the displayed count.
 
 #### C4: Explain
 
 **Story:** The doors open and the first visitor arrives.
 
-**Pip:** "Someone's here! Our very first visitor! Put one visitor sticker down so the office knows."
+**Pip:** "Here they come, our very first visitor! Put one visitor sticker down so the office knows."
 
 ```python
 visitors = 1
@@ -69,11 +83,13 @@ visitors = 1
 
 **Expected:** visitors is 1.
 
+**Pip, on RUN:** Right: "One visitor, and the counter says 1. The office knows they're here!" Wrong: "The code says visitors = 1, but the counter shows a different number. Let's check the sign-in sheet again."
+
 **Steps:** Place one visitor token. Run and check. Explain what the assignment stores and where.
 
-**Explain question, Director:** "Before you go up, tell me: when you ran that last line, what did the office store, and where?"
+**Explain question, Pip:** "Before we go up, tell me: when you ran that last line, what did the office store, and where?"
 
-**Ending, Pip:** "Register's open, badges are out, chairs are counted, and our first visitor is in. Reception's next, and it gets busy up there!"
+**Ending, Pip:** "Register's open, badges are out, chairs are set out, and our first visitor is in. Reception's next: Ana runs the desk up there, and it gets busy!"
 
 ### Floor 2: Reception Desk
 
@@ -84,7 +100,15 @@ visitors = 1
 | Props     | Visitor counter, badge reader, reception board.                  |
 | Obstacle  | A lobby sign flickers. Follow the floor markings to the counter. |
 
+**Story: The Morning Rush.** The doors downstairs are open, and every guest signed in on the guest floor comes up here next. Reception is ByteWorks' front desk: Ana, the receptionist, sits at the centre of the counter typing at her laptop and runs the floor. The company sign above the desk keeps flickering (maintenance says "after lunch"), so new arrivals follow the blue floor arrows from the lift, past the check-in board and the badge reader, to the counter. Every number on this desk shows what is true right now. When something changes, the old number is wiped and the new one goes up. Nothing is added on top.
+
+**Ana's rule:** "A counter isn't a diary. It doesn't remember what it said this morning; it says what's true now."
+
 #### C1: Act
+
+**Story:** Two guests came up first, then a tour group of three walked in behind them. The guest counter still says two.
+
+**Ana:** "Morning, boss! Set the guest counter to the two who came up first. Then the tour group arrived, so we've got five in the lobby now. Update the counter to five."
 
 ```python
 guests = 2
@@ -93,9 +117,15 @@ guests = 5
 
 **Expected:** guests is 5.
 
+**Pip, on RUN:** Right: "guests was 2, then it became 5. The 2 is gone, and the counter shows 5. That's reassignment!" Wrong: "The last line says guests = 5. What does the counter show? Only the newest value stays."
+
 **Steps:** Set the counter to two, then update it to five. Run and check which value remains.
 
 #### C2: Act
+
+**Story:** One visitor needs a badge, until Ana checks the list: the tour group needs badges too. Without one, the readers upstairs won't let them past the lobby.
+
+**Ana:** "Put one badge in the tray for our visitor. Oh, wait. The tour group needs badges too. Make it four in the tray, not one plus four."
 
 ```python
 badges = 1
@@ -104,9 +134,15 @@ badges = 4
 
 **Expected:** badges is 4.
 
+**Pip, on RUN:** Right: "Four badges in the tray, and badges is 4. The one from before was replaced, not kept." Wrong: "The code ends with badges = 4. Count the tray: one stays, or four?"
+
 **Steps:** Set one badge on the counter, replace it with four, then Run and Check.
 
 #### C3: Act
+
+**Story:** Facilities has left its dolly of folded chairs by the waiting rug. The tour group needs six seats, but Facilities is coming back for three of them, for a meeting upstairs.
+
+**Ana:** "Can you set six chairs out from the Facilities dolly for the tour group? Oh, and Facilities just called: they need three back for the meeting upstairs. Fold three onto the dolly. Guests check the count on the dolly to see if there's a seat, so it has to be true."
 
 ```python
 chairs = 6
@@ -115,9 +151,15 @@ chairs = 3
 
 **Expected:** chairs is 3.
 
-**Steps:** Set six chairs on the display, update the display to three, then Run and Check.
+**Pip, on RUN:** Right: "The dolly's plate says 3, and so does chairs. Guests won't go looking for seats that left." Wrong: "chairs was set to 6, then to 3. The display should show the last one. What does it say?"
+
+**Steps:** Use the Facilities dolly six times to set six chairs out on the rug, then put three chairs back on the dolly. The plate on the dolly follows the count. Run and Check.
 
 #### C4: Explain
+
+**Story:** Each guest fills in a visitor form at the counter. The form counter starts the day empty, then climbs as the rush goes on.
+
+**Ana:** "Forms! None at opening, two by the time the coffee was ready, and five now. Follow the form counter through each update."
 
 ```python
 forms = 0
@@ -127,18 +169,32 @@ forms = 5
 
 **Expected:** forms is 5.
 
+**Pip, on RUN:** Right: "forms went 0, then 2, then 5, and it holds 5 now. Same box, newest value." Wrong: "Three lines, one variable. Only one value can be in forms at the end. Which one?"
+
 **Steps:** Follow each update on the form counter. Run and check. Explain why the earlier values are no longer stored in forms.
+
+**Explain question, Ana:** "The counter said 0, then 2, and now 5. Where did the 0 and the 2 go, and why doesn't forms still hold them?"
+
+**Ending, Ana:** "Five guests, four badges, three chairs, five forms, and every number is the true one. Nice work! Up next is the visitor log nook. They need a copy of today's count that doesn't change when the live one does."
 
 ### Floor 3: Visitor Log Nook
 
-| Detail    | Description                                                        |
-| --------- | ------------------------------------------------------------------ |
-| Objective | Save an intake snapshot while the live visitor count changes.      |
-| Concept   | Assigning a value from another variable.                           |
-| Props     | Sign-in cards, live counter, intake counter.                       |
-| Obstacle  | A spill blocks the direct path. Use the dry strip around the desk. |
+| Detail    | Description                                                                                                                                      |
+| --------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Objective | Copy each count while the live numbers keep changing.                                                                                            |
+| Concept   | Assigning a value from another variable.                                                                                                         |
+| Props     | Sign-in kiosk with guest passes, card tray with fresh pack, waiting hooks with badges, a photocopier with three sorter bins (QUEUE, LOG, CARDS). |
+| Obstacle  | A coffee spill and its wet-floor sign block the direct path to the sign-in desk. Walk round them.                                                |
+
+**Story: The Copy Point.** Upstairs from reception, in a quiet nook, ByteWorks keeps its visitor log. Down on floor 2 the counters change all day, and each new number wipes out the last. That's fine at the front desk, but the office also needs a record of how things stood at a moment in time. The nook does this with its photocopier. The sign-in kiosk is wired to it, and its sorter has a bin for each count: the queue, the log and the card stock. Press a bin and the copier prints that count on a sheet, once. The sheet keeps the number while the live count moves on. Someone knocked a coffee over on the way in this morning, so the direct path to the desk is wet; walk round the spill and its sign. Pip has come up to help you set the log up.
+
+**Pip's rule:** "A photocopy, not a live feed. The copy keeps the number the count had when you pressed Copy."
 
 #### C1: Act
+
+**Story:** Four guests have signed in so far. The intake log needs the count as it stood when the nook opened, before the next arrivals.
+
+**Pip:** "Tap four guest passes on the kiosk, then press the LOG bin on the copier to print a copy. Then tap two more. The copy should stay at four."
 
 ```python
 signed = 4
@@ -148,7 +204,9 @@ signed = 6
 
 **Expected:** copy is 4 and signed is 6.
 
-**Steps:** Set the live count to four. Copy it to the intake counter. Update the live count to six. Run and compare both counters.
+**Pip, on RUN:** Right: "copy got 4 when you copied it, and it kept 4. signed moved on to 6. Two numbers, one copy." Wrong: "copy = signed happened while signed was still 4. Did the sheet change when the kiosk did? It can't."
+
+**Steps:** Tap four passes on the kiosk, press the LOG bin, tap two more. Run and compare.
 
 #### C2: Act
 
@@ -158,9 +216,15 @@ saved = stock
 stock = 5
 ```
 
+**Story:** The nook keeps a small stock of sign-in cards. The log has to show how many there were at the start of the day, even after a fresh pack arrives.
+
+**Pip:** "Three cards in the stock tray. Press the CARDS bin to copy that number, then two cards from the fresh pack bring it to five. The copy keeps the morning's three."
+
 **Expected:** saved is 3 and stock is 5.
 
-**Steps:** Record the original stock, copy it to the saved counter, then update stock. Run and check both.
+**Pip, on RUN:** Right: "saved is 3 and stock is 5, so the log still knows how many cards we started with." Wrong: "saved = stock ran before the new pack arrived. What was stock then?"
+
+**Steps:** Record the original stock, press the CARDS bin, then update stock. Run and check both.
 
 #### C3: Act
 
@@ -170,9 +234,15 @@ snapshot = queue
 queue = 1
 ```
 
+**Story:** Two visitors are waiting to be logged. The log copies the queue, then one of them is called in.
+
+**Pip:** "Two badges on the waiting hooks. Press the QUEUE bin for the log, then call one in. The queue drops to one, and the copy still says two."
+
 **Expected:** snapshot is 2 and queue is 1.
 
-**Steps:** Set the queue, take its snapshot, then change the queue. Run and check.
+**Pip, on RUN:** Right: "The copy remembers the two who were waiting, and the queue shows the one still here." Wrong: "If the copy followed the queue down to 1, it isn't a copy. Check when you pressed the bin."
+
+**Steps:** Set the queue, press the QUEUE bin, then change the queue. Run and check.
 
 #### C4: Explain
 
@@ -184,74 +254,113 @@ visitors = 9
 
 **Expected:** intake is 7 and visitors is 9.
 
-**Steps:** Act out all three lines. Run and compare the counters. Explain why the intake value stayed at seven.
+**Steps:** Act out all three lines at the kiosk and the LOG bin. Run and compare the kiosk with the copy. Explain why the intake value stayed at seven.
 
 ### Floor 4: Supply Counter
 
-| Detail    | Description                                            |
-| --------- | ------------------------------------------------------ |
-| Objective | Add deliveries to existing stock.                      |
-| Concept   | Addition.                                              |
-| Props     | Stock board, supply bins, delivery tokens.             |
-| Obstacle  | Boxes block the short aisle. Take the alternate aisle. |
+| Detail    | Description                                                                               |
+| --------- | ----------------------------------------------------------------------------------------- |
+| Objective | Add deliveries to existing stock.                                                         |
+| Concept   | Addition.                                                                                 |
+| Props     | Three-row supply shelf, forms desk, delivery trolley, received tray, folder shelf.         |
+| Obstacle  | Boxes block the short aisle. Take the alternate aisle.                                    |
+
+**Story: Running Low.** The supply counter keeps the whole lobby stocked, and after the morning rush the shelves are nearly bare. Everything was taken down for the morning count, so you put back what's left, then add what came up in the lift on the delivery trolley. The trick of this floor is that a delivery doesn't replace what's on the shelf; it goes on top of it. Nothing on this floor adds for you: you stack every item yourself, and the pile is the number. Boxes from the last drop are stacked across the short aisle, so take the long way round.
+
+**Pip's rule:** "New stock goes on top of old stock. Don't clear the shelf; stack what came in on what's there."
 
 #### C1: Guided
 
+**Story:** Only three reams of bond paper are left after the rush, and two more just came up on the delivery trolley.
+
+**Pip:** "Put the three reams we have left on the shelf. Then grab the two from the trolley and stack them on top, so we have the real stock."
+
 ```python
-stock = 3
-stock = stock + 2
+paper_reams = 3
+paper_reams = paper_reams + 2
 ```
 
-**Expected:** stock is 5.
+**Expected:** paper_reams is 5.
 
-**Steps:** The guide highlights the stock board. Place three tokens, add two delivery tokens, Run, and Check.
+**Pip, on RUN:** Right: "3 reams, plus 2 on top, and paper_reams is 5!" Wrong: "paper_reams = paper_reams + 2 means start from what's on the shelf. How many were there before the delivery?"
+
+**Steps:** The guide highlights the paper shelf. Stack three reams on it, then carry the two delivered reams from the trolley and stack them on top without clearing the shelf. Run and Check.
 
 #### C2: Act
 
+**Story:** Four visitor forms are left after the rush, and a pad of three more turns up.
+
+**Pip:** "Put the four forms in the tray, then three more on top. Same tray, new total."
+
 ```python
-forms = 4
-forms = forms + 3
+visitor_forms = 4
+visitor_forms = visitor_forms + 3
 ```
 
-**Expected:** forms is 7.
+**Expected:** visitor_forms is 7.
 
-**Steps:** Set four forms, add three, then Run and check the total.
+**Pip, on RUN:** Right: "visitor_forms is 7. The new forms joined the old ones." Wrong: "Count again: four that were there, plus three. What does that make?"
+
+**Steps:** At the forms clerk's desk, put four forms in the form tray, then stack three more from the pad on top. Run and Check.
 
 #### C3: Act
 
+**Story:** The afternoon drop came in two lots: two boxes of pens and three boxes of staples. Shelve each lot on its own row of the supply shelf. The delivery note then needs the number of boxes delivered, but the pens and staples stay on their rows.
+
+**Pip:** "Shelve the pens and the staples on their rows. Then count both and stack the count in the received tray from the empty boxes beside it. Don't move the pens or staples: they keep their own counts."
+
 ```python
-visitors = 2
-arrivals = 3
-total = visitors + arrivals
+pen_boxes = 2
+staple_boxes = 3
+boxes_delivered = pen_boxes + staple_boxes
 ```
 
-**Expected:** total is 5.
+**Expected:** pen_boxes is 2, staple_boxes is 3 and boxes_delivered is 5.
 
-**Steps:** Set two visitor tokens and three arrival tokens. Combine the two counts, Run, and Check.
+**Pip, on RUN:** Right: "pen_boxes 2, staple_boxes 3, boxes_delivered 5. Two lots read, one new pile built." Wrong: "boxes_delivered is pen_boxes plus staple_boxes. Did you count both lots, and are they both still there?"
+
+**Steps:** Shelve two boxes of pens on the pen row and three boxes of staples on the staple row. Count both, then stack five empty boxes in the received tray on the counter. Leave the pens and staples where they are. Run and Check.
 
 #### C4: Explain
 
+**Story:** Every guest who signs in gets a visitor file: a manila folder that holds their visitor form from reception and their sheet from the visitor log nook, so the records floors upstairs can file it later. The morning rush used most of them. Two manila folders are left, a box of three was just delivered, and one more was found behind the trolley.
+
+**Pip:** "Last one. Put the two we have left on the folder shelf, then the delivered folders, then the one you found. Then tell me where every folder came from."
+
 ```python
-trays = 2
-per_tray = 3
-extra = 1
-total = trays + per_tray + extra
+manila_folders = 2
+manila_folders = manila_folders + 3
+manila_folders = manila_folders + 1
 ```
 
-**Expected:** total is 6.
+**Expected:** manila_folders is 6.
 
-**Steps:** Place each value at its station, combine them in order, Run, and Check. Explain which values contributed to the result.
+**Pip, on RUN:** Right: "2 on the shelf, 3 delivered, 1 found: manila_folders is 6. Every folder counted once." Wrong: "manila_folders started at 2, then got 3, then 1. Which one didn't make it onto the shelf?"
+
+**Steps:** Put two folders on the folder shelf. Stack the three folders from the delivery box on top, then the one found behind the trolley. Run and Check. Explain where each folder came from.
+
+**Explain question, Pip:** "There are 6 folders on the shelf. Where did each of them come from, and what did each line add?"
+
+**Ending, Pip:** "Shelves full again! Next up is copy prep. They're packing forms into boxes, and adding one at a time would take all day."
 
 ### Floor 5: Copy Prep
 
-| Detail    | Description                                                       |
-| --------- | ----------------------------------------------------------------- |
-| Objective | Calculate forms packed across boxes.                              |
-| Concept   | Multiplication.                                                   |
-| Props     | Form bundles, labeled boxes, total display.                       |
-| Obstacle  | A stuck trolley narrows the route. Go around by the open walkway. |
+| Detail    | Description                                                                                        |
+| --------- | -------------------------------------------------------------------------------------------------- |
+| Objective | Calculate forms packed across boxes.                                                               |
+| Concept   | Multiplication.                                                                                    |
+| Props     | Form bundles, labeled boxes, a pack-spec stand, box and tray stocks, a TOTAL display you write on. |
+| Obstacle  | A stuck trolley narrows the route. Go around by the open walkway.                                  |
+
+**Story: Box It Up.** Copy prep packs forms into boxes for every floor of ByteWorks. Each box holds the same number, so nobody counts form by form; they count boxes and multiply. You pack one sample on the pack-spec stand, set out the boxes, and write the total on the TOTAL display yourself: nothing here multiplies for you. On RUN every box is packed like the sample, so you see whether your total was right. A stuck trolley narrows the main route, so go round by the open walkway.
+
+**Pip's rule:** "Same size groups? Don't add them one by one. Multiply the groups by the size."
 
 #### C1: Guided
+
+**Story:** Three boxes need four forms each.
+
+**Pip:** "Three boxes, four forms in each. Count the boxes, not the forms."
 
 ```python
 boxes = 3
@@ -259,11 +368,17 @@ forms_per_box = 4
 total = boxes * forms_per_box
 ```
 
-**Expected:** total is 12.
+**Expected:** boxes is 3, forms_per_box is 4 and total is 12.
 
-**Steps:** The guide points to the boxes and bundles. Make three groups of four forms, Run, and Check.
+**Pip, on RUN:** Right: "3 boxes of 4 is 12. You counted boxes, not forms." Wrong: "7 is boxes plus forms_per_box. Three boxes, four in each: count the forms that just landed." Swapped: "Right total, wrong order. boxes is 3 and forms_per_box is 4. Check both plates."
+
+**Steps:** The guide points to the box stock and the pack-spec stand. Set out three boxes on the BOXES line, stack four forms on the sample, write the total on TOTAL, Run, and Check.
 
 #### C2: Act
+
+**Story:** A smaller order: two boxes of five.
+
+**Pip:** "Two boxes, five forms in each. What's the total?"
 
 ```python
 boxes = 2
@@ -271,11 +386,17 @@ forms_per_box = 5
 total = boxes * forms_per_box
 ```
 
-**Expected:** total is 10.
+**Expected:** boxes is 2, forms_per_box is 5 and total is 10.
 
-**Steps:** Make two groups of five forms. Run and check the total.
+**Pip, on RUN:** Right: "2 × 5 = 10. Spot on." Wrong: "Two boxes of five isn't two plus five. Count the boxes, then times five."
+
+**Steps:** Set out two boxes, stack five forms on the sample, and write the total. Run and check the total.
 
 #### C3: Act
+
+**Story:** The forms come in stacks this time: four stacks of three.
+
+**Pip:** "Stacks or boxes, it's the same idea. Four groups of three."
 
 ```python
 stacks = 4
@@ -283,11 +404,17 @@ forms_per_stack = 3
 total = stacks * forms_per_stack
 ```
 
-**Expected:** total is 12.
+**Expected:** stacks is 4, forms_per_stack is 3 and total is 12.
 
-**Steps:** Arrange four stacks with three forms in each stack. Run and compare.
+**Pip, on RUN:** Right: "4 stacks of 3, total 12. The same 12 as the boxes, grouped the other way." Wrong: "stacks is 4 and forms_per_stack is 3. Did you add them, or multiply?"
+
+**Steps:** Set out four bundles on the STACKS spots, stack three forms on the sample (now PER STACK), and write the total. Run and compare.
 
 #### C4: Explain
+
+**Story:** Five trays, two items each, ready for the mail room.
+
+**Pip:** "Set them out, then tell me why we multiply here instead of adding."
 
 ```python
 trays = 5
@@ -295,9 +422,15 @@ items_per_tray = 2
 total = trays * items_per_tray
 ```
 
-**Expected:** total is 10.
+**Expected:** trays is 5, items_per_tray is 2 and total is 10.
 
-**Steps:** Arrange the five trays and two items per tray. Run and check. Explain why multiplication fits this grouping.
+**Pip, on RUN:** Right: "5 × 2 = 10, every tray the same size. And look: the trolley's free." Wrong: "Five trays of two. Which number did you leave out?"
+
+**Steps:** Set out five trays from the tray rack, put two parcels on the sample (now PER TRAY), and write the total. Run and check. On success the trays load onto the stuck trolley and it rolls into the lift. Explain why multiplication fits this grouping.
+
+**Explain question, Pip:** "Why is multiplication the right tool for five trays of two?"
+
+**Ending, Pip:** "All boxed and labelled. Next stop: the invoice corner. Their numbers have fees on top, and the order you work them out matters."
 
 ### Floor 6: Invoice Corner
 
@@ -308,7 +441,15 @@ total = trays * items_per_tray
 | Props     | Invoice board, fee tokens, base-value tiles, total display. |
 | Obstacle  | Lights flicker by the board. Use the emergency-lit route.   |
 
+**Story: Fees First.** In the invoice corner, every bill has a base amount plus repeated fees. Hana, a composed senior coworker who checks the invoices before they go out, has one rule: work out the repeated part first. The lights by the invoice board keep flickering, so follow the emergency-lit route.
+
+**Hana's rule:** "Multiply before you add or take away. Otherwise every invoice is wrong."
+
 #### C1: Guided
+
+**Story:** An invoice of 10, with a fee of 2 charged three times.
+
+**Hana:** "Work out the three fees first, then add the base. Show me the total."
 
 ```python
 base = 10
@@ -318,9 +459,15 @@ total = base + fee * 3
 
 **Expected:** total is 16.
 
+**Pip, on RUN:** Right: "fee × 3 is 6, plus 10 is 16. Hana will sign that." Wrong: "If you added first you'd get 36. Do the fee times 3 before adding the base."
+
 **Steps:** The guide points to the fee operation. Calculate the repeated fee first, add the base amount, Run, and Check.
 
 #### C2: Act
+
+**Story:** Twenty sheets were in stock, and two jobs each used three.
+
+**Hana:** "Take away what was used, but work out the used amount first."
 
 ```python
 starting = 20
@@ -330,9 +477,15 @@ total = starting - used * 2
 
 **Expected:** total is 14.
 
+**Pip, on RUN:** Right: "3 × 2 is 6, and 20 − 6 is 14." Wrong: "used * 2 happens before the subtraction. What's 3 times 2?"
+
 **Steps:** Calculate the multiplied amount before subtracting it from the starting value.
 
 #### C3: Act
+
+**Story:** A plain test invoice: a + b × c.
+
+**Hana:** "Same rule, no story. Multiply, then add."
 
 ```python
 a = 4
@@ -343,9 +496,15 @@ total = a + b * c
 
 **Expected:** total is 10.
 
+**Pip, on RUN:** Right: "2 × 3 = 6, plus 4 is 10." Wrong: "b times c comes first. Then add a."
+
 **Steps:** Work out the multiplication first, then add the remaining value. Run and Check.
 
 #### C4: Explain
+
+**Story:** A rate invoice: a base of 6 at rate 2, with 4 extra.
+
+**Hana:** "Act it out, then explain to me why the multiplication goes first."
 
 ```python
 base = 6
@@ -356,7 +515,13 @@ total = base * rate + extra
 
 **Expected:** total is 16.
 
+**Pip, on RUN:** Right: "6 × 2 is 12, plus 4 is 16." Wrong: "base * rate first, then + extra."
+
 **Steps:** Act out multiplication, then addition. Run and Check. Explain why the multiplication happens first.
+
+**Explain question, Hana:** "Why did base × rate happen before adding the extra?"
+
+**Ending, Hana:** "Every invoice checks out. Stock reconciliation is next. Their totals don't match, and they need someone who can use all four of these."
 
 ### Floor 7: Stock Reconciliation
 
@@ -367,7 +532,15 @@ total = base * rate + extra
 | Props     | Running-total board, delivery trays, stock cards.                             |
 | Obstacle  | A maintenance cart narrows one aisle. Use the route around the records table. |
 
+**Story: Seven of Everything.** Stock reconciliation is where the office's numbers get checked against each other. Today every record should come to 7, but each one was worked out a different way. A maintenance cart narrows one aisle, so take the route round the records table.
+
+**Pip's rule:** "Same answer, different paths. Follow each calculation step by step and you'll land on 7."
+
 #### C1: Act
+
+**Story:** A running total starts the day at zero, then two deliveries come in.
+
+**Pip:** "Start at zero. Add four, then add three, and keep the running total."
 
 ```python
 total = 0
@@ -377,9 +550,15 @@ total = total + 3
 
 **Expected:** total is 7.
 
+**Pip, on RUN:** Right: "0, then 4, then 7. The running total kept up." Wrong: "Each line adds to the total from the line before. Where did it go off?"
+
 **Steps:** Start at zero, add four, then add three. Run and compare the running total.
 
 #### C2: Act
+
+**Story:** Ten items were in stock, and three were used this morning.
+
+**Pip:** "Take the used ones away from stock. What's left?"
 
 ```python
 stock = 10
@@ -389,9 +568,15 @@ left = stock - used
 
 **Expected:** left is 7.
 
+**Pip, on RUN:** Right: "10 − 3 = 7. left matches." Wrong: "left is stock minus used. Count the tokens you removed."
+
 **Steps:** Set ten stock tokens, remove three, Run, and Check.
 
 #### C3: Act
+
+**Story:** Two boxes of three, plus one extra found under the desk.
+
+**Pip:** "Group first, then add the extra."
 
 ```python
 boxes = 2
@@ -402,9 +587,15 @@ total = boxes * items_per_box + extra
 
 **Expected:** total is 7.
 
+**Pip, on RUN:** Right: "2 × 3 is 6, plus 1 is 7." Wrong: "Multiply the boxes first, then add the extra item."
+
 **Steps:** Count the grouped items, add the extra item, then Run and Check.
 
 #### C4: Explain
+
+**Story:** The last record: a base of 5, copied twice, minus 3 used.
+
+**Pip:** "Work it out, then tell me which operation goes first."
 
 ```python
 base = 5
@@ -415,7 +606,13 @@ total = base * copies - used
 
 **Expected:** total is 7.
 
+**Pip, on RUN:** Right: "5 × 2 is 10, minus 3 is 7. All four records agree!" Wrong: "base times copies first, then take away used."
+
 **Steps:** Multiply the base by the copy count, subtract the used amount, Run, and Check. Explain which operation happens first.
+
+**Explain question, Pip:** "In base * copies - used, which operation happens first, and why?"
+
+**Ending, Pip:** "Seven, seven, seven, seven. Reconciled! The accounts checkpoint upstairs has a bigger problem: an invoice that's simply wrong."
 
 ### Floor 8: Accounts Checkpoint
 
@@ -426,7 +623,15 @@ total = base * copies - used
 | Props     | Work order, copy dial, page stack, invoice display.                                |
 | Obstacle  | A cart blocks the direct route. Use the side entrance.                             |
 
+**Story: Too Many Pages.** The accounts checkpoint signs off every job before it's billed. This morning one invoice asks to be paid for 8 pages, but the work order clearly says three copies of a two-page form. Hana wants you to warm up on a few known-good jobs, then find the bug. A cart blocks the direct route, so use the side entrance.
+
+**Hana's rule:** "When the result is wrong, don't guess. Read the order, find the value that doesn't match it, and fix that one value."
+
 #### C1: Act
+
+**Story:** A correct job to start with: three copies of a two-page form.
+
+**Hana:** "Set it up the way the work order says, and check the pages."
 
 ```python
 copies = 3
@@ -436,9 +641,15 @@ pages = copies * pages_per_copy
 
 **Expected:** pages is 6.
 
+**Pip, on RUN:** Right: "3 × 2 = 6 pages. That's a good job." Wrong: "pages is copies times pages_per_copy. Check both values against the order."
+
 **Steps:** Set three copies and two pages per copy. Run and check the expected total.
 
 #### C2: Act
+
+**Story:** A familiar invoice: a base of 10 and three fees of 2.
+
+**Hana:** "You've seen this one. Fees first."
 
 ```python
 base = 10
@@ -448,9 +659,15 @@ total = base + fee * 3
 
 **Expected:** total is 16.
 
+**Pip, on RUN:** Right: "16, same as the invoice corner." Wrong: "fee * 3, then add the base."
+
 **Steps:** Act out the fee calculation and addition. Run and check.
 
 #### C3: Act
+
+**Story:** Three boxes of four items for the stockroom.
+
+**Hana:** "Count what the boxes hold."
 
 ```python
 boxes = 3
@@ -460,9 +677,15 @@ total = boxes * items_per_box
 
 **Expected:** total is 12.
 
+**Pip, on RUN:** Right: "3 × 4 = 12." Wrong: "boxes times items_per_box. How many in each box?"
+
 **Steps:** Count the items represented by the boxes. Run and compare.
 
 #### C4: Debug
+
+**Story:** The bad invoice. It says 8 pages, and the work order says three copies of two pages.
+
+**Hana:** "Run it as it is. Then compare every value with the work order. One of them is wrong."
 
 ```python
 copies = 4
@@ -474,7 +697,13 @@ pages = copies * pages_per_copy
 
 **Expected after fix:** Change copies to 3; pages becomes 6.
 
+**Pip, on RUN:** Before the fix: "pages is 8, and the work order expects 6. Which value doesn't match the order?" After the fix: "copies is 3 now, and pages is 6. The invoice matches the work order!"
+
 **Steps:** Read the work order. Run or observe the faulty result. Find the incorrect copy count. Fix it to three. Act out the corrected job, Run again, Check, and explain the mismatch.
+
+**Explain question, Hana:** "Which value caused the wrong total, and how did you know it was that one?"
+
+**Ending, Hana:** "Invoice fixed and signed. That's the lobby and admin floors done. Security is upstairs, and from here on your badge decides where you can go."
 
 ## Chapter 2: Security and Access
 
@@ -487,7 +716,15 @@ pages = copies * pages_per_copy
 | Props     | Badge reader, badge tokens, gate indicator.                  |
 | Obstacle  | A corridor light is out. Follow lit floor markers.           |
 
+**Story: The First Gate.** Chapter 2 begins where the badges from Floor 1 finally matter. The badge gate checks every badge: a valid badge (1) opens it, and no badge (0) keeps it shut. A corridor light is out, so follow the lit floor markers.
+
+**Pip's rule:** "The gate asks one question. If the answer is yes, the indented line runs. If it's no, it's skipped."
+
 #### C1: Guided
+
+**Story:** A staff member taps a valid badge.
+
+**Pip:** "Check the badge against what the gate needs. If it matches, open the gate."
 
 ```python
 badge = 1
@@ -499,9 +736,15 @@ if badge == 1:
 
 **Expected:** gate is 1.
 
+**Pip, on RUN:** Right: "badge == 1 is true, so gate became 1. Open!" Wrong: "The condition is badge == 1. Is it true? Then the gate line should run."
+
 **Steps:** The guide points to the badge reader. Compare the badge value with the required value. Set the gate when the condition passes. Run and Check.
 
 #### C2: Act
+
+**Story:** A visitor arrives with no badge at all.
+
+**Pip:** "Same gate, no badge. What happens?"
 
 ```python
 badge = 0
@@ -513,9 +756,15 @@ if badge == 1:
 
 **Expected:** gate is 0.
 
+**Pip, on RUN:** Right: "badge == 1 is false, the body is skipped, and the gate stays 0." Wrong: "The gate line only runs when the condition is true. Is badge 1?"
+
 **Steps:** Use the invalid badge. Follow the condition, Run, and Check that the gate stays closed.
 
 #### C3: Act
+
+**Story:** A visitor badge (2) reaches a gate that accepts any badge.
+
+**Pip:** "This gate only asks whether there's a badge at all: is it more than zero?"
 
 ```python
 badge = 2
@@ -527,9 +776,15 @@ if badge > 0:
 
 **Expected:** gate is 1.
 
+**Pip, on RUN:** Right: "2 > 0 is true. Gate open." Wrong: "Compare badge with 0. Is 2 bigger?"
+
 **Steps:** Compare the badge with zero. Act out the passing condition, Run, and Check.
 
 #### C4: Explain
+
+**Story:** Someone tries the any-badge gate with nothing.
+
+**Pip:** "Trace it, then tell me why the gate line never ran."
 
 ```python
 badge = 0
@@ -541,7 +796,13 @@ if badge > 0:
 
 **Expected:** gate is 0.
 
+**Pip, on RUN:** Right: "0 > 0 is false, so gate stays 0." Wrong: "Is 0 greater than 0? Follow the condition exactly."
+
 **Steps:** Trace the comparison, Run, and Check. Explain why the conditional body does not run.
+
+**Explain question, Pip:** "badge was 0. Why didn't gate = 1 run?"
+
+**Ending, Pip:** "The gate works. Next floor has two lanes, and every visitor goes down one or the other."
 
 ### Floor 10: Two-Lane Entry
 
@@ -552,7 +813,15 @@ if badge > 0:
 | Props     | Two-lane gate, badge reader, lane indicators.      |
 | Obstacle  | A spill blocks one approach. Use the open walkway. |
 
+**Story: Two Lanes.** The entry floor splits everyone into two lanes. Staff badges (1) go through lane one, and everyone else (no badge, or a visitor badge) is sent to lane two to be checked. Nobody is left standing at the reader. A spill blocks one approach, so use the open walkway.
+
+**Pip's rule:** "if picks lane one. else catches everyone else. One of them always runs."
+
 #### C1: Guided
+
+**Story:** A staff badge at the reader.
+
+**Pip:** "Valid badge, so where does it go?"
 
 ```python
 badge = 1
@@ -566,9 +835,15 @@ else:
 
 **Expected:** gate is 1.
 
+**Pip, on RUN:** Right: "badge == 1, so lane 1. The else was skipped." Wrong: "The if passed. Which lane does that branch set?"
+
 **Steps:** The guide identifies the badge reader. Follow the passing condition to lane one, Run, and Check.
 
 #### C2: Act
+
+**Story:** No badge this time.
+
+**Pip:** "The if fails, so who catches them?"
 
 ```python
 badge = 0
@@ -582,9 +857,15 @@ else:
 
 **Expected:** gate is 2.
 
+**Pip, on RUN:** Right: "else sends them to lane 2." Wrong: "When the if is false, the else runs. What does it set gate to?"
+
 **Steps:** Follow the failing condition into the alternative lane. Run and Check.
 
 #### C3: Act
+
+**Story:** A visitor badge (2) arrives at a reader that only lets staff badges through lane one.
+
+**Pip:** "It's a badge, but is it a 1?"
 
 ```python
 badge = 2
@@ -598,9 +879,15 @@ else:
 
 **Expected:** gate is 2.
 
+**Pip, on RUN:** Right: "2 isn't 1, so else: lane 2, the visitor lane." Wrong: "badge == 1 asks for exactly 1. Is 2 equal to 1?"
+
 **Steps:** Compare the badge, select the alternative route, Run, and Check.
 
 #### C4: Explain
+
+**Story:** A staff badge again, to finish.
+
+**Pip:** "Run it, then tell me why only one branch ran."
 
 ```python
 badge = 1
@@ -614,7 +901,13 @@ else:
 
 **Expected:** gate is 1.
 
+**Pip, on RUN:** Right: "lane 1, and the else never ran." Wrong: "Only one branch runs. Which one passed?"
+
 **Steps:** Act out the true branch, Run, and Check. Explain when the else block would run.
+
+**Explain question, Pip:** "The badge was 1. Why didn't the else run too?"
+
+**Ending, Pip:** "Two lanes, no queue. The next floor sorts service tickets, and two lanes won't be enough."
 
 ### Floor 11: Priority Routing
 
@@ -625,7 +918,15 @@ else:
 | Props     | Numbered tickets, three lane signs, routing board.       |
 | Obstacle  | Boxes narrow the route. Take the marked alternate aisle. |
 
+**Story: Three Lanes.** Service tickets for every floor come through priority routing. Priority 1 goes to the fast lane, priority 2 to the standard lane, and anything else to the general queue. The checks run in order, and the first match wins. Boxes narrow the route, so take the marked alternate aisle.
+
+**Pip's rule:** "Check top to bottom. The first condition that's true picks the lane, and the rest are skipped."
+
 #### C1: Guided
+
+**Story:** An urgent ticket, priority 1.
+
+**Pip:** "Read the checks from the top. Where does priority 1 land?"
 
 ```python
 priority = 1
@@ -641,9 +942,15 @@ else:
 
 **Expected:** lane is 1.
 
+**Pip, on RUN:** Right: "First check matches, lane 1." Wrong: "priority == 1 is the very first check. Is it true?"
+
 **Steps:** The guide points to the priority ticket. Follow the first matching branch, Run, and Check.
 
 #### C2: Act
+
+**Story:** A standard ticket, priority 2.
+
+**Pip:** "The first check fails. What about the next one?"
 
 ```python
 priority = 2
@@ -659,9 +966,15 @@ else:
 
 **Expected:** lane is 2.
 
+**Pip, on RUN:** Right: "elif priority == 2 matches, lane 2." Wrong: "Skip past the failed if and test the elif."
+
 **Steps:** Check the first condition, then the elif condition. Run and Check the selected lane.
 
 #### C3: Act
+
+**Story:** An odd ticket marked priority 4.
+
+**Pip:** "It matches nothing above. Where does it go?"
 
 ```python
 priority = 4
@@ -677,9 +990,15 @@ else:
 
 **Expected:** lane is 3.
 
+**Pip, on RUN:** Right: "else catches it, lane 3." Wrong: "4 isn't 1 or 2, so the else runs."
+
 **Steps:** Test each condition in order. When neither matches, use the fallback lane.
 
 #### C4: Explain
+
+**Story:** Another priority 2 ticket.
+
+**Pip:** "Route it, then tell me why the else didn't run."
 
 ```python
 priority = 2
@@ -695,7 +1014,13 @@ else:
 
 **Expected:** lane is 2.
 
+**Pip, on RUN:** Right: "lane 2, and the else was skipped." Wrong: "Once the elif matches, nothing below it runs."
+
 **Steps:** Follow the matching elif, Run, and Check. Explain why the fallback branch does not run.
+
+**Explain question, Pip:** "priority was 2. Why was the else skipped?"
+
+**Ending, Pip:** "Every ticket is in its lane. The escort checkpoint is next, and there, one check isn't enough."
 
 ### Floor 12: Escort Checkpoint
 
@@ -706,7 +1031,15 @@ else:
 | Props     | Paired readers, indicator lights, entry gate.                                       |
 | Obstacle  | Alarm noise is distracting but leaves indicators visible. Follow the safety stripe. |
 
+**Story: Both Checks.** The escort checkpoint guards the restricted floors above. A visitor gets through only with a valid badge and a staff escort standing beside them. Hana runs the checkpoint today. The alarm keeps sounding, but the indicators still work, so follow the safety stripe.
+
+**Hana's rule:** "and means both. If either check fails, the door stays shut."
+
 #### C1: Guided
+
+**Story:** A visitor with a valid badge and an escort.
+
+**Hana:** "Badge and escort, both present. Admit them?"
 
 ```python
 badge = 1
@@ -719,9 +1052,15 @@ if badge == 1 and escort == 1:
 
 **Expected:** admitted is 1.
 
+**Pip, on RUN:** Right: "Both true, so admitted is 1." Wrong: "The and needs both checks true. Check each reader."
+
 **Steps:** The guide points to both readers. Pass both checks, Run, and Check.
 
 #### C2: Act
+
+**Story:** A valid badge, but the escort has stepped away.
+
+**Hana:** "Badge yes, escort no. Your call."
 
 ```python
 badge = 1
@@ -734,9 +1073,15 @@ if badge == 1 and escort == 1:
 
 **Expected:** admitted is 0.
 
+**Pip, on RUN:** Right: "One check failed, so admitted stays 0." Wrong: "and needs both. Is escort 1?"
+
 **Steps:** Pass the badge check but fail the escort check. Run and Check.
 
 #### C3: Act
+
+**Story:** An escort is waiting, but the visitor's badge isn't valid.
+
+**Hana:** "The other way round now."
 
 ```python
 badge = 0
@@ -749,9 +1094,15 @@ if badge == 1 and escort == 1:
 
 **Expected:** admitted is 0.
 
+**Pip, on RUN:** Right: "badge fails, so they're not admitted." Wrong: "Even with an escort, a bad badge fails the and."
+
 **Steps:** Fail the badge check but pass the escort check. Run and Check.
 
 #### C4: Explain
+
+**Story:** No badge, no escort.
+
+**Hana:** "Easy one. Then explain it to me."
 
 ```python
 badge = 0
@@ -764,7 +1115,13 @@ if badge == 1 and escort == 1:
 
 **Expected:** admitted is 0.
 
+**Pip, on RUN:** Right: "Both false, admitted 0." Wrong: "Neither check passed. Should the body run?"
+
 **Steps:** Fail both checks, Run, and Check. Explain what must be true for admission.
+
+**Explain question, Hana:** "In the last case, which part of badge == 1 and escort == 1 failed first, and does it matter?"
+
+**Ending, Hana:** "Checkpoint secure. Night access is next, after hours. The rule there is kinder: one check is enough."
 
 ### Floor 13: Night Access
 
@@ -775,7 +1132,15 @@ if badge == 1 and escort == 1:
 | Props     | Badge reader, escort panel, access indicator.    |
 | Obstacle  | Main lights are out. Use emergency lighting.     |
 
+**Story: After Hours.** At night the main lights are out and the building runs on emergency lighting. Night access is relaxed on purpose: either a valid badge or a staff escort gets you in, so the cleaners and late visitors aren't stranded. Use the emergency lighting to find your way.
+
+**Hana's rule:** "or means at least one. Only when both checks fail does the door stay shut."
+
 #### C1: Guided
+
+**Story:** A late worker with a valid badge and no escort.
+
+**Hana:** "Badge is enough at night. Let them in?"
 
 ```python
 badge = 1
@@ -788,9 +1153,15 @@ if badge == 1 or escort == 1:
 
 **Expected:** admitted is 1.
 
+**Pip, on RUN:** Right: "badge passes, so admitted is 1." Wrong: "or only needs one check true. Is the badge 1?"
+
 **Steps:** The guide points to the two possible access checks. Pass the badge check, Run, and Check.
 
 #### C2: Act
+
+**Story:** A visitor without a badge, but with an escort.
+
+**Hana:** "No badge, but someone's with them."
 
 ```python
 badge = 0
@@ -803,9 +1174,15 @@ if badge == 1 or escort == 1:
 
 **Expected:** admitted is 1.
 
+**Pip, on RUN:** Right: "escort passes, admitted 1." Wrong: "The escort check alone is enough for or."
+
 **Steps:** Fail the badge check, pass the escort check, Run, and Check.
 
 #### C3: Act
+
+**Story:** Both a badge and an escort.
+
+**Hana:** "Both checks pass. Any problem?"
 
 ```python
 badge = 1
@@ -818,9 +1195,15 @@ if badge == 1 or escort == 1:
 
 **Expected:** admitted is 1.
 
+**Pip, on RUN:** Right: "Admitted. or is happy with both." Wrong: "or allows both being true too."
+
 **Steps:** Pass both checks, Run, and Check.
 
 #### C4: Explain
+
+**Story:** Someone at the door with no badge and no escort.
+
+**Hana:** "Trace it, then tell me why they stay outside."
 
 ```python
 badge = 0
@@ -833,7 +1216,13 @@ if badge == 1 or escort == 1:
 
 **Expected:** admitted is 0.
 
+**Pip, on RUN:** Right: "Both fail, admitted 0." Wrong: "or needs at least one true. Are any?"
+
 **Steps:** Fail both checks, Run, and Check. Explain why neither access route passes.
+
+**Explain question, Hana:** "Why did the last visitor stay outside when the night rule is so relaxed?"
+
+**Ending, Hana:** "That's security done. Copy and mail operations are next, and they repeat the same job again and again."
 
 ## Chapter 3: Copy and Mail Operations
 
@@ -846,7 +1235,15 @@ if badge == 1 or escort == 1:
 | Props     | Copier, job cards, output counter.                                      |
 | Obstacle  | A service cart blocks the copier approach. Use the marked service path. |
 
+**Story: Again and Again.** Chapter 3 starts in the copy room, where the same job runs over and over. Instead of writing the same line five times, the job card says how many times to repeat it, and the copier does the rest. A service cart blocks the copier approach, so use the marked service path.
+
+**Pip's rule:** "range(3) means three runs. The indented line repeats once per run."
+
 #### C1: Guided
+
+**Story:** A job card asks for three copies.
+
+**Pip:** "Start at zero. The loop adds one copy each time round."
 
 ```python
 copies = 0
@@ -857,9 +1254,15 @@ for i in range(3):
 
 **Expected:** copies is 3.
 
+**Pip, on RUN:** Right: "Three times round, copies is 3." Wrong: "range(3) repeats three times. Count the copies you made."
+
 **Steps:** The guide points to the copier counter. Act out one increment per pass, Run, and Check.
 
 #### C2: Act
+
+**Story:** Four copies for a meeting.
+
+**Pip:** "Same loop, a different count."
 
 ```python
 copies = 0
@@ -870,9 +1273,15 @@ for i in range(4):
 
 **Expected:** copies is 4.
 
+**Pip, on RUN:** Right: "range(4), so 4 copies." Wrong: "How many times does range(4) repeat?"
+
 **Steps:** Act through all four passes. Run and compare the final counter.
 
 #### C3: Act
+
+**Story:** A quick job: two copies.
+
+**Pip:** "Short one."
 
 ```python
 copies = 0
@@ -883,9 +1292,15 @@ for i in range(2):
 
 **Expected:** copies is 2.
 
+**Pip, on RUN:** Right: "2 copies, done." Wrong: "range(2) runs twice."
+
 **Steps:** Act through both passes. Run and Check.
 
 #### C4: Explain
+
+**Story:** Five copies of the floor plan.
+
+**Pip:** "Run it, then tell me how the loop knew to stop."
 
 ```python
 copies = 0
@@ -896,7 +1311,13 @@ for i in range(5):
 
 **Expected:** copies is 5.
 
+**Pip, on RUN:** Right: "Five runs, copies is 5." Wrong: "range(5) gives five turns, one copy each."
+
 **Steps:** Track each pass, Run, and Check. Explain what determines the number of passes.
+
+**Explain question, Pip:** "How did the loop know to stop after five copies?"
+
+**Ending, Pip:** "The copier's all caught up. Mail sorting is next. They loop too, but they keep a running total as they go."
 
 ### Floor 15: Mail Sorting
 
@@ -907,7 +1328,15 @@ for i in range(5):
 | Props     | Sorting trays, batch cards, running-total board.    |
 | Obstacle  | A cart blocks the direct route. Use the open aisle. |
 
+**Story: Batches.** Mail arrives in batches, and every batch holds the same number of letters. The sorting room keeps a running total on the board: start at zero, then add each batch as it's sorted. It's a loop and addition working together. A cart blocks the direct route, so use the open aisle.
+
+**Pip's rule:** "Start the total at zero, and add inside the loop. Each run adds one batch to the pile."
+
 #### C1: Guided
+
+**Story:** Three batches of two letters each.
+
+**Pip:** "Total starts at zero. Each batch adds two."
 
 ```python
 total = 0
@@ -918,9 +1347,15 @@ for i in range(3):
 
 **Expected:** total is 6.
 
+**Pip, on RUN:** Right: "2, 4, 6. The total kept growing." Wrong: "total = total + 2 runs three times. Did it add every time?"
+
 **Steps:** The guide points to the total board. Add two on each of three passes, Run, and Check.
 
 #### C2: Act
+
+**Story:** Four batches of one parcel each.
+
+**Pip:** "Small batches, more of them."
 
 ```python
 total = 0
@@ -931,9 +1366,15 @@ for i in range(4):
 
 **Expected:** total is 4.
 
+**Pip, on RUN:** Right: "4 parcels in total." Wrong: "Add one per run, four runs."
+
 **Steps:** Add one per pass across four passes. Run and Check.
 
 #### C3: Act
+
+**Story:** Three batches of three letters.
+
+**Pip:** "Keep adding to the same total."
 
 ```python
 total = 0
@@ -944,9 +1385,15 @@ for i in range(3):
 
 **Expected:** total is 9.
 
+**Pip, on RUN:** Right: "3, 6, 9." Wrong: "Check the total after each batch."
+
 **Steps:** Add three per pass across three passes. Run and Check.
 
 #### C4: Explain
+
+**Story:** Two big batches of five.
+
+**Pip:** "Sort them, then tell me why the total starts at zero."
 
 ```python
 total = 0
@@ -957,7 +1404,13 @@ for i in range(2):
 
 **Expected:** total is 10.
 
+**Pip, on RUN:** Right: "5, then 10. Sorted!" Wrong: "Two runs, five each. Where does the total start?"
+
 **Steps:** Add five on each pass, Run, and Check. Explain how each pass changes the running total.
+
+**Explain question, Pip:** "Why does total have to start at 0 before the loop?"
+
+**Ending, Pip:** "All the mail's sorted and counted. Down at the loading dock, the deliveries don't come in neat batches."
 
 ### Floor 16: Loading Dock
 

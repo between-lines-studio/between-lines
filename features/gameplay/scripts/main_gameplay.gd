@@ -12,6 +12,7 @@ const ZOOM_MODE := CameraZoomSnapshot.ZoomMode
 const MAIN_MENU_SCENE_PATH := "res://features/ui/scenes/ui/menus/main_menu.tscn"
 const ORDER_SIDEBAR_SCENE_PATH := "res://features/ui/scenes/ui/hud/action_order_sidebar.tscn"
 const HELD_ITEM_BANNER_SCENE_PATH := "res://features/ui/scenes/ui/hud/held_item_banner.tscn"
+const COUNTER_PROMPT_SCENE_PATH := "res://features/ui/scenes/ui/hud/counter_value_prompt.tscn"
 const INTERACTION_RANGE_METERS := 0.5
 const FALLBACK_OBJECT_RADIUS := 0.55
 const FORWARD_RAY_LENGTH := 1.6
@@ -38,6 +39,7 @@ var _player_facing_direction: Vector2 = Vector2(0.0, -1.0)
 var _proximity_focused_id: StringName = &""
 var _order_sidebar: ActionOrderSidebar = null
 var _held_item_banner: HeldItemBanner = null
+var _counter_prompt: CounterValuePrompt = null
 var _sidebar_open: bool = false
 
 @onready var _floor_container: Node3D = $FloorContainer
@@ -241,6 +243,7 @@ func _reset_registry() -> void:
 	_registry.interaction_blocked.connect(_on_interaction_blocked)
 	_concept_actions.held_item_changed.connect(_on_held_item_changed)
 	_concept_actions.recorded_steps_changed.connect(_on_recorded_steps_changed)
+	_concept_actions.value_entry_requested.connect(_on_value_entry_requested)
 	_on_held_item_changed(_concept_actions.get_held_item_label())
 	_on_recorded_steps_changed(_concept_actions.get_recorded_steps())
 
@@ -265,8 +268,16 @@ func _update_proximity_focus() -> void:
 
 func _find_nearest_slot_id(origin: Vector3) -> StringName:
 	var front_ray_id := _raycast_front_slot_id(origin)
+	var tray_id: StringName = RoomFocusTargets.find_held_kind_tray(
+		_concept_actions,
+		front_ray_id,
+		_measure_horizontal_clearance.bind(origin),
+		INTERACTION_RANGE_METERS
+	)
+	if tray_id != &"":
+		return tray_id
 	if front_ray_id != &"":
-		return front_ray_id
+		return RoomFocusTargets.pick_stacked_row(_concept_actions, front_ray_id)
 
 	var best_id: StringName = &""
 	var best_score := INF
@@ -288,7 +299,7 @@ func _find_nearest_slot_id(origin: Vector3) -> StringName:
 		if score < best_score:
 			best_score = score
 			best_id = slot.object_id
-	return best_id
+	return RoomFocusTargets.pick_stacked_row(_concept_actions, best_id)
 
 
 func _raycast_front_slot_id(origin: Vector3) -> StringName:
@@ -312,7 +323,7 @@ func _raycast_front_slot_id(origin: Vector3) -> StringName:
 		var slot := _find_bound_slot_for_node(collider)
 		if (
 			slot != null
-			and _concept_actions.is_object_focusable(slot.object_id)
+			and _concept_actions.is_object_aimable(slot.object_id)
 			and _measure_horizontal_clearance(slot, origin) <= INTERACTION_RANGE_METERS + 0.35
 		):
 			return slot.object_id
@@ -330,7 +341,7 @@ func _find_bound_slot_for_node(node: Node) -> InteractableObjectSlot:
 
 
 func _measure_horizontal_clearance(slot: InteractableObjectSlot, origin: Vector3) -> float:
-	var bounds := _compute_visual_bounds(slot.visual_root)
+	var bounds := slot.get_model_bounds()
 	if bounds.size == Vector3.ZERO:
 		var center_offset := Vector2(
 			slot.global_position.x - origin.x, slot.global_position.z - origin.z
@@ -341,24 +352,6 @@ func _measure_horizontal_clearance(slot: InteractableObjectSlot, origin: Vector3
 	return Vector2(origin.x - clamped_x, origin.z - clamped_z).length()
 
 
-func _compute_visual_bounds(root: Node3D) -> AABB:
-	if root == null or not is_instance_valid(root):
-		return AABB()
-	var merged := AABB()
-	var has_bounds := false
-	var stack: Array[Node] = [root]
-	while not stack.is_empty():
-		var current: Node = stack.pop_back()
-		if current is VisualInstance3D:
-			var visual := current as VisualInstance3D
-			var world_aabb := visual.global_transform * visual.get_aabb()
-			merged = world_aabb if not has_bounds else merged.merge(world_aabb)
-			has_bounds = true
-		for child in current.get_children():
-			stack.append(child)
-	return merged if has_bounds else AABB()
-
-
 func _on_focus_changed(
 	_previous_object_id: StringName, _current_snapshot: InteractionIndicatorSnapshot
 ) -> void:
@@ -366,7 +359,10 @@ func _on_focus_changed(
 
 
 func _on_interaction_triggered(snapshot: InteractionIndicatorSnapshot) -> void:
-	if snapshot != null:
+	var visual_only := (
+		_active_floor_node != null and bool(_active_floor_node.get(&"interactions_visual_only"))
+	)
+	if snapshot != null and not visual_only:
 		_concept_actions.use_object(snapshot.object_id)
 		if _player != null and is_instance_valid(_player):
 			_update_proximity_focus()
@@ -425,6 +421,14 @@ func _setup_held_item_hud() -> void:
 			hud_layer.add_child(_held_item_banner)
 			_held_item_banner.set_held_item(_concept_actions.get_held_item_label())
 
+	var packed_prompt := ResourceLoader.load(COUNTER_PROMPT_SCENE_PATH) as PackedScene
+	if packed_prompt != null:
+		_counter_prompt = packed_prompt.instantiate() as CounterValuePrompt
+		if _counter_prompt != null:
+			hud_layer.add_child(_counter_prompt)
+			_counter_prompt.value_submitted.connect(_on_counter_value_submitted)
+			_counter_prompt.closed.connect(_on_counter_prompt_closed)
+
 	var packed_sidebar := ResourceLoader.load(ORDER_SIDEBAR_SCENE_PATH) as PackedScene
 	if packed_sidebar != null:
 		_order_sidebar = packed_sidebar.instantiate() as ActionOrderSidebar
@@ -432,6 +436,24 @@ func _setup_held_item_hud() -> void:
 			hud_layer.add_child(_order_sidebar)
 			_order_sidebar.set_panel_visible(_sidebar_open, false)
 			_order_sidebar.set_steps(_concept_actions.get_recorded_steps())
+
+
+func _on_value_entry_requested(object_id: StringName, label: String, current_value: int) -> void:
+	if _counter_prompt == null:
+		return
+	if _player != null:
+		_player.set_input_enabled(false)
+	_counter_prompt.open(object_id, label, current_value)
+
+
+func _on_counter_value_submitted(object_id: StringName, value: int) -> void:
+	_concept_actions.set_counter_value(object_id, value)
+	_update_status_hud()
+
+
+func _on_counter_prompt_closed() -> void:
+	if _player != null:
+		_player.set_input_enabled(not _sidebar_open)
 
 
 func _on_held_item_changed(item_label: String) -> void:
