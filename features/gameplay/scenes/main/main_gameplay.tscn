@@ -3,6 +3,7 @@
 [ext_resource type="Script" path="res://features/gameplay/scripts/main_gameplay.gd" id="1_main_gameplay"]
 [ext_resource type="PackedScene" path="res://features/player/scenes/player/operations_manager.tscn" id="2_player"]
 [ext_resource type="Script" path="res://features/world/scripts/camera/room_camera.gd" id="3_zoom_rig"]
+[ext_resource type="PackedScene" path="res://features/world/scenes/npcs/pip_walker.tscn" id="4_pip_actor"]
 
 [node name="MainGameplay" type="Node3D"]
 script = ExtResource("1_main_gameplay")
@@ -12,6 +13,9 @@ script = ExtResource("1_main_gameplay")
 [node name="OperationsManager" parent="." instance=ExtResource("2_player")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 3.6)
 walk_speed = 2.6
+
+[node name="PipExecutionActor" parent="." instance=ExtResource("4_pip_actor")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.4, 0, 3.2)
 
 [node name="WorldCameraZoomRig" type="Node3D" parent="." node_paths=PackedStringArray("camera", "follow_anchor")]
 script = ExtResource("3_zoom_rig")
@@ -48,7 +52,7 @@ text = "Floor 1"
 
 [node name="ControlsLabel" type="Label" parent="GameplayHud/Panel/Margin/VBox"]
 layout_mode = 2
-text = "WASD: Walk | Wheel: Zoom | [C]: Overview | [E]: Interact | [Tab]: Sidebar | [ / ]: Floor | [M]: Menu"
+text = "WASD: Walk | Wheel: Zoom | [C]: Overview | [E]: Interact / Predict / RUN | [Tab]: Sidebar | [ / ]: Floor | [M]: Menu"
 
 [node name="StatusLabel" type="Label" parent="GameplayHud/Panel/Margin/VBox"]
 layout_mode = 2

@@ -117,6 +117,17 @@ func is_open() -> bool:
 	return visible
 
 
+func set_message(p_title: String, p_body: String) -> void:
+	title_text = p_title
+	body_text = p_body
+	if _title_label != null:
+		_title_label.text = title_text
+	if _body_label != null:
+		_body_label.text = body_text
+	if is_node_ready():
+		_layout_card()
+
+
 func set_reduced_motion(enabled: bool) -> void:
 	_reduced_motion = enabled
 	if enabled and is_node_ready():

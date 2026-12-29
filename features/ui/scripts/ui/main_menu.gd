@@ -18,6 +18,7 @@ const AXIS_THRESHOLD := 0.5
 const PANEL_GAP := 6.0
 const PANEL_RAIL_CLEARANCE := 16.0
 const CONTINUE_ACTION := OfficeMenuRail.CONTINUE_ACTION
+const PLAY_ACTION := &"play"
 const EXIT_ACTION := &"exit"
 const NEW_GAME_ACTION := OfficeMenuRail.NEW_GAME_ACTION
 const LEVEL_MAP_SCENE := "res://features/ui/scenes/ui/menus/level_map.tscn"
