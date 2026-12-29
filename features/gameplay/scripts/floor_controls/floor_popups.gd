@@ -10,12 +10,14 @@ signal counter_value_cleared(object_id: StringName)
 signal counter_input_closed
 signal result_modal_retry
 signal result_modal_quit
+signal result_modal_next
 
 const INPUT_DIALOG_PATH := "res://features/ui/scenes/ui/components/prediction_input_dialog.tscn"
 const CONFIRM_MEMO_PATH := "res://features/ui/scenes/ui/dialogs/office_confirm_memo.tscn"
 
 var _counter_input_dialog: PredictionInputDialog = null
 var _result_modal: OfficeConfirmMemo = null
+var _offers_next := false
 var _thought_bubble_root: Node3D = null
 var _thought_bubble_label: Label3D = null
 
@@ -51,7 +53,7 @@ func mount_on(host: Node) -> void:
 			_result_modal.cancel_text = "RETRY"
 			_result_modal.confirm_text = "QUIT"
 			_result_modal.cancelled.connect(result_modal_retry.emit)
-			_result_modal.confirmed.connect(result_modal_quit.emit)
+			_result_modal.confirmed.connect(_on_result_confirmed)
 			result_layer.add_child(_result_modal)
 
 
@@ -86,10 +88,15 @@ func close_input() -> void:
 
 
 func show_result(
-	all_matched: bool, expected_steps: Array[TraceExecutionStep], first_mismatch_step: int
+	all_matched: bool,
+	expected_steps: Array[TraceExecutionStep],
+	first_mismatch_step: int,
+	offer_next: bool = false
 ) -> void:
 	if _result_modal == null:
 		return
+	_offers_next = offer_next
+	_result_modal.set_buttons("RETRY", "NEXT" if offer_next else "QUIT")
 	if all_matched:
 		_result_modal.set_message(
 			"CORRECT!", "No tracing errors found. Your prediction matched the code."
@@ -177,3 +184,10 @@ func _on_input_cleared(object_id: StringName) -> void:
 
 func _on_input_cancelled() -> void:
 	counter_input_closed.emit()
+
+
+func _on_result_confirmed() -> void:
+	if _offers_next:
+		result_modal_next.emit()
+	else:
+		result_modal_quit.emit()

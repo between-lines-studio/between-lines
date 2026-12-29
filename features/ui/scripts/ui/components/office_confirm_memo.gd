@@ -90,6 +90,15 @@ func is_open() -> bool:
 	return visible
 
 
+func set_buttons(p_cancel: String, p_confirm: String) -> void:
+	cancel_text = p_cancel
+	confirm_text = p_confirm
+	if _cancel_button != null:
+		_cancel_button.text = cancel_text
+	if _confirm_button != null:
+		_confirm_button.text = confirm_text
+
+
 func set_message(p_title: String, p_body: String) -> void:
 	title_text = p_title
 	body_text = p_body

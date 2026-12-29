@@ -15,9 +15,10 @@ static func setup_floor_predictions(
 	concept_registry: ConceptInteractionRegistry,
 	state_visualizer: ObjectStateVisualizer,
 	prediction_session: OutcomePredictionSession,
-	run_console_id: StringName
+	run_console_id: StringName,
+	challenge_id: int = 1
 ) -> Array[TraceExecutionStep]:
-	var data := CHALLENGE_LOADER.load_challenge(floor_number, 1, language_id)
+	var data := CHALLENGE_LOADER.load_challenge(floor_number, challenge_id, language_id)
 	var code_text := String(data.get("code", ""))
 	var key_map: Dictionary = {}
 	var label_map: Dictionary = {}
@@ -34,6 +35,11 @@ static func setup_floor_predictions(
 			key_map[concept_snap.concept_key] = concept_snap.object_id
 			if not label_map.has(concept_snap.object_id):
 				label_map[concept_snap.object_id] = concept_snap.display_label
+	for obj_id: StringName in slots_by_id.keys():
+		var slot := slots_by_id[obj_id] as InteractableObjectSlot
+		var code_name := _code_variable_for(slot, challenge_id)
+		if not code_name.is_empty():
+			key_map[StringName(code_name)] = obj_id
 
 	var built := PuzzlePredictionBuilder.build_from_assignment_lines(code_text, key_map, label_map)
 	var targets: Array[PredictionTarget] = built["targets"]
@@ -91,8 +97,16 @@ static func record_sequential_prediction(
 		)
 		if step_obj == object_id:
 			matching_targets.append(target)
+	# A line keeps taking the object's value until it matches that line, so acting a line
+	# out one piece at a time (1, 2, 3 for `x = 3`) still lands on it; then the next line starts.
 	for target in matching_targets:
-		if session.get_entry(target.target_id) == null:
+		var entry := session.get_entry(target.target_id)
+		var expected: Variant = (
+			expected_steps[target.step_index].expected_value
+			if target.step_index >= 0 and target.step_index < expected_steps.size()
+			else null
+		)
+		if entry == null or not _same_value(entry.predicted_value, expected):
 			session.record_prediction(target.target_id, value)
 			return
 	if not matching_targets.is_empty():
@@ -114,7 +128,6 @@ static func resync_predictions_from_room(
 	if targets.is_empty():
 		return
 	session.begin_session(session.get_puzzle_id(), targets)
-	var cursor_by_obj: Dictionary = {}
 	for entry in concept_actions.get_recorded_steps():
 		var raw_id := entry.get("object_id", &"") as StringName
 		if raw_id == &"":
@@ -127,21 +140,10 @@ static func resync_predictions_from_room(
 		var snap := concept_registry.get_concept_snapshot(obj_id)
 		if snap == null:
 			continue
-		var matching: Array[PredictionTarget] = []
-		for t in targets:
-			var step_obj := (
-				expected_steps[t.step_index].object_id
-				if t.step_index >= 0 and t.step_index < expected_steps.size()
-				else t.object_id
-			)
-			if step_obj == obj_id:
-				matching.append(t)
-		var idx := int(cursor_by_obj.get(obj_id, 0))
-		if idx < matching.size():
-			session.record_prediction(matching[idx].target_id, snap.value_current)
-			cursor_by_obj[obj_id] = idx + 1
-		else:
-			session.record_prediction_by_object(obj_id, snap.value_current)
+		var logged: Variant = _logged_value(String(entry.get("text", "")))
+		record_sequential_prediction(
+			session, expected_steps, obj_id, logged if logged != null else snap.value_current
+		)
 
 
 static func capture_recorded_object_values(
@@ -180,3 +182,24 @@ static func _pick_fallback_target_ids(
 		if ids.size() >= 3:
 			break
 	return ids
+
+
+## The code variable a placed object names for this challenge (its code_variable meta),
+## or "" when it has none.
+static func _code_variable_for(slot: InteractableObjectSlot, challenge_id: int) -> String:
+	if slot == null or not is_instance_valid(slot) or slot.visual_root == null:
+		return ""
+	var tag: Variant = slot.visual_root.get_meta(RoomCodeValues.CODE_VARIABLE_META, "")
+	if tag is Dictionary:
+		tag = (tag as Dictionary).get(challenge_id, "")
+	return tag as String if tag is String else ""
+
+
+static func _same_value(first: Variant, second: Variant) -> bool:
+	return typeof(first) == typeof(second) and first == second
+
+
+## The value a logged step ends with ("... └── badges = 2"), or null when it has none.
+static func _logged_value(text: String) -> Variant:
+	var tail := text.get_slice("=", text.get_slice_count("=") - 1).strip_edges()
+	return int(tail) if text.contains("=") and tail.is_valid_int() else null

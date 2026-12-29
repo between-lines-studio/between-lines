@@ -220,7 +220,7 @@ No other model work: the plate reuses `registration_counter.tscn`, the plant reu
 | Caption tab model | **Recommendation:** add it (a few minutes in `chair_dolly.blend`). If it is not built, ship the plate alone and rely on guards 2-5 |
 | Mirror-display code now unused by any floor | `_counter_mirror_keys` and the inspect branch have no floor user after r4. **Recommendation:** keep them. They are generic and tested, and they stop typed values going into a mirror; removing them is churn with no gain |
 | No pure "check chairs" use | With `ChairCounter` gone, every dolly use sets a chair out (or refuses at 0 loaded), and every chair use puts one back. C3 does not need a check, because each move logs `chairs = N`. **Recommendation:** accept |
-| `interactions_visual_only` | still `true` on the floor root; r4 does not change it |
+| `interactions_visual_only` | removed (2026-12-29): every Floor 2 action works again: badges, forms, the chair dolly, the badge reader and the typed guest monitor |
 | R10 camera distance (open, user) | still open from r3; the new plate is the largest and nearest of the four homes |
 
 ## r3 fix round (approved within revision 3, built)

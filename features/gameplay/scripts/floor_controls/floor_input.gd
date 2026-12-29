@@ -90,7 +90,17 @@ static func apply_room_history(rt: FloorSessionRuntime, action: StringName) -> b
 static func on_interaction_triggered(
 	rt: FloorSessionRuntime, snapshot: InteractionIndicatorSnapshot
 ) -> void:
-	if snapshot == null or bool(rt._floor_root.get(&"interactions_visual_only")):
+	if snapshot == null:
+		return
+	# Visual-only floors still take typed values and RUN, so their counters can be checked.
+	if (
+		bool(rt._floor_root.get(&"interactions_visual_only"))
+		and snapshot.object_id != rt.RUN_CONSOLE_OBJECT_ID
+		and (
+			rt._concept_actions.get_interaction_type(snapshot.object_id)
+			!= ObjectInteractionType.InteractionType.INPUT_NEEDED
+		)
+	):
 		return
 	if snapshot.object_id == rt.RUN_CONSOLE_OBJECT_ID:
 		rt.activate_run_console()
@@ -121,10 +131,15 @@ static func on_interaction_triggered(
 			!= ObjectInteractionType.InteractionType.GROUP_COUNT
 		)
 	):
-		var snap := rt._concept_registry.get_concept_snapshot(snapshot.object_id)
+		var target_id := snapshot.object_id
+		var role := rt._concept_actions.get_prop_role(target_id)
+		# Spare chairs and the chair dolly change `chairs`, which lives on its group.
+		if role in [RoomConceptActions.PropRole.COUNTABLE, RoomConceptActions.PropRole.SPARE_STORE]:
+			target_id = &"group_chairs"
+		var snap := rt._concept_registry.get_concept_snapshot(target_id)
 		if snap != null:
 			FloorPredictionSync.record_sequential_prediction(
-				rt._prediction_session, rt._expected_steps, snapshot.object_id, snap.value_current
+				rt._prediction_session, rt._expected_steps, target_id, snap.value_current
 			)
 	if rt._player != null and is_instance_valid(rt._player):
 		rt._update_proximity_focus()

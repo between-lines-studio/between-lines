@@ -198,7 +198,12 @@ func show_result_modal(
 	if rt._player != null:
 		rt._player.set_input_enabled(false)
 	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
-	rt._overlays.show_result(all_matched, rt._expected_steps, first_mismatch_step)
+	rt._overlays.show_result(
+		all_matched,
+		rt._expected_steps,
+		first_mismatch_step,
+		all_matched and rt.has_next_challenge()
+	)
 
 
 func reset_for_retry(rt: FloorSessionRuntime) -> void:

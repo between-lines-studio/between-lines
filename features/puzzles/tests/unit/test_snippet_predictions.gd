@@ -13,6 +13,7 @@ func _initialize() -> void:
 	_test_build_from_floor_01_resource_with_bindings_and_filter()
 	_test_session_integration_with_built_targets()
 	_test_build_from_assignment_lines()
+	_test_expression_lines_use_earlier_values()
 
 	if _failures.is_empty():
 		print("PuzzlePredictionBuilder tests: PASS")
@@ -125,3 +126,31 @@ func _test_build_from_assignment_lines() -> void:
 			targets[1].target_label == "Badge Tray" and targets[1].value_type_hint == "int",
 			"badge target must preserve label and int hint"
 		)
+
+
+func _test_expression_lines_use_earlier_values() -> void:
+	var code := "pen_boxes = 2\nstaple_boxes = 3\nboxes_delivered = pen_boxes + staple_boxes"
+	code += '\ncopy = pen_boxes\nlabel = "pens"'
+	var built := (
+		PuzzlePredictionBuilder
+		. build_from_assignment_lines(
+			code,
+			{
+				&"pen_boxes": &"pen_tray",
+				&"boxes_delivered": &"box_tray",
+				&"copy": &"copy_counter",
+				&"label": &"sign",
+			}
+		)
+	)
+	var values: Array = []
+	for step: TraceExecutionStep in built["steps"]:
+		values.append(step.expected_value)
+	_expect(values == [2, 5, 2, "pens"], "expressions must use earlier lines: %s" % [values])
+	var unknown := PuzzlePredictionBuilder.build_from_assignment_lines(
+		"total = missing + 1", {&"total": &"total_tray"}
+	)
+	_expect(
+		(unknown["steps"] as Array).size() == 1,
+		"a line using an unknown name must still become a step"
+	)

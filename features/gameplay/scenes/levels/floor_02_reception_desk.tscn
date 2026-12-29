@@ -80,7 +80,6 @@ roughness = 0.9
 [node name="Floor02ReceptionDesk" type="Node3D" unique_id=332998274]
 script = ExtResource("23_floor_object_config")
 interactive_objects = Array[NodePath]([NodePath("Props/Reception/GuestCounter"), NodePath("Props/Reception/BadgeTray"), NodePath("Props/Reception/BadgeToken"), NodePath("Props/Reception/FormTray"), NodePath("Props/Reception/FormToken"), NodePath("Props/CheckIn/BadgeReader"), NodePath("Props/Waiting/ChairDolly"), NodePath("Props/Waiting/VisitorChair1"), NodePath("Props/Waiting/VisitorChair2"), NodePath("Props/Waiting/VisitorChair3"), NodePath("Props/Waiting/VisitorChair4"), NodePath("Props/Waiting/VisitorChair5"), NodePath("Props/Waiting/VisitorChair6")])
-interactions_visual_only = true
 
 [node name="RoomShellLounge" parent="." unique_id=356300786 instance=ExtResource("1_room_shell_lounge")]
 room_theme = ExtResource("2_floor_02_reception_desk")

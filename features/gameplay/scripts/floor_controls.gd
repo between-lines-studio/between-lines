@@ -14,6 +14,8 @@ const RUN_CONSOLE_OBJECT_ID := &"run_console"
 const ROOM_ZOOM_MAX_DISTANCE := 21.4
 
 var floor_number: int = 1
+## The challenge being played: C1 first, then the next one after each correct RUN.
+var challenge_id: int = 1
 var language_id: String = "python"
 
 var _binder: WorldFloorInteractableBinder = WorldFloorInteractableBinder.new()
@@ -222,7 +224,8 @@ func _setup_floor_predictions() -> void:
 		_concept_registry,
 		_state_visualizer,
 		_prediction_session,
-		RUN_CONSOLE_OBJECT_ID
+		RUN_CONSOLE_OBJECT_ID,
+		challenge_id
 	)
 
 
@@ -233,6 +236,7 @@ func _setup_prediction_overlays() -> void:
 	_overlays.counter_input_closed.connect(_restore_gameplay_input)
 	_overlays.result_modal_retry.connect(func() -> void: _trace_flow.reset_for_retry(self))
 	_overlays.result_modal_quit.connect(_on_result_modal_quit)
+	_overlays.result_modal_next.connect(_on_result_modal_next)
 
 
 func _sync_sidebar_state(is_open: bool) -> void:
@@ -333,3 +337,20 @@ func _restore_gameplay_input() -> void:
 func _on_result_modal_quit() -> void:
 	LevelMap.open_reason = LevelMap.OpenReason.FROM_FLOOR
 	get_tree().change_scene_to_file(LEVEL_MAP_SCENE_PATH)
+
+
+## Whether the floor has a challenge after the one being played.
+func has_next_challenge() -> bool:
+	return not (
+		CHALLENGE_LOADER.load_challenge(floor_number, challenge_id + 1, language_id).is_empty()
+	)
+
+
+func _on_result_modal_next() -> void:
+	if not has_next_challenge():
+		_on_result_modal_quit()
+		return
+	challenge_id += 1
+	if _memo_panel != null and _memo_panel.has_method(&"load_challenge"):
+		_memo_panel.call(&"load_challenge", floor_number, challenge_id, language_id)
+	_trace_flow.reset_for_retry(self)
