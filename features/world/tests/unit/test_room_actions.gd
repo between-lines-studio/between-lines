@@ -27,7 +27,7 @@ func _run_tests() -> void:
 	_test_floor_2_pieces_return_to_their_supply()
 	_test_copy_counter_keeps_its_copy()
 	_test_tray_variable_key_override()
-	_test_held_stack_piece_does_not_swap_with_its_kind()
+	_test_held_reams_stack_in_hand()
 	_test_held_piece_prefers_its_own_tray()
 	_test_empty_hand_takes_back_the_last_filled_row()
 
@@ -239,11 +239,61 @@ func _test_floor_1_discovery_and_behaviors() -> void:
 	_expect(actions.get_recorded_steps().is_empty(), "reset must clear recorded sidebar steps")
 	_expect(actions.get_tray_token_count(&"badge_tray") == 0, "reset must clear badge_tray")
 	_expect(actions.get_tray_token_count(&"visitor_tray") == 0, "reset must clear visitor_tray")
+
+	# Unlimited Undo / Redo + Return held item ([Q]).
+	_expect(actions.use_object(&"badge_token"), "pick badge_token for history test")
+	_expect(actions.return_held_items(), "Q return must clear the hand")
+	_expect(actions.get_held_token_id() == &"", "hand must be empty after Q return")
+	var steps_after_return := actions.get_recorded_steps()
+	_expect(
+		(
+			not steps_after_return.is_empty()
+			and String(steps_after_return[steps_after_return.size() - 1]["text"]).contains(
+				"returned"
+			)
+		),
+		"Q return must appear in Action Order sidebar"
+	)
+	_expect(actions.apply_history_action(&"undo"), "undo #1 must restore the held badge after Q")
+	_expect(actions.get_held_token_id() == &"badge_token", "undo #1 must hold the badge again")
+	_expect(actions.apply_history_action(&"undo"), "undo #2 must empty hand")
+	_expect(actions.get_held_token_id() == &"", "undo #2 must restore empty hand")
+	_expect(actions.apply_history_action(&"redo"), "redo #1 must re-pick badge_token")
+	for index in 2:
+		if index > 0:
+			_expect(actions.use_object(&"badge_token"), "pick a second badge from the supply")
+		_expect(actions.use_object(&"badge_tray"), "place badge %d into tray" % (index + 1))
+	_expect(actions.get_tray_token_count(&"badge_tray") == 2, "tray must hold 2 badges")
+	_expect(_copy_count(actions, &"badge_tray") == 2, "two badge copies must sit on the stand")
+	_expect(actions.apply_history_action(&"undo"), "undo the second drop")
+	_expect(actions.get_tray_token_count(&"badge_tray") == 1, "tray must hold 1 badge after undo")
+	_expect(_copy_count(actions, &"badge_tray") == 1, "undo must take one copy off the stand")
+	_expect(actions.apply_history_action(&"redo"), "redo must re-place the second badge")
+	_expect(actions.get_tray_token_count(&"badge_tray") == 2, "tray must have 2 badges after redo")
+	_expect(_copy_count(actions, &"badge_tray") == 2, "redo must put the copy back")
+	actions.reset_room_objects()
+	_expect(_copy_count(actions, &"badge_tray") == 0, "reset must clear the badge copies")
 	_expect(
 		concept_registry.get_concept_snapshot_by_key(&"chairs").value_current == 0,
 		"reset must restore chairs to 0"
 	)
 	_expect(counter_text.text == "0", "reset must restore NumericCounter to 0")
+
+	# Retrace on RUN: Pip replays expected values after reset returns all items home.
+	actions.retrace_object_value(&"badge_tray", 2)
+	_expect(
+		actions.get_tray_token_count(&"badge_tray") == 2,
+		"retrace_object_value must place 2 badge tokens back into badge_tray"
+	)
+	_expect(
+		concept_registry.get_concept_snapshot_by_key(&"badges").value_current == 2,
+		"retrace_object_value must update badges concept value to 2"
+	)
+	actions.retrace_object_value(&"group_chairs", 4)
+	_expect(
+		concept_registry.get_concept_snapshot_by_key(&"chairs").value_current == 4,
+		"retrace_object_value must restore 4 counted chairs"
+	)
 
 	floor_root.queue_free()
 
@@ -359,7 +409,7 @@ func _test_chairs_come_from_one() -> void:
 	var actions := bound[1] as RoomConceptActions
 	var seating := floor_root.get_node(^"Props/Seating")
 	var chairs := func() -> int:
-		return actions.get_concept_registry().get_concept_snapshot_by_key(&"chairs").value_current
+		return actions._concept_registry.get_concept_snapshot_by_key(&"chairs").value_current
 	_expect(_shown_chairs(seating) == 1, "only one chair must show at the start")
 	_expect(not actions.is_object_focusable(&"visitor_chair_2"), "a hidden chair takes no focus")
 	for index in range(1, 9):
@@ -381,7 +431,7 @@ func _test_chairs_come_from_one() -> void:
 	var player := Node3D.new()
 	root.add_child(player)
 	player.global_position = (seating.get_node(^"VisitorChair2") as Node3D).global_position
-	actions.update_carried_token_visual(player)
+	actions._player_node = player
 	actions.use_object(&"visitor_chair_1")
 	actions.use_object(&"visitor_chair_1")
 	_expect(
@@ -448,7 +498,7 @@ func _test_dolly_sets_out_and_takes_back_chairs() -> void:
 	var dolly := room.get_node(^"ChairDolly")
 	var display := room.get_node(^"ChairCounter/Text") as Label3D
 	var chairs := func() -> int:
-		return actions.get_concept_registry().get_concept_snapshot_by_key(&"chairs").value_current
+		return actions._concept_registry.get_concept_snapshot_by_key(&"chairs").value_current
 	_expect(actions.get_prop_role(&"chair_dolly") == ROLE.SPARE_STORE, "the dolly is a spare store")
 	_expect(_count_visible(room, "VisitorChair") == 0, "every chair starts on the dolly")
 	_expect(_count_visible(dolly, "Load") == 6, "the dolly starts with six loads")
@@ -509,7 +559,7 @@ func _test_dolly_plate_shows_chairs_set_out() -> void:
 	actions = bound[1] as RoomConceptActions
 	_expect(actions.use_object(&"chair_dolly"), "a dolly without a plate still sets out")
 	_expect(
-		actions.get_concept_registry().get_concept_snapshot_by_key(&"chairs").value_current == 1,
+		actions._concept_registry.get_concept_snapshot_by_key(&"chairs").value_current == 1,
 		"a dolly without a plate still counts"
 	)
 	actions.reset_room_objects()
@@ -520,7 +570,7 @@ func _test_named_counters_mirror_or_step() -> void:
 	var bound := _bind_dolly_room()
 	var room := bound[0] as Node3D
 	var actions := bound[1] as RoomConceptActions
-	var registry := actions.get_concept_registry()
+	var registry := actions._concept_registry
 	var chair_display := room.get_node(^"ChairCounter/Text") as Label3D
 	var guest_display := room.get_node(^"GuestCounter/Text") as Label3D
 	actions.use_object(&"chair_dolly")
@@ -534,13 +584,15 @@ func _test_named_counters_mirror_or_step() -> void:
 		"the check must log the mirrored value"
 	)
 
-	var requests: Array = []
-	actions.value_entry_requested.connect(
-		func(id: StringName, _label: String, value: int) -> void: requests.append([id, value])
+	var types := ObjectInteractionType.InteractionType
+	_expect(
+		actions.get_interaction_type(&"guest_counter") == types.INPUT_NEEDED,
+		"a named counter must ask for a typed value"
 	)
-	_expect(actions.use_object(&"guest_counter"), "using the guest monitor must succeed")
-	_expect(requests == [[&"guest_counter", 0]], "it must ask for a value, not step")
-	_expect(registry.get_concept_snapshot(&"guest_counter").value_current == 0, "no auto step")
+	_expect(
+		actions.get_interaction_type(&"chair_counter") == types.CHECK_ONLY,
+		"a mirror display must only be checked"
+	)
 	_expect(actions.set_counter_value(&"guest_counter", 5), "typing 5 must set it")
 	_expect(guest_display.text == "5", "the guest monitor must read 5")
 	_expect(actions.set_counter_value(&"guest_counter", 2), "a lower value must also work")
@@ -563,7 +615,7 @@ func _test_copy_counter_keeps_its_copy() -> void:
 	var actions := RoomConceptActions.new(ConceptInteractionRegistry.new(registry), registry)
 	actions.bind_room_slots(WorldFloorInteractableBinder.new().bind_floor_root(room, registry))
 	var visitors := func() -> int:
-		return actions.get_concept_registry().get_concept_snapshot_by_key(&"visitors").value_current
+		return actions._concept_registry.get_concept_snapshot_by_key(&"visitors").value_current
 	for index in 4:
 		actions.use_object(&"visitor_token")
 		actions.use_object(&"visitor_tray")
@@ -590,7 +642,7 @@ func _test_dolly_waits_for_the_player_to_step_back() -> void:
 	var player := Node3D.new()
 	room.add_child(player)
 	player.position = Vector3(6.0, 0, 0)
-	actions.update_carried_token_visual(player)
+	actions._player_node = player
 	var messages: Array[String] = []
 	actions.action_message_emitted.connect(
 		func(_id: StringName, text: String, _error: bool) -> void: messages.append(text)
@@ -600,7 +652,7 @@ func _test_dolly_waits_for_the_player_to_step_back() -> void:
 	_expect(not (room.get_node(^"VisitorChair3") as Node3D).visible, "no chair lands on the player")
 	_expect(not actions.use_object(&"chair_dolly"), "the last spot is under the player")
 	_expect(messages.back() == "Step back to make room", "the dolly must ask the player to move")
-	var concepts := actions.get_concept_registry()
+	var concepts := actions._concept_registry
 	_expect(
 		concepts.get_concept_snapshot_by_key(&"chairs").value_current == 5,
 		"a blocked dolly must not change chairs"
@@ -622,7 +674,7 @@ func _test_floor_2_pieces_return_to_their_supply() -> void:
 	actions.bind_room_slots(
 		WorldFloorInteractableBinder.new().bind_floor_root(floor_root, registry)
 	)
-	var concepts := actions.get_concept_registry()
+	var concepts := actions._concept_registry
 	for kind: String in ["badge", "form"]:
 		var token_id := StringName(kind + "_token")
 		var tray_id := StringName(kind + "_tray")
@@ -637,14 +689,18 @@ func _test_floor_2_pieces_return_to_their_supply() -> void:
 			not actions.is_object_focusable(token_id), "the held %s supply stays off focus" % kind
 		)
 		_expect(
-			actions.is_object_aimable(token_id), "aiming at the %s supply must select it" % kind
+			RoomFocusTargets.is_aimable(actions, token_id),
+			"aiming at the %s supply must select it" % kind
 		)
 		_expect(actions.use_object(token_id), "the %s must return to its supply" % kind)
 		_expect(actions.get_held_token_id() == &"", "the hand must be empty after the return")
 		_expect(concepts.get_concept_snapshot_by_key(key).value_current == 4, "%s stay 4" % kind)
 		_expect(actions.is_object_focusable(token_id), "the %s supply is focusable again" % kind)
 		_expect(
-			not actions.is_object_aimable(tray_id) or actions.is_object_focusable(tray_id),
+			(
+				not RoomFocusTargets.is_aimable(actions, tray_id)
+				or actions.is_object_focusable(tray_id)
+			),
 			"aiming adds nothing for pieces that are not held"
 		)
 	floor_root.free()
@@ -703,7 +759,7 @@ func _test_tray_variable_key_override() -> void:
 	room.free()
 
 
-func _test_held_stack_piece_does_not_swap_with_its_kind() -> void:
+func _test_held_reams_stack_in_hand() -> void:
 	var room := Node3D.new()
 	root.add_child(room)
 	for index in range(1, 4):
@@ -721,27 +777,23 @@ func _test_held_stack_piece_does_not_swap_with_its_kind() -> void:
 	var middle_home := middle.position
 
 	_expect(actions.use_object(&"ream_token_3"), "the top ream must be taken")
-	_expect(not actions.is_object_focusable(&"ream_token_2"), "a held ream hides its twins")
-	_expect(actions.is_object_focusable(&"ream_tray"), "the tray stays the target")
+	_expect(actions.is_object_focusable(&"ream_token_2"), "the next ream can still be taken")
 	_expect(actions.is_object_focusable(&"form_token"), "another kind stays focusable")
-	var steps_before := actions.get_recorded_steps().size()
-	_expect(not actions.use_object(&"ream_token_2"), "a held ream must not swap with a ream")
-	_expect(actions.get_recorded_steps().size() == steps_before, "the refused swap logs nothing")
-	_expect(actions.get_held_token_id() == &"ream_token_3", "the top ream stays in hand")
-	_expect(middle.position == middle_home, "the middle ream stays in the stack")
-	_expect((middle.get_node(^"Model") as Node3D).visible, "the middle ream stays shown")
-	_expect(actions.use_object(&"ream_tray"), "the held ream must go into the tray")
-	_expect(actions.get_tray_token_count(&"ream_tray") == 1, "the tray counts one ream")
-	_expect(actions.is_object_focusable(&"ream_token_2"), "an empty hand can reach the stack")
+	_expect(actions.use_object(&"ream_token_2"), "a second ream must stack in hand")
+	_expect(actions.get_held_item_label() == "Ream Token 3 (x2)", "the hand must hold two reams")
+	_expect(not (middle.get_node(^"Model") as Node3D).visible, "the stacked ream leaves its spot")
+	_expect(actions.use_object(&"ream_tray"), "the held reams must go into the tray")
+	_expect(actions.get_tray_token_count(&"ream_tray") == 2, "the tray counts both reams")
+	_expect(actions.get_held_token_id() == &"", "the hand is empty after the drop")
 
-	_expect(actions.use_object(&"ream_token_2"), "the next ream must be taken")
+	_expect(actions.use_object(&"ream_token_1"), "the last ream must be taken")
 	_expect(actions.use_object(&"form_token"), "swapping to another kind still works")
-	_expect(middle.position == middle_home, "the swapped ream returns to its spot")
 	_expect(actions.get_held_token_id() == &"form_token", "the form is held after the swap")
+	var bottom := room.get_node(^"ReamToken1") as Node3D
+	_expect((bottom.get_node(^"Model") as Node3D).visible, "the swapped ream is back on show")
 
 	actions.reset_room_objects()
-	_expect(actions.use_object(&"ream_token_3"), "a retry takes the top ream again")
-	_expect(not actions.use_object(&"ream_token_2"), "the retry still refuses a ream swap")
+	_expect(middle.position == middle_home, "reset puts the middle ream back in the stack")
 	room.free()
 
 
@@ -859,3 +911,10 @@ func _test_empty_hand_takes_back_the_last_filled_row() -> void:
 		"after reset the shelf is empty again"
 	)
 	room.free()
+
+
+func _copy_count(actions: RoomConceptActions, tray_id: StringName) -> int:
+	var live := 0
+	for copy: Node3D in actions._tray_copies_by_id.get(tray_id, []):
+		live += 1 if is_instance_valid(copy) else 0
+	return live

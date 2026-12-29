@@ -35,5 +35,7 @@ static func variable_name(
 
 
 static func _concept_key(room: RoomConceptActions, object_id: StringName) -> StringName:
-	var group_key := room._countable_group_by_id.get(object_id, object_id) as StringName
+	var snapshot := room._concept_registry.get_concept_snapshot(object_id)
+	var own_key := snapshot.concept_key if snapshot != null else object_id
+	var group_key := room._countable_group_by_id.get(object_id, own_key) as StringName
 	return room._tray_variable_keys_by_id.get(object_id, group_key) as StringName

@@ -10,8 +10,8 @@ extends RefCounted
 static func find_held_kind_tray(
 	room: RoomConceptActions, aimed_id: StringName, reach_of: Callable, max_reach: float
 ) -> StringName:
-	var kind := room.get_held_token_kind()
-	if kind.is_empty() or aimed_id == room.get_held_token_id():
+	var kind := room._get_held_token_kind()
+	if kind.is_empty() or room._held_token_ids.has(aimed_id):
 		return &""
 	var best_id: StringName = &""
 	var best_reach := INF
@@ -54,3 +54,11 @@ static func _shares_footprint(
 		return first_id == second_id
 	var offset := first.global_position - second.global_position
 	return Vector2(offset.x, offset.z).is_zero_approx()
+
+
+## Aiming straight at a held endless supply selects it so the piece can be put back;
+## the nearest-piece fallback keeps using is_object_focusable.
+static func is_aimable(room: RoomConceptActions, object_id: StringName) -> bool:
+	if room._held_token_ids.has(object_id) and TokenAndTrayActions.is_endless(room, object_id):
+		return true
+	return room.is_object_focusable(object_id)

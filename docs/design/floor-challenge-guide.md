@@ -10,6 +10,19 @@ A badge is how the building knows who is where. Badge readers at gates and check
 
 In the challenges a badge is a number. `badges` on Floor 1 is how many badges are ready at the counter. `badge` at a reader is the badge being shown: `1` is a valid badge and `0` is no badge; other values are badges the reader does not accept as `1`, such as a visitor badge that needs another lane.
 
+## Interactable item purpose key
+
+- **input_needed:** Opens the numeric input UI so the player can enter and confirm a predicted value.
+- **check_only:** Inspect or count only; records a check prediction without holding removable items.
+- **check_and_contain:** Holds placed removable items and can also be checked directly (including when empty, e.g., 0 items).
+- **removable:** Picked up and carried by the player to place into containers or stations.
+- **stackable:** Combines with emovable so matching items stack in hand (e.g. `Badge Token (x2)`) and drop into a container as one Action Order.
+- **toggle_gate:** Toggles an access or boolean gate/reader state.
+- **group_count:** Press `[E]` on each item in the group to tally a count in a thinking bubble, then press `Enter` to confirm as one Action Order.
+- **run_trigger:** Global `RunConsole` present on every floor; resets room objects to their initial state and runs Pip's shortest-path retrace.
+- **endless_supply:** One supply piece that never runs out; each piece placed is a copy, so a container can hold as many as the code needs.
+- **spare_chairs:** Chairs stay hidden until the player sets one out (from the chair on show or the chair dolly); each set-out or put-away changes `chairs` at once.
+
 ## Chapter 1: Lobby and Administration
 
 ### Floor 1: Guest Area
@@ -19,6 +32,7 @@ In the challenges a badge is a number. `badges` on Floor 1 is how many badges ar
 | Objective | Open the visitor register and welcome the first guests.                                 |
 | Concept   | Variables and assignment.                                                               |
 | Props     | Registration screen with a counter, badges, visitor stickers, guest chairs.             |
+| Items and purpose | NumericCounter (check_only); GuestTray, BadgeTray, VisitorTray (check_and_contain); BadgeToken, VisitorToken (removable, endless_supply); VisitorChair1 on show and VisitorChair2-8 (spare_chairs); RunConsole (run_trigger). |
 | Obstacle  | A delivery trolley blocks the left lift door. The player enters through the right door. |
 
 **Story: Opening Day.** It's opening morning at ByteWorks, and your first day as Operations Manager. A delivery trolley is stuck across the left lift door, so you step out through the right one. Pip is waiting inside to host the guest area and check your work each time you press RUN. A model of the ByteWorks tower stands in the corner, showing the floors you'll climb. The visitor register is blank and the doors open in a few minutes. Get the guest area ready, then welcome the first visitor.
@@ -98,6 +112,7 @@ visitors = 1
 | Objective | Keep visitor counts current as guests arrive.                    |
 | Concept   | Reassignment practice.                                           |
 | Props     | Visitor counter, badge reader, reception board.                  |
+| Items and purpose | GuestCounter (input_needed); BadgeTray, FormTray (check_and_contain); BadgeToken, FormToken (removable, endless_supply); BadgeReader (toggle_gate); ChairDolly and VisitorChair1-6 (spare_chairs); RunConsole (run_trigger). |
 | Obstacle  | A lobby sign flickers. Follow the floor markings to the counter. |
 
 **Story: The Morning Rush.** The doors downstairs are open, and every guest signed in on the guest floor comes up here next. Reception is ByteWorks' front desk: Ana, the receptionist, sits at the centre of the counter typing at her laptop and runs the floor. The company sign above the desk keeps flickering (maintenance says "after lunch"), so new arrivals follow the blue floor arrows from the lift, past the check-in board and the badge reader, to the counter. Every number on this desk shows what is true right now. When something changes, the old number is wiped and the new one goes up. Nothing is added on top.
@@ -184,6 +199,7 @@ forms = 5
 | Objective | Copy each count while the live numbers keep changing.                                                                                            |
 | Concept   | Assigning a value from another variable.                                                                                                         |
 | Props     | Sign-in kiosk with guest passes, card tray with fresh pack, waiting hooks with badges, a photocopier with three sorter bins (QUEUE, LOG, CARDS). |
+| Items and purpose | GuestTray, VisitorTray, CardTray (check_and_contain); GuestToken, VisitorToken, CardToken (removable, endless_supply); GuestCounter, VisitorCounter, CardCounter (check_only: each copies its tray's count when pressed); RunConsole (run_trigger). |
 | Obstacle  | A coffee spill and its wet-floor sign block the direct path to the sign-in desk. Walk round them.                                                |
 
 **Story: The Copy Point.** Upstairs from reception, in a quiet nook, ByteWorks keeps its visitor log. Down on floor 2 the counters change all day, and each new number wipes out the last. That's fine at the front desk, but the office also needs a record of how things stood at a moment in time. The nook does this with its photocopier. The sign-in kiosk is wired to it, and its sorter has a bin for each count: the queue, the log and the card stock. Press a bin and the copier prints that count on a sheet, once. The sheet keeps the number while the live count moves on. Someone knocked a coffee over on the way in this morning, so the direct path to the desk is wet; walk round the spill and its sign. Pip has come up to help you set the log up.
@@ -263,6 +279,7 @@ visitors = 9
 | Objective | Add deliveries to existing stock.                                                         |
 | Concept   | Addition.                                                                                 |
 | Props     | Three-row supply shelf, forms desk, delivery trolley, received tray, folder shelf.         |
+| Items and purpose | ReamTray, PenBoxTray, StapleBoxTray (shelf rows), FormTray, BoxTray, FolderTray (check_and_contain); ReamToken1-5, FormToken1-7, PenBoxToken1-2, StapleBoxToken1-3, FolderToken1-6 (removable, stackable); BoxToken (removable, endless_supply); RunConsole (run_trigger). |
 | Obstacle  | Boxes block the short aisle. Take the alternate aisle.                                    |
 
 **Story: Running Low.** The supply counter keeps the whole lobby stocked, and after the morning rush the shelves are nearly bare. Everything was taken down for the morning count, so you put back what's left, then add what came up in the lift on the delivery trolley. The trick of this floor is that a delivery doesn't replace what's on the shelf; it goes on top of it. Nothing on this floor adds for you: you stack every item yourself, and the pile is the number. Boxes from the last drop are stacked across the short aisle, so take the long way round.
@@ -350,6 +367,7 @@ manila_folders = manila_folders + 1
 | Objective | Calculate forms packed across boxes.                                                               |
 | Concept   | Multiplication.                                                                                    |
 | Props     | Form bundles, labeled boxes, a pack-spec stand, box and tray stocks, a TOTAL display you write on. |
+| Items and purpose | TotalCounter (input_needed); BoxA, BoxB, BoxC, Tray1-5 (check_and_contain); Form1-12, Item1-10 (removable, stackable); RunConsole (run_trigger). |
 | Obstacle  | A stuck trolley narrows the route. Go around by the open walkway.                                  |
 
 **Story: Box It Up.** Copy prep packs forms into boxes for every floor of ByteWorks. Each box holds the same number, so nobody counts form by form; they count boxes and multiply. You pack one sample on the pack-spec stand, set out the boxes, and write the total on the TOTAL display yourself: nothing here multiplies for you. On RUN every box is packed like the sample, so you see whether your total was right. A stuck trolley narrows the main route, so go round by the open walkway.
@@ -439,6 +457,7 @@ total = trays * items_per_tray
 | Objective | Check invoices with base amounts and repeated fees.         |
 | Concept   | Order of operations.                                        |
 | Props     | Invoice board, fee tokens, base-value tiles, total display. |
+| Items and purpose | Board (check_only); TotalCounter (input_needed); BaseTile (check_and_contain); FeeToken1-3 (removable, stackable); RunConsole (run_trigger). |
 | Obstacle  | Lights flicker by the board. Use the emergency-lit route.   |
 
 **Story: Fees First.** In the invoice corner, every bill has a base amount plus repeated fees. Hana, a composed senior coworker who checks the invoices before they go out, has one rule: work out the repeated part first. The lights by the invoice board keep flickering, so follow the emergency-lit route.
@@ -530,6 +549,7 @@ total = base * rate + extra
 | Objective | Resolve mismatched office totals.                                             |
 | Concept   | Arithmetic integration. No new concept.                                       |
 | Props     | Running-total board, delivery trays, stock cards.                             |
+| Items and purpose | Running-total board (check_only); Total counter (input_needed); Delivery trays (check_and_contain); Stock cards (removable, stackable); RunConsole (run_trigger). |
 | Obstacle  | A maintenance cart narrows one aisle. Use the route around the records table. |
 
 **Story: Seven of Everything.** Stock reconciliation is where the office's numbers get checked against each other. Today every record should come to 7, but each one was worked out a different way. A maintenance cart narrows one aisle, so take the route round the records table.
@@ -621,6 +641,7 @@ total = base * copies - used
 | Objective | Find why an invoice requests too many pages. The work order requests three copies. |
 | Concept   | Debugging a faulty numeric value.                                                  |
 | Props     | Work order, copy dial, page stack, invoice display.                                |
+| Items and purpose | Work order, Invoice display (check_only); Copy dial (input_needed); Page stack (removable, stackable); RunConsole (run_trigger). |
 | Obstacle  | A cart blocks the direct route. Use the side entrance.                             |
 
 **Story: Too Many Pages.** The accounts checkpoint signs off every job before it's billed. This morning one invoice asks to be paid for 8 pages, but the work order clearly says three copies of a two-page form. Hana wants you to warm up on a few known-good jobs, then find the bug. A cart blocks the direct route, so use the side entrance.
@@ -714,6 +735,7 @@ pages = copies * pages_per_copy
 | Objective | Open the gate for a valid badge.                             |
 | Concept   | Conditional tests. Comparisons are introduced as part of if. |
 | Props     | Badge reader, badge tokens, gate indicator.                  |
+| Items and purpose | Badge reader (toggle_gate); Gate indicator (check_only); Badge tokens (removable, stackable); RunConsole (run_trigger). |
 | Obstacle  | A corridor light is out. Follow lit floor markers.           |
 
 **Story: The First Gate.** Chapter 2 begins where the badges from Floor 1 finally matter. The badge gate checks every badge: a valid badge (1) opens it, and no badge (0) keeps it shut. A corridor light is out, so follow the lit floor markers.
@@ -811,6 +833,7 @@ if badge > 0:
 | Objective | Route visitors through one of two lanes.           |
 | Concept   | else.                                              |
 | Props     | Two-lane gate, badge reader, lane indicators.      |
+| Items and purpose | Two-lane gate, Badge reader (toggle_gate); Lane indicators (check_only); RunConsole (run_trigger). |
 | Obstacle  | A spill blocks one approach. Use the open walkway. |
 
 **Story: Two Lanes.** The entry floor splits everyone into two lanes. Staff badges (1) go through lane one, and everyone else (no badge, or a visitor badge) is sent to lane two to be checked. Nobody is left standing at the reader. A spill blocks one approach, so use the open walkway.
@@ -916,6 +939,7 @@ else:
 | Objective | Send service tickets to the correct lane.                |
 | Concept   | elif.                                                    |
 | Props     | Numbered tickets, three lane signs, routing board.       |
+| Items and purpose | Three lane signs, Routing board (check_only); Numbered tickets (removable, stackable); RunConsole (run_trigger). |
 | Obstacle  | Boxes narrow the route. Take the marked alternate aisle. |
 
 **Story: Three Lanes.** Service tickets for every floor come through priority routing. Priority 1 goes to the fast lane, priority 2 to the standard lane, and anything else to the general queue. The checks run in order, and the first match wins. Boxes narrow the route, so take the marked alternate aisle.
@@ -1029,6 +1053,7 @@ else:
 | Objective | Admit a visitor only when both checks pass.                                         |
 | Concept   | Logical and.                                                                        |
 | Props     | Paired readers, indicator lights, entry gate.                                       |
+| Items and purpose | Paired readers, Entry gate (toggle_gate); Indicator lights (check_only); RunConsole (run_trigger). |
 | Obstacle  | Alarm noise is distracting but leaves indicators visible. Follow the safety stripe. |
 
 **Story: Both Checks.** The escort checkpoint guards the restricted floors above. A visitor gets through only with a valid badge and a staff escort standing beside them. Hana runs the checkpoint today. The alarm keeps sounding, but the indicators still work, so follow the safety stripe.
@@ -1130,6 +1155,7 @@ if badge == 1 and escort == 1:
 | Objective | Permit access when a badge or escort is present. |
 | Concept   | Logical or.                                      |
 | Props     | Badge reader, escort panel, access indicator.    |
+| Items and purpose | Badge reader, Escort panel (toggle_gate); Access indicator (check_only); RunConsole (run_trigger). |
 | Obstacle  | Main lights are out. Use emergency lighting.     |
 
 **Story: After Hours.** At night the main lights are out and the building runs on emergency lighting. Night access is relaxed on purpose: either a valid badge or a staff escort gets you in, so the cleaners and late visitors aren't stranded. Use the emergency lighting to find your way.
@@ -1233,6 +1259,7 @@ if badge == 1 or escort == 1:
 | Objective | Process print jobs with a known number of repetitions.                  |
 | Concept   | Counted for loop using range.                                           |
 | Props     | Copier, job cards, output counter.                                      |
+| Items and purpose | Copier (check_only); Output counter (input_needed); Job cards (removable, stackable); RunConsole (run_trigger). |
 | Obstacle  | A service cart blocks the copier approach. Use the marked service path. |
 
 **Story: Again and Again.** Chapter 3 starts in the copy room, where the same job runs over and over. Instead of writing the same line five times, the job card says how many times to repeat it, and the copier does the rest. A service cart blocks the copier approach, so use the marked service path.
@@ -1326,6 +1353,7 @@ for i in range(5):
 | Objective | Track a running total across repeated batches.      |
 | Concept   | Accumulator pattern. Reuses loops and addition.     |
 | Props     | Sorting trays, batch cards, running-total board.    |
+| Items and purpose | Running-total board (check_only); Sorting trays (check_and_contain); Batch cards (removable, stackable); RunConsole (run_trigger). |
 | Obstacle  | A cart blocks the direct route. Use the open aisle. |
 
 **Story: Batches.** Mail arrives in batches, and every batch holds the same number of letters. The sorting room keeps a running total on the board: start at zero, then add each batch as it's sorted. It's a loop and addition working together. A cart blocks the direct route, so use the open aisle.
@@ -1419,6 +1447,7 @@ for i in range(2):
 | Objective | Process parcels until none remain.                    |
 | Concept   | while loop.                                           |
 | Props     | Parcel tokens, remaining-count display, dock markers. |
+| Items and purpose | Dock markers (check_only); Remaining-count display (input_needed); Parcel tokens (removable, stackable); RunConsole (run_trigger). |
 | Obstacle  | Dock lights flicker. Follow the emergency-lit strip.  |
 
 #### C1: Guided
@@ -1488,6 +1517,7 @@ while remaining > 0:
 | Objective | Fix a print run that repeats once too many.             |
 | Concept   | Debug a faulty loop value.                              |
 | Props     | Print request, copy-count display, output counter.      |
+| Items and purpose | Print request, Copy-count display (check_only); Output counter (input_needed); RunConsole (run_trigger). |
 | Obstacle  | A spill blocks the printer approach. Use the dry route. |
 
 #### C1: Act
@@ -1554,6 +1584,7 @@ for i in range(copies):
 | Objective | Organize stock records as an ordered collection.      |
 | Concept   | Lists.                                                |
 | Props     | Labeled bins, stock card, filing shelf.               |
+| Items and purpose | Labeled bins, Filing shelf (check_and_contain); Stock card (removable, stackable); RunConsole (run_trigger). |
 | Obstacle  | Boxes block one aisle. Use the alternate shelf aisle. |
 
 #### C1: Guided
@@ -1603,6 +1634,7 @@ tickets = [1, 4, 3]
 | Objective | Retrieve a record from a specified position.                         |
 | Concept   | List indexing.                                                       |
 | Props     | Indexed drawer slots, stock card, retrieval tray.                    |
+| Items and purpose | Indexed drawer slots, Retrieval tray (check_and_contain); Stock card (removable, stackable); RunConsole (run_trigger). |
 | Obstacle  | Light is out by the cabinets. Use the emergency lamp and open aisle. |
 
 #### C1: Guided
@@ -1656,6 +1688,7 @@ picked = folders[0]
 | Objective | Correct one stock entry without changing the others.       |
 | Concept   | Updating a list item.                                      |
 | Props     | Record slots, correction cards, update counter.            |
+| Items and purpose | Record slots (check_and_contain); Update counter (input_needed); Correction cards (removable, stackable); RunConsole (run_trigger). |
 | Obstacle  | A spill blocks one cabinet front. Use the adjacent drawer. |
 
 #### C1: Guided
@@ -1710,6 +1743,7 @@ picked = stock[1]
 | Objective | Add new stock records as deliveries arrive.      |
 | Concept   | append.                                          |
 | Props     | Incoming-record tray, stock slots, item tokens.  |
+| Items and purpose | Incoming-record tray, Stock slots (check_and_contain); Item tokens (removable, stackable); RunConsole (run_trigger). |
 | Obstacle  | A cart narrows the passage. Take the side aisle. |
 
 #### C1: Guided
@@ -1763,6 +1797,7 @@ stock.append(2)
 | Objective | Find the number of records in each collection.                          |
 | Concept   | len.                                                                    |
 | Props     | Inventory rack, entry markers, count display.                           |
+| Items and purpose | Inventory rack (check_and_contain); Count display (input_needed); Entry markers (removable, stackable); RunConsole (run_trigger). |
 | Obstacle  | An alarm is noisy but leaves labels visible. Take the quiet side route. |
 
 #### C1: Guided
@@ -1816,6 +1851,7 @@ count = len(stock)
 | Objective | Visit every record and calculate the total quantity.                |
 | Concept   | for item in list. Reuses loops and accumulation.                    |
 | Props     | Stock cards, labeled bins, running-total board.                     |
+| Items and purpose | Running-total board (check_only); Labeled bins (check_and_contain); Stock cards (removable, stackable); RunConsole (run_trigger). |
 | Obstacle  | Lights flicker on the main aisle. Use the emergency-lit side route. |
 
 #### C1: Guided
@@ -1881,6 +1917,7 @@ for amount in stock:
 | Objective | Count queued jobs with positive quantities and prepare the report.   |
 | Concept   | Integration. No new concept.                                         |
 | Props     | Dispatch board, queue trays, ready-count display.                    |
+| Items and purpose | Dispatch board (check_only); Queue trays (check_and_contain); Ready-count display (input_needed); RunConsole (run_trigger). |
 | Obstacle  | Boxes block the direct aisle. Take the marked route around dispatch. |
 
 #### C1: Act
@@ -1952,6 +1989,7 @@ for item in queue:
 | Objective | Restore the clearance system after finding its threshold misconfigured.                |
 | Concept   | Debug and integration. No new concept.                                                 |
 | Props     | Load panel, system racks, threshold dial, clearance counter.                           |
+| Items and purpose | Load panel (check_only); System racks (check_and_contain); Threshold dial, Clearance counter (input_needed); RunConsole (run_trigger). |
 | Obstacle  | A power outage darkens the lower corridor. Follow emergency floor lights to the panel. |
 
 #### C1: Act
@@ -2039,6 +2077,7 @@ Floors 26-30 are part of the campaign scope. They introduce syntax not supported
 | Objective | Package a repeated office routine as a reusable procedure. |
 | Concept   | Defining and calling a function without parameters.        |
 | Props     | Procedure cards, task board, form bundles, result display. |
+| Items and purpose | Task board (check_only); Result display (input_needed); Procedure cards, Form bundles (removable, stackable); RunConsole (run_trigger). |
 | Obstacle  | A service cart narrows the route. Use the marked walkway.  |
 
 #### C1: Guided
@@ -2102,6 +2141,7 @@ total = next_batch() + next_batch()
 | Objective | Reuse one procedure with different job details.             |
 | Concept   | Function parameters, arguments, and returned values.        |
 | Props     | Job tickets, parameter cards, desk counter, result display. |
+| Items and purpose | Result display (check_only); Desk counter (input_needed); Job tickets, Parameter cards (removable, stackable); RunConsole (run_trigger). |
 | Obstacle  | Delivery boxes narrow the direct path. Use the side aisle.  |
 
 #### C1: Guided
@@ -2165,6 +2205,7 @@ total = invoice_total(10, 2, 3)
 | Objective | Find and update records by their named keys.                    |
 | Concept   | Dictionaries and key-value pairs.                               |
 | Props     | Labeled folders, directory board, record cards, retrieval tray. |
+| Items and purpose | Directory board (check_only); Labeled folders, Retrieval tray (check_and_contain); Record cards (removable, stackable); RunConsole (run_trigger). |
 | Obstacle  | A spill blocks one cabinet front. Use the dry aisle.            |
 
 #### C1: Guided
@@ -2220,6 +2261,7 @@ folders = stock["folders"]
 | Objective | Create reusable supply-bin objects that keep their own values.            |
 | Concept   | Classes, objects, attributes, and methods.                                |
 | Props     | Class blueprint board, storage bins, item cards, worktable.               |
+| Items and purpose | Class blueprint board (check_only); Storage bins, Worktable (check_and_contain); Item cards (removable, stackable); RunConsole (run_trigger). |
 | Obstacle  | A cart blocks the shortest route. Use the marked path between worktables. |
 
 #### C1: Guided
@@ -2299,6 +2341,7 @@ total = forms.items + badges.items
 | Objective | Trace a routine that repeats by calling itself until it reaches a stopping condition. |
 | Concept   | Recursion, base cases, recursive calls, and call-stack tracing.                       |
 | Props     | Record cards, call-stack board, archive shelves, result counter.                      |
+| Items and purpose | Call-stack board (check_only); Archive shelves (check_and_contain); Result counter (input_needed); Record cards (removable, stackable); RunConsole (run_trigger). |
 | Obstacle  | An alarm interrupts the main aisle. Follow the emergency-lit route.                   |
 
 #### C1: Guided

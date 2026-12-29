@@ -707,7 +707,7 @@ func _check_facings(runtime: FloorSessionRuntime, actions: RoomConceptActions, f
 					var seen := {}
 					for facing: Vector2 in FACINGS_8:
 						runtime._player_facing_direction = facing
-						seen[runtime._find_nearest_slot_id(BAY_STAND)] = true
+						seen[_focus_at(runtime, BAY_STAND)] = true
 					for kind: StringName in TROLLEY_LOTS:
 						var lot: Array = TROLLEY_LOTS[kind]
 						if left[kind] > 0 and not seen.has(lot[lot.size() - left[kind]]):
@@ -758,7 +758,7 @@ func _picked(runtime: FloorSessionRuntime, origin: Vector3) -> Dictionary:
 	var seen := {}
 	for facing: Vector2 in FACINGS_8:
 		runtime._player_facing_direction = facing
-		seen[runtime._find_nearest_slot_id(origin)] = true
+		seen[_focus_at(runtime, origin)] = true
 	return seen
 
 
@@ -906,3 +906,13 @@ func _finish(failures: Array[String]) -> void:
 		push_error("Floor 4 props test: " + failure)
 	print("Floor 4 props test: FAIL (%d issue(s))" % failures.size())
 	quit(1)
+
+
+func _focus_at(runtime: FloorSessionRuntime, origin: Vector3) -> StringName:
+	return PlayerFocusFinder.find_nearest_slot_id(
+		runtime.get_world_3d(),
+		origin,
+		runtime._player_facing_direction,
+		runtime._slots_bound,
+		runtime.get_concept_actions()
+	)

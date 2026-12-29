@@ -9,26 +9,26 @@
 [sub_resource type="Resource" id="Challenge_1"]
 script = ExtResource("2_challenge")
 mode = "Guided"
-instruction = "The guide points to the boxes and bundles. Make three groups of four forms, Run, and Check."
-expected = {"total":12}
+instruction = "The guide points to the box stock and the pack-spec stand. Set out three boxes, stack four forms on the sample, write the total, Run, and Check."
+expected = {"boxes":3,"forms_per_box":4,"total":12}
 
 [sub_resource type="Resource" id="Challenge_2"]
 script = ExtResource("2_challenge")
 mode = "Act"
-instruction = "Make two groups of five forms. Run and check the total."
-expected = {"total":10}
+instruction = "Set out two boxes, stack five forms on the sample, and write the total. Run and check the total."
+expected = {"boxes":2,"forms_per_box":5,"total":10}
 
 [sub_resource type="Resource" id="Challenge_3"]
 script = ExtResource("2_challenge")
 mode = "Act"
-instruction = "Arrange four stacks with three forms in each stack. Run and compare."
-expected = {"total":12}
+instruction = "Set out four bundles, stack three forms on the sample, and write the total. Run and compare."
+expected = {"stacks":4,"forms_per_stack":3,"total":12}
 
 [sub_resource type="Resource" id="Challenge_4"]
 script = ExtResource("2_challenge")
 mode = "Explain"
-instruction = "Arrange the five trays and two items per tray. Run and check. Explain why multiplication fits this grouping."
-expected = {"total":10}
+instruction = "Set out five trays, put two parcels on the sample, and write the total. Run and check. Explain why multiplication fits this grouping."
+expected = {"trays":5,"items_per_tray":2,"total":10}
 
 [resource]
 script = ExtResource("1_floor")

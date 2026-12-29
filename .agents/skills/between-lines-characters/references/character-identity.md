@@ -4,9 +4,9 @@ The character roster is an ensemble of ByteWorks office employees. Their shared 
 
 ## Established identity anchors
 
-- **Pip**: cheerful guide and clerk. Warm medium skin, dark hair under an orange cap, orange polo, slate trousers. Keep the cap and upbeat, helpful presence recognizable.
+- **Pip**: cheerful guide and clerk who checks the player's work: each time the player presses RUN, Pip walks the code's steps and checks every result. Warm medium skin, dark hair under an orange cap, orange polo, slate trousers. Keep the cap and upbeat, helpful presence recognizable.
 - **Manager**: approachable office lead. Light warm skin, short brown hair, pale green shirt, gold tie, brown trousers, employee badge.
-- **Ana**: coworker with warm brown skin, dark hair in a bun, muted pink/lilac top, and charcoal trousers.
+- **Ana**: ByteWorks receptionist who runs the front desk on Floor 2, seated at her chair and laptop behind the reception counter. Warm and organised. Warm brown skin, dark hair in a bun, muted pink/lilac top, and charcoal trousers.
 - **Director**: senior office authority. Light-medium warm skin, silver hair/balding silhouette, dark blue suit, red tie, and glasses.
 - **Hana**: composed senior coworker. Dark hair in a bun, purple suit, and glasses.
 - **Other coworkers**: Dot, Ben, Cy, Bea, Quinn, Cole, Sol, Rae, Wes, Moe, Abe, Chef, Mina, Ivy, Lio, Otto, Vic, Flora, and Rex are established names in the supplied character set. Preserve any existing design when working with them; do not infer personality or job duties from their names.

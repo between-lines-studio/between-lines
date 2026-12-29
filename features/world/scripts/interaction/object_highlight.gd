@@ -128,6 +128,15 @@ func get_last_operation_text() -> String:
 	return _operation_last_text
 
 
+func clear_operation_readout() -> void:
+	_operation_active = false
+	_operation_elapsed = 0.0
+	_operation_last_text = ""
+	if _operation_label != null:
+		_operation_label.text = ""
+		_operation_label.visible = false
+
+
 func _build_operation_label() -> void:
 	_operation_label = Label3D.new()
 	_operation_label.name = "OperationReadoutLabel"

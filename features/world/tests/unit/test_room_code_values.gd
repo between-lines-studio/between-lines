@@ -76,10 +76,11 @@ func _test_names_default_to_concept_keys() -> void:
 	var actions := _bind_visitor_room()
 	_place_visitors(actions, 2)
 	actions.use_object(&"visitor_chair_1")
+	actions.confirm_group_count()
 	actions.use_object(&"guest_counter")
 	actions.set_counter_value(&"guest_counter", 5)
 	_expect(
-		RoomCodeValues.read(actions, 1) == {"visitors": 2, "chairs": 1, "guest_counter": 5},
+		RoomCodeValues.read(actions, 1) == {"visitors": 2, "chairs": 1, "guests": 5},
 		"trays, chair groups and named counters must use their concept keys"
 	)
 

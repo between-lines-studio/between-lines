@@ -231,8 +231,8 @@ func _test_floor_4_take_back_then_retry() -> void:
 func _test_floor_4_shelf_rows_follow_the_held_box() -> void:
 	var actions := _load_floor(4)
 	var stand := Vector3(-2.85, 0.0, -4.10)
-	var reach := _runtime._measure_horizontal_clearance.bind(stand)
-	var range_m := FloorSessionRuntime.INTERACTION_RANGE_METERS
+	var reach := PlayerFocusFinder._measure_horizontal_clearance.bind(stand)
+	var range_m := PlayerFocusFinder.INTERACTION_RANGE_METERS
 	for kind: String in ["pen_box", "staple_box", "ream"]:
 		var tray := StringName(kind + "_tray")
 		actions.use_object(StringName(kind + "_token"))
@@ -240,7 +240,7 @@ func _test_floor_4_shelf_rows_follow_the_held_box() -> void:
 			RoomFocusTargets.find_held_kind_tray(actions, &"", reach, range_m) == tray,
 			"holding a %s at the shelf picks %s" % [kind, tray]
 		)
-		_expect(_runtime._find_nearest_slot_id(stand) == tray, "the picker focuses %s" % tray)
+		_expect(_focus_at(_runtime, stand) == tray, "the picker focuses %s" % tray)
 		actions.use_object(tray)
 	_expect(
 		RoomFocusTargets.find_held_kind_tray(actions, &"", reach, range_m) == &"",
@@ -254,10 +254,10 @@ func _test_floor_4_take_a_pen_box_back_off_the_shelf() -> void:
 	var shelf := (_floor_root.get_node(^"Props/DeliveryBay/SupplyShelf") as Node3D).global_position
 	_runtime._player_facing_direction = Vector2(shelf.x - stand.x, shelf.z - stand.z).normalized()
 	actions.use_object(&"pen_box_token")
-	_expect(_runtime._find_nearest_slot_id(stand) == &"pen_box_tray", "the held pen faces its row")
-	actions.use_object(_runtime._find_nearest_slot_id(stand))
+	_expect(_focus_at(_runtime, stand) == &"pen_box_tray", "the held pen faces its row")
+	actions.use_object(_focus_at(_runtime, stand))
 	_expect(actions.get_tray_token_count(&"pen_box_tray") == 1, "one pen box is on its row")
-	var target := _runtime._find_nearest_slot_id(stand)
+	var target := _focus_at(_runtime, stand)
 	_expect(target == &"pen_box_tray", "an empty hand at the shelf targets the pen row")
 	actions.use_object(target)
 	_expect(actions.get_held_token_id() == &"pen_box_token", "the pen box is taken back")
@@ -293,9 +293,21 @@ func _test_reach_ignores_label_length() -> void:
 		prompt.visible = true
 		await process_frame
 		widest = maxf(widest, prompt.get_aabb().size.x)
-		reaches.append(runtime._measure_horizontal_clearance(slot, Vector3(0.0, 0.0, 1.0)))
+		reaches.append(
+			PlayerFocusFinder._measure_horizontal_clearance(slot, Vector3(0.0, 0.0, 1.0))
+		)
 	_expect(widest > 0.4, "the long label is wider than its prop")
 	_expect(slots.size() == 2 and is_equal_approx(reaches[0], reaches[1]), "labels add no reach")
 	_expect(is_equal_approx(reaches[0], Vector2(0.9, 0.9).length()), "reach is to the mesh")
 	runtime.free()
 	room.free()
+
+
+func _focus_at(runtime: FloorSessionRuntime, origin: Vector3) -> StringName:
+	return PlayerFocusFinder.find_nearest_slot_id(
+		runtime.get_world_3d(),
+		origin,
+		runtime._player_facing_direction,
+		runtime._slots_bound,
+		runtime.get_concept_actions()
+	)

@@ -6,6 +6,9 @@ extends RefCounted
 
 const ACTION := ConceptInteractionRegistry.InteractionAction
 const PLAYER_CLEARANCE := 0.8
+const DROP_HEIGHT := 0.7
+const DROP_SECONDS := 0.5
+const LIFT_SECONDS := 0.18
 
 
 static func use_chair_supply(
@@ -51,7 +54,9 @@ static func sync_chair_props(room: RoomConceptActions, chair_count: int) -> void
 			load_node.visible = load_node.name.trim_prefix("Load").to_int() <= loaded
 	for counter_id: StringName in room._counter_mirror_keys:
 		if room._counter_mirror_keys[counter_id] == &"chairs":
-			room._set_counter_label_text(room._get_visual_node(counter_id), str(chair_count))
+			RoomActionHistory.set_counter_label_text(
+				room._get_visual_node(counter_id), str(chair_count)
+			)
 
 
 static func find_free_spare(room: RoomConceptActions) -> StringName:
@@ -81,14 +86,14 @@ static func _move_chair(
 	if putting_away:
 		room._counted_prop_ids.erase(target_id)
 		room._reset_object_indicator_idle(target_id)
-		room._animate_put_away(target_id)
+		animate_put_away(room, target_id)
 	else:
 		room._counted_prop_ids[target_id] = true
 		if target_id != prop_id:
-			room._set_spare_shown(target_id, true)
-		room._animate_set_down(target_id)
+			set_spare_shown(room, target_id, true)
+		animate_set_down(room, target_id)
 	var new_count := room._counted_prop_ids.size()
-	room._update_display_counters(new_count)
+	RoomActionHistory.update_display_counters(room._display_counters, new_count)
 	sync_chair_props(room, new_count)
 	for id: StringName in room._countable_group_by_id:
 		if not room._spare_prop_ids.has(id):
@@ -105,3 +110,71 @@ static func _move_chair(
 		prop_id, "%s = %d" % [String(group.concept_key), new_count], false
 	)
 	return true
+
+
+static func set_spare_shown(room: RoomConceptActions, prop_id: StringName, shown: bool) -> void:
+	var node := room._get_visual_node(prop_id)
+	if node == null:
+		return
+	node.visible = shown
+	for shape: CollisionShape3D in node.find_children("*", "CollisionShape3D", true, false):
+		shape.disabled = not shown
+
+
+static func stop_prop_tween(room: RoomConceptActions, prop_id: StringName) -> void:
+	var tween := room._prop_tweens.get(prop_id) as Tween
+	if tween != null:
+		tween.kill()
+	room._prop_tweens.erase(prop_id)
+	var model := _get_prop_model(room, prop_id)
+	if model != null:
+		model.position = Vector3.ZERO
+		model.scale = Vector3.ONE
+
+
+static func animate_set_down(room: RoomConceptActions, prop_id: StringName) -> void:
+	stop_prop_tween(room, prop_id)
+	var model := _get_prop_model(room, prop_id)
+	if not _can_animate(model):
+		return
+	model.position = Vector3.UP * DROP_HEIGHT
+	model.scale = Vector3.ONE * 0.6
+	var tween := model.create_tween().set_parallel()
+	(
+		tween
+		. tween_property(model, ^"position", Vector3.ZERO, DROP_SECONDS)
+		. set_trans(Tween.TRANS_BOUNCE)
+		. set_ease(Tween.EASE_OUT)
+	)
+	(
+		tween
+		. tween_property(model, ^"scale", Vector3.ONE, DROP_SECONDS * 0.5)
+		. set_trans(Tween.TRANS_BACK)
+		. set_ease(Tween.EASE_OUT)
+	)
+	room._prop_tweens[prop_id] = tween
+
+
+static func animate_put_away(room: RoomConceptActions, prop_id: StringName) -> void:
+	stop_prop_tween(room, prop_id)
+	var model := _get_prop_model(room, prop_id)
+	if not _can_animate(model):
+		set_spare_shown(room, prop_id, false)
+		return
+	var tween := model.create_tween().set_parallel()
+	tween.tween_property(model, ^"position", Vector3.UP * DROP_HEIGHT, LIFT_SECONDS)
+	tween.tween_property(model, ^"scale", Vector3.ONE * 0.1, LIFT_SECONDS)
+	tween.chain().tween_callback(RoomChairSupply.set_spare_shown.bind(room, prop_id, false))
+	room._prop_tweens[prop_id] = tween
+
+
+static func _get_prop_model(room: RoomConceptActions, prop_id: StringName) -> Node3D:
+	var node := room._get_visual_node(prop_id)
+	return node.get_node_or_null(^"Model") as Node3D if node != null else null
+
+
+static func _can_animate(model: Node3D) -> bool:
+	if model == null or not model.is_inside_tree():
+		return false
+	var settings := model.get_node_or_null(^"/root/UserSettings")
+	return settings == null or not bool(settings.get(&"reduce_motion"))
