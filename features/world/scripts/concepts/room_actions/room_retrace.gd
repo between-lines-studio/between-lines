@@ -189,3 +189,17 @@ static func restore_state(actions: RoomConceptActions, state: Dictionary) -> voi
 	actions.group_count_changed.emit(
 		actions._pending_group_key, actions._pending_group_count, actions._pending_group_count > 0
 	)
+
+
+static func keep_as_start(actions: RoomConceptActions) -> void:
+	var state := capture_state(actions)
+	state["held"] = []
+	state["orders"] = {}
+	state["steps"] = []
+	state["next_order"] = 1
+	state["last_obj"] = &""
+	state["last_act"] = &""
+	state["pending_key"] = &""
+	state["pending_anchor"] = &""
+	state["pending_count"] = 0
+	actions._start_state = state

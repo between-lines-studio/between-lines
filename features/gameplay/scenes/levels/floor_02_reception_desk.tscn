@@ -129,7 +129,7 @@ autoplay = &"flicker"
 
 [node name="OperationsManager" parent="." unique_id=1693823154 instance=ExtResource("4_w1coh")]
 transform = Transform3D(1.34, 0, 0, 0, 1.34, 0, 0, 0, 1.34, -6.2, 0, 0.5)
-walk_speed = 1.85
+walk_speed = 2.5
 walk_animation_speed = 2.45
 collide_with_world = true
 

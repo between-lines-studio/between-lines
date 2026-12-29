@@ -342,10 +342,13 @@ func _test_floor_1_count_follows_the_challenges() -> void:
 	_expect(count.text == "2", "two badges must show 2")
 	_expect(
 		(
-			actions.get_interaction_type(&"visitor_chair_1")
-			== ObjectInteractionType.InteractionType.INPUT_NEEDED
+			(
+				actions.get_interaction_type(&"visitor_chair_1")
+				!= ObjectInteractionType.InteractionType.INPUT_NEEDED
+			)
+			and TokenAndTrayActions.needs_confirm(actions, &"visitor_chair_1")
 		),
-		"the chairs must take a typed value"
+		"the chairs are set out with E and confirmed by holding E"
 	)
 	_expect(actions.set_counter_value(&"visitor_chair_1", 6), "typing 6 chairs must work")
 	_expect(actions._counted_prop_ids.size() == 6, "typing 6 must set out six chairs")

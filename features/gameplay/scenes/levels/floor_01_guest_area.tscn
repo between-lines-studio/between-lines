@@ -48,6 +48,7 @@ roughness = 0.9
 [node name="Floor01GuestArea" type="Node3D" unique_id=7898580]
 script = ExtResource("23_floor_object_config")
 interactive_objects = Array[NodePath]([NodePath("Props/Register/GuestCounter"), NodePath("Props/Register/NumericCounter"), NodePath("Props/Reception/BadgeTray"), NodePath("Props/Reception/VisitorTray"), NodePath("Props/TokenSupply/BadgeToken"), NodePath("Props/TokenSupply/VisitorToken"), NodePath("Props/Seating/VisitorChair1"), NodePath("Props/Seating/VisitorChair2"), NodePath("Props/Seating/VisitorChair3"), NodePath("Props/Seating/VisitorChair4"), NodePath("Props/Seating/VisitorChair5"), NodePath("Props/Seating/VisitorChair6"), NodePath("Props/Seating/VisitorChair7"), NodePath("Props/Seating/VisitorChair8")])
+keep_room_between_challenges = true
 
 [node name="RoomShellLounge" parent="." unique_id=2127243072 instance=ExtResource("1_room_shell_lounge")]
 room_theme = ExtResource("2_floor_01_guest_area")
@@ -82,7 +83,6 @@ collide_with_world = true
 
 [node name="Pip" parent="." unique_id=1310150303 instance=ExtResource("31_pip")]
 transform = Transform3D(1.34, 0, 0, 0, 1.34, 0, 0, 0, 1.34, 0.72, 0, 3.4)
-walk_speed = 4.0
 
 [node name="PreviewCamera" type="Camera3D" parent="." unique_id=116927493]
 transform = Transform3D(1, 0, 0, 0, 0.49999997, 0.86602545, 0, -0.86602545, 0.49999997, 0, 18.99, 9.9)
@@ -203,49 +203,41 @@ surface_material_override/1 = SubResource("StandardMaterial3D_kraft_body")
 [node name="VisitorChair1" parent="Props/Seating" unique_id=1310150109 instance=ExtResource("9_guest_armchair")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -1.05, 0, -0.3)
 metadata/object_label = "Visitor Chairs"
-metadata/typed_input = true
 
 [node name="VisitorChair2" parent="Props/Seating" unique_id=1310150110 instance=ExtResource("9_guest_armchair")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -1.05, 0, 0.3)
 visible = false
 metadata/spare_prop = true
-metadata/typed_input = true
 
 [node name="VisitorChair3" parent="Props/Seating" unique_id=1310150111 instance=ExtResource("9_guest_armchair")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 1.05, 0, -0.3)
 visible = false
 metadata/spare_prop = true
-metadata/typed_input = true
 
 [node name="VisitorChair4" parent="Props/Seating" unique_id=1310150112 instance=ExtResource("9_guest_armchair")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 1.05, 0, 0.3)
 visible = false
 metadata/spare_prop = true
-metadata/typed_input = true
 
 [node name="VisitorChair5" parent="Props/Seating" unique_id=1310150190 instance=ExtResource("9_guest_armchair")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -1.05, 0, 0.9)
 visible = false
 metadata/spare_prop = true
-metadata/typed_input = true
 
 [node name="VisitorChair6" parent="Props/Seating" unique_id=1310150191 instance=ExtResource("9_guest_armchair")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 1.05, 0, 0.9)
 visible = false
 metadata/spare_prop = true
-metadata/typed_input = true
 
 [node name="VisitorChair7" parent="Props/Seating" unique_id=1310150192 instance=ExtResource("9_guest_armchair")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.54, 0, -0.67)
 visible = false
 metadata/spare_prop = true
-metadata/typed_input = true
 
 [node name="VisitorChair8" parent="Props/Seating" unique_id=1310150193 instance=ExtResource("9_guest_armchair")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.54, 0, -0.67)
 visible = false
 metadata/spare_prop = true
-metadata/typed_input = true
 
 [node name="SideTable" parent="Props/Seating" unique_id=1310150121 instance=ExtResource("14_side_table")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.65)

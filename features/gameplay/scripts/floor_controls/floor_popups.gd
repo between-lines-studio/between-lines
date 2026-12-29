@@ -17,6 +17,7 @@ const CONFIRM_MEMO_PATH := "res://features/ui/scenes/ui/dialogs/office_confirm_m
 
 var _counter_input_dialog: PredictionInputDialog = null
 var _result_modal: OfficeConfirmMemo = null
+var _hold_ring: HoldProgressRing = null
 var _offers_next := false
 var _thought_bubble_root: Node3D = null
 var _thought_bubble_label: Label3D = null
@@ -39,6 +40,9 @@ func mount_on(host: Node) -> void:
 	_counter_input_dialog.prediction_cleared.connect(_on_input_cleared)
 	_counter_input_dialog.dialog_cancelled.connect(_on_input_cancelled)
 	input_layer.add_child(_counter_input_dialog)
+	_hold_ring = HoldProgressRing.new()
+	_hold_ring.name = "HoldProgressRing"
+	input_layer.add_child(_hold_ring)
 
 	var result_layer := CanvasLayer.new()
 	result_layer.name = "TraceResultModalLayer"
@@ -67,6 +71,16 @@ func is_result_open() -> bool:
 
 func is_any_open() -> bool:
 	return is_input_open() or is_result_open()
+
+
+func show_hold_progress(screen_position: Vector2, ratio: float) -> void:
+	if _hold_ring != null:
+		_hold_ring.show_at(screen_position, ratio)
+
+
+func hide_hold_progress() -> void:
+	if _hold_ring != null:
+		_hold_ring.visible = false
 
 
 func open_input(

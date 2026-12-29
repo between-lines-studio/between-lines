@@ -130,11 +130,11 @@ static func resync_predictions_from_room(
 	session.begin_session(session.get_puzzle_id(), targets)
 	for entry in concept_actions.get_recorded_steps():
 		var raw_id := entry.get("object_id", &"") as StringName
-		if raw_id == &"":
+		if raw_id == &"" or entry.get("action", &"") in TokenAndTrayActions.UNCONFIRMED_ACTIONS:
 			continue
 		var obj_id := (
 			&"group_chairs"
-			if concept_actions.get_prop_role(raw_id) == RoomConceptActions.PropRole.COUNTABLE
+			if concept_actions.get_prop_role(raw_id) in PipTraceFlow.CHAIR_ROLES
 			else raw_id
 		)
 		var snap := concept_registry.get_concept_snapshot(obj_id)

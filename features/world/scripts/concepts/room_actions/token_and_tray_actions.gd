@@ -6,6 +6,10 @@ extends RefCounted
 
 const ACTION := ConceptInteractionRegistry.InteractionAction
 const ENDLESS_SUPPLY_META := &"endless_supply"
+## Tray drops, take-backs and chair moves only stage a count; Pip checks the confirm.
+const UNCONFIRMED_ACTIONS: Array[StringName] = [
+	&"place_token", &"remove_token", &"count_prop", &"put_away_prop"
+]
 const STACK_STEP := 0.022
 const MAX_STACK_LAYERS := 3
 
@@ -166,6 +170,40 @@ static func _use_tray_empty_hand(
 	actions.held_item_changed.emit(actions.get_held_item_label())
 	actions.show_custom_operation(tray_id, "%s obtained" % actions._get_object_label(last_token_id))
 	return true
+
+
+## A tray's or set-out chairs' count only reaches its variable once the player holds E
+## to confirm it.
+static func needs_confirm(actions: RoomConceptActions, object_id: StringName) -> bool:
+	match actions.get_prop_role(object_id):
+		RoomConceptActions.PropRole.TRAY:
+			return true
+		RoomConceptActions.PropRole.COUNTABLE, RoomConceptActions.PropRole.SPARE_STORE:
+			return not actions._spare_prop_ids.is_empty()
+	return false
+
+
+## The count holding E would confirm, and the variable it goes to.
+static func pending_count(actions: RoomConceptActions, object_id: StringName) -> Dictionary:
+	if actions.get_prop_role(object_id) == RoomConceptActions.PropRole.TRAY:
+		return {
+			"variable": String(actions._tray_variable_keys_by_id[object_id]),
+			"count": actions.get_tray_token_count(object_id),
+		}
+	var group_key := actions._countable_group_by_id.get(object_id, &"chairs") as StringName
+	return {"variable": String(group_key), "count": actions._counted_prop_ids.size()}
+
+
+static func confirm_count(actions: RoomConceptActions, object_id: StringName) -> int:
+	actions._history.push_state(RoomRetrace.capture_state(actions))
+	var pending := pending_count(actions, object_id)
+	var count := int(pending["count"])
+	var result := "%s = %d" % [pending["variable"], count]
+	var detail := "%s confirmed\n └── %s" % [actions._get_object_label(object_id), result]
+	actions._record_interaction_order(object_id, &"confirm_count", detail)
+	actions.show_custom_operation(object_id, result)
+	actions.action_message_emitted.emit(object_id, result, false)
+	return count
 
 
 static func remove_token_from_tray(

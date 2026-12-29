@@ -5,8 +5,15 @@ extends RefCounted
 ## Pip walking/arrival/halt-on-mismatch callbacks, snippet line highlights,
 ## and post-run Retry resets for a floor session.
 
+const CHAIR_ROLES := [
+	RoomConceptActions.PropRole.COUNTABLE, RoomConceptActions.PropRole.SPARE_STORE
+]
 const HELPER_ACTIONS := [
-	&"pick_token", &"stack_token", &"swap_token", &"return_token", &"cancel_group_count"
+	&"pick_token",
+	&"stack_token",
+	&"swap_token",
+	&"return_token",
+	&"cancel_group_count",
 ]
 
 var active_retrace_step: TraceExecutionStep = null
@@ -275,12 +282,15 @@ func _build_player_retrace_steps(
 	for entry in recorded_steps:
 		var raw_id := entry.get("object_id", &"") as StringName
 		var act := entry.get("action", &"") as StringName
-		if raw_id == &"" or raw_id == rt.RUN_CONSOLE_OBJECT_ID or act in HELPER_ACTIONS:
+		if (
+			raw_id == &""
+			or raw_id == rt.RUN_CONSOLE_OBJECT_ID
+			or act in HELPER_ACTIONS
+			or act in TokenAndTrayActions.UNCONFIRMED_ACTIONS
+		):
 			continue
 		var obj_id := (
-			&"group_chairs"
-			if rt._concept_actions.get_prop_role(raw_id) == RoomConceptActions.PropRole.COUNTABLE
-			else raw_id
+			&"group_chairs" if rt._concept_actions.get_prop_role(raw_id) in CHAIR_ROLES else raw_id
 		)
 		if expected_lists_by_object.has(obj_id):
 			var expected_list: Array = expected_lists_by_object[obj_id]

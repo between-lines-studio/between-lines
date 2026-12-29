@@ -32,7 +32,7 @@ In the challenges a badge is a number. `badges` on Floor 1 is how many badges ar
 | Objective | Open the visitor register and welcome the first guests.                                 |
 | Concept   | Variables and assignment.                                                               |
 | Props     | Registration screen with a counter, badges, visitor stickers, guest chairs.             |
-| Items and purpose | GuestCounter, the registration screen (input_needed); NumericCounter (check_only); BadgeTray, VisitorTray (check_and_contain); BadgeToken, VisitorToken (removable, endless_supply); VisitorChair1-8 (input_needed: the typed count sets that many chairs out); RunConsole (run_trigger). |
+| Items and purpose | GuestCounter, the registration screen (input_needed); NumericCounter (check_only); BadgeTray, VisitorTray (check_and_contain); BadgeToken, VisitorToken (removable, endless_supply); VisitorChair1-8 (check_and_contain: E sets a chair out, holding E confirms the count); RunConsole (run_trigger). |
 | Obstacle  | A delivery trolley blocks the left lift door. The player enters through the right door. |
 
 **Story: Opening Day.** It's opening morning at ByteWorks, and your first day as Operations Manager. A delivery trolley is stuck across the left lift door, so you step out through the right one. Pip is waiting inside to host the guest area and check your work each time you press RUN. A model of the ByteWorks tower stands in the corner, showing the floors you'll climb. The visitor register is blank and the doors open in a few minutes. Get the guest area ready, then welcome the first visitor.
@@ -83,7 +83,7 @@ chairs = 4
 
 **Pip, on RUN:** Right: "Four chairs, and the record says 4. The Director will be pleased." Wrong: "The code says chairs = 4, but that's not what's set out. Count the chairs again."
 
-**Steps:** Press E at the chair on the rug, type 4 in the input field and confirm; that many chairs are set out. Run and compare the displayed count.
+**Steps:** Press E at the chair on the rug four times to set four chairs out, then hold E to confirm `chairs = 4`. Run and compare the displayed count.
 
 #### C4: Explain
 

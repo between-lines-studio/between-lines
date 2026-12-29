@@ -70,6 +70,7 @@ var _pending_group_key: StringName = &""
 var _pending_group_anchor_id: StringName = &""
 var _pending_group_count: int = 0
 var _history: RoomActionHistory = RoomActionHistory.new()
+var _start_state: Dictionary = {}
 
 
 func _init(
@@ -317,6 +318,9 @@ func reset_room_objects() -> void:
 	RoomActionHistory.update_display_counters(_display_counters, 0)
 	held_item_changed.emit(get_held_item_label())
 	recorded_steps_changed.emit(get_recorded_steps())
+	if not _start_state.is_empty():
+		RoomRetrace.restore_state(self, _start_state)
+		_history.clear()
 
 
 func set_counter_value(counter_id: StringName, next_value: int) -> bool:
@@ -481,6 +485,7 @@ func _clear_bindings() -> void:
 		_order_history_by_id,
 		_prop_tweens,
 		_counter_mirror_keys,
+		_start_state,
 	]:
 		(d as Dictionary).clear()
 	_display_counters.clear()

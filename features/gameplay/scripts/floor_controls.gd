@@ -42,6 +42,9 @@ var _slots_by_id: Dictionary = {}
 var _state_slots_by_id: Dictionary = {}
 var _expected_steps: Array[TraceExecutionStep] = []
 var _last_counter_input_by_id: Dictionary = {}
+var _confirm_hold_tray: StringName = &""
+var _confirm_hold_seconds: float = 0.0
+var _confirm_hold_deferred: bool = false
 var _last_player_position: Vector3 = Vector3.INF
 var _player_initial_position: Vector3 = Vector3.ZERO
 var _player_initial_rotation: Vector3 = Vector3.ZERO
@@ -130,7 +133,8 @@ func _exit_tree() -> void:
 		_zoom_rig.unbind_from_controller()
 
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
+	FloorInputHandler.step_confirm_hold(self, delta)
 	if _memo_panel != null:
 		var panel_open := not bool(_memo_panel.get(&"collapsed"))
 		if panel_open != _sidebar_open:
@@ -183,7 +187,6 @@ func activate_run_console() -> bool:
 	return _trace_flow.activate_run_console(self)
 
 
-## Compares the room against a challenge's expected values, for any challenge number.
 func check_run(challenge_id: int) -> Dictionary:
 	var challenge := CHALLENGE_LOADER.load_challenge(floor_number, challenge_id, language_id)
 	var expected: Dictionary = challenge.get("expected", {})
@@ -321,6 +324,15 @@ func _on_counter_input_confirmed(object_id: StringName, raw_value: String) -> vo
 		)
 
 
+func _on_count_confirmed(object_id: StringName) -> void:
+	var count := TokenAndTrayActions.confirm_count(_concept_actions, object_id)
+	var is_chairs := _concept_actions.get_prop_role(object_id) in PipTraceFlow.CHAIR_ROLES
+	if not _prediction_session.is_locked():
+		FloorPredictionSync.record_sequential_prediction(
+			_prediction_session, _expected_steps, &"group_chairs" if is_chairs else object_id, count
+		)
+
+
 func _on_counter_input_cleared(object_id: StringName) -> void:
 	_last_counter_input_by_id.erase(object_id)
 	_concept_actions.set_counter_value(object_id, 0)
@@ -340,12 +352,10 @@ func _on_result_modal_quit() -> void:
 	get_tree().change_scene_to_file(LEVEL_MAP_SCENE_PATH)
 
 
-## The data of the challenge being played: its code, expected values and Pip's lines.
 func current_challenge() -> Dictionary:
 	return CHALLENGE_LOADER.load_challenge(floor_number, challenge_id, language_id)
 
 
-## Whether the floor has a challenge after the one being played.
 func has_next_challenge() -> bool:
 	return not (
 		CHALLENGE_LOADER.load_challenge(floor_number, challenge_id + 1, language_id).is_empty()
@@ -361,6 +371,8 @@ func _on_result_modal_next() -> void:
 			_overlays.show_ending.call_deferred(ending)
 		return
 	challenge_id += 1
+	if bool(_floor_root.get(&"keep_room_between_challenges")):
+		RoomRetrace.keep_as_start(_concept_actions)
 	if _memo_panel != null and _memo_panel.has_method(&"load_challenge"):
 		_memo_panel.call(&"load_challenge", floor_number, challenge_id, language_id)
 	_trace_flow.reset_for_retry(self)
