@@ -11,8 +11,9 @@ or next, and what each floor teaches.
 
 ## What is on screen
 
-- **Left:** the title and approved count, then the SELECTED FLOOR card with GO TO FLOOR right under
-  it. BACK is alone at the bottom. The card reads top to bottom: floor number and level number, room name, state, why it
+- **Left:** the title, then the SELECTED FLOOR card with GO TO FLOOR right under
+  it. At the bottom are the approval card and the BACK sign. The approval card has one spot per floor in its topic's
+  colour, and a spot fills in when that floor is approved. The SELECTED FLOOR card reads top to bottom: floor number and level number, room name, state, why it
   can't be entered (only then, in red), concept, what to do. Its minimum height keeps
   GO TO FLOOR in one place for nearly every floor.
 - **Right:** one scrolling board. The tree starts at the lobby and climbs to Floor 30. Floors 1-9,
@@ -20,6 +21,13 @@ or next, and what each floor teaches.
   Every floor has four dots beside it. Selecting the floor opens them into its four challenges, and
   the floor that was open closes. The challenges are numbered 1 to 120, the same as on the office
   memo, and climb from bottom to top like the floors.
+- **Topics:** every floor belongs to one of five topics, each with its own colour: Values (1-8),
+  Decisions (9-13), Loops (14-17), Lists (18-25) and Advanced (26-30). The colour is on the path to the
+  floor and inside a locked floor. Hand-drawn doodles on the board, in the same colours, hint at the concept
+  taught nearby. They never show an answer.
+- **Legend:** the LEGEND button at the right end of the key hints (or L, or Y on a controller) opens a see-through overlay that explains the five topics
+  and the five floor states. `blur_behind.gdshader` blurs the map behind it so the text stays readable. The X, Esc, B or a click anywhere closes it.
+- **Lobby:** only a drawing of where the path starts. It is faded so it doesn't look like a button.
 - The branches are only a drawing. They don't decide what is unlocked.
 
 There are no chapters, no overview zoom and no key card.
@@ -33,7 +41,14 @@ There are no chapters, no overview zoom and no key card.
 3. The bright path and approved floors.
 4. Locked floors, the lobby, BACK, the title and the key hints.
 
-Yellow means "next", "selected" or "go", and nothing else on the board or buttons uses it. Red is only
+The left side matches the office memo panel on the floors: corrugated brown (`Corrugation`), a dark box with a kraft
+border (`RailBox`, the approval card) and a cream card with a dark edge. The board is a see-through dark brown, so the topic colours stand out over the lift. Yellow
+buttons have a darker amber edge, not a white one. The selected floor or level has a faint amber glow
+behind it (`SelectionGlow`). It is drawn as added light, like a bloom, and the `breathe` animation in
+`GlowBreath` slowly brightens and fades it. Keep it dimmer than the yellow buttons. Reduced motion holds it still. The doodles are fainter than the path, so they stay in the
+background.
+
+Yellow means "next", "selected" or "go", and nothing else on the board or buttons uses it. The BYTEWORKS INC. stamp is yellow too, to match the main menu. Red is only
 for the line that says why a floor can't be entered. Keep the room name the biggest text.
 
 **What is drawn on top of what.** Godot draws nodes in tree order, so a lower node covers a higher one.
@@ -41,12 +56,13 @@ There is no `z_index`; keep it that way, because it would also draw over the lif
 
 | Scene | From back to front |
 | --- | --- |
-| `level_map.tscn` | LiftBackground, Board, Rail, LiftRideHost |
-| `floor_tree.tscn` | Ledger, Branches, Lobby, SelectionRing, Floors |
-| `floor_stop_left.tscn` | Challenges, Backing, Floor, Badge, NextUpFlag |
+| `level_map.tscn` | LiftView, Board, Rail, MapLegend, Entrance, LiftRideHost |
+| `floor_tree.tscn` | Ledger, Doodles, Branches, Lobby, SelectionGlow, Floors |
+| `floor_stop_left.tscn` | Challenges, Backing, Floor, Badge, NextUpTag |
 
 **How the left side is built.** `Header`, then `Selected` (heading, card and GO TO FLOOR), then
-BackButton. `Selected` takes the free height, which pushes BACK to the bottom. The containers'
+`ApprovalCard`, then `BackButton`. `Selected` takes the free height, which pushes the last two to the bottom.
+The coloured line down the card is the floor's topic colour. The card's tape, the BACK sign and the NEXT UP tags are pictures built in `level_map_ui.blend` (`build_rail_art`). The containers'
 separation makes the gaps, so there are no empty spacer nodes.
 
 ## Files
@@ -58,6 +74,8 @@ separation makes the gaps, so there are no empty spacer nodes.
 | `components/map/floor_stop_left.tscn` + `floor_stop.gd` | One floor with its challenges on the left, reused for every floor. Its `open` animation opens the dots |
 | `components/map/floor_stop_right.tscn` | The same floor with its challenges on the right |
 | `components/map/floor_card.tscn` + `floor_card.gd` | The SELECTED FLOOR card |
+| `components/map/approval_card.tscn` + `approval_card.gd` | How many floors are approved, one spot per floor |
+| `components/map/map_legend.tscn` + `map_legend.gd` | The legend overlay |
 | `components/map/lift_ride_host.tscn` + `lift_ride_host.gd` | Plays the lift ride and loads the floor meanwhile |
 | `features/ui/resources/level_tasks.tres` | One short line for each of the 120 levels, shown on the card |
 | `features/ui/resources/themes/level_map_theme.tres` | Every colour, font and texture on the map |
@@ -67,15 +85,27 @@ A new map scene needs the theme on its root and the `map_theme` group, which the
 uses to swap the theme.
 
 The art is in `features/ui/assets/ui/map/` and `features/ui/assets/ui/buttons/`, made in Blender
-from `art_source/ui/`. The elevator behind the board is a still picture, `lift_background.webp`,
-rendered from `lift_ride.tscn`. The card's room name, concept
+from `art_source/ui/`. Behind the board is the real lift, `LiftView`
+(`lift_view.tscn`, which reuses `lift_ride.tscn`). Its camera slowly looks left, up, right and back,
+45 degrees each side, in a 40 second loop (the `look_around` animation). It is drawn at half size, so
+it stays soft and cheap. The board covers the whole right side with a 76% dark tint (`MapBoard` in
+the theme); don't go below about 70%, or the drawings get hard to read over the window. Reduced
+motion holds the camera still, and the lift isn't drawn during a ride.
+
+The board has ruled lines like a notebook (`Ledger` in `floor_tree.tscn`), which scroll with the floors.
+The left side has cardboard ridges (`Corrugation` in `level_map.tscn`).
+
+The card's room name, concept
 and floor objective come from `features/puzzles/resources/puzzles/floors/`, read through
 `FloorDirectory`. A level's task is a short line in `level_tasks.tres`; the office memo has the full
 steps. The short line sets up the problem and never gives away values, steps or the result. When a
 challenge changes, check its line there too, and keep it under about 50 characters.
 
 **To move a floor,** move its node in `floor_tree.tscn`, then edit the points of the `To..` lines
-that touch it. **To change a look,** edit the style in the theme.
+that touch it. **To change a look,** edit the style in the theme. **To move or reword a doodle,** edit it
+under `Doodles` in `floor_tree.tscn`; its picture is a `doodle_*.png`. **To change a topic's colour,**
+change it in `floor_tree.tscn` (the doodle group, each floor's `topic_color` and each line's
+`default_color`) and in `map_legend.tscn`.
 
 ## Floor states
 
@@ -139,6 +169,7 @@ and `mark_level_approved`.
 | Input | Result |
 | --- | --- |
 | Click | Selects a floor and opens it, or selects a challenge |
+| L, or Y on a controller | Opens and closes the legend |
 | Mouse wheel | Scrolls the board |
 | Up / Down | Next or previous floor along the branch |
 | Left / Right | The floor's challenges, or a side branch where the tree forks |
@@ -151,6 +182,19 @@ selects the floor just left if it isn't approved yet, otherwise the next floor. 
 setting scales the theme's text, and reduced motion turns off the scroll and
 opening animations and shortens the
 ride.
+
+## Lift doors (transition from the main menu)
+
+The main menu fades to dark, then the map opens on two closed cardboard lift doors printed GOING and
+UP. There is a ding, the doors slide apart onto the lift, the left side slides in,
+and the floors fade in over the lift. It takes 1.6 seconds.
+
+- **Where:** the `Entrance` node in `level_map.tscn`, hidden in the editor so it doesn't cover the
+  map. The timing is the `open` animation on `Entrance/Animation`. One door is `lift_door.tscn`.
+- **Script:** `map_entrance.gd` only plays and skips it. Any key or click skips, and that press does
+  nothing else, so a double click on the menu can't start a floor.
+- **When it doesn't play:** coming back from a floor (`FloorEntry.in_floor`), and with reduced motion.
+- Movement uses `offset_transform`, which changes only how a node is drawn, not the layout.
 
 ## Lift ride (transition into a floor)
 
@@ -200,13 +244,12 @@ A lift-shaft view from outside was rejected: it shows mostly empty shaft and the
   travel sway, hum and bumps, and the stop jolt at ARRIVE before the doors open. All of it is on
   the `ShakePivot` parent, so it never touches this pitch tween. With `reduce_motion` the doors stay closed, the tilt does not happen, and there is
   no shake.
-- **Look:** the car uses the same cardboard as the rooms, at the same size. The `Office_Lift*.tres`
-  materials put `office_corrugated.png` on the doors, walls, frame and ceiling, and
-  `office_paper_grain.png` on the brass, floor and carpet. `lift_ride.tscn` sets them on the parts of
+- **Look:** the car uses the same cardboard as the rooms, but softer. The `Office_Lift*.tres` materials put
+  `office_paper_grain.png` on everything; the doors, walls, frame and ceiling add a faint
+  `office_corrugated.png` on top. `lift_ridge_strength.tres` sets how strong those ridges are (its grey:
+  black is none, white is full). `lift_ride.tscn` sets the materials on the parts of
   `elevator.glb`, so the elevators on the floors keep their own look.
-  `RideViewport` smooths edges with 4x MSAA, and the window shader
-  averages four points per pixel. After changing the car's look, re-render `lift_background.webp`
-  (1920x1080, doors shut at G, camera pitch 3.5 and yaw 10) so the map still matches.
+  `RideViewport` smooths edges with 4x MSAA.
 - **Travel cue:** the car doors are opaque from inside, so nothing is seen
   passing. Travel is shown by the indicator stepping and the lit arrow (`Header_ArrowUp`, or
   `Header_ArrowDown` for Floor 25, G → B1), plus the motor sound once it exists. The target floor's
@@ -215,26 +258,28 @@ A lift-shaft view from outside was rejected: it shows mostly empty shaft and the
   `Office_ElevatorArrowOff.tres` and `Office_ElevatorLit.tres`. The script only picks what is lit.
 - **Side window:** the car's left wall has a glass window (`lift_car_interior.glb`'s `Window_*`
   pieces); `lift_ride.tscn` hides `elevator.glb`'s wall on that side
-  (`Elevator_CarSide01`). Just behind the glass, the `OutsideView` quad draws a flat city with `lift_outside_view.gdshader`: sky, far and near
-  blocks with lit windows, the street and the ground under it. Its `height` parameter (metres
-  above the street, `LiftFloors.outside_height_for`: floor × 3 m, B1 at −24 m) slides from 0 to the
-  target over the travel beat (sine ease), so going up the city drops past the window into sky
-  and going down to B1 the street rises out of view into ground. With `reduce_motion` it jumps
-  straight to the target.
-  The quad sits right behind the glass rather than far out: the open left door leaf slides past
-  the car wall, and a far quad would show it through the window. The camera never moves, so the
-  city still reads as distant.
+  (`Elevator_CarSide01`) and the shaft wall behind it. Outside is `lift_window_backdrop.glb`: six layers of
+  cardboard cut-outs (sky and sun, hanging clouds, hills, far blocks, near blocks, the street with the ground
+  under it), like the backdrop behind the floors' windows, with `WindowSun` casting real shadows between them.
+  Each layer slides with the car's height above the street (`LiftFloors.outside_height_for`: floor × 3 m,
+  B1 at −24 m) over the travel beat (sine ease), near layers more than far ones (`view_slides` in
+  `lift_ride.tscn`), so going up the city drops past the window into sky and going down to B1 the
+  street rises out of view into ground. With `reduce_motion` it jumps straight to the target.
+  The layers slant in towards the doors so they stay in front of the open left door leaf, which would
+  otherwise show through the window.
 - **Arrival view:** `lift_shaft_landing.glb` sits outside the doors and is seen only when they
   open in beat 4. Its `Landing_DoorBackLeft` / `Landing_DoorBackRight` slide open together with the
   car leaves. `Landing_NumberPlate` shows the target number as a `Label3D`.
-- **2D layer on top: the ride plate.** It is in `lift_ride_host.tscn`. The plate is a `sidebar` panel,
-  bottom centre, 16 px padding, 1 px `paper_edge` border, with three lines
-  (the second changes to "Loading…" if the floor is still loading at the end):
-  1. "FLOOR 12 · Escort Checkpoint": Fredoka caps 14 (17), `cream` (14.09).
-  2. "Taking the lift to Floor 12.": Nunito 14 (17), `cream` (14.09). This label is a **polite
-     live region**, announced once when the ride starts.
-  3. "Enter or click skips. Esc goes back to the map." ("(A) skips. (B) goes back to the map." on
-     a controller): Nunito 14 (17), `quiet_text` on `sidebar` (5.38).
+- **2D layer on top: the ride plate.** It is in `lift_ride_host.tscn`. The plate is the same dark box
+  with a kraft border as the map's `RailBox`, bottom centre:
+  1. `Floor`: "FLOOR 12" in sand, 16 (19).
+  2. `Title`: "ESCORT CHECKPOINT", Fredoka caps 24 (29), `cream`. It is the biggest line.
+  3. `Status`: "Going up", or "Loading" if the floor is still loading at the end. It is a **polite
+     live region**; screen readers hear "Taking the lift to Floor 12".
+  4. The keys, drawn as cream key caps (`RideKeyCap`): ENTER or CLICK to skip, ESC to go back to the
+     map. A controller shows A and B instead.
+
+  No dots between words and no full stops on this plate.
 
   Nothing else from the menu is shown.
 
@@ -242,7 +287,7 @@ A lift-shaft view from outside was rejected: it shows mostly empty shaft and the
 
 | # | Beat | Time | Picture | Sound | Text cue |
 | --- | --- | --- | --- | --- | --- |
-| 0 | Cut in | 0.20 s | map fades to the car interior, doors open, landing at G, indicator "G" | — | ride plate: "Taking the lift to Floor {n}." (live) and the skip lines |
+| 0 | Cut in | 0.20 s | map fades to the car interior, doors open, landing at G, indicator "G" | — | ride plate: floor, name, "Going up" (live) and the keys |
 | 1 | Doors close | 0.50 s | both leaves slide to centre, ease-in-out | `lift_door_close` | — |
 | 2 | Travel | 1.20 s | doors stay shut; the indicator steps from G to the target and the direction arrow is lit; **start jolt** at the start, then travel sway, hum and bumps on `ShakePivot` | `lift_motor_loop` (fades in 0.15 s, out 0.2 s) | indicator |
 | 3 | Arrive | 0.30 s | indicator holds the target with its amber ▲/▼ arrow switched off; **stop jolt** at the start, settled within 0.30 s, before the doors open | `lift_ding` | the floor-name plate is already up |

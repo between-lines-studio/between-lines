@@ -2,7 +2,7 @@ class_name FloorTree
 extends ScrollContainer
 
 ## The scrolling board of 30 floors. floor_tree.tscn places every floor and draws the branches;
-## this script shows each floor's state, opens the selected one, moves the selection ring and
+## this script shows each floor's state, opens the selected one, moves the selection glow and
 ## scrolls to a floor.
 
 signal selected(stop: FloorStop, challenge: int)
@@ -16,7 +16,10 @@ const CLEAR_FLOORS_AHEAD := 2
 @export var locked_branch_tint: Color
 @export var fog_branch_tint: Color
 
-var reduce_motion := false
+var reduce_motion := false:
+	set(value):
+		reduce_motion = value
+		$GlowBreath.play(&"RESET" if value else &"breathe")
 
 var _open_stop: FloorStop
 var _approval: Tween
@@ -24,7 +27,7 @@ var _approval_stops: Array[FloorStop] = []
 
 @onready var _floors: Control = %Floors
 @onready var _branches: Control = %Branches
-@onready var _ring: Control = %SelectionRing
+@onready var _glow: Control = %SelectionGlow
 
 
 func _ready() -> void:
@@ -146,8 +149,8 @@ func _on_stop_selected(challenge: int, stop: FloorStop) -> void:
 		_open_stop = stop
 		stop.set_open(true, not reduce_motion)
 	var rect := stop.open_rect(challenge)
-	_ring.size = rect.size
-	_ring.global_position = stop.global_position + rect.position
+	_glow.size = rect.size
+	_glow.global_position = stop.global_position + rect.position
 	if not OfficeUiStyle.pointer_mode():
 		scroll_to(stop, true)
 	selected.emit(stop, challenge)

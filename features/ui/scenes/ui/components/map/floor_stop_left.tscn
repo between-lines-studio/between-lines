@@ -3,6 +3,16 @@
 [ext_resource type="Script" uid="uid://hwa4mrjqn1kg" path="res://features/ui/scripts/ui/components/map/floor_stop.gd" id="1"]
 [ext_resource type="Theme" uid="uid://cjjilikgyys42" path="res://features/ui/resources/themes/level_map_theme.tres" id="theme"]
 
+[sub_resource type="Gradient" id="twig_colors"]
+offsets = PackedFloat32Array(0, 0.2, 0.8, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="twig"]
+gradient = SubResource("twig_colors")
+width = 4
+height = 20
+fill_to = Vector2(0, 1)
+
 [sub_resource type="Animation" id="RESET"]
 resource_name = "RESET"
 length = 0.001
@@ -242,7 +252,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.55, 0.7),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
-"values": [Color(1, 1, 1, 0.45), Color(1, 1, 1, 0.45), Color(1, 1, 1, 1)]
+"values": [Color(0.72, 0.67, 0.61, 1), Color(0.72, 0.67, 0.61, 1), Color(1, 1, 1, 1)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -272,7 +282,7 @@ offset_bottom = 72.0
 mouse_filter = 2
 theme = ExtResource("theme")
 script = ExtResource("1")
-fog_tint = Color(1, 1, 1, 0.45)
+fog_tint = Color(0.72, 0.67, 0.61, 1)
 
 [node name="Challenges" type="Control" parent="." unique_id=404682689]
 anchors_preset = 0
@@ -284,27 +294,31 @@ mouse_filter = 2
 
 [node name="Twig1" type="Line2D" parent="Challenges" unique_id=665845343]
 points = PackedVector2Array(0, 0, -44, 72)
-width = 4.0
+width = 5.0
 default_color = Color(0.7882, 0.6588, 0.4157, 1)
-antialiased = true
+texture = SubResource("twig")
+texture_mode = 2
 
 [node name="Twig2" type="Line2D" parent="Challenges" unique_id=881351781]
 points = PackedVector2Array(0, 0, -79, 31)
-width = 4.0
+width = 5.0
 default_color = Color(0.7882, 0.6588, 0.4157, 1)
-antialiased = true
+texture = SubResource("twig")
+texture_mode = 2
 
 [node name="Twig3" type="Line2D" parent="Challenges" unique_id=1531017189]
 points = PackedVector2Array(0, 0, -79, -31)
-width = 4.0
+width = 5.0
 default_color = Color(0.7882, 0.6588, 0.4157, 1)
-antialiased = true
+texture = SubResource("twig")
+texture_mode = 2
 
 [node name="Twig4" type="Line2D" parent="Challenges" unique_id=1457308448]
 points = PackedVector2Array(0, 0, -44, -72)
-width = 4.0
+width = 5.0
 default_color = Color(0.7882, 0.6588, 0.4157, 1)
-antialiased = true
+texture = SubResource("twig")
+texture_mode = 2
 
 [node name="C1" type="Button" parent="Challenges" unique_id=1503803758]
 layout_mode = 0
@@ -411,6 +425,7 @@ layout_mode = 0
 offset_right = 72.0
 offset_bottom = 72.0
 mouse_filter = 2
+self_modulate = Color(0.4353, 0.7176, 0.8667, 1)
 theme_type_variation = &"FloorBacking"
 
 [node name="Floor" type="Button" parent="." unique_id=1055649430]
@@ -433,20 +448,20 @@ pivot_offset = Vector2(10, 10)
 mouse_filter = 2
 theme_type_variation = &"BadgeOpen"
 
-[node name="NextUpFlag" type="PanelContainer" parent="." unique_id=1647694368]
+[node name="NextUpTag" type="PanelContainer" parent="." unique_id=1647694368]
 visible = false
 layout_mode = 0
-offset_left = 70.0
-offset_top = -14.0
-offset_right = 134.0
-offset_bottom = 6.0
+offset_left = 56.0
+offset_top = -20.0
+offset_right = 136.0
+offset_bottom = 8.0
 grow_horizontal = 2
 mouse_filter = 2
-theme_type_variation = &"NextUpFlag"
+theme_type_variation = &"NextUpTagLeft"
 
-[node name="Text" type="Label" parent="NextUpFlag" unique_id=227726515]
+[node name="Text" type="Label" parent="NextUpTag" unique_id=227726515]
 layout_mode = 2
-theme_type_variation = &"FlagText"
+theme_type_variation = &"NextUpText"
 text = "NEXT UP"
 horizontal_alignment = 1
 

@@ -23,6 +23,9 @@ const STYLE_NAMES: Array[String] = ["Locked", "Open", "NextUp", "Approved", "Not
 ## The floor its branch starts from, or 0 for the lobby.
 @export_range(0, 29) var came_from := 0
 
+## The colour of what the floor teaches, as in the map's legend.
+@export var topic_color := Color.WHITE
+
 ## How a floor in the fog looks: dimmed, without its challenges or badge.
 @export var fog_tint: Color
 
@@ -43,6 +46,7 @@ var is_open := true
 # floor open.
 func _ready() -> void:
 	$Floor.text = "%02d" % floor_number
+	$Backing.self_modulate = topic_color
 	_show_numbers()
 	if not Engine.is_editor_hint():
 		set_open(false, false)
@@ -85,7 +89,7 @@ func show_progress(new_state: State, new_challenge_states: Array[State], fogged:
 	$Challenges.visible = not fogged
 	$Badge.visible = not fogged
 	$Badge.theme_type_variation = "Badge" + STYLE_NAMES[state]
-	$NextUpFlag.visible = state == State.NEXT_UP
+	$NextUpTag.visible = state == State.NEXT_UP
 	for index: int in buttons.size():
 		var button := buttons[index]
 		var style := STYLE_NAMES[state_of(index)]

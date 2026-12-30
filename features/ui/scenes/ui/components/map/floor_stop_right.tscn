@@ -8,9 +8,10 @@
 offset_left = 0.5
 offset_right = 20.5
 
-[node name="NextUpFlag" parent="."]
-offset_left = -62.0
-offset_right = 2.0
+[node name="NextUpTag" parent="."]
+offset_left = -64.0
+offset_right = 16.0
+theme_type_variation = &"NextUpTagRight"
 
 [node name="Twig1" parent="Challenges"]
 points = PackedVector2Array(0, 0, 44, 72)

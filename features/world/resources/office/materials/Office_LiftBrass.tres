@@ -4,7 +4,7 @@
 
 [resource]
 resource_name = "Office_LiftBrass"
-albedo_color = Color(0.7882353, 0.63529414, 0.2901961, 1)
+albedo_color = Color(0.69, 0.53, 0.26, 1)
 albedo_texture = ExtResource("1_vdxsf")
 roughness = 0.95
 texture_filter = 5

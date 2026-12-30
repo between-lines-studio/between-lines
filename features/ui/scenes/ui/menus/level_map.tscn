@@ -1,16 +1,153 @@
 [gd_scene format=3 uid="uid://cftec8aibd7d1"]
 
 [ext_resource type="Script" uid="uid://djjpayfngqb47" path="res://features/ui/scripts/ui/level_map.gd" id="1"]
-[ext_resource type="Theme" uid="uid://cjjilikgyys42" path="res://features/ui/resources/themes/level_map_theme.tres" id="theme"]
-[ext_resource type="AudioStream" uid="uid://bcx4fhigkb8k0" path="res://shared/assets/audio/sfx/ui_click.wav" id="click"]
-[ext_resource type="Texture2D" uid="uid://c3qnettl3wtnj" path="res://features/ui/assets/ui/map/lift_background.webp" id="lift"]
+[ext_resource type="PackedScene" path="res://features/ui/scenes/ui/components/map/approval_card.tscn" id="approval"]
 [ext_resource type="PackedScene" path="res://features/ui/scenes/ui/components/map/floor_card.tscn" id="card"]
-[ext_resource type="PackedScene" path="res://features/ui/scenes/ui/components/map/floor_tree.tscn" id="tree"]
-[ext_resource type="PackedScene" path="res://features/ui/scenes/ui/components/map/lift_ride_host.tscn" id="ride"]
+[ext_resource type="AudioStream" uid="uid://bcx4fhigkb8k0" path="res://shared/assets/audio/sfx/ui_click.wav" id="click"]
+[ext_resource type="AudioStream" uid="uid://kvbpiytyvv31" path="res://shared/assets/audio/sfx/lift_ding.wav" id="ding"]
+[ext_resource type="PackedScene" path="res://features/ui/scenes/ui/components/map/lift_door.tscn" id="door"]
+[ext_resource type="AudioStream" uid="uid://dlv6m4c4cmlw4" path="res://shared/assets/audio/sfx/lift_door_open.wav" id="door_open"]
+[ext_resource type="Script" uid="uid://dqxvemg8h8r6n" path="res://features/ui/scripts/ui/components/map/map_entrance.gd" id="entrance"]
 [ext_resource type="Texture2D" uid="uid://bvnamqt5f5v55" path="res://features/ui/assets/ui/icons/forward.png" id="go"]
-[ext_resource type="Texture2D" uid="uid://e0vfcxrrhpw7" path="res://features/ui/assets/ui/icons/back.png" id="back"]
+[ext_resource type="Texture2D" uid="uid://b3vrat10be8l5" path="res://features/ui/assets/ui/icons/info.png" id="info"]
+[ext_resource type="PackedScene" path="res://features/ui/scenes/ui/components/map/map_legend.tscn" id="legend"]
+[ext_resource type="PackedScene" path="res://features/ui/scenes/ui/components/map/lift_view.tscn" id="lift_view"]
+[ext_resource type="PackedScene" path="res://features/ui/scenes/ui/components/map/lift_ride_host.tscn" id="ride"]
+[ext_resource type="Theme" uid="uid://cjjilikgyys42" path="res://features/ui/resources/themes/level_map_theme.tres" id="theme"]
+[ext_resource type="PackedScene" uid="uid://chqkj8mpv7wlb" path="res://features/ui/scenes/ui/components/map/floor_tree.tscn" id="tree"]
 
-[node name="LevelMap" type="Control" groups=["map_theme"]]
+[sub_resource type="InputEventKey" id="legend_key"]
+keycode = 76
+
+[sub_resource type="InputEventJoypadButton" id="legend_joypad"]
+button_index = 3
+
+[sub_resource type="Shortcut" id="legend_shortcut"]
+events = [SubResource("legend_key"), SubResource("legend_joypad")]
+
+[sub_resource type="Gradient" id="corrugation_colors"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.125, 0.5)
+colors = PackedColorArray(0.3, 0.19, 0.095, 0.18, 0.2588, 0.1608, 0.0784, 0.149, 0.2588, 0.1608, 0.0784, 0)
+
+[sub_resource type="GradientTexture2D" id="corrugation"]
+gradient = SubResource("corrugation_colors")
+width = 8
+height = 4
+
+[sub_resource type="Animation" id="entrance_open"]
+resource_name = "open"
+length = 1.6
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Entrance:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.25),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Entrance/Cover:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Entrance/LeftDoor:offset_transform_position_ratio")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.55, 1.2),
+"transitions": PackedFloat32Array(-2.2, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(-1.03, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Entrance/RightDoor:offset_transform_position_ratio")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.55, 1.2),
+"transitions": PackedFloat32Array(-2.2, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(1.03, 0)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("LiftView:offset_transform_scale")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.55, 1.4),
+"transitions": PackedFloat32Array(1, 0.4, 1),
+"update": 0,
+"values": [Vector2(1.14, 1.14), Vector2(1.14, 1.14), Vector2(1, 1)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Rail:offset_transform_position_ratio")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.8, 1.3),
+"transitions": PackedFloat32Array(1, 0.35, 1),
+"update": 0,
+"values": [Vector2(-1.05, 0), Vector2(-1.05, 0), Vector2(0, 0)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Board:modulate")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 0.9, 1.45),
+"transitions": PackedFloat32Array(1, -2, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/7/type = "audio"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Entrance/Sounds")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"clips": [{
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("ding")
+}, {
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("door_open")
+}],
+"times": PackedFloat32Array(0.2, 0.55)
+}
+tracks/7/use_blend = true
+
+[sub_resource type="AnimationLibrary" id="entrance_library"]
+_data = {
+&"open": SubResource("entrance_open")
+}
+
+[node name="LevelMap" type="Control" unique_id=1411296637 groups=["map_theme"]]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -20,63 +157,59 @@ grow_vertical = 2
 theme = ExtResource("theme")
 script = ExtResource("1")
 
-[node name="ButtonClickSfx" type="AudioStreamPlayer" parent="."]
+[node name="ButtonClickSfx" type="AudioStreamPlayer" parent="." unique_id=1621944811]
 unique_name_in_owner = true
 stream = ExtResource("click")
 bus = &"SFX"
 
-[node name="LiftBackground" type="TextureRect" parent="."]
-self_modulate = Color(0.42, 0.38, 0.35, 1)
+[node name="LiftView" parent="." instance=ExtResource("lift_view")]
+unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_right = 0.0
+offset_bottom = 0.0
 grow_horizontal = 2
 grow_vertical = 2
-mouse_filter = 2
-texture = ExtResource("lift")
-expand_mode = 1
-stretch_mode = 6
+offset_transform_enabled = true
 
-[node name="Board" type="PanelContainer" parent="."]
+[node name="Board" type="PanelContainer" parent="." unique_id=512674929]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 452.0
-offset_top = 72.0
-offset_right = -32.0
-offset_bottom = -24.0
+offset_left = 380.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 theme_type_variation = &"MapBoard"
 
-[node name="Column" type="VBoxContainer" parent="Board"]
+[node name="Column" type="VBoxContainer" parent="Board" unique_id=347443847]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 0
 
-[node name="FloorTree" parent="Board/Column" instance=ExtResource("tree")]
+[node name="FloorTree" parent="Board/Column" unique_id=1545510774 instance=ExtResource("tree")]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="HintBand" type="PanelContainer" parent="Board/Column"]
-custom_minimum_size = Vector2(0, 48)
+[node name="HintBand" type="PanelContainer" parent="Board/Column" unique_id=617645540]
+custom_minimum_size = Vector2(0, 54)
 layout_mode = 2
 mouse_filter = 2
 theme_type_variation = &"MapHintBand"
 
-[node name="KeyboardHints" type="HBoxContainer" parent="Board/Column/HintBand"]
+[node name="KeyboardHints" type="HBoxContainer" parent="Board/Column/HintBand" unique_id=145426455]
 unique_name_in_owner = true
 layout_mode = 2
-size_flags_horizontal = 4
+size_flags_horizontal = 0
 size_flags_vertical = 4
 mouse_filter = 2
 theme_override_constants/separation = 8
 
-[node name="MoveKey" type="Label" parent="Board/Column/HintBand/KeyboardHints"]
+[node name="MoveKey" type="Label" parent="Board/Column/HintBand/KeyboardHints" unique_id=1802918208]
 custom_minimum_size = Vector2(28, 28)
 layout_mode = 2
 theme_type_variation = &"KeyCap"
@@ -84,12 +217,12 @@ text = "ARROWS"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Move" type="Label" parent="Board/Column/HintBand/KeyboardHints"]
+[node name="Move" type="Label" parent="Board/Column/HintBand/KeyboardHints" unique_id=1580105545]
 layout_mode = 2
 theme_type_variation = &"HintText"
 text = "Move"
 
-[node name="GoKey" type="Label" parent="Board/Column/HintBand/KeyboardHints"]
+[node name="GoKey" type="Label" parent="Board/Column/HintBand/KeyboardHints" unique_id=475050590]
 custom_minimum_size = Vector2(28, 28)
 layout_mode = 2
 theme_type_variation = &"KeyCap"
@@ -97,12 +230,12 @@ text = "ENTER"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Go" type="Label" parent="Board/Column/HintBand/KeyboardHints"]
+[node name="Go" type="Label" parent="Board/Column/HintBand/KeyboardHints" unique_id=1553686853]
 layout_mode = 2
 theme_type_variation = &"HintText"
 text = "Go"
 
-[node name="BackKey" type="Label" parent="Board/Column/HintBand/KeyboardHints"]
+[node name="BackKey" type="Label" parent="Board/Column/HintBand/KeyboardHints" unique_id=1726868223]
 custom_minimum_size = Vector2(28, 28)
 layout_mode = 2
 theme_type_variation = &"KeyCap"
@@ -110,21 +243,21 @@ text = "ESC"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Back" type="Label" parent="Board/Column/HintBand/KeyboardHints"]
+[node name="Back" type="Label" parent="Board/Column/HintBand/KeyboardHints" unique_id=551184035]
 layout_mode = 2
 theme_type_variation = &"HintText"
 text = "Back"
 
-[node name="JoypadHints" type="HBoxContainer" parent="Board/Column/HintBand"]
+[node name="JoypadHints" type="HBoxContainer" parent="Board/Column/HintBand" unique_id=468511050]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
-size_flags_horizontal = 4
+size_flags_horizontal = 0
 size_flags_vertical = 4
 mouse_filter = 2
 theme_override_constants/separation = 8
 
-[node name="MoveKey" type="Label" parent="Board/Column/HintBand/JoypadHints"]
+[node name="MoveKey" type="Label" parent="Board/Column/HintBand/JoypadHints" unique_id=1457792531]
 custom_minimum_size = Vector2(28, 28)
 layout_mode = 2
 theme_type_variation = &"KeyCap"
@@ -132,12 +265,12 @@ text = "D-PAD"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Move" type="Label" parent="Board/Column/HintBand/JoypadHints"]
+[node name="Move" type="Label" parent="Board/Column/HintBand/JoypadHints" unique_id=207862421]
 layout_mode = 2
 theme_type_variation = &"HintText"
 text = "Move"
 
-[node name="GoKey" type="Label" parent="Board/Column/HintBand/JoypadHints"]
+[node name="GoKey" type="Label" parent="Board/Column/HintBand/JoypadHints" unique_id=1691629357]
 custom_minimum_size = Vector2(28, 28)
 layout_mode = 2
 theme_type_variation = &"KeyCap"
@@ -145,12 +278,12 @@ text = "A"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Go" type="Label" parent="Board/Column/HintBand/JoypadHints"]
+[node name="Go" type="Label" parent="Board/Column/HintBand/JoypadHints" unique_id=1045989348]
 layout_mode = 2
 theme_type_variation = &"HintText"
 text = "Go"
 
-[node name="BackKey" type="Label" parent="Board/Column/HintBand/JoypadHints"]
+[node name="BackKey" type="Label" parent="Board/Column/HintBand/JoypadHints" unique_id=1758754779]
 custom_minimum_size = Vector2(28, 28)
 layout_mode = 2
 theme_type_variation = &"KeyCap"
@@ -158,20 +291,54 @@ text = "B"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Back" type="Label" parent="Board/Column/HintBand/JoypadHints"]
+[node name="Back" type="Label" parent="Board/Column/HintBand/JoypadHints" unique_id=1322776071]
 layout_mode = 2
 theme_type_variation = &"HintText"
 text = "Back"
 
-[node name="Rail" type="PanelContainer" parent="."]
+[node name="Legend" type="HBoxContainer" parent="Board/Column/HintBand" unique_id=1437447491]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="LegendKey" type="Label" parent="Board/Column/HintBand/Legend" unique_id=691399143]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(28, 28)
+layout_mode = 2
+theme_type_variation = &"KeyCap"
+text = "L"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LegendButton" type="Button" parent="Board/Column/HintBand/Legend" unique_id=1455143914]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_type_variation = &"MapSmallButton"
+shortcut = SubResource("legend_shortcut")
+shortcut_in_tooltip = false
+text = "LEGEND"
+icon = ExtResource("info")
+
+[node name="Rail" type="PanelContainer" parent="." unique_id=1515180999]
 layout_mode = 1
 anchors_preset = 9
 anchor_bottom = 1.0
 offset_right = 380.0
 grow_vertical = 2
+offset_transform_enabled = true
 theme_type_variation = &"MapRail"
 
-[node name="Margin" type="MarginContainer" parent="Rail"]
+[node name="Corrugation" type="TextureRect" parent="Rail" unique_id=1560299612]
+layout_mode = 2
+mouse_filter = 2
+texture = SubResource("corrugation")
+stretch_mode = 1
+
+[node name="Margin" type="MarginContainer" parent="Rail" unique_id=592379240]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/margin_left = 24
@@ -179,91 +346,159 @@ theme_override_constants/margin_top = 24
 theme_override_constants/margin_right = 24
 theme_override_constants/margin_bottom = 24
 
-[node name="Column" type="VBoxContainer" parent="Rail/Margin"]
+[node name="Column" type="VBoxContainer" parent="Rail/Margin" unique_id=1121757148]
 layout_mode = 2
 mouse_filter = 2
-theme_override_constants/separation = 28
+theme_override_constants/separation = 20
 
-[node name="Header" type="VBoxContainer" parent="Rail/Margin/Column"]
+[node name="Header" type="VBoxContainer" parent="Rail/Margin/Column" unique_id=860709211]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 8
 
-[node name="StampHolder" type="Control" parent="Rail/Margin/Column/Header"]
+[node name="StampHolder" type="Control" parent="Rail/Margin/Column/Header" unique_id=1045400859]
 custom_minimum_size = Vector2(0, 32)
 layout_mode = 2
 mouse_filter = 2
 
-[node name="Stamp" type="PanelContainer" parent="Rail/Margin/Column/Header/StampHolder"]
+[node name="Stamp" type="PanelContainer" parent="Rail/Margin/Column/Header/StampHolder" unique_id=1576679718]
 layout_mode = 0
-offset_left = 0
-offset_top = 0
-offset_right = 144
-offset_bottom = 30
+offset_right = 144.0
+offset_bottom = 30.0
 rotation = -0.0349
 pivot_offset = Vector2(72, 15)
 mouse_filter = 2
 theme_type_variation = &"BrandStamp"
 
-[node name="Text" type="Label" parent="Rail/Margin/Column/Header/StampHolder/Stamp"]
+[node name="Text" type="Label" parent="Rail/Margin/Column/Header/StampHolder/Stamp" unique_id=931366017]
 layout_mode = 2
 theme_type_variation = &"BrandText"
 text = "BYTEWORKS INC."
 
-[node name="Title" type="Label" parent="Rail/Margin/Column/Header"]
+[node name="Title" type="Label" parent="Rail/Margin/Column/Header" unique_id=1533874189]
 layout_mode = 2
 theme_type_variation = &"RailTitle"
 text = "FLOOR DIRECTORY"
 
-[node name="ApprovedCount" type="Label" parent="Rail/Margin/Column/Header"]
-unique_name_in_owner = true
-layout_mode = 2
-theme_type_variation = &"RailCount"
-text = "0 of 30 approved"
-
-[node name="Selected" type="VBoxContainer" parent="Rail/Margin/Column"]
+[node name="Selected" type="VBoxContainer" parent="Rail/Margin/Column" unique_id=571055466]
 layout_mode = 2
 size_flags_vertical = 3
 mouse_filter = 2
 theme_override_constants/separation = 12
 
-[node name="Heading" type="Label" parent="Rail/Margin/Column/Selected"]
+[node name="Heading" type="Label" parent="Rail/Margin/Column/Selected" unique_id=440166927]
 layout_mode = 2
 theme_type_variation = &"RailHeading"
 text = "SELECTED FLOOR"
 
-[node name="FloorCard" parent="Rail/Margin/Column/Selected" instance=ExtResource("card")]
+[node name="FloorCard" parent="Rail/Margin/Column/Selected" unique_id=2101910697 instance=ExtResource("card")]
 unique_name_in_owner = true
 layout_mode = 2
 
-[node name="GoButton" type="Button" parent="Rail/Margin/Column/Selected"]
+[node name="GoButton" type="Button" parent="Rail/Margin/Column/Selected" unique_id=226450564]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 60)
 layout_mode = 2
+focus_neighbor_bottom = NodePath("../../BackButton")
 mouse_default_cursor_shape = 2
 theme_type_variation = &"MapGoButton"
 text = "GO TO FLOOR"
 icon = ExtResource("go")
 alignment = 0
 
-[node name="BackButton" type="Button" parent="Rail/Margin/Column"]
+[node name="ApprovalCard" parent="Rail/Margin/Column" unique_id=1622483435 instance=ExtResource("approval")]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 44)
 layout_mode = 2
-mouse_default_cursor_shape = 2
-theme_type_variation = &"MapRailButton"
-text = "BACK"
-icon = ExtResource("back")
-alignment = 0
 
-[node name="LiftRideHost" parent="." instance=ExtResource("ride")]
+[node name="BackButton" type="Button" parent="Rail/Margin/Column" unique_id=1408889249]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(160, 58)
+layout_mode = 2
+size_flags_horizontal = 0
+focus_neighbor_top = NodePath("../Selected/GoButton")
+mouse_default_cursor_shape = 2
+theme_type_variation = &"MapBackButton"
+text = "BACK"
+
+[node name="MapLegend" parent="." unique_id=935298453 instance=ExtResource("legend")]
+visible = false
+layout_mode = 1
+
+[node name="Entrance" type="Control" parent="." unique_id=903646769]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("entrance")
+
+[node name="LeftDoor" parent="Entrance" unique_id=1189871689 instance=ExtResource("door")]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_right = 0.0
+offset_bottom = 0.0
+
+[node name="RightDoor" parent="Entrance" unique_id=1848051565 instance=ExtResource("door")]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 0.0
+offset_bottom = 0.0
+
+[node name="Cardboard" parent="Entrance/RightDoor" index="0"]
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TrimLeft" parent="Entrance/RightDoor" index="1"]
+grow_vertical = 2
+
+[node name="TrimRight" parent="Entrance/RightDoor" index="2"]
+grow_horizontal = 0
+grow_vertical = 2
+
+[node name="Edge" parent="Entrance/RightDoor" index="3"]
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Word" parent="Entrance/RightDoor/Print" index="1"]
+text = "UP"
+
+[node name="Cover" type="ColorRect" parent="Entrance" unique_id=768768802]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.07, 0.06, 0.05, 1)
+
+[node name="Sounds" type="AudioStreamPlayer" parent="Entrance" unique_id=1201876660]
+bus = &"SFX"
+
+[node name="Animation" type="AnimationPlayer" parent="Entrance" unique_id=726379092]
+root_node = NodePath("../..")
+libraries/ = SubResource("entrance_library")
+
+[node name="LiftRideHost" parent="." unique_id=1606302427 instance=ExtResource("ride")]
 unique_name_in_owner = true
 visible = false
 layout_mode = 1
 
-[connection signal="selected" from="Board/Column/FloorTree" to="." method="_on_floor_selected"]
 [connection signal="confirmed" from="Board/Column/FloorTree" to="." method="_on_floor_confirmed"]
+[connection signal="selected" from="Board/Column/FloorTree" to="." method="_on_floor_selected"]
+[connection signal="pressed" from="Board/Column/HintBand/Legend/LegendButton" to="MapLegend" method="toggle"]
 [connection signal="pressed" from="Rail/Margin/Column/Selected/GoButton" to="." method="_go_to_selected_floor"]
 [connection signal="pressed" from="Rail/Margin/Column/BackButton" to="." method="_on_back_pressed"]
-[connection signal="finished" from="LiftRideHost" to="." method="_on_ride_finished"]
 [connection signal="cancelled" from="LiftRideHost" to="." method="_on_ride_cancelled"]
+[connection signal="finished" from="LiftRideHost" to="." method="_on_ride_finished"]
+[connection signal="visibility_changed" from="LiftRideHost" to="." method="_on_ride_visibility_changed"]
+
+[editable path="Entrance/RightDoor"]

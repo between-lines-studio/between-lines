@@ -60,6 +60,11 @@ _subresources={
 "use_external/enabled": true,
 "use_external/fallback_path": "res://features/world/resources/office/materials/Office_LiftFrame.tres",
 "use_external/path": "uid://cgrwx2mies0nj"
+},
+"Office_LiftRim": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://features/world/resources/office/materials/Office_LiftRim.tres",
+"use_external/path": "uid://c2xph7bwjbrd"
 }
 }
 }

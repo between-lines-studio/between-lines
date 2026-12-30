@@ -21,10 +21,13 @@ var _challenge := 1
 
 @onready var _tree: FloorTree = %FloorTree
 @onready var _card: FloorCard = %FloorCard
-@onready var _approved_count: Label = %ApprovedCount
+@onready var _approval_card: ApprovalCard = %ApprovalCard
 @onready var _go_button: Button = %GoButton
 @onready var _keyboard_hints: Control = %KeyboardHints
 @onready var _joypad_hints: Control = %JoypadHints
+@onready var _legend_key: Label = %LegendKey
+@onready var _lift_view: LiftView = %LiftView
+@onready var _entrance: MapEntrance = %Entrance
 @onready var _ride: LiftRideHost = %LiftRideHost
 @onready var _click: AudioStreamPlayer = %ButtonClickSfx
 @onready var _settings: Node = get_node(^"/root/UserSettings")
@@ -36,6 +39,9 @@ func _ready() -> void:
 	_settings.connect(&"setting_changed", _on_setting_changed)
 	_apply_settings()
 	_show_progress()
+	if not FloorEntry.in_floor and not _tree.reduce_motion:
+		_entrance.play()
+	FloorEntry.in_floor = false
 	# The board has its size only after the first layout.
 	await get_tree().process_frame
 	_tree.focus_floor(first_floor(_profile, FloorEntry.last_entered_floor))
@@ -104,9 +110,7 @@ static func large_text_theme() -> Theme:
 
 func _show_progress() -> void:
 	_tree.show_progress(_profile)
-	_approved_count.text = (
-		"%d of %d approved" % [LevelProgress.approved_count(_profile), FloorDirectory.count()]
-	)
+	_approval_card.show_progress(_profile)
 
 
 func _on_floor_selected(stop: FloorStop, challenge: int) -> void:
@@ -145,6 +149,11 @@ func _on_ride_cancelled() -> void:
 	_tree.focus_floor(_selected.floor_number)
 
 
+# The ride covers the map, so the lift behind the map needn't be drawn.
+func _on_ride_visibility_changed() -> void:
+	_lift_view.visible = not _ride.visible
+
+
 func _on_back_pressed() -> void:
 	_click.play()
 	MainMenu.focus_on_open = OfficeMenuRail.NEW_GAME_ACTION
@@ -158,6 +167,7 @@ func _on_setting_changed(_key: StringName) -> void:
 func _apply_settings() -> void:
 	var large_text: bool = _settings.get(&"large_text")
 	_tree.reduce_motion = _settings.get(&"reduce_motion")
+	_lift_view.reduce_motion = _tree.reduce_motion
 	# Every map scene has the theme on its own root, so it also shows its design when opened
 	# alone. Those roots are in the map_theme group.
 	var map_theme := large_text_theme() if large_text else MAP_THEME
@@ -168,3 +178,4 @@ func _show_hints() -> void:
 	var joypad := OfficeControlHints.last_device == OfficeControlHints.InputDevice.JOYPAD
 	_keyboard_hints.visible = not joypad
 	_joypad_hints.visible = joypad
+	_legend_key.text = "Y" if joypad else "L"

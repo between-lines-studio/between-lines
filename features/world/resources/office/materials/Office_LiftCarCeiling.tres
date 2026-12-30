@@ -1,10 +1,17 @@
 [gd_resource type="StandardMaterial3D" format=3 uid="uid://4yutr85umui"]
 
 [ext_resource type="Texture2D" uid="uid://um0o2u53ut0g" path="res://features/world/assets/environments/office/textures/office_corrugated.png" id="1_m12wt"]
+[ext_resource type="Texture2D" uid="uid://6mrnhwn70nr5" path="res://features/world/assets/environments/office/textures/office_paper_grain.png" id="2_grain"]
+[ext_resource type="Texture2D" uid="uid://b8iyjubr1vao" path="res://features/world/resources/office/materials/lift_ridge_strength.tres" id="3_strength"]
 
 [resource]
 resource_name = "Office_LiftCarCeiling"
 albedo_color = Color(0.3319, 0.2484, 0.1737, 1)
-albedo_texture = ExtResource("1_m12wt")
+albedo_texture = ExtResource("2_grain")
 roughness = 0.95
+detail_enabled = true
+detail_mask = ExtResource("3_strength")
+detail_blend_mode = 3
+detail_albedo = ExtResource("1_m12wt")
+uv1_scale = Vector3(2, 2, 1)
 texture_filter = 5

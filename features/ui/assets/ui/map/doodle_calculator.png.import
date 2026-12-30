@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c3qnettl3wtnj"
-path="res://.godot/imported/lift_background.webp-819a4228eb42c1a63edac75e4c4887b6.ctex"
+uid="uid://bd6gvfxiql2he"
+path="res://.godot/imported/doodle_calculator.png-bc31d487996d5dc42d209530c6899c83.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://features/ui/assets/ui/map/lift_background.webp"
-dest_files=["res://.godot/imported/lift_background.webp-819a4228eb42c1a63edac75e4c4887b6.ctex"]
+source_file="res://features/ui/assets/ui/map/doodle_calculator.png"
+dest_files=["res://.godot/imported/doodle_calculator.png-bc31d487996d5dc42d209530c6899c83.ctex"]
 
 [params]
 

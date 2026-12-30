@@ -38,6 +38,9 @@ const NUMBER_PREFIX := "ButtonPanel_Number"
 
 ## Covers the target floor's button and the arrow while they are lit.
 @export var lit_material: Material
+## The cut-out layers outside the window, and how far each slides per metre the car climbs. Near
+## layers slide more than far ones, which gives the view its depth.
+@export var view_slides: Dictionary[NodePath, float] = {}
 
 var _target_floor := 0
 var _shake := LiftCameraShake.new()
@@ -53,7 +56,6 @@ var _lit_number: MeshInstance3D
 @onready var _camera: Camera3D = %RideCamera
 @onready var _pivot: Node3D = %ShakePivot
 @onready var _pivot_rest: Transform3D = _pivot.transform
-@onready var _outside_view: MeshInstance3D = %OutsideView
 @onready var _door_close_sound: AudioStreamPlayer = %LiftDoorClose
 @onready var _motor_sound: AudioStreamPlayer = %LiftMotorLoop
 @onready var _ding_sound: AudioStreamPlayer = %LiftDing
@@ -176,8 +178,8 @@ func _set_camera_pitch(degrees: float) -> void:
 
 ## Slides the view outside the window to the car's height above the street, in metres.
 func _set_outside_height(metres: float) -> void:
-	var material := _outside_view.mesh.surface_get_material(0) as ShaderMaterial
-	material.set_shader_parameter(&"height", metres)
+	for layer: NodePath in view_slides:
+		(get_node(layer) as Node3D).position.y = -metres * view_slides[layer]
 
 
 func _show_floor(text: String) -> void:

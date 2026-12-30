@@ -60,12 +60,20 @@ layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 4
 
+[node name="Floor" type="Label" parent="RidePlate/Column"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"RidePlateQuiet"
+horizontal_alignment = 1
+text = "Floor 01"
+uppercase = true
+
 [node name="Title" type="Label" parent="RidePlate/Column"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"RidePlateTitle"
 horizontal_alignment = 1
-text = "Floor 01"
+text = "Guest Area"
 uppercase = true
 
 [node name="Status" type="Label" parent="RidePlate/Column"]
@@ -74,19 +82,94 @@ layout_mode = 2
 theme_type_variation = &"RidePlateText"
 horizontal_alignment = 1
 accessibility_live = 1
-text = "Taking the lift."
+text = "Going up"
 
-[node name="KeyboardHint" type="Label" parent="RidePlate/Column"]
+[node name="Gap" type="Control" parent="RidePlate/Column"]
+custom_minimum_size = Vector2(0, 4)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="KeyboardHints" type="HBoxContainer" parent="RidePlate/Column"]
 unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="EnterKey" type="Label" parent="RidePlate/Column/KeyboardHints"]
+layout_mode = 2
+theme_type_variation = &"RideKeyCap"
+horizontal_alignment = 1
+text = "ENTER"
+
+[node name="Or" type="Label" parent="RidePlate/Column/KeyboardHints"]
 layout_mode = 2
 theme_type_variation = &"RidePlateQuiet"
 horizontal_alignment = 1
-text = "Enter or click skips. Esc goes back to the map."
+text = "or"
 
-[node name="JoypadHint" type="Label" parent="RidePlate/Column"]
+[node name="ClickKey" type="Label" parent="RidePlate/Column/KeyboardHints"]
+layout_mode = 2
+theme_type_variation = &"RideKeyCap"
+horizontal_alignment = 1
+text = "CLICK"
+
+[node name="Skip" type="Label" parent="RidePlate/Column/KeyboardHints"]
+layout_mode = 2
+theme_type_variation = &"RidePlateQuiet"
+horizontal_alignment = 1
+text = "Skip"
+
+[node name="Gap" type="Control" parent="RidePlate/Column/KeyboardHints"]
+custom_minimum_size = Vector2(16, 0)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="EscKey" type="Label" parent="RidePlate/Column/KeyboardHints"]
+layout_mode = 2
+theme_type_variation = &"RideKeyCap"
+horizontal_alignment = 1
+text = "ESC"
+
+[node name="Back" type="Label" parent="RidePlate/Column/KeyboardHints"]
+layout_mode = 2
+theme_type_variation = &"RidePlateQuiet"
+horizontal_alignment = 1
+text = "Back to map"
+
+[node name="JoypadHints" type="HBoxContainer" parent="RidePlate/Column"]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="SkipKey" type="Label" parent="RidePlate/Column/JoypadHints"]
+layout_mode = 2
+theme_type_variation = &"RideKeyCap"
+horizontal_alignment = 1
+text = "A"
+
+[node name="Skip" type="Label" parent="RidePlate/Column/JoypadHints"]
+layout_mode = 2
 theme_type_variation = &"RidePlateQuiet"
 horizontal_alignment = 1
-text = "(A) skips. (B) goes back to the map."
+text = "Skip"
+
+[node name="Gap" type="Control" parent="RidePlate/Column/JoypadHints"]
+custom_minimum_size = Vector2(16, 0)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="BackKey" type="Label" parent="RidePlate/Column/JoypadHints"]
+layout_mode = 2
+theme_type_variation = &"RideKeyCap"
+horizontal_alignment = 1
+text = "B"
+
+[node name="Back" type="Label" parent="RidePlate/Column/JoypadHints"]
+layout_mode = 2
+theme_type_variation = &"RidePlateQuiet"
+horizontal_alignment = 1
+text = "Back to map"

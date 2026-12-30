@@ -16,6 +16,7 @@ const NOT_READY_NOTE := "Not ready yet. This floor's cards can't run in the game
 @onready var _concept: Label = %Concept
 @onready var _task: Label = %Task
 @onready var _note: Label = %Note
+@onready var _topic_line: Panel = %TopicLine
 
 
 ## blocking_floor is the floor that must be approved first, for a locked one. challenge is
@@ -24,11 +25,12 @@ func show_floor(stop: FloorStop, blocking_floor: int, challenge: int) -> void:
 	var number := stop.floor_number
 	var state := stop.state_of(challenge)
 	var style := FloorStop.STYLE_NAMES[state]
+	_topic_line.self_modulate = stop.topic_color
 	_number.text = "Floor %02d" % number
 	_level.text = "Level %d" % stop.level_number(challenge) if challenge > 0 else ""
 	_title.text = FOG_TITLE if stop.is_fogged else FloorDirectory.title_for(number)
 	_concept.visible = not stop.is_fogged
-	_task.visible = not stop.is_fogged
+	_task.visible = not stop.is_fogged and state != FloorStop.State.NOT_READY
 	_tag.theme_type_variation = "Tag" + style
 	_tag.text = style.capitalize().to_upper()
 	_concept.text = _first_sentence(FloorDirectory.concept_for(number))

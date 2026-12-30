@@ -1,23 +1,120 @@
 [gd_scene format=3 uid="uid://chqkj8mpv7wlb"]
 
-[ext_resource type="Script" uid="uid://d8jemgeqi3u2" path="res://features/ui/scripts/ui/components/map/floor_tree.gd" id="1"]
 [ext_resource type="Texture2D" uid="uid://dqol2p5l0jre6" path="res://features/ui/assets/ui/map/ledger_rule.png" id="ledger"]
+[ext_resource type="Script" uid="uid://d8jemgeqi3u2" path="res://features/ui/scripts/ui/components/map/floor_tree.gd" id="1"]
 [ext_resource type="PackedScene" path="res://features/ui/scenes/ui/components/map/floor_stop_left.tscn" id="left"]
 [ext_resource type="Texture2D" uid="uid://b875xow0dglsq" path="res://features/ui/assets/ui/map/level_map_hub.svg" id="lobby"]
 [ext_resource type="PackedScene" path="res://features/ui/scenes/ui/components/map/floor_stop_right.tscn" id="right"]
-[ext_resource type="Texture2D" uid="uid://dogkaar1tilpi" path="res://features/ui/assets/ui/map/ring_focus.png" id="ring"]
 [ext_resource type="Theme" uid="uid://cjjilikgyys42" path="res://features/ui/resources/themes/level_map_theme.tres" id="theme"]
+[ext_resource type="Texture2D" path="res://features/ui/assets/ui/map/doodle_add.png" id="doodle_add"]
+[ext_resource type="Texture2D" path="res://features/ui/assets/ui/map/doodle_and_or.png" id="doodle_and_or"]
+[ext_resource type="Texture2D" path="res://features/ui/assets/ui/map/doodle_append.png" id="doodle_append"]
+[ext_resource type="Texture2D" path="res://features/ui/assets/ui/map/doodle_bug.png" id="doodle_bug"]
+[ext_resource type="Texture2D" path="res://features/ui/assets/ui/map/doodle_calculator.png" id="doodle_calculator"]
+[ext_resource type="Texture2D" path="res://features/ui/assets/ui/map/doodle_change.png" id="doodle_change"]
+[ext_resource type="Texture2D" path="res://features/ui/assets/ui/map/doodle_copy.png" id="doodle_copy"]
+[ext_resource type="Texture2D" path="res://features/ui/assets/ui/map/doodle_for.png" id="doodle_for"]
+[ext_resource type="Texture2D" path="res://features/ui/assets/ui/map/doodle_function.png" id="doodle_function"]
+[ext_resource type="Texture2D" path="res://features/ui/assets/ui/map/doodle_if.png" id="doodle_if"]
+[ext_resource type="Texture2D" path="res://features/ui/assets/ui/map/doodle_index.png" id="doodle_index"]
+[ext_resource type="Texture2D" path="res://features/ui/assets/ui/map/doodle_key.png" id="doodle_key"]
+[ext_resource type="Texture2D" path="res://features/ui/assets/ui/map/doodle_length.png" id="doodle_length"]
+[ext_resource type="Texture2D" path="res://features/ui/assets/ui/map/doodle_list.png" id="doodle_list"]
+[ext_resource type="Texture2D" path="res://features/ui/assets/ui/map/doodle_multiply.png" id="doodle_multiply"]
+[ext_resource type="Texture2D" path="res://features/ui/assets/ui/map/doodle_object.png" id="doodle_object"]
+[ext_resource type="Texture2D" path="res://features/ui/assets/ui/map/doodle_order.png" id="doodle_order"]
+[ext_resource type="Texture2D" path="res://features/ui/assets/ui/map/doodle_recursion.png" id="doodle_recursion"]
+[ext_resource type="Texture2D" path="res://features/ui/assets/ui/map/doodle_total.png" id="doodle_total"]
+[ext_resource type="Texture2D" path="res://features/ui/assets/ui/map/doodle_variable.png" id="doodle_variable"]
+[ext_resource type="Texture2D" path="res://features/ui/assets/ui/map/doodle_while.png" id="doodle_while"]
 
 [sub_resource type="Gradient" id="branch_colors"]
-interpolation_mode = 1
-offsets = PackedFloat32Array(0, 0.4, 0.6)
-colors = PackedColorArray(0.2275, 0.1765, 0.1255, 1, 0.7882, 0.6588, 0.4157, 1, 0.2275, 0.1765, 0.1255, 1)
+offsets = PackedFloat32Array(0, 0.05, 0.38, 0.42, 0.58, 0.62, 0.95, 1)
+colors = PackedColorArray(0.16, 0.16, 0.16, 0, 0.16, 0.16, 0.16, 1, 0.16, 0.16, 0.16, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0.16, 0.16, 0.16, 1, 0.16, 0.16, 0.16, 1, 0.16, 0.16, 0.16, 0)
 
 [sub_resource type="GradientTexture2D" id="branch"]
 gradient = SubResource("branch_colors")
 width = 4
 height = 40
 fill_to = Vector2(0, 1)
+
+[sub_resource type="Gradient" id="glow_colors"]
+offsets = PackedFloat32Array(0, 0.4, 0.48, 0.56, 0.64, 0.72, 0.8, 0.9, 1)
+colors = PackedColorArray(1, 0.72, 0.34, 0.238, 1, 0.72, 0.34, 0.238, 1, 0.72, 0.34, 0.223, 1, 0.72, 0.34, 0.181, 1, 0.72, 0.34, 0.126, 1, 0.72, 0.34, 0.0714, 1, 0.72, 0.34, 0.0297, 1, 0.72, 0.34, 0.00412, 1, 0.72, 0.34, 0)
+
+[sub_resource type="GradientTexture2D" id="glow"]
+gradient = SubResource("glow_colors")
+width = 160
+height = 160
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="CanvasItemMaterial" id="light"]
+blend_mode = 1
+
+[sub_resource type="Animation" id="RESET"]
+resource_name = "RESET"
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Canvas/SelectionGlow/Picture:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Canvas/SelectionGlow/Picture:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0.8)]
+}
+
+[sub_resource type="Animation" id="breathe"]
+resource_name = "breathe"
+length = 4.4
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Canvas/SelectionGlow/Picture:scale")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0.97, 0.97), Vector2(1.04, 1.04)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Canvas/SelectionGlow/Picture:modulate")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 2.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0.6), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="glow_library"]
+_data = {
+&"RESET": SubResource("RESET"),
+&"breathe": SubResource("breathe")
+}
 
 [node name="FloorTree" type="ScrollContainer" unique_id=479054368 groups=["map_theme"]]
 offset_right = 776.0
@@ -34,16 +131,597 @@ layout_mode = 2
 size_flags_horizontal = 6
 mouse_filter = 2
 
-[node name="Ledger" type="TextureRect" parent="Canvas" unique_id=861198471]
+[node name="Ledger" type="TextureRect" parent="Canvas"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = -600.0
+offset_right = 600.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 texture = ExtResource("ledger")
 stretch_mode = 1
+
+[node name="Doodles" type="Control" parent="Canvas"]
+anchors_preset = 0
+mouse_filter = 2
+
+[node name="Values" type="Control" parent="Canvas/Doodles"]
+modulate = Color(0.4353, 0.7176, 0.8667, 1)
+anchors_preset = 0
+mouse_filter = 2
+
+[node name="Variable" type="TextureRect" parent="Canvas/Doodles/Values"]
+layout_mode = 0
+offset_left = 106.0
+offset_top = 3844.0
+offset_right = 246.0
+offset_bottom = 3940.0
+rotation = -0.0873
+pivot_offset = Vector2(70, 62)
+mouse_filter = 2
+texture = ExtResource("doodle_variable")
+expand_mode = 1
+
+[node name="Words" type="Label" parent="Canvas/Doodles/Values/Variable"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 2.0
+offset_bottom = 28.0
+grow_horizontal = 2
+theme_type_variation = &"DoodleText"
+text = "variables"
+horizontal_alignment = 1
+
+[node name="Change" type="TextureRect" parent="Canvas/Doodles/Values"]
+layout_mode = 0
+offset_left = 540.0
+offset_top = 3680.0
+offset_right = 680.0
+offset_bottom = 3776.0
+rotation = 0.0698
+pivot_offset = Vector2(70, 62)
+mouse_filter = 2
+texture = ExtResource("doodle_change")
+expand_mode = 1
+
+[node name="Words" type="Label" parent="Canvas/Doodles/Values/Change"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 2.0
+offset_bottom = 28.0
+grow_horizontal = 2
+theme_type_variation = &"DoodleText"
+text = "change a value"
+horizontal_alignment = 1
+
+[node name="Copy" type="TextureRect" parent="Canvas/Doodles/Values"]
+layout_mode = 0
+offset_left = 120.0
+offset_top = 3516.0
+offset_right = 260.0
+offset_bottom = 3612.0
+rotation = -0.0524
+pivot_offset = Vector2(70, 62)
+mouse_filter = 2
+texture = ExtResource("doodle_copy")
+expand_mode = 1
+
+[node name="Words" type="Label" parent="Canvas/Doodles/Values/Copy"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 2.0
+offset_bottom = 28.0
+grow_horizontal = 2
+theme_type_variation = &"DoodleText"
+text = "copy a value"
+horizontal_alignment = 1
+
+[node name="Add" type="TextureRect" parent="Canvas/Doodles/Values"]
+layout_mode = 0
+offset_left = 540.0
+offset_top = 3352.0
+offset_right = 680.0
+offset_bottom = 3448.0
+rotation = 0.0873
+pivot_offset = Vector2(70, 62)
+mouse_filter = 2
+texture = ExtResource("doodle_add")
+expand_mode = 1
+
+[node name="Words" type="Label" parent="Canvas/Doodles/Values/Add"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 2.0
+offset_bottom = 28.0
+grow_horizontal = 2
+theme_type_variation = &"DoodleText"
+text = "add"
+horizontal_alignment = 1
+
+[node name="Multiply" type="TextureRect" parent="Canvas/Doodles/Values"]
+layout_mode = 0
+offset_left = 120.0
+offset_top = 3188.0
+offset_right = 260.0
+offset_bottom = 3284.0
+rotation = -0.0698
+pivot_offset = Vector2(70, 62)
+mouse_filter = 2
+texture = ExtResource("doodle_multiply")
+expand_mode = 1
+
+[node name="Words" type="Label" parent="Canvas/Doodles/Values/Multiply"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 2.0
+offset_bottom = 28.0
+grow_horizontal = 2
+theme_type_variation = &"DoodleText"
+text = "multiply"
+horizontal_alignment = 1
+
+[node name="Order" type="TextureRect" parent="Canvas/Doodles/Values"]
+layout_mode = 0
+offset_left = 540.0
+offset_top = 3024.0
+offset_right = 680.0
+offset_bottom = 3120.0
+rotation = 0.0524
+pivot_offset = Vector2(70, 62)
+mouse_filter = 2
+texture = ExtResource("doodle_order")
+expand_mode = 1
+
+[node name="Words" type="Label" parent="Canvas/Doodles/Values/Order"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 2.0
+offset_bottom = 28.0
+grow_horizontal = 2
+theme_type_variation = &"DoodleText"
+text = "brackets first"
+horizontal_alignment = 1
+
+[node name="Calculator" type="TextureRect" parent="Canvas/Doodles/Values"]
+layout_mode = 0
+offset_left = 120.0
+offset_top = 2860.0
+offset_right = 260.0
+offset_bottom = 2956.0
+rotation = -0.0873
+pivot_offset = Vector2(70, 62)
+mouse_filter = 2
+texture = ExtResource("doodle_calculator")
+expand_mode = 1
+
+[node name="Words" type="Label" parent="Canvas/Doodles/Values/Calculator"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 2.0
+offset_bottom = 28.0
+grow_horizontal = 2
+theme_type_variation = &"DoodleText"
+text = "mix the math"
+horizontal_alignment = 1
+
+[node name="Bug" type="TextureRect" parent="Canvas/Doodles/Values"]
+layout_mode = 0
+offset_left = 540.0
+offset_top = 2696.0
+offset_right = 680.0
+offset_bottom = 2792.0
+rotation = 0.0873
+pivot_offset = Vector2(70, 62)
+mouse_filter = 2
+texture = ExtResource("doodle_bug")
+expand_mode = 1
+
+[node name="Words" type="Label" parent="Canvas/Doodles/Values/Bug"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 2.0
+offset_bottom = 28.0
+grow_horizontal = 2
+theme_type_variation = &"DoodleText"
+text = "find the bug"
+horizontal_alignment = 1
+
+[node name="Decisions" type="Control" parent="Canvas/Doodles"]
+modulate = Color(0.9255, 0.5608, 0.6275, 1)
+anchors_preset = 0
+mouse_filter = 2
+
+[node name="If" type="TextureRect" parent="Canvas/Doodles/Decisions"]
+layout_mode = 0
+offset_left = 120.0
+offset_top = 2528.0
+offset_right = 260.0
+offset_bottom = 2624.0
+rotation = 0.0698
+pivot_offset = Vector2(70, 62)
+mouse_filter = 2
+texture = ExtResource("doodle_if")
+expand_mode = 1
+
+[node name="Words" type="Label" parent="Canvas/Doodles/Decisions/If"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 2.0
+offset_bottom = 28.0
+grow_horizontal = 2
+theme_type_variation = &"DoodleText"
+text = "if / else"
+horizontal_alignment = 1
+
+[node name="AndOr" type="TextureRect" parent="Canvas/Doodles/Decisions"]
+layout_mode = 0
+offset_left = 170.0
+offset_top = 1978.0
+offset_right = 310.0
+offset_bottom = 2074.0
+rotation = -0.0873
+pivot_offset = Vector2(70, 62)
+mouse_filter = 2
+texture = ExtResource("doodle_and_or")
+expand_mode = 1
+
+[node name="Words" type="Label" parent="Canvas/Doodles/Decisions/AndOr"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 2.0
+offset_bottom = 28.0
+grow_horizontal = 2
+theme_type_variation = &"DoodleText"
+text = "and / or"
+horizontal_alignment = 1
+
+[node name="Loops" type="Control" parent="Canvas/Doodles"]
+modulate = Color(0.949, 0.6, 0.3608, 1)
+anchors_preset = 0
+mouse_filter = 2
+
+[node name="For" type="TextureRect" parent="Canvas/Doodles/Loops"]
+layout_mode = 0
+offset_left = 560.0
+offset_top = 2298.0
+offset_right = 700.0
+offset_bottom = 2394.0
+rotation = -0.0698
+pivot_offset = Vector2(70, 62)
+mouse_filter = 2
+texture = ExtResource("doodle_for")
+expand_mode = 1
+
+[node name="Words" type="Label" parent="Canvas/Doodles/Loops/For"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 2.0
+offset_bottom = 28.0
+grow_horizontal = 2
+theme_type_variation = &"DoodleText"
+text = "for: count laps"
+horizontal_alignment = 1
+
+[node name="While" type="TextureRect" parent="Canvas/Doodles/Loops"]
+layout_mode = 0
+offset_left = 458.0
+offset_top = 1948.0
+offset_right = 598.0
+offset_bottom = 2044.0
+rotation = 0.0873
+pivot_offset = Vector2(70, 62)
+mouse_filter = 2
+texture = ExtResource("doodle_while")
+expand_mode = 1
+
+[node name="Words" type="Label" parent="Canvas/Doodles/Loops/While"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 2.0
+offset_bottom = 28.0
+grow_horizontal = 2
+theme_type_variation = &"DoodleText"
+text = "while"
+horizontal_alignment = 1
+
+[node name="Lists" type="Control" parent="Canvas/Doodles"]
+modulate = Color(0.4353, 0.8275, 0.7529, 1)
+anchors_preset = 0
+mouse_filter = 2
+
+[node name="List" type="TextureRect" parent="Canvas/Doodles/Lists"]
+layout_mode = 0
+offset_left = 580.0
+offset_top = 1498.0
+offset_right = 720.0
+offset_bottom = 1594.0
+rotation = -0.0698
+pivot_offset = Vector2(70, 62)
+mouse_filter = 2
+texture = ExtResource("doodle_list")
+expand_mode = 1
+
+[node name="Words" type="Label" parent="Canvas/Doodles/Lists/List"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 2.0
+offset_bottom = 28.0
+grow_horizontal = 2
+theme_type_variation = &"DoodleText"
+text = "lists"
+horizontal_alignment = 1
+
+[node name="Index" type="TextureRect" parent="Canvas/Doodles/Lists"]
+layout_mode = 0
+offset_left = 220.0
+offset_top = 1438.0
+offset_right = 360.0
+offset_bottom = 1534.0
+rotation = 0.0698
+pivot_offset = Vector2(70, 62)
+mouse_filter = 2
+texture = ExtResource("doodle_index")
+expand_mode = 1
+
+[node name="Words" type="Label" parent="Canvas/Doodles/Lists/Index"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 2.0
+offset_bottom = 28.0
+grow_horizontal = 2
+theme_type_variation = &"DoodleText"
+text = "pick by place"
+horizontal_alignment = 1
+
+[node name="Append" type="TextureRect" parent="Canvas/Doodles/Lists"]
+layout_mode = 0
+offset_left = 185.0
+offset_top = 1138.0
+offset_right = 325.0
+offset_bottom = 1234.0
+rotation = -0.0698
+pivot_offset = Vector2(70, 62)
+mouse_filter = 2
+texture = ExtResource("doodle_append")
+expand_mode = 1
+
+[node name="Words" type="Label" parent="Canvas/Doodles/Lists/Append"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 2.0
+offset_bottom = 28.0
+grow_horizontal = 2
+theme_type_variation = &"DoodleText"
+text = "add to the end"
+horizontal_alignment = 1
+
+[node name="Length" type="TextureRect" parent="Canvas/Doodles/Lists"]
+layout_mode = 0
+offset_left = 165.0
+offset_top = 903.0
+offset_right = 305.0
+offset_bottom = 999.0
+rotation = 0.0524
+pivot_offset = Vector2(70, 62)
+mouse_filter = 2
+texture = ExtResource("doodle_length")
+expand_mode = 1
+
+[node name="Words" type="Label" parent="Canvas/Doodles/Lists/Length"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 2.0
+offset_bottom = 28.0
+grow_horizontal = 2
+theme_type_variation = &"DoodleText"
+text = "how many?"
+horizontal_alignment = 1
+
+[node name="Total" type="TextureRect" parent="Canvas/Doodles/Lists"]
+layout_mode = 0
+offset_left = 570.0
+offset_top = 1148.0
+offset_right = 710.0
+offset_bottom = 1244.0
+rotation = 0.0698
+pivot_offset = Vector2(70, 62)
+mouse_filter = 2
+texture = ExtResource("doodle_total")
+expand_mode = 1
+
+[node name="Words" type="Label" parent="Canvas/Doodles/Lists/Total"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 2.0
+offset_bottom = 28.0
+grow_horizontal = 2
+theme_type_variation = &"DoodleText"
+text = "total it up"
+horizontal_alignment = 1
+
+[node name="Bug" type="TextureRect" parent="Canvas/Doodles/Lists"]
+layout_mode = 0
+offset_left = 540.0
+offset_top = 898.0
+offset_right = 680.0
+offset_bottom = 994.0
+rotation = -0.0873
+pivot_offset = Vector2(70, 62)
+mouse_filter = 2
+texture = ExtResource("doodle_bug")
+expand_mode = 1
+
+[node name="Words" type="Label" parent="Canvas/Doodles/Lists/Bug"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 2.0
+offset_bottom = 28.0
+grow_horizontal = 2
+theme_type_variation = &"DoodleText"
+text = "find the bug"
+horizontal_alignment = 1
+
+[node name="Advanced" type="Control" parent="Canvas/Doodles"]
+modulate = Color(0.7255, 0.6275, 0.9255, 1)
+anchors_preset = 0
+mouse_filter = 2
+
+[node name="Function" type="TextureRect" parent="Canvas/Doodles/Advanced"]
+layout_mode = 0
+offset_left = 470.0
+offset_top = 764.0
+offset_right = 610.0
+offset_bottom = 860.0
+rotation = 0.0524
+pivot_offset = Vector2(70, 62)
+mouse_filter = 2
+texture = ExtResource("doodle_function")
+expand_mode = 1
+
+[node name="Words" type="Label" parent="Canvas/Doodles/Advanced/Function"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 2.0
+offset_bottom = 28.0
+grow_horizontal = 2
+theme_type_variation = &"DoodleText"
+text = "functions"
+horizontal_alignment = 1
+
+[node name="Key" type="TextureRect" parent="Canvas/Doodles/Advanced"]
+layout_mode = 0
+offset_left = 80.0
+offset_top = 378.0
+offset_right = 220.0
+offset_bottom = 474.0
+rotation = -0.1047
+pivot_offset = Vector2(70, 62)
+mouse_filter = 2
+texture = ExtResource("doodle_key")
+expand_mode = 1
+
+[node name="Words" type="Label" parent="Canvas/Doodles/Advanced/Key"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -16.0
+offset_bottom = 10.0
+grow_horizontal = 2
+theme_type_variation = &"DoodleText"
+text = "look up by key"
+horizontal_alignment = 1
+
+[node name="Object" type="TextureRect" parent="Canvas/Doodles/Advanced"]
+layout_mode = 0
+offset_left = 540.0
+offset_top = 228.0
+offset_right = 680.0
+offset_bottom = 324.0
+rotation = 0.0698
+pivot_offset = Vector2(70, 62)
+mouse_filter = 2
+texture = ExtResource("doodle_object")
+expand_mode = 1
+
+[node name="Words" type="Label" parent="Canvas/Doodles/Advanced/Object"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 2.0
+offset_bottom = 28.0
+grow_horizontal = 2
+theme_type_variation = &"DoodleText"
+text = "objects"
+horizontal_alignment = 1
+
+[node name="Recursion" type="TextureRect" parent="Canvas/Doodles/Advanced"]
+layout_mode = 0
+offset_left = 100.0
+offset_top = 88.0
+offset_right = 240.0
+offset_bottom = 184.0
+rotation = -0.0698
+pivot_offset = Vector2(70, 62)
+mouse_filter = 2
+texture = ExtResource("doodle_recursion")
+expand_mode = 1
+
+[node name="Words" type="Label" parent="Canvas/Doodles/Advanced/Recursion"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 2.0
+offset_bottom = 28.0
+grow_horizontal = 2
+theme_type_variation = &"DoodleText"
+text = "recursion"
+horizontal_alignment = 1
 
 [node name="Branches" type="Control" parent="Canvas" unique_id=344195446]
 unique_name_in_owner = true
@@ -51,246 +729,257 @@ anchors_preset = 0
 mouse_filter = 2
 
 [node name="To01" type="Line2D" parent="Canvas/Branches" unique_id=2046246148]
-points = PackedVector2Array(388, 4070, 389, 4053.6, 391.9, 4039.4, 396.3, 4027, 401.9, 4016, 408.4, 4006, 415.6, 3996.8, 423, 3988, 430.4, 3979.2, 437.6, 3970, 444.1, 3960, 449.7, 3949, 454.1, 3936.6, 457, 3922.4, 458, 3906)
+points = PackedVector2Array(388, 4070, 388.2, 4065.7, 388.5, 4059.5, 389, 4053.6, 389.8, 4048.6, 390.8, 4043.9, 391.9, 4039.4, 393.2, 4035.1, 394.7, 4031, 396.3, 4027, 398, 4023.2, 399.9, 4019.5, 401.9, 4016, 404, 4012.6, 406.1, 4009.2, 408.4, 4006, 410.7, 4002.9, 413.2, 3999.8, 415.6, 3996.8, 418.1, 3993.8, 420.5, 3990.9, 423, 3988, 425.5, 3985.1, 427.9, 3982.2, 430.4, 3979.2, 432.8, 3976.2, 435.3, 3973.1, 437.6, 3970, 439.9, 3966.8, 442, 3963.4, 444.1, 3960, 446.1, 3956.5, 448, 3952.8, 449.7, 3949, 451.3, 3945, 452.8, 3940.9, 454.1, 3936.6, 455.2, 3932.1, 456.2, 3927.4, 457, 3922.4, 457.5, 3916.5, 457.8, 3910.3, 458, 3906)
 width = 20.0
+default_color = Color(0.4353, 0.7176, 0.8667, 1)
 texture = SubResource("branch")
 texture_mode = 2
 joint_mode = 2
-antialiased = true
 
 [node name="To02" type="Line2D" parent="Canvas/Branches" unique_id=1845752167]
-points = PackedVector2Array(458, 3906, 456, 3889.6, 450.2, 3875.4, 441.5, 3863, 430.2, 3852, 417.2, 3842, 402.9, 3832.8, 388, 3824, 373.1, 3815.2, 358.8, 3806, 345.8, 3796, 334.5, 3785, 325.8, 3772.6, 320, 3758.4, 318, 3742)
+points = PackedVector2Array(458, 3906, 457.6, 3901.7, 457, 3895.5, 456, 3889.6, 454.5, 3884.6, 452.5, 3879.9, 450.2, 3875.4, 447.6, 3871.1, 444.7, 3867, 441.5, 3863, 438, 3859.2, 434.2, 3855.5, 430.2, 3852, 426, 3848.6, 421.7, 3845.2, 417.2, 3842, 412.6, 3838.9, 407.8, 3835.8, 402.9, 3832.8, 398, 3829.8, 393, 3826.9, 388, 3824, 383, 3821.1, 378, 3818.2, 373.1, 3815.2, 368.2, 3812.2, 363.4, 3809.1, 358.8, 3806, 354.3, 3802.8, 350, 3799.4, 345.8, 3796, 341.8, 3792.5, 338, 3788.8, 334.5, 3785, 331.3, 3781, 328.4, 3776.9, 325.8, 3772.6, 323.5, 3768.1, 321.5, 3763.4, 320, 3758.4, 319, 3752.5, 318.4, 3746.3, 318, 3742)
 width = 20.0
+default_color = Color(0.4353, 0.7176, 0.8667, 1)
 texture = SubResource("branch")
 texture_mode = 2
 joint_mode = 2
-antialiased = true
 
 [node name="To03" type="Line2D" parent="Canvas/Branches" unique_id=1611141433]
-points = PackedVector2Array(318, 3742, 320, 3725.6, 325.8, 3711.4, 334.5, 3699, 345.8, 3688, 358.8, 3678, 373.1, 3668.8, 388, 3660, 402.9, 3651.2, 417.2, 3642, 430.2, 3632, 441.5, 3621, 450.2, 3608.6, 456, 3594.4, 458, 3578)
+points = PackedVector2Array(318, 3742, 318.4, 3737.7, 319, 3731.5, 320, 3725.6, 321.5, 3720.6, 323.5, 3715.9, 325.8, 3711.4, 328.4, 3707.1, 331.3, 3703, 334.5, 3699, 338, 3695.2, 341.8, 3691.5, 345.8, 3688, 350, 3684.6, 354.3, 3681.2, 358.8, 3678, 363.4, 3674.9, 368.2, 3671.8, 373.1, 3668.8, 378, 3665.8, 383, 3662.9, 388, 3660, 393, 3657.1, 398, 3654.2, 402.9, 3651.2, 407.8, 3648.2, 412.6, 3645.1, 417.2, 3642, 421.7, 3638.8, 426, 3635.4, 430.2, 3632, 434.2, 3628.5, 438, 3624.8, 441.5, 3621, 444.7, 3617, 447.6, 3612.9, 450.2, 3608.6, 452.5, 3604.1, 454.5, 3599.4, 456, 3594.4, 457, 3588.5, 457.6, 3582.3, 458, 3578)
 width = 20.0
+default_color = Color(0.4353, 0.7176, 0.8667, 1)
 texture = SubResource("branch")
 texture_mode = 2
 joint_mode = 2
-antialiased = true
 
 [node name="To04" type="Line2D" parent="Canvas/Branches" unique_id=778023451]
-points = PackedVector2Array(458, 3578, 456, 3561.6, 450.2, 3547.4, 441.5, 3535, 430.2, 3524, 417.2, 3514, 402.9, 3504.8, 388, 3496, 373.1, 3487.2, 358.8, 3478, 345.8, 3468, 334.5, 3457, 325.8, 3444.6, 320, 3430.4, 318, 3414)
+points = PackedVector2Array(458, 3578, 457.6, 3573.7, 457, 3567.5, 456, 3561.6, 454.5, 3556.6, 452.5, 3551.9, 450.2, 3547.4, 447.6, 3543.1, 444.7, 3539, 441.5, 3535, 438, 3531.2, 434.2, 3527.5, 430.2, 3524, 426, 3520.6, 421.7, 3517.2, 417.2, 3514, 412.6, 3510.9, 407.8, 3507.8, 402.9, 3504.8, 398, 3501.8, 393, 3498.9, 388, 3496, 383, 3493.1, 378, 3490.2, 373.1, 3487.2, 368.2, 3484.2, 363.4, 3481.1, 358.8, 3478, 354.3, 3474.8, 350, 3471.4, 345.8, 3468, 341.8, 3464.5, 338, 3460.8, 334.5, 3457, 331.3, 3453, 328.4, 3448.9, 325.8, 3444.6, 323.5, 3440.1, 321.5, 3435.4, 320, 3430.4, 319, 3424.5, 318.4, 3418.3, 318, 3414)
 width = 20.0
+default_color = Color(0.4353, 0.7176, 0.8667, 1)
 texture = SubResource("branch")
 texture_mode = 2
 joint_mode = 2
-antialiased = true
 
 [node name="To05" type="Line2D" parent="Canvas/Branches" unique_id=1477651874]
-points = PackedVector2Array(318, 3414, 320, 3397.6, 325.8, 3383.4, 334.5, 3371, 345.8, 3360, 358.8, 3350, 373.1, 3340.8, 388, 3332, 402.9, 3323.2, 417.2, 3314, 430.2, 3304, 441.5, 3293, 450.2, 3280.6, 456, 3266.4, 458, 3250)
+points = PackedVector2Array(318, 3414, 318.4, 3409.7, 319, 3403.5, 320, 3397.6, 321.5, 3392.6, 323.5, 3387.9, 325.8, 3383.4, 328.4, 3379.1, 331.3, 3375, 334.5, 3371, 338, 3367.2, 341.8, 3363.5, 345.8, 3360, 350, 3356.6, 354.3, 3353.2, 358.8, 3350, 363.4, 3346.9, 368.2, 3343.8, 373.1, 3340.8, 378, 3337.8, 383, 3334.9, 388, 3332, 393, 3329.1, 398, 3326.2, 402.9, 3323.2, 407.8, 3320.2, 412.6, 3317.1, 417.2, 3314, 421.7, 3310.8, 426, 3307.4, 430.2, 3304, 434.2, 3300.5, 438, 3296.8, 441.5, 3293, 444.7, 3289, 447.6, 3284.9, 450.2, 3280.6, 452.5, 3276.1, 454.5, 3271.4, 456, 3266.4, 457, 3260.5, 457.6, 3254.3, 458, 3250)
 width = 20.0
+default_color = Color(0.4353, 0.7176, 0.8667, 1)
 texture = SubResource("branch")
 texture_mode = 2
 joint_mode = 2
-antialiased = true
 
 [node name="To06" type="Line2D" parent="Canvas/Branches" unique_id=2095781218]
-points = PackedVector2Array(458, 3250, 456, 3233.6, 450.2, 3219.4, 441.5, 3207, 430.2, 3196, 417.2, 3186, 402.9, 3176.8, 388, 3168, 373.1, 3159.2, 358.8, 3150, 345.8, 3140, 334.5, 3129, 325.8, 3116.6, 320, 3102.4, 318, 3086)
+points = PackedVector2Array(458, 3250, 457.6, 3245.7, 457, 3239.5, 456, 3233.6, 454.5, 3228.6, 452.5, 3223.9, 450.2, 3219.4, 447.6, 3215.1, 444.7, 3211, 441.5, 3207, 438, 3203.2, 434.2, 3199.5, 430.2, 3196, 426, 3192.6, 421.7, 3189.2, 417.2, 3186, 412.6, 3182.9, 407.8, 3179.8, 402.9, 3176.8, 398, 3173.8, 393, 3170.9, 388, 3168, 383, 3165.1, 378, 3162.2, 373.1, 3159.2, 368.2, 3156.2, 363.4, 3153.1, 358.8, 3150, 354.3, 3146.8, 350, 3143.4, 345.8, 3140, 341.8, 3136.5, 338, 3132.8, 334.5, 3129, 331.3, 3125, 328.4, 3120.9, 325.8, 3116.6, 323.5, 3112.1, 321.5, 3107.4, 320, 3102.4, 319, 3096.5, 318.4, 3090.3, 318, 3086)
 width = 20.0
+default_color = Color(0.4353, 0.7176, 0.8667, 1)
 texture = SubResource("branch")
 texture_mode = 2
 joint_mode = 2
-antialiased = true
 
 [node name="To07" type="Line2D" parent="Canvas/Branches" unique_id=585791150]
-points = PackedVector2Array(318, 3086, 320, 3069.6, 325.8, 3055.4, 334.5, 3043, 345.8, 3032, 358.8, 3022, 373.1, 3012.8, 388, 3004, 402.9, 2995.2, 417.2, 2986, 430.2, 2976, 441.5, 2965, 450.2, 2952.6, 456, 2938.4, 458, 2922)
+points = PackedVector2Array(318, 3086, 318.4, 3081.7, 319, 3075.5, 320, 3069.6, 321.5, 3064.6, 323.5, 3059.9, 325.8, 3055.4, 328.4, 3051.1, 331.3, 3047, 334.5, 3043, 338, 3039.2, 341.8, 3035.5, 345.8, 3032, 350, 3028.6, 354.3, 3025.2, 358.8, 3022, 363.4, 3018.9, 368.2, 3015.8, 373.1, 3012.8, 378, 3009.8, 383, 3006.9, 388, 3004, 393, 3001.1, 398, 2998.2, 402.9, 2995.2, 407.8, 2992.2, 412.6, 2989.1, 417.2, 2986, 421.7, 2982.8, 426, 2979.4, 430.2, 2976, 434.2, 2972.5, 438, 2968.8, 441.5, 2965, 444.7, 2961, 447.6, 2956.9, 450.2, 2952.6, 452.5, 2948.1, 454.5, 2943.4, 456, 2938.4, 457, 2932.5, 457.6, 2926.3, 458, 2922)
 width = 20.0
+default_color = Color(0.4353, 0.7176, 0.8667, 1)
 texture = SubResource("branch")
 texture_mode = 2
 joint_mode = 2
-antialiased = true
 
 [node name="To08" type="Line2D" parent="Canvas/Branches" unique_id=1373231823]
-points = PackedVector2Array(458, 2922, 456, 2905.6, 450.2, 2891.4, 441.5, 2879, 430.2, 2868, 417.2, 2858, 402.9, 2848.8, 388, 2840, 373.1, 2831.2, 358.8, 2822, 345.8, 2812, 334.5, 2801, 325.8, 2788.6, 320, 2774.4, 318, 2758)
+points = PackedVector2Array(458, 2922, 457.6, 2917.7, 457, 2911.5, 456, 2905.6, 454.5, 2900.6, 452.5, 2895.9, 450.2, 2891.4, 447.6, 2887.1, 444.7, 2883, 441.5, 2879, 438, 2875.2, 434.2, 2871.5, 430.2, 2868, 426, 2864.6, 421.7, 2861.2, 417.2, 2858, 412.6, 2854.9, 407.8, 2851.8, 402.9, 2848.8, 398, 2845.8, 393, 2842.9, 388, 2840, 383, 2837.1, 378, 2834.2, 373.1, 2831.2, 368.2, 2828.2, 363.4, 2825.1, 358.8, 2822, 354.3, 2818.8, 350, 2815.4, 345.8, 2812, 341.8, 2808.5, 338, 2804.8, 334.5, 2801, 331.3, 2797, 328.4, 2792.9, 325.8, 2788.6, 323.5, 2784.1, 321.5, 2779.4, 320, 2774.4, 319, 2768.5, 318.4, 2762.3, 318, 2758)
 width = 20.0
+default_color = Color(0.4353, 0.7176, 0.8667, 1)
 texture = SubResource("branch")
 texture_mode = 2
 joint_mode = 2
-antialiased = true
 
 [node name="To09" type="Line2D" parent="Canvas/Branches" unique_id=1262346486]
-points = PackedVector2Array(318, 2758, 320, 2741.6, 325.8, 2727.4, 334.5, 2715, 345.8, 2704, 358.8, 2694, 373.1, 2684.8, 388, 2676, 402.9, 2667.2, 417.2, 2658, 430.2, 2648, 441.5, 2637, 450.2, 2624.6, 456, 2610.4, 458, 2594)
+points = PackedVector2Array(318, 2758, 318.4, 2753.7, 319, 2747.5, 320, 2741.6, 321.5, 2736.6, 323.5, 2731.9, 325.8, 2727.4, 328.4, 2723.1, 331.3, 2719, 334.5, 2715, 338, 2711.2, 341.8, 2707.5, 345.8, 2704, 350, 2700.6, 354.3, 2697.2, 358.8, 2694, 363.4, 2690.9, 368.2, 2687.8, 373.1, 2684.8, 378, 2681.8, 383, 2678.9, 388, 2676, 393, 2673.1, 398, 2670.2, 402.9, 2667.2, 407.8, 2664.2, 412.6, 2661.1, 417.2, 2658, 421.7, 2654.8, 426, 2651.4, 430.2, 2648, 434.2, 2644.5, 438, 2640.8, 441.5, 2637, 444.7, 2633, 447.6, 2628.9, 450.2, 2624.6, 452.5, 2620.1, 454.5, 2615.4, 456, 2610.4, 457, 2604.5, 457.6, 2598.3, 458, 2594)
 width = 20.0
+default_color = Color(0.9255, 0.5608, 0.6275, 1)
 texture = SubResource("branch")
 texture_mode = 2
 joint_mode = 2
-antialiased = true
 
 [node name="To10" type="Line2D" parent="Canvas/Branches" unique_id=1351004602]
-points = PackedVector2Array(458, 2594, 453, 2572.7, 438.8, 2554.2, 417.2, 2538.1, 389.4, 2523.8, 357.2, 2510.9, 321.8, 2498.9, 285, 2487.4, 248.2, 2475.9, 212.8, 2463.9, 180.6, 2451, 152.8, 2436.7, 131.2, 2420.6, 117, 2402.1, 112, 2380.8)
+points = PackedVector2Array(458, 2594, 457, 2588.4, 455.5, 2580.4, 453, 2572.7, 449.2, 2566.2, 444.4, 2560.1, 438.8, 2554.2, 432.4, 2548.6, 425.1, 2543.2, 417.2, 2538.1, 408.6, 2533.1, 399.2, 2528.4, 389.4, 2523.8, 379.1, 2519.4, 368.3, 2515.1, 357.2, 2510.9, 345.7, 2506.8, 333.8, 2502.8, 321.8, 2498.9, 309.6, 2495, 297.3, 2491.2, 285, 2487.4, 272.7, 2483.6, 260.4, 2479.8, 248.2, 2475.9, 236.2, 2472, 224.3, 2468, 212.8, 2463.9, 201.7, 2459.7, 190.9, 2455.4, 180.6, 2451, 170.8, 2446.4, 161.4, 2441.7, 152.8, 2436.7, 144.9, 2431.6, 137.6, 2426.2, 131.2, 2420.6, 125.6, 2414.7, 120.8, 2408.6, 117, 2402.1, 114.5, 2394.4, 113, 2386.4, 112, 2380.8)
 width = 20.0
+default_color = Color(0.9255, 0.5608, 0.6275, 1)
 texture = SubResource("branch")
 texture_mode = 2
 joint_mode = 2
-antialiased = true
 
 [node name="To11" type="Line2D" parent="Canvas/Branches" unique_id=29329712]
-points = PackedVector2Array(112, 2380.8, 112.2, 2364.4, 113, 2350.2, 114.1, 2337.8, 115.6, 2326.8, 117.2, 2316.8, 119.1, 2307.6, 121, 2298.8, 122.9, 2290, 124.8, 2280.8, 126.4, 2270.8, 127.9, 2259.8, 129, 2247.4, 129.8, 2233.2, 130, 2216.8)
+points = PackedVector2Array(112, 2380.8, 112, 2376.5, 112.1, 2370.3, 112.2, 2364.4, 112.4, 2359.4, 112.7, 2354.7, 113, 2350.2, 113.3, 2345.9, 113.7, 2341.8, 114.1, 2337.8, 114.6, 2334, 115.1, 2330.3, 115.6, 2326.8, 116.1, 2323.4, 116.6, 2320, 117.2, 2316.8, 117.8, 2313.7, 118.5, 2310.6, 119.1, 2307.6, 119.7, 2304.6, 120.4, 2301.7, 121, 2298.8, 121.6, 2295.9, 122.3, 2293, 122.9, 2290, 123.5, 2287, 124.2, 2283.9, 124.8, 2280.8, 125.4, 2277.6, 125.9, 2274.2, 126.4, 2270.8, 126.9, 2267.3, 127.4, 2263.6, 127.9, 2259.8, 128.3, 2255.8, 128.7, 2251.7, 129, 2247.4, 129.3, 2242.9, 129.6, 2238.2, 129.8, 2233.2, 129.9, 2227.3, 130, 2221.1, 130, 2216.8)
 width = 20.0
+default_color = Color(0.9255, 0.5608, 0.6275, 1)
 texture = SubResource("branch")
 texture_mode = 2
 joint_mode = 2
-antialiased = true
 
 [node name="To12" type="Line2D" parent="Canvas/Branches" unique_id=310760661]
-points = PackedVector2Array(130, 2216.8, 129.7, 2200.4, 129, 2186.2, 127.9, 2173.8, 126.4, 2162.8, 124.7, 2152.8, 122.9, 2143.6, 121, 2134.8, 119.1, 2126, 117.3, 2116.8, 115.6, 2106.8, 114.1, 2095.8, 113, 2083.4, 112.3, 2069.2, 112, 2052.8)
+points = PackedVector2Array(130, 2216.8, 129.9, 2212.5, 129.8, 2206.3, 129.7, 2200.4, 129.5, 2195.4, 129.3, 2190.7, 129, 2186.2, 128.7, 2181.9, 128.3, 2177.8, 127.9, 2173.8, 127.4, 2170, 126.9, 2166.3, 126.4, 2162.8, 125.9, 2159.4, 125.3, 2156, 124.7, 2152.8, 124.1, 2149.7, 123.5, 2146.6, 122.9, 2143.6, 122.3, 2140.6, 121.6, 2137.7, 121, 2134.8, 120.4, 2131.9, 119.7, 2129, 119.1, 2126, 118.5, 2123, 117.9, 2119.9, 117.3, 2116.8, 116.7, 2113.6, 116.1, 2110.2, 115.6, 2106.8, 115.1, 2103.3, 114.6, 2099.6, 114.1, 2095.8, 113.7, 2091.8, 113.3, 2087.7, 113, 2083.4, 112.7, 2078.9, 112.5, 2074.2, 112.3, 2069.2, 112.2, 2063.3, 112.1, 2057.1, 112, 2052.8)
 width = 20.0
+default_color = Color(0.9255, 0.5608, 0.6275, 1)
 texture = SubResource("branch")
 texture_mode = 2
 joint_mode = 2
-antialiased = true
 
 [node name="To13" type="Line2D" parent="Canvas/Branches" unique_id=2062821175]
-points = PackedVector2Array(112, 2052.8, 112.2, 2036.4, 112.7, 2022.2, 113.6, 2009.8, 114.8, 1998.8, 116.1, 1988.8, 117.5, 1979.6, 119, 1970.8, 120.5, 1962, 121.9, 1952.8, 123.2, 1942.8, 124.4, 1931.8, 125.3, 1919.4, 125.8, 1905.2, 126, 1888.8)
+points = PackedVector2Array(112, 2052.8, 112, 2048.5, 112.1, 2042.3, 112.2, 2036.4, 112.3, 2031.4, 112.5, 2026.7, 112.7, 2022.2, 113, 2017.9, 113.3, 2013.8, 113.6, 2009.8, 114, 2006, 114.4, 2002.3, 114.8, 1998.8, 115.2, 1995.4, 115.7, 1992, 116.1, 1988.8, 116.6, 1985.7, 117, 1982.6, 117.5, 1979.6, 118, 1976.6, 118.5, 1973.7, 119, 1970.8, 119.5, 1967.9, 120, 1965, 120.5, 1962, 121, 1959, 121.4, 1955.9, 121.9, 1952.8, 122.3, 1949.6, 122.8, 1946.2, 123.2, 1942.8, 123.6, 1939.3, 124, 1935.6, 124.4, 1931.8, 124.7, 1927.8, 125, 1923.7, 125.3, 1919.4, 125.5, 1914.9, 125.7, 1910.2, 125.8, 1905.2, 125.9, 1899.3, 126, 1893.1, 126, 1888.8)
 width = 20.0
+default_color = Color(0.9255, 0.5608, 0.6275, 1)
 texture = SubResource("branch")
 texture_mode = 2
 joint_mode = 2
-antialiased = true
 
 [node name="To14" type="Line2D" parent="Canvas/Branches" unique_id=1602902464]
-points = PackedVector2Array(458, 2594, 456, 2561.2, 450.2, 2532.8, 441.5, 2507.9, 430.2, 2485.9, 417.2, 2466.1, 402.9, 2447.7, 388, 2430, 373.1, 2412.3, 358.8, 2393.9, 345.8, 2374.1, 334.5, 2352.1, 325.8, 2327.2, 320, 2298.8, 318, 2266)
+points = PackedVector2Array(458, 2594, 457.6, 2585.3, 457, 2573, 456, 2561.2, 454.5, 2551.3, 452.5, 2541.8, 450.2, 2532.8, 447.6, 2524.1, 444.7, 2515.9, 441.5, 2507.9, 438, 2500.3, 434.2, 2493, 430.2, 2485.9, 426, 2479.1, 421.7, 2472.5, 417.2, 2466.1, 412.6, 2459.8, 407.8, 2453.7, 402.9, 2447.7, 398, 2441.7, 393, 2435.9, 388, 2430, 383, 2424.1, 378, 2418.3, 373.1, 2412.3, 368.2, 2406.3, 363.4, 2400.2, 358.8, 2393.9, 354.3, 2387.5, 350, 2380.9, 345.8, 2374.1, 341.8, 2367, 338, 2359.7, 334.5, 2352.1, 331.3, 2344.1, 328.4, 2335.9, 325.8, 2327.2, 323.5, 2318.2, 321.5, 2308.7, 320, 2298.8, 319, 2287, 318.4, 2274.7, 318, 2266)
 width = 20.0
+default_color = Color(0.949, 0.6, 0.3608, 1)
 texture = SubResource("branch")
 texture_mode = 2
 joint_mode = 2
-antialiased = true
 
 [node name="To15" type="Line2D" parent="Canvas/Branches" unique_id=1859603868]
-points = PackedVector2Array(318, 2266, 323, 2249.6, 336.8, 2235.4, 358.1, 2223, 385.4, 2212, 417.1, 2202, 451.8, 2192.8, 488, 2184, 524.2, 2175.2, 558.9, 2166, 590.6, 2156, 617.9, 2145, 639.2, 2132.6, 653, 2118.4, 658, 2102)
+points = PackedVector2Array(318, 2266, 319, 2261.7, 320.5, 2255.5, 323, 2249.6, 326.7, 2244.6, 331.3, 2239.9, 336.8, 2235.4, 343.1, 2231.1, 350.3, 2227, 358.1, 2223, 366.6, 2219.2, 375.8, 2215.5, 385.4, 2212, 395.5, 2208.6, 406.1, 2205.2, 417.1, 2202, 428.4, 2198.9, 440, 2195.8, 451.8, 2192.8, 463.8, 2189.8, 475.9, 2186.9, 488, 2184, 500.1, 2181.1, 512.2, 2178.2, 524.2, 2175.2, 536, 2172.2, 547.6, 2169.1, 558.9, 2166, 569.9, 2162.8, 580.5, 2159.4, 590.6, 2156, 600.2, 2152.5, 609.4, 2148.8, 617.9, 2145, 625.7, 2141, 632.9, 2136.9, 639.2, 2132.6, 644.7, 2128.1, 649.3, 2123.4, 653, 2118.4, 655.5, 2112.5, 657, 2106.3, 658, 2102)
 width = 20.0
+default_color = Color(0.949, 0.6, 0.3608, 1)
 texture = SubResource("branch")
 texture_mode = 2
 joint_mode = 2
-antialiased = true
 
 [node name="To16" type="Line2D" parent="Canvas/Branches" unique_id=1351836162]
-points = PackedVector2Array(658, 2102, 657.7, 2085.6, 656.9, 2071.4, 655.6, 2059, 654, 2048, 652.2, 2038, 650.1, 2028.8, 648, 2020, 645.9, 2011.2, 643.8, 2002, 642, 1992, 640.4, 1981, 639.1, 1968.6, 638.3, 1954.4, 638, 1938)
+points = PackedVector2Array(658, 2102, 657.9, 2097.7, 657.8, 2091.5, 657.7, 2085.6, 657.5, 2080.6, 657.2, 2075.9, 656.9, 2071.4, 656.5, 2067.1, 656.1, 2063, 655.6, 2059, 655.1, 2055.2, 654.6, 2051.5, 654, 2048, 653.4, 2044.6, 652.8, 2041.2, 652.2, 2038, 651.5, 2034.9, 650.8, 2031.8, 650.1, 2028.8, 649.4, 2025.8, 648.7, 2022.9, 648, 2020, 647.3, 2017.1, 646.6, 2014.2, 645.9, 2011.2, 645.2, 2008.2, 644.5, 2005.1, 643.8, 2002, 643.2, 1998.8, 642.6, 1995.4, 642, 1992, 641.4, 1988.5, 640.9, 1984.8, 640.4, 1981, 639.9, 1977, 639.5, 1972.9, 639.1, 1968.6, 638.8, 1964.1, 638.5, 1959.4, 638.3, 1954.4, 638.2, 1948.5, 638.1, 1942.3, 638, 1938)
 width = 20.0
+default_color = Color(0.949, 0.6, 0.3608, 1)
 texture = SubResource("branch")
 texture_mode = 2
 joint_mode = 2
-antialiased = true
 
 [node name="To17" type="Line2D" parent="Canvas/Branches" unique_id=1641834067]
-points = PackedVector2Array(638, 1938, 638.3, 1921.6, 639.3, 1907.4, 640.8, 1895, 642.8, 1884, 645, 1874, 647.4, 1864.8, 650, 1856, 652.6, 1847.2, 655, 1838, 657.2, 1828, 659.2, 1817, 660.7, 1804.6, 661.7, 1790.4, 662, 1774)
+points = PackedVector2Array(638, 1938, 638.1, 1933.7, 638.1, 1927.5, 638.3, 1921.6, 638.6, 1916.6, 638.9, 1911.9, 639.3, 1907.4, 639.7, 1903.1, 640.2, 1899, 640.8, 1895, 641.4, 1891.2, 642.1, 1887.5, 642.8, 1884, 643.5, 1880.6, 644.2, 1877.2, 645, 1874, 645.8, 1870.9, 646.6, 1867.8, 647.4, 1864.8, 648.3, 1861.8, 649.1, 1858.9, 650, 1856, 650.9, 1853.1, 651.7, 1850.2, 652.6, 1847.2, 653.4, 1844.2, 654.2, 1841.1, 655, 1838, 655.8, 1834.8, 656.5, 1831.4, 657.2, 1828, 657.9, 1824.5, 658.6, 1820.8, 659.2, 1817, 659.8, 1813, 660.3, 1808.9, 660.7, 1804.6, 661.1, 1800.1, 661.4, 1795.4, 661.7, 1790.4, 661.9, 1784.5, 661.9, 1778.3, 662, 1774)
 width = 20.0
+default_color = Color(0.949, 0.6, 0.3608, 1)
 texture = SubResource("branch")
 texture_mode = 2
 joint_mode = 2
-antialiased = true
 
 [node name="To18" type="Line2D" parent="Canvas/Branches" unique_id=276957623]
-points = PackedVector2Array(318, 2266, 320, 2216.9, 325.8, 2174.2, 334.5, 2136.9, 345.8, 2103.9, 358.8, 2074.1, 373.1, 2046.5, 388, 2020, 402.9, 1993.5, 417.2, 1965.9, 430.2, 1936.1, 441.5, 1903.1, 450.2, 1865.8, 456, 1823.1, 458, 1774)
+points = PackedVector2Array(318, 2266, 318.4, 2253, 319, 2234.6, 320, 2216.9, 321.5, 2202, 323.5, 2187.8, 325.8, 2174.2, 328.4, 2161.2, 331.3, 2148.8, 334.5, 2136.9, 338, 2125.5, 341.8, 2114.5, 345.8, 2103.9, 350, 2093.6, 354.3, 2083.8, 358.8, 2074.1, 363.4, 2064.7, 368.2, 2055.5, 373.1, 2046.5, 378, 2037.6, 383, 2028.8, 388, 2020, 393, 2011.2, 398, 2002.4, 402.9, 1993.5, 407.8, 1984.5, 412.6, 1975.3, 417.2, 1965.9, 421.7, 1956.2, 426, 1946.4, 430.2, 1936.1, 434.2, 1925.5, 438, 1914.5, 441.5, 1903.1, 444.7, 1891.2, 447.6, 1878.8, 450.2, 1865.8, 452.5, 1852.2, 454.5, 1838, 456, 1823.1, 457, 1805.4, 457.6, 1787, 458, 1774)
 width = 20.0
+default_color = Color(0.4353, 0.8275, 0.7529, 1)
 texture = SubResource("branch")
 texture_mode = 2
 joint_mode = 2
-antialiased = true
 
 [node name="To19" type="Line2D" parent="Canvas/Branches" unique_id=87113340]
-points = PackedVector2Array(458, 1774, 453, 1752.7, 438.8, 1734.2, 417.2, 1718.1, 389.4, 1703.8, 357.2, 1690.9, 321.8, 1678.9, 285, 1667.4, 248.2, 1655.9, 212.8, 1643.9, 180.6, 1631, 152.8, 1616.7, 131.2, 1600.6, 117, 1582.1, 112, 1560.8)
+points = PackedVector2Array(458, 1774, 457, 1768.4, 455.5, 1760.4, 453, 1752.7, 449.2, 1746.2, 444.4, 1740.1, 438.8, 1734.2, 432.4, 1728.6, 425.1, 1723.2, 417.2, 1718.1, 408.6, 1713.1, 399.2, 1708.4, 389.4, 1703.8, 379.1, 1699.4, 368.3, 1695.1, 357.2, 1690.9, 345.7, 1686.8, 333.8, 1682.8, 321.8, 1678.9, 309.6, 1675, 297.3, 1671.2, 285, 1667.4, 272.7, 1663.6, 260.4, 1659.8, 248.2, 1655.9, 236.2, 1652, 224.3, 1648, 212.8, 1643.9, 201.7, 1639.7, 190.9, 1635.4, 180.6, 1631, 170.8, 1626.4, 161.4, 1621.7, 152.8, 1616.7, 144.9, 1611.6, 137.6, 1606.2, 131.2, 1600.6, 125.6, 1594.7, 120.8, 1588.6, 117, 1582.1, 114.5, 1574.4, 113, 1566.4, 112, 1560.8)
 width = 20.0
+default_color = Color(0.4353, 0.8275, 0.7529, 1)
 texture = SubResource("branch")
 texture_mode = 2
 joint_mode = 2
-antialiased = true
 
 [node name="To20" type="Line2D" parent="Canvas/Branches" unique_id=1209944186]
-points = PackedVector2Array(112, 1560.8, 112.2, 1544.4, 113, 1530.2, 114.1, 1517.8, 115.6, 1506.8, 117.2, 1496.8, 119.1, 1487.6, 121, 1478.8, 122.9, 1470, 124.8, 1460.8, 126.4, 1450.8, 127.9, 1439.8, 129, 1427.4, 129.8, 1413.2, 130, 1396.8)
+points = PackedVector2Array(112, 1560.8, 112, 1556.5, 112.1, 1550.3, 112.2, 1544.4, 112.4, 1539.4, 112.7, 1534.7, 113, 1530.2, 113.3, 1525.9, 113.7, 1521.8, 114.1, 1517.8, 114.6, 1514, 115.1, 1510.3, 115.6, 1506.8, 116.1, 1503.4, 116.6, 1500, 117.2, 1496.8, 117.8, 1493.7, 118.5, 1490.6, 119.1, 1487.6, 119.7, 1484.6, 120.4, 1481.7, 121, 1478.8, 121.6, 1475.9, 122.3, 1473, 122.9, 1470, 123.5, 1467, 124.2, 1463.9, 124.8, 1460.8, 125.4, 1457.6, 125.9, 1454.2, 126.4, 1450.8, 126.9, 1447.3, 127.4, 1443.6, 127.9, 1439.8, 128.3, 1435.8, 128.7, 1431.7, 129, 1427.4, 129.3, 1422.9, 129.6, 1418.2, 129.8, 1413.2, 129.9, 1407.3, 130, 1401.1, 130, 1396.8)
 width = 20.0
+default_color = Color(0.4353, 0.8275, 0.7529, 1)
 texture = SubResource("branch")
 texture_mode = 2
 joint_mode = 2
-antialiased = true
 
 [node name="To21" type="Line2D" parent="Canvas/Branches" unique_id=865085202]
-points = PackedVector2Array(130, 1396.8, 129.7, 1380.4, 129, 1366.2, 127.9, 1353.8, 126.4, 1342.8, 124.7, 1332.8, 122.9, 1323.6, 121, 1314.8, 119.1, 1306, 117.3, 1296.8, 115.6, 1286.8, 114.1, 1275.8, 113, 1263.4, 112.3, 1249.2, 112, 1232.8)
+points = PackedVector2Array(130, 1396.8, 129.9, 1392.5, 129.8, 1386.3, 129.7, 1380.4, 129.5, 1375.4, 129.3, 1370.7, 129, 1366.2, 128.7, 1361.9, 128.3, 1357.8, 127.9, 1353.8, 127.4, 1350, 126.9, 1346.3, 126.4, 1342.8, 125.9, 1339.4, 125.3, 1336, 124.7, 1332.8, 124.1, 1329.7, 123.5, 1326.6, 122.9, 1323.6, 122.3, 1320.6, 121.6, 1317.7, 121, 1314.8, 120.4, 1311.9, 119.7, 1309, 119.1, 1306, 118.5, 1303, 117.9, 1299.9, 117.3, 1296.8, 116.7, 1293.6, 116.1, 1290.2, 115.6, 1286.8, 115.1, 1283.3, 114.6, 1279.6, 114.1, 1275.8, 113.7, 1271.8, 113.3, 1267.7, 113, 1263.4, 112.7, 1258.9, 112.5, 1254.2, 112.3, 1249.2, 112.2, 1243.3, 112.1, 1237.1, 112, 1232.8)
 width = 20.0
+default_color = Color(0.4353, 0.8275, 0.7529, 1)
 texture = SubResource("branch")
 texture_mode = 2
 joint_mode = 2
-antialiased = true
 
 [node name="To22" type="Line2D" parent="Canvas/Branches" unique_id=1902299633]
-points = PackedVector2Array(112, 1232.8, 112.3, 1216.4, 112.8, 1202.2, 113.9, 1189.8, 115.2, 1178.8, 116.7, 1168.8, 118.3, 1159.6, 120, 1150.8, 121.7, 1142, 123.3, 1132.8, 124.8, 1122.8, 126.1, 1111.8, 127.2, 1099.4, 127.7, 1085.2, 128, 1068.8)
+points = PackedVector2Array(112, 1232.8, 112.1, 1228.5, 112.2, 1222.3, 112.3, 1216.4, 112.4, 1211.4, 112.6, 1206.7, 112.8, 1202.2, 113.1, 1197.9, 113.5, 1193.8, 113.9, 1189.8, 114.3, 1186, 114.7, 1182.3, 115.2, 1178.8, 115.7, 1175.4, 116.2, 1172, 116.7, 1168.8, 117.2, 1165.7, 117.8, 1162.6, 118.3, 1159.6, 118.9, 1156.6, 119.4, 1153.7, 120, 1150.8, 120.6, 1147.9, 121.1, 1145, 121.7, 1142, 122.2, 1139, 122.8, 1135.9, 123.3, 1132.8, 123.8, 1129.6, 124.3, 1126.2, 124.8, 1122.8, 125.3, 1119.3, 125.7, 1115.6, 126.1, 1111.8, 126.5, 1107.8, 126.9, 1103.7, 127.2, 1099.4, 127.4, 1094.9, 127.6, 1090.2, 127.7, 1085.2, 127.8, 1079.3, 127.9, 1073.1, 128, 1068.8)
 width = 20.0
+default_color = Color(0.4353, 0.8275, 0.7529, 1)
 texture = SubResource("branch")
 texture_mode = 2
 joint_mode = 2
-antialiased = true
 
 [node name="To23" type="Line2D" parent="Canvas/Branches" unique_id=2073938353]
-points = PackedVector2Array(128, 1068.8, 127.8, 1052.4, 127.1, 1038.2, 126.1, 1025.8, 124.8, 1014.8, 123.3, 1004.8, 121.7, 995.6, 120, 986.8, 118.3, 978, 116.7, 968.8, 115.2, 958.8, 113.9, 947.8, 112.9, 935.4, 112.2, 921.2, 112, 904.8)
+points = PackedVector2Array(128, 1068.8, 128, 1064.5, 127.9, 1058.3, 127.8, 1052.4, 127.6, 1047.4, 127.4, 1042.7, 127.1, 1038.2, 126.8, 1033.9, 126.5, 1029.8, 126.1, 1025.8, 125.7, 1022, 125.3, 1018.3, 124.8, 1014.8, 124.3, 1011.4, 123.8, 1008, 123.3, 1004.8, 122.8, 1001.7, 122.2, 998.6, 121.7, 995.6, 121.1, 992.6, 120.6, 989.7, 120, 986.8, 119.4, 983.9, 118.9, 981, 118.3, 978, 117.8, 975, 117.2, 971.9, 116.7, 968.8, 116.2, 965.6, 115.7, 962.2, 115.2, 958.8, 114.7, 955.3, 114.3, 951.6, 113.9, 947.8, 113.5, 943.8, 113.2, 939.7, 112.9, 935.4, 112.6, 930.9, 112.4, 926.2, 112.2, 921.2, 112.1, 915.3, 112, 909.1, 112, 904.8)
 width = 20.0
+default_color = Color(0.4353, 0.8275, 0.7529, 1)
 texture = SubResource("branch")
 texture_mode = 2
 joint_mode = 2
-antialiased = true
 
 [node name="To24" type="Line2D" parent="Canvas/Branches" unique_id=395576987]
-points = PackedVector2Array(112, 904.8, 112.2, 888.4, 112.7, 874.2, 113.5, 861.8, 114.4, 850.8, 115.5, 840.8, 116.8, 831.6, 118, 822.8, 119.2, 814, 120.5, 804.8, 121.6, 794.8, 122.5, 783.8, 123.3, 771.4, 123.8, 757.2, 124, 740.8)
+points = PackedVector2Array(112, 904.8, 112, 900.5, 112.1, 894.3, 112.2, 888.4, 112.3, 883.4, 112.5, 878.7, 112.7, 874.2, 112.9, 869.9, 113.2, 865.8, 113.5, 861.8, 113.8, 858, 114.1, 854.3, 114.4, 850.8, 114.7, 847.4, 115.1, 844, 115.5, 840.8, 115.9, 837.7, 116.4, 834.6, 116.8, 831.6, 117.2, 828.6, 117.6, 825.7, 118, 822.8, 118.4, 819.9, 118.8, 817, 119.2, 814, 119.6, 811, 120.1, 807.9, 120.5, 804.8, 120.9, 801.6, 121.3, 798.2, 121.6, 794.8, 121.9, 791.3, 122.2, 787.6, 122.5, 783.8, 122.8, 779.8, 123.1, 775.7, 123.3, 771.4, 123.5, 766.9, 123.7, 762.2, 123.8, 757.2, 123.9, 751.3, 124, 745.1, 124, 740.8)
 width = 20.0
+default_color = Color(0.4353, 0.8275, 0.7529, 1)
 texture = SubResource("branch")
 texture_mode = 2
 joint_mode = 2
-antialiased = true
 
 [node name="To25" type="Line2D" parent="Canvas/Branches" unique_id=77296039]
-points = PackedVector2Array(458, 1774, 457.2, 1724.9, 455, 1682.2, 451.5, 1644.9, 447.1, 1611.9, 442, 1582.1, 436.4, 1554.5, 430.5, 1528, 424.6, 1501.5, 419, 1473.9, 413.9, 1444.1, 409.5, 1411.1, 406, 1373.8, 403.8, 1331.1, 403, 1282)
+points = PackedVector2Array(458, 1774, 457.8, 1761, 457.6, 1742.6, 457.2, 1724.9, 456.6, 1710, 455.9, 1695.8, 455, 1682.2, 454, 1669.2, 452.8, 1656.8, 451.5, 1644.9, 450.1, 1633.5, 448.7, 1622.5, 447.1, 1611.9, 445.5, 1601.6, 443.8, 1591.8, 442, 1582.1, 440.2, 1572.7, 438.3, 1563.5, 436.4, 1554.5, 434.5, 1545.6, 432.5, 1536.8, 430.5, 1528, 428.5, 1519.2, 426.5, 1510.4, 424.6, 1501.5, 422.7, 1492.5, 420.8, 1483.3, 419, 1473.9, 417.2, 1464.2, 415.5, 1454.4, 413.9, 1444.1, 412.3, 1433.5, 410.9, 1422.5, 409.5, 1411.1, 408.2, 1399.2, 407, 1386.8, 406, 1373.8, 405.1, 1360.2, 404.4, 1346, 403.8, 1331.1, 403.4, 1313.4, 403.2, 1295, 403, 1282)
 width = 20.0
+default_color = Color(0.4353, 0.8275, 0.7529, 1)
 texture = SubResource("branch")
 texture_mode = 2
 joint_mode = 2
-antialiased = true
 
 [node name="To26" type="Line2D" parent="Canvas/Branches" unique_id=1503978349]
-points = PackedVector2Array(403, 1282, 401.8, 1232.9, 398.3, 1190.2, 393, 1152.9, 386.1, 1119.9, 378.2, 1090.1, 369.5, 1062.5, 360.5, 1036, 351.5, 1009.5, 342.8, 981.9, 334.9, 952.1, 328, 919.1, 322.7, 881.8, 319.2, 839.1, 318, 790)
+points = PackedVector2Array(403, 1282, 402.8, 1269, 402.4, 1250.6, 401.8, 1232.9, 400.9, 1218, 399.7, 1203.8, 398.3, 1190.2, 396.7, 1177.2, 395, 1164.8, 393, 1152.9, 390.9, 1141.5, 388.5, 1130.5, 386.1, 1119.9, 383.6, 1109.6, 380.9, 1099.8, 378.2, 1090.1, 375.4, 1080.7, 372.5, 1071.5, 369.5, 1062.5, 366.5, 1053.6, 363.5, 1044.8, 360.5, 1036, 357.5, 1027.2, 354.5, 1018.4, 351.5, 1009.5, 348.5, 1000.5, 345.6, 991.3, 342.8, 981.9, 340.1, 972.2, 337.4, 962.4, 334.9, 952.1, 332.5, 941.5, 330.1, 930.5, 328, 919.1, 326, 907.2, 324.3, 894.8, 322.7, 881.8, 321.3, 868.2, 320.1, 854, 319.2, 839.1, 318.6, 821.4, 318.2, 803, 318, 790)
 width = 20.0
+default_color = Color(0.7255, 0.6275, 0.9255, 1)
 texture = SubResource("branch")
 texture_mode = 2
 joint_mode = 2
-antialiased = true
 
 [node name="To27" type="Line2D" parent="Canvas/Branches" unique_id=150232011]
-points = PackedVector2Array(318, 790, 323, 773.6, 336.8, 759.4, 358.1, 747, 385.4, 736, 417.1, 726, 451.8, 716.8, 488, 708, 524.2, 699.2, 558.9, 690, 590.6, 680, 617.9, 669, 639.2, 656.6, 653, 642.4, 658, 626)
+points = PackedVector2Array(318, 790, 319, 785.7, 320.5, 779.5, 323, 773.6, 326.7, 768.6, 331.3, 763.9, 336.8, 759.4, 343.1, 755.1, 350.3, 751, 358.1, 747, 366.6, 743.2, 375.8, 739.5, 385.4, 736, 395.5, 732.6, 406.1, 729.2, 417.1, 726, 428.4, 722.9, 440, 719.8, 451.8, 716.8, 463.8, 713.8, 475.9, 710.9, 488, 708, 500.1, 705.1, 512.2, 702.2, 524.2, 699.2, 536, 696.2, 547.6, 693.1, 558.9, 690, 569.9, 686.8, 580.5, 683.4, 590.6, 680, 600.2, 676.5, 609.4, 672.8, 617.9, 669, 625.7, 665, 632.9, 660.9, 639.2, 656.6, 644.7, 652.1, 649.3, 647.4, 653, 642.4, 655.5, 636.5, 657, 630.3, 658, 626)
 width = 20.0
+default_color = Color(0.7255, 0.6275, 0.9255, 1)
 texture = SubResource("branch")
 texture_mode = 2
 joint_mode = 2
-antialiased = true
 
 [node name="To28" type="Line2D" parent="Canvas/Branches" unique_id=181162127]
-points = PackedVector2Array(318, 790, 320, 757.2, 325.8, 728.8, 334.5, 703.9, 345.8, 681.9, 358.8, 662.1, 373.1, 643.7, 388, 626, 402.9, 608.3, 417.2, 589.9, 430.2, 570.1, 441.5, 548.1, 450.2, 523.2, 456, 494.8, 458, 462)
+points = PackedVector2Array(318, 790, 318.4, 781.3, 319, 769, 320, 757.2, 321.5, 747.3, 323.5, 737.8, 325.8, 728.8, 328.4, 720.1, 331.3, 711.9, 334.5, 703.9, 338, 696.3, 341.8, 689, 345.8, 681.9, 350, 675.1, 354.3, 668.5, 358.8, 662.1, 363.4, 655.8, 368.2, 649.7, 373.1, 643.7, 378, 637.7, 383, 631.9, 388, 626, 393, 620.1, 398, 614.3, 402.9, 608.3, 407.8, 602.3, 412.6, 596.2, 417.2, 589.9, 421.7, 583.5, 426, 576.9, 430.2, 570.1, 434.2, 563, 438, 555.7, 441.5, 548.1, 444.7, 540.1, 447.6, 531.9, 450.2, 523.2, 452.5, 514.2, 454.5, 504.7, 456, 494.8, 457, 483, 457.6, 470.7, 458, 462)
 width = 20.0
+default_color = Color(0.7255, 0.6275, 0.9255, 1)
 texture = SubResource("branch")
 texture_mode = 2
 joint_mode = 2
-antialiased = true
 
 [node name="To29" type="Line2D" parent="Canvas/Branches" unique_id=1104514293]
-points = PackedVector2Array(458, 462, 456, 445.6, 450.2, 431.4, 441.5, 419, 430.2, 408, 417.2, 398, 402.9, 388.8, 388, 380, 373.1, 371.2, 358.8, 362, 345.8, 352, 334.5, 341, 325.8, 328.6, 320, 314.4, 318, 298)
+points = PackedVector2Array(458, 462, 457.6, 457.7, 457, 451.5, 456, 445.6, 454.5, 440.6, 452.5, 435.9, 450.2, 431.4, 447.6, 427.1, 444.7, 423, 441.5, 419, 438, 415.2, 434.2, 411.5, 430.2, 408, 426, 404.6, 421.7, 401.2, 417.2, 398, 412.6, 394.9, 407.8, 391.8, 402.9, 388.8, 398, 385.8, 393, 382.9, 388, 380, 383, 377.1, 378, 374.2, 373.1, 371.2, 368.2, 368.2, 363.4, 365.1, 358.8, 362, 354.3, 358.8, 350, 355.4, 345.8, 352, 341.8, 348.5, 338, 344.8, 334.5, 341, 331.3, 337, 328.4, 332.9, 325.8, 328.6, 323.5, 324.1, 321.5, 319.4, 320, 314.4, 319, 308.5, 318.4, 302.3, 318, 298)
 width = 20.0
+default_color = Color(0.7255, 0.6275, 0.9255, 1)
 texture = SubResource("branch")
 texture_mode = 2
 joint_mode = 2
-antialiased = true
 
 [node name="To30" type="Line2D" parent="Canvas/Branches" unique_id=956586562]
-points = PackedVector2Array(318, 298, 319, 281.6, 321.9, 267.4, 326.3, 255, 331.9, 244, 338.4, 234, 345.6, 224.8, 353, 216, 360.4, 207.2, 367.6, 198, 374.1, 188, 379.7, 177, 384.1, 164.6, 387, 150.4, 388, 134)
+points = PackedVector2Array(318, 298, 318.2, 293.7, 318.5, 287.5, 319, 281.6, 319.8, 276.6, 320.8, 271.9, 321.9, 267.4, 323.2, 263.1, 324.7, 259, 326.3, 255, 328, 251.2, 329.9, 247.5, 331.9, 244, 334, 240.6, 336.1, 237.2, 338.4, 234, 340.7, 230.9, 343.2, 227.8, 345.6, 224.8, 348.1, 221.8, 350.5, 218.9, 353, 216, 355.5, 213.1, 357.9, 210.2, 360.4, 207.2, 362.8, 204.2, 365.3, 201.1, 367.6, 198, 369.9, 194.8, 372, 191.4, 374.1, 188, 376.1, 184.5, 378, 180.8, 379.7, 177, 381.3, 173, 382.8, 168.9, 384.1, 164.6, 385.2, 160.1, 386.2, 155.4, 387, 150.4, 387.5, 144.5, 387.8, 138.3, 388, 134)
 width = 20.0
+default_color = Color(0.7255, 0.6275, 0.9255, 1)
 texture = SubResource("branch")
 texture_mode = 2
 joint_mode = 2
-antialiased = true
+
+[node name="LobbyBacking" type="Panel" parent="Canvas"]
+self_modulate = Color(0.6644, 0.5011, 0.3486, 1)
+layout_mode = 0
+offset_left = 348.0
+offset_top = 4030.0
+offset_right = 428.0
+offset_bottom = 4110.0
+mouse_filter = 2
+theme_type_variation = &"FloorBacking"
 
 [node name="Lobby" type="TextureRect" parent="Canvas" unique_id=1982743536]
+modulate = Color(1, 1, 1, 0.4)
 self_modulate = Color(0.74, 0.7, 0.64, 1)
 layout_mode = 0
 offset_left = 342.0
@@ -301,39 +990,36 @@ mouse_filter = 2
 texture = ExtResource("lobby")
 expand_mode = 1
 
-[node name="Plate" type="PanelContainer" parent="Canvas/Lobby" unique_id=66188446]
+[node name="Text" type="Label" parent="Canvas/Lobby"]
 layout_mode = 0
-offset_left = -2.0
+offset_left = -14.0
 offset_top = 94.0
-offset_right = 94.0
+offset_right = 106.0
 offset_bottom = 122.0
-mouse_filter = 2
-theme_type_variation = &"HubPlate"
-
-[node name="Text" type="Label" parent="Canvas/Lobby/Plate" unique_id=908447342]
-layout_mode = 2
-theme_type_variation = &"HubPlateText"
+theme_type_variation = &"LobbyText"
 text = "LOBBY"
 horizontal_alignment = 1
 
-[node name="SelectionRing" type="Control" parent="Canvas" unique_id=1417217489]
+[node name="SelectionGlow" type="Control" parent="Canvas" unique_id=1417217489]
 unique_name_in_owner = true
 layout_mode = 0
 mouse_filter = 2
 
-[node name="Picture" type="TextureRect" parent="Canvas/SelectionRing"]
+[node name="Picture" type="TextureRect" parent="Canvas/SelectionGlow"]
+material = SubResource("light")
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -8.0
-offset_top = -8.0
-offset_right = 8.0
-offset_bottom = 8.0
+offset_left = -40.0
+offset_top = -40.0
+offset_right = 40.0
+offset_bottom = 40.0
 grow_horizontal = 2
 grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
 mouse_filter = 2
-texture = ExtResource("ring")
+texture = SubResource("glow")
 expand_mode = 1
 
 [node name="Floors" type="Control" parent="Canvas" unique_id=1295256505]
@@ -347,6 +1033,7 @@ offset_left = 422.0
 offset_top = 3870.0
 offset_right = 494.0
 offset_bottom = 3942.0
+topic_color = Color(0.4353, 0.7176, 0.8667, 1)
 
 [node name="Floor02" parent="Canvas/Floors" unique_id=1164080726 instance=ExtResource("left")]
 layout_mode = 0
@@ -355,6 +1042,7 @@ offset_top = 3706.0
 offset_right = 354.0
 offset_bottom = 3778.0
 floor_number = 2
+topic_color = Color(0.4353, 0.7176, 0.8667, 1)
 came_from = 1
 
 [node name="Floor03" parent="Canvas/Floors" unique_id=630561093 instance=ExtResource("right")]
@@ -364,6 +1052,7 @@ offset_top = 3542.0
 offset_right = 494.0
 offset_bottom = 3614.0
 floor_number = 3
+topic_color = Color(0.4353, 0.7176, 0.8667, 1)
 came_from = 2
 
 [node name="Floor04" parent="Canvas/Floors" unique_id=291279633 instance=ExtResource("left")]
@@ -373,6 +1062,7 @@ offset_top = 3378.0
 offset_right = 354.0
 offset_bottom = 3450.0
 floor_number = 4
+topic_color = Color(0.4353, 0.7176, 0.8667, 1)
 came_from = 3
 
 [node name="Floor05" parent="Canvas/Floors" unique_id=1217311537 instance=ExtResource("right")]
@@ -382,6 +1072,7 @@ offset_top = 3214.0
 offset_right = 494.0
 offset_bottom = 3286.0
 floor_number = 5
+topic_color = Color(0.4353, 0.7176, 0.8667, 1)
 came_from = 4
 
 [node name="Floor06" parent="Canvas/Floors" unique_id=170694175 instance=ExtResource("left")]
@@ -391,6 +1082,7 @@ offset_top = 3050.0
 offset_right = 354.0
 offset_bottom = 3122.0
 floor_number = 6
+topic_color = Color(0.4353, 0.7176, 0.8667, 1)
 came_from = 5
 
 [node name="Floor07" parent="Canvas/Floors" unique_id=1442796249 instance=ExtResource("right")]
@@ -400,6 +1092,7 @@ offset_top = 2886.0
 offset_right = 494.0
 offset_bottom = 2958.0
 floor_number = 7
+topic_color = Color(0.4353, 0.7176, 0.8667, 1)
 came_from = 6
 
 [node name="Floor08" parent="Canvas/Floors" unique_id=1014207196 instance=ExtResource("left")]
@@ -409,6 +1102,7 @@ offset_top = 2722.0
 offset_right = 354.0
 offset_bottom = 2794.0
 floor_number = 8
+topic_color = Color(0.4353, 0.7176, 0.8667, 1)
 came_from = 7
 
 [node name="Floor09" parent="Canvas/Floors" unique_id=1151361687 instance=ExtResource("right")]
@@ -418,6 +1112,7 @@ offset_top = 2558.0
 offset_right = 494.0
 offset_bottom = 2630.0
 floor_number = 9
+topic_color = Color(0.9255, 0.5608, 0.6275, 1)
 came_from = 8
 
 [node name="Floor10" parent="Canvas/Floors" unique_id=2052674623 instance=ExtResource("left")]
@@ -427,6 +1122,7 @@ offset_top = 2344.8
 offset_right = 148
 offset_bottom = 2416.8
 floor_number = 10
+topic_color = Color(0.9255, 0.5608, 0.6275, 1)
 came_from = 9
 
 [node name="Floor11" parent="Canvas/Floors" unique_id=712817073 instance=ExtResource("left")]
@@ -436,6 +1132,7 @@ offset_top = 2180.8
 offset_right = 166.0
 offset_bottom = 2252.8
 floor_number = 11
+topic_color = Color(0.9255, 0.5608, 0.6275, 1)
 came_from = 10
 
 [node name="Floor12" parent="Canvas/Floors" unique_id=1328203737 instance=ExtResource("left")]
@@ -445,6 +1142,7 @@ offset_top = 2016.8
 offset_right = 148
 offset_bottom = 2088.8
 floor_number = 12
+topic_color = Color(0.9255, 0.5608, 0.6275, 1)
 came_from = 11
 
 [node name="Floor13" parent="Canvas/Floors" unique_id=1244200759 instance=ExtResource("left")]
@@ -454,6 +1152,7 @@ offset_top = 1852.8
 offset_right = 162.0
 offset_bottom = 1924.8
 floor_number = 13
+topic_color = Color(0.9255, 0.5608, 0.6275, 1)
 came_from = 12
 
 [node name="Floor14" parent="Canvas/Floors" unique_id=21329781 instance=ExtResource("left")]
@@ -463,6 +1162,7 @@ offset_top = 2230.0
 offset_right = 354.0
 offset_bottom = 2302.0
 floor_number = 14
+topic_color = Color(0.949, 0.6, 0.3608, 1)
 came_from = 9
 
 [node name="Floor15" parent="Canvas/Floors" unique_id=577503161 instance=ExtResource("right")]
@@ -472,6 +1172,7 @@ offset_top = 2066.0
 offset_right = 694.0
 offset_bottom = 2138.0
 floor_number = 15
+topic_color = Color(0.949, 0.6, 0.3608, 1)
 came_from = 14
 
 [node name="Floor16" parent="Canvas/Floors" unique_id=928106179 instance=ExtResource("right")]
@@ -481,6 +1182,7 @@ offset_top = 1902.0
 offset_right = 674.0
 offset_bottom = 1974.0
 floor_number = 16
+topic_color = Color(0.949, 0.6, 0.3608, 1)
 came_from = 15
 
 [node name="Floor17" parent="Canvas/Floors" unique_id=694929716 instance=ExtResource("right")]
@@ -490,6 +1192,7 @@ offset_top = 1738.0
 offset_right = 698.0
 offset_bottom = 1810.0
 floor_number = 17
+topic_color = Color(0.949, 0.6, 0.3608, 1)
 came_from = 16
 
 [node name="Floor18" parent="Canvas/Floors" unique_id=2074624947 instance=ExtResource("right")]
@@ -499,6 +1202,7 @@ offset_top = 1738.0
 offset_right = 494.0
 offset_bottom = 1810.0
 floor_number = 18
+topic_color = Color(0.4353, 0.8275, 0.7529, 1)
 came_from = 14
 
 [node name="Floor19" parent="Canvas/Floors" unique_id=838870541 instance=ExtResource("left")]
@@ -508,6 +1212,7 @@ offset_top = 1524.8
 offset_right = 148
 offset_bottom = 1596.8
 floor_number = 19
+topic_color = Color(0.4353, 0.8275, 0.7529, 1)
 came_from = 18
 
 [node name="Floor20" parent="Canvas/Floors" unique_id=1456189945 instance=ExtResource("left")]
@@ -517,6 +1222,7 @@ offset_top = 1360.8
 offset_right = 166.0
 offset_bottom = 1432.8
 floor_number = 20
+topic_color = Color(0.4353, 0.8275, 0.7529, 1)
 came_from = 19
 
 [node name="Floor21" parent="Canvas/Floors" unique_id=1496731932 instance=ExtResource("left")]
@@ -526,6 +1232,7 @@ offset_top = 1196.8
 offset_right = 148
 offset_bottom = 1268.8
 floor_number = 21
+topic_color = Color(0.4353, 0.8275, 0.7529, 1)
 came_from = 20
 
 [node name="Floor22" parent="Canvas/Floors" unique_id=161922778 instance=ExtResource("left")]
@@ -535,6 +1242,7 @@ offset_top = 1032.8
 offset_right = 164.0
 offset_bottom = 1104.8
 floor_number = 22
+topic_color = Color(0.4353, 0.8275, 0.7529, 1)
 came_from = 21
 
 [node name="Floor23" parent="Canvas/Floors" unique_id=690032268 instance=ExtResource("left")]
@@ -544,6 +1252,7 @@ offset_top = 868.8
 offset_right = 148
 offset_bottom = 940.8
 floor_number = 23
+topic_color = Color(0.4353, 0.8275, 0.7529, 1)
 came_from = 22
 
 [node name="Floor24" parent="Canvas/Floors" unique_id=97546302 instance=ExtResource("left")]
@@ -553,6 +1262,7 @@ offset_top = 704.8
 offset_right = 160.0
 offset_bottom = 776.8
 floor_number = 24
+topic_color = Color(0.4353, 0.8275, 0.7529, 1)
 came_from = 23
 
 [node name="Floor25" parent="Canvas/Floors" unique_id=1998669753 instance=ExtResource("right")]
@@ -562,6 +1272,7 @@ offset_top = 1246.0
 offset_right = 439.0
 offset_bottom = 1318.0
 floor_number = 25
+topic_color = Color(0.4353, 0.8275, 0.7529, 1)
 came_from = 18
 
 [node name="Floor26" parent="Canvas/Floors" unique_id=1867559947 instance=ExtResource("left")]
@@ -571,6 +1282,7 @@ offset_top = 754.0
 offset_right = 354.0
 offset_bottom = 826.0
 floor_number = 26
+topic_color = Color(0.7255, 0.6275, 0.9255, 1)
 came_from = 25
 
 [node name="Floor27" parent="Canvas/Floors" unique_id=462047298 instance=ExtResource("right")]
@@ -580,6 +1292,7 @@ offset_top = 590.0
 offset_right = 694.0
 offset_bottom = 662.0
 floor_number = 27
+topic_color = Color(0.7255, 0.6275, 0.9255, 1)
 came_from = 26
 
 [node name="Floor28" parent="Canvas/Floors" unique_id=1265715322 instance=ExtResource("right")]
@@ -589,6 +1302,7 @@ offset_top = 426.0
 offset_right = 494.0
 offset_bottom = 498.0
 floor_number = 28
+topic_color = Color(0.7255, 0.6275, 0.9255, 1)
 came_from = 26
 
 [node name="Floor29" parent="Canvas/Floors" unique_id=799927916 instance=ExtResource("left")]
@@ -598,6 +1312,7 @@ offset_top = 262.0
 offset_right = 354.0
 offset_bottom = 334.0
 floor_number = 29
+topic_color = Color(0.7255, 0.6275, 0.9255, 1)
 came_from = 28
 
 [node name="Floor30" parent="Canvas/Floors" unique_id=645199441 instance=ExtResource("right")]
@@ -607,4 +1322,9 @@ offset_top = 98.0
 offset_right = 424.0
 offset_bottom = 170.0
 floor_number = 30
+topic_color = Color(0.7255, 0.6275, 0.9255, 1)
 came_from = 29
+
+[node name="GlowBreath" type="AnimationPlayer" parent="."]
+libraries/ = SubResource("glow_library")
+autoplay = &"breathe"

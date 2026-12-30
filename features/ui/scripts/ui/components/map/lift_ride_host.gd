@@ -19,20 +19,23 @@ var _ending := false
 
 @onready var _viewport: SubViewport = %RideViewport
 @onready var _fade: ColorRect = %Fade
+@onready var _floor: Label = %Floor
 @onready var _title: Label = %Title
 @onready var _status: Label = %Status
-@onready var _keyboard_hint: Label = %KeyboardHint
-@onready var _joypad_hint: Label = %JoypadHint
+@onready var _keyboard_hints: Control = %KeyboardHints
+@onready var _joypad_hints: Control = %JoypadHints
 
 
 func start(floor_number: int, reduce_motion: bool, joypad: bool) -> void:
 	_floor_number = floor_number
 	_reduce_motion = reduce_motion
 	_ending = false
-	_title.text = "Floor %02d · %s" % [floor_number, FloorDirectory.title_for(floor_number)]
-	_status.text = "Taking the lift to Floor %d." % floor_number
-	_keyboard_hint.visible = not joypad
-	_joypad_hint.visible = joypad
+	_floor.text = "Floor %02d" % floor_number
+	_title.text = FloorDirectory.title_for(floor_number)
+	_status.text = "Going up"
+	_status.accessibility_name = "Taking the lift to Floor %d" % floor_number
+	_keyboard_hints.visible = not joypad
+	_joypad_hints.visible = joypad
 	visible = true
 	ResourceLoader.load_threaded_request(FloorDirectory.scene_for(floor_number))
 	_ride = (load(RIDE_SCENE) as PackedScene).instantiate()
@@ -72,7 +75,8 @@ func _input(event: InputEvent) -> void:
 
 func _finish() -> void:
 	_ending = true
-	_status.text = "Loading…"
+	_status.text = "Loading"
+	_status.accessibility_name = "Loading"
 	await _fade_to(1.0)
 	# Waits here, under the dark screen, if the floor is still loading.
 	var path := FloorDirectory.scene_for(_floor_number)

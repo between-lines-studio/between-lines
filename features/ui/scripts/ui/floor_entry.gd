@@ -21,6 +21,9 @@ const RUNTIME_NODE_NAME := &"FloorSessionRuntime"
 static var last_entered_floor := 0
 ## The challenge entered with it, 1 to 4, or 0.
 static var last_entered_challenge := 0
+## True from entering a floor until the map opens again, so the map knows the player didn't come
+## from the main menu.
+static var in_floor := false
 
 ## The scene file this watcher returns from, and whether that scene has loaded yet.
 var _floor_scene := ""
@@ -52,6 +55,7 @@ static func enter(
 		return result
 	last_entered_floor = floor_number
 	last_entered_challenge = challenge_number
+	in_floor = true
 	var resolved_language := "python"
 	if profile != null:
 		var profile_lang: Variant = profile.get(&"language")
@@ -123,8 +127,8 @@ func _on_tree_node_added(node: Node) -> void:
 
 func _process(_delta: float) -> void:
 	var current := get_tree().current_scene
-	var in_floor := current != null and current.scene_file_path == _floor_scene
-	if in_floor:
+	var is_current := current != null and current.scene_file_path == _floor_scene
+	if is_current:
 		if not _floor_seen:
 			_floor_seen = true
 			_attach_floor_runtime(current)
