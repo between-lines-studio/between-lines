@@ -109,6 +109,7 @@ bus = &"Music"
 [node name="ButtonClickSfx" type="AudioStreamPlayer" parent="." unique_id=1621944811]
 unique_name_in_owner = true
 stream = ExtResource("click")
+volume_db = -7.0
 bus = &"SFX"
 
 [node name="LiftView" parent="." unique_id=317446523 instance=ExtResource("lift_view")]
