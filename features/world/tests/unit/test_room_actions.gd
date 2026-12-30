@@ -362,7 +362,7 @@ func _test_floor_1_count_follows_the_challenges() -> void:
 			)
 			and TokenAndTrayActions.needs_confirm(actions, &"visitor_chair_1")
 		),
-		"the chairs are set out with E and confirmed by holding E"
+		"the chairs are set out with E and confirmed with Enter"
 	)
 	_expect(actions.set_counter_value(&"visitor_chair_1", 6), "typing 6 chairs must work")
 	_expect(actions._counted_prop_ids.size() == 6, "typing 6 must set out six chairs")

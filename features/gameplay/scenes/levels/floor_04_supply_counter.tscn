@@ -11,10 +11,6 @@
 [ext_resource type="PackedScene" uid="uid://bgbilmmxmvbjq" path="res://features/world/scenes/objects/cardboard_box.tscn" id="14_cardboard_box"]
 [ext_resource type="PackedScene" uid="uid://cytvqjodu0dij" path="res://features/world/scenes/objects/office_desk.tscn" id="15_office_desk"]
 [ext_resource type="PackedScene" uid="uid://cmj5bpkmcme8s" path="res://features/world/scenes/objects/rug.tscn" id="18_rug"]
-[ext_resource type="PackedScene" uid="uid://cj020b5mtfj85" path="res://features/world/scenes/objects/office_pier.tscn" id="19_office_pier"]
-[ext_resource type="Material" uid="uid://buxovmdio53qq" path="res://features/world/resources/office/materials/Office_Pilaster.tres" id="20_office_pilaster"]
-[ext_resource type="Material" uid="uid://c0hdms1lrncwj" path="res://features/world/resources/office/materials/Office_Trim.tres" id="21_office_trim"]
-[ext_resource type="Material" uid="uid://ceod6nbjahe7g" path="res://features/world/resources/office/materials/Office_ArchStone.tres" id="22_office_archstone"]
 [ext_resource type="Script" uid="uid://dkqvrr5pfp32f" path="res://features/gameplay/scripts/floor_object_config.gd" id="23_floor_object_config"]
 [ext_resource type="PackedScene" uid="uid://bilt47vvtfjjj" path="res://features/world/scenes/objects/open_rack.tscn" id="24_open_rack"]
 [ext_resource type="PackedScene" uid="uid://dj6arldcnl6gp" path="res://features/world/scenes/objects/filing_cabinet.tscn" id="25_filing_cabinet"]
@@ -308,25 +304,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1, 0.62, -0.1)
 [node name="DeskPlantRight" parent="Props/SupplyCounter" unique_id=1340400249 instance=ExtResource("40_table_plant")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1, 0.62, -0.1)
 
-[node name="Piers" type="Node3D" parent="Props" unique_id=1340400138]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.4)
-
-[node name="PierLeft" parent="Props/Piers" unique_id=1340400139 instance=ExtResource("19_office_pier")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, 0)
-
-[node name="office_pier_body" parent="Props/Piers/PierLeft/Model" parent_id_path=PackedInt32Array(1340400139, 1840417262) index="0" unique_id=440143866]
-surface_material_override/0 = ExtResource("20_office_pilaster")
-surface_material_override/1 = ExtResource("21_office_trim")
-surface_material_override/2 = ExtResource("22_office_archstone")
-
-[node name="PierRight" parent="Props/Piers" unique_id=1340400140 instance=ExtResource("19_office_pier")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 0)
-
-[node name="office_pier_body" parent="Props/Piers/PierRight/Model" parent_id_path=PackedInt32Array(1340400140, 1840417262) index="0" unique_id=440143866]
-surface_material_override/0 = ExtResource("20_office_pilaster")
-surface_material_override/1 = ExtResource("21_office_trim")
-surface_material_override/2 = ExtResource("22_office_archstone")
-
 [node name="BackStock" type="Node3D" parent="Props" unique_id=1340400141]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 4.9, 0, -4.65)
 
@@ -498,10 +475,6 @@ using_computer = true
 [editable path="Props/DeliveryBay/SupplyShelf/StapleBoxTray/Row"]
 [editable path="Props/DeliveryBay/ReamStand"]
 [editable path="Props/DeliveryBay/ReamStand/Model"]
-[editable path="Props/Piers/PierLeft"]
-[editable path="Props/Piers/PierLeft/Model"]
-[editable path="Props/Piers/PierRight"]
-[editable path="Props/Piers/PierRight/Model"]
 [editable path="Props/BackStock/StockBox1"]
 [editable path="Props/BackStock/StockBox2"]
 [editable path="Props/BackStock/StockBox3"]

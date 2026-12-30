@@ -177,10 +177,10 @@ The badge stand and the sign-in sheet start empty, and the two supplies sit on t
 | Challenge | Step | Object or spot | World position | Starting state |
 | --- | --- | --- | --- | --- |
 | all | pick up a token | `TokenSupply/BadgeToken` left of the badge stand, `TokenSupply/VisitorToken` right of the sign-in sheet. Each is an endless supply: taking one leaves it in place | (-3.0975, 0.90, -0.77) and (-1.1025, 0.90, -0.77), moved to the counter's front edge so they are within reach (amendment, fix round 2) | one endless badge supply, one endless sticker supply |
-| C1 `guests = 0` | hold E at the registration screen to confirm 0 (E adds a guest, Z undoes) | `Register/GuestCounter` (`tap_count`), the registration monitor headed "REGISTRATION" | (-4.2, 0.90, -0.95) | screen on, count blank ("--"); the confirmed value shows on the counter |
+| C1 `guests = 0` | press Enter at the registration screen to confirm 0 (E adds a guest, Z undoes) | `Register/GuestCounter` (`tap_count`), the registration monitor headed "REGISTRATION" | (-4.2, 0.90, -0.95) | screen on, count blank ("--"); the confirmed value shows on the counter |
 | C1-C4 | check the counter | `Register/NumericCounter`, the count module in the screen beside "COUNT"; the room's only number display | (-3.75, 1.28, -0.88) | "--", then 0 guests, 2 badges, 4 chairs, 1 visitor |
 | C2 `badges = 2` | place two badges by the counter | `Reception/BadgeTray`, the badge stand; badges hang on its hooks | (-2.4975, 0.90, -0.95) | three empty hooks |
-| C3 `chairs = 4` | press E at a chair to set one out, four times, then hold E to confirm `chairs = 4` | `Seating/VisitorChair1`-`8` (`guest_armchair`, spares `2`-`8`): each press sets the next chair out | spots in Layout | **1 chair shows** (`VisitorChair1`); `2`-`8` hidden |
+| C3 `chairs = 4` | press E at a chair to set one out, four times, then press Enter to confirm `chairs = 4` | `Seating/VisitorChair1`-`8` (`guest_armchair`, spares `2`-`8`): each press sets the next chair out | spots in Layout | **1 chair shows** (`VisitorChair1`); `2`-`8` hidden |
 | C4 `visitors = 1` | place one visitor sticker | `Reception/VisitorTray`, the sign-in sheet with three dashed circles | (-1.7025, 0.90, -0.95) | three empty circles |
 
 The screen faces +Z, tilted back 30°. In play the camera follows the player at 11.5 m, held inside the room; **C** gives a 21.4 m overview. The count is unobstructed from every work spot; only the open task panel covers it while the player is at the chairs.

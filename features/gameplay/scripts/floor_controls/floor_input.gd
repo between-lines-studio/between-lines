@@ -5,15 +5,10 @@ extends RefCounted
 ## [Esc]), mouse-wheel zoom, Undo/Redo history sync, and world object interaction
 ## dispatch for FloorSessionRuntime.
 
-const CONFIRM_HOLD_SECONDS := 0.6
-const RING_DELAY_SECONDS := 0.12
 const RING_HEIGHT := 0.45
 
 
 static func handle_key_event(rt: FloorSessionRuntime, key_event: InputEventKey) -> void:
-	if not key_event.pressed and key_event.keycode == KEY_E:
-		end_confirm_hold(rt)
-		return
 	if not key_event.pressed or key_event.echo or rt._overlays.is_result_open():
 		return
 	if rt._overlays.is_input_open():
@@ -35,7 +30,7 @@ static func handle_key_event(rt: FloorSessionRuntime, key_event: InputEventKey) 
 	match key_event.keycode:
 		KEY_E:
 			if not pip_busy:
-				begin_e_press(rt)
+				rt._registry.select_focused_object()
 		KEY_Q:
 			if not pip_busy and rt._concept_actions.return_held_items():
 				rt.get_viewport().set_input_as_handled()
@@ -55,6 +50,8 @@ static func handle_key_event(rt: FloorSessionRuntime, key_event: InputEventKey) 
 						confirmed["object_id"] as StringName,
 						confirmed["count"]
 					)
+				rt.get_viewport().set_input_as_handled()
+			elif not pip_busy and confirm_focused_count(rt):
 				rt.get_viewport().set_input_as_handled()
 		KEY_C:
 			if not rt._trace_flow.camera_following_pip:
@@ -116,6 +113,13 @@ static func on_interaction_triggered(
 		rt._trace_flow.clear_retrace_on_next_action = false
 		rt._last_counter_input_by_id.clear()
 		rt._concept_actions.reset_room_objects()
+	var sections: Variant = RoomCodeValues.copy_sections(rt._concept_actions, snapshot.object_id)
+	if sections is Array and not rt._prediction_session.is_locked():
+		if rt._player != null:
+			rt._player.set_input_enabled(false)
+		Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
+		rt._overlays.open_picker(snapshot.object_id, sections as Array)
+		return
 	if (
 		(
 			rt._concept_actions.get_interaction_type(snapshot.object_id)
@@ -137,7 +141,7 @@ static func on_interaction_triggered(
 		var pending := TokenAndTrayActions.pending_count(rt._concept_actions, snapshot.object_id)
 		rt._concept_actions.show_custom_operation(
 			snapshot.object_id,
-			"Hold E to confirm %s = %d" % [pending["variable"], pending["count"]]
+			"Press Enter to confirm %s = %d" % [pending["variable"], pending["count"]]
 		)
 	if (
 		handled
@@ -162,48 +166,18 @@ static func on_interaction_triggered(
 		rt._update_proximity_focus()
 
 
-## On a tray, holding E confirms its count. With an empty hand the tap action (taking a
-## piece back) waits for the release, so a hold never takes one.
-static func begin_e_press(rt: FloorSessionRuntime) -> void:
+## Enter confirms the focused tray, tap counter or chair group and plays the confirm burst.
+static func confirm_focused_count(rt: FloorSessionRuntime) -> bool:
 	var focused := rt._registry.get_focused_object_id()
 	if (
 		rt._prediction_session.is_locked()
 		or not TokenAndTrayActions.needs_confirm(rt._concept_actions, focused)
 	):
-		rt._registry.select_focused_object()
-		return
-	rt._confirm_hold_tray = focused
-	rt._confirm_hold_seconds = 0.0
-	rt._confirm_hold_deferred = rt._concept_actions.get_held_token_id() == &""
-	if not rt._confirm_hold_deferred:
-		rt._registry.select_focused_object()
-
-
-static func step_confirm_hold(rt: FloorSessionRuntime, delta: float) -> void:
-	if rt._confirm_hold_tray == &"":
-		return
-	rt._confirm_hold_seconds += delta
-	if rt._confirm_hold_seconds < CONFIRM_HOLD_SECONDS:
-		# A quick tap never flashes the ring.
-		if rt._confirm_hold_seconds >= RING_DELAY_SECONDS:
-			rt._overlays.show_hold_progress(
-				_ring_screen_position(rt, rt._confirm_hold_tray),
-				rt._confirm_hold_seconds / CONFIRM_HOLD_SECONDS
-			)
-		return
-	var tray_id := rt._confirm_hold_tray
-	rt._confirm_hold_tray = &""
+		return false
+	rt._overlays.show_hold_progress(_ring_screen_position(rt, focused), 1.0)
 	rt._overlays.confirm_hold_progress()
-	rt._on_count_confirmed(tray_id)
-
-
-static func end_confirm_hold(rt: FloorSessionRuntime) -> void:
-	if rt._confirm_hold_tray == &"":
-		return
-	rt._confirm_hold_tray = &""
-	rt._overlays.hide_hold_progress()
-	if rt._confirm_hold_deferred:
-		rt._registry.select_focused_object()
+	rt._on_count_confirmed(focused)
+	return true
 
 
 static func _ring_screen_position(rt: FloorSessionRuntime, tray_id: StringName) -> Vector2:

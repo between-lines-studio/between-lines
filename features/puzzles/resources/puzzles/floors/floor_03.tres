@@ -9,26 +9,39 @@
 [sub_resource type="Resource" id="Challenge_1"]
 script = ExtResource("2_challenge")
 mode = "Act"
-instruction = "Tap four passes on the kiosk, press the LOG bin, tap two more. Run and compare."
+instruction = "Place four guest passes on the sign-in kiosk and press Enter to confirm 4. Press the LOG bin to print a copy. Place two more passes and press Enter to confirm 6. Run and compare."
 expected = {"copy":4,"signed":6}
+pip_request = "Four booked guests have signed in. Put four passes on the sign-in kiosk, then press the LOG bin on the copier to print a copy. Then add two more. The copy should stay at four."
+pip_right = "copy got 4 when you copied it, and it kept 4. signed moved on to 6. Two numbers, one copy."
+pip_wrong = "copy = signed happened while signed was still 4. Did the sheet change when the kiosk did? It can't."
 
 [sub_resource type="Resource" id="Challenge_2"]
 script = ExtResource("2_challenge")
 mode = "Act"
-instruction = "Put three cards in the stock tray, press the CARDS bin, add two from the fresh pack. Run and check."
+instruction = "Put three cards from the fresh pack in the stock tray and press Enter to confirm 3. Press the CARDS bin. Add two more and press Enter to confirm 5. Run and check."
 expected = {"saved":3,"stock":5}
+pip_request = "Three cards in the stock tray. Press the CARDS bin to copy that number, then two cards from the fresh pack bring it to five. The copy keeps the morning's three."
+pip_right = "saved is 3 and stock is 5, so the log still knows how many cards we started with."
+pip_wrong = "saved = stock ran before the new pack arrived. What was stock then?"
 
 [sub_resource type="Resource" id="Challenge_3"]
 script = ExtResource("2_challenge")
 mode = "Act"
-instruction = "Hang two badges, press the QUEUE bin, take one badge off. Run and check."
+instruction = "Hang two badges on the waiting hooks and press Enter to confirm 2. Press the QUEUE bin. Take one badge off and press Enter to confirm 1. Run and check."
 expected = {"snapshot":2,"queue":1}
+pip_request = "Two badges on the waiting hooks. Press the QUEUE bin for the log, then call one in. The queue drops to one, and the copy still says two."
+pip_right = "The copy remembers the two who were waiting, and the queue shows the one still here."
+pip_wrong = "If the copy followed the queue down to 1, it isn't a copy. Check when you pressed the bin."
 
 [sub_resource type="Resource" id="Challenge_4"]
 script = ExtResource("2_challenge")
 mode = "Explain"
-instruction = "Act out all three lines at the kiosk and the LOG bin. Run and compare the kiosk with the copy. Explain why the intake value stayed at seven."
+instruction = "In the visitor corner by the lift, place seven visitor stickers on the VISITORS kiosk and press Enter to confirm 7. Press the LOG bin. Place two more stickers and press Enter to confirm 9. Run and compare the kiosk with the copy. Explain why the intake value stayed at seven."
 expected = {"intake":7,"visitors":9}
+pip_request = "Last one before we head up. Walk-in visitors sign themselves in at the VISITORS kiosk by the lift. Seven so far: copy that to the intake log, then two more walk in. Act out all three lines."
+pip_right = "intake kept 7 and visitors moved on to 9. The sheet is a photocopy, not a live feed."
+pip_wrong = "intake says the same as the kiosk. Was the VISITORS kiosk showing 7 when you pressed the LOG bin? The copy is taken at that moment."
+explain_question = "Before we go up, tell me: visitors changed to 9, so why does intake still say 7?"
 
 [resource]
 script = ExtResource("1_floor")
@@ -36,6 +49,7 @@ floor_id = 3
 room_name = "Visitor Log Nook"
 objective = "Copy each count while the live numbers keep changing."
 concept = "Assigning a value from another variable."
+ending = "The log has its copies, and the live counts kept moving without them. Next is the supply counter, where the morning rush left the shelves nearly bare."
 challenges = Array[ExtResource("2_challenge")]([SubResource("Challenge_1"), SubResource("Challenge_2"), SubResource("Challenge_3"), SubResource("Challenge_4")])
 python = ExtResource("python")
 javascript = ExtResource("javascript")

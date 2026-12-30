@@ -15,7 +15,10 @@ const ROOM_ZOOM_MAX_DISTANCE := 21.4
 
 var floor_number: int = 1
 ## The challenge being played: C1 first, then the next one after each correct RUN.
-var challenge_id: int = 1
+var challenge_id: int = 1:
+	set(value):
+		challenge_id = value
+		_concept_actions.challenge_id = value
 var language_id: String = "python"
 
 var _binder: WorldFloorInteractableBinder = WorldFloorInteractableBinder.new()
@@ -42,9 +45,6 @@ var _slots_by_id: Dictionary = {}
 var _state_slots_by_id: Dictionary = {}
 var _expected_steps: Array[TraceExecutionStep] = []
 var _last_counter_input_by_id: Dictionary = {}
-var _confirm_hold_tray: StringName = &""
-var _confirm_hold_seconds: float = 0.0
-var _confirm_hold_deferred: bool = false
 var _last_player_position: Vector3 = Vector3.INF
 var _player_initial_position: Vector3 = Vector3.ZERO
 var _player_initial_rotation: Vector3 = Vector3.ZERO
@@ -133,8 +133,7 @@ func _exit_tree() -> void:
 		_zoom_rig.unbind_from_controller()
 
 
-func _process(delta: float) -> void:
-	FloorInputHandler.step_confirm_hold(self, delta)
+func _process(_delta: float) -> void:
 	if _memo_panel != null:
 		var panel_open := not bool(_memo_panel.get(&"collapsed"))
 		if panel_open != _sidebar_open:
@@ -237,6 +236,7 @@ func _setup_prediction_overlays() -> void:
 	_overlays.counter_value_confirmed.connect(_on_counter_input_confirmed)
 	_overlays.counter_value_cleared.connect(_on_counter_input_cleared)
 	_overlays.counter_input_closed.connect(_restore_gameplay_input)
+	_overlays.section_chosen.connect(_on_section_chosen)
 	_overlays.result_modal_retry.connect(func() -> void: _trace_flow.reset_for_retry(self))
 	_overlays.result_modal_quit.connect(_on_result_modal_quit)
 	_overlays.result_modal_next.connect(_on_result_modal_next)
@@ -336,6 +336,11 @@ func _on_count_confirmed(object_id: StringName) -> void:
 func _on_counter_input_cleared(object_id: StringName) -> void:
 	_last_counter_input_by_id.erase(object_id)
 	_concept_actions.set_counter_value(object_id, 0)
+
+
+func _on_section_chosen(section_id: StringName) -> void:
+	_restore_gameplay_input()
+	_concept_actions.use_object(section_id)
 
 
 func _restore_gameplay_input() -> void:

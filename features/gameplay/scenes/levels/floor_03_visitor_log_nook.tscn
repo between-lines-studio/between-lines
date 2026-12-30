@@ -13,13 +13,14 @@
 [ext_resource type="PackedScene" uid="uid://ddsdwt0x6i3kl" path="res://features/world/scenes/objects/floor_lamp.tscn" id="17_floor_lamp"]
 [ext_resource type="PackedScene" uid="uid://dj6arldcnl6gp" path="res://features/world/scenes/objects/filing_cabinet.tscn" id="18_filing_cabinet"]
 [ext_resource type="PackedScene" uid="uid://bgbilmmxmvbjq" path="res://features/world/scenes/objects/cardboard_box.tscn" id="19_cardboard_box"]
-[ext_resource type="Script" path="res://features/gameplay/scripts/floor_object_config.gd" id="21_floor_object_config"]
+[ext_resource type="Script" uid="uid://dkqvrr5pfp32f" path="res://features/gameplay/scripts/floor_object_config.gd" id="21_floor_object_config"]
 [ext_resource type="PackedScene" uid="uid://dmmo7pibuuyjd" path="res://features/world/scenes/objects/floor_planter.tscn" id="22_floor_planter"]
 [ext_resource type="PackedScene" uid="uid://ck7p1q8yxr6ym" path="res://features/world/scenes/objects/registration_desk.tscn" id="23_registration_desk"]
 [ext_resource type="PackedScene" uid="uid://bnci70rsifwya" path="res://features/world/scenes/objects/badge_stand_4.tscn" id="27_badge_stand_4"]
 [ext_resource type="PackedScene" uid="uid://btq63h8f77rie" path="res://features/world/scenes/objects/badge_token.tscn" id="28_badge_token"]
 [ext_resource type="PackedScene" uid="uid://d0csnr511445c" path="res://features/world/scenes/objects/form_tray.tscn" id="29_form_tray"]
 [ext_resource type="PackedScene" uid="uid://c1gpl4fc1ekpq" path="res://features/world/scenes/objects/form_token.tscn" id="30_form_token"]
+[ext_resource type="PackedScene" path="res://features/player/scenes/player/operations_manager.tscn" id="31_0vw6l"]
 [ext_resource type="PackedScene" path="res://features/world/scenes/npcs/pip.tscn" id="31_pip"]
 [ext_resource type="PackedScene" uid="uid://cgekg13v0ua2h" path="res://features/world/scenes/objects/copier_sorter.tscn" id="32_copier_sorter"]
 [ext_resource type="PackedScene" uid="uid://2vfutk2pr1vy" path="res://features/world/scenes/objects/copy_sheet.tscn" id="33_copy_sheet"]
@@ -30,27 +31,15 @@
 [ext_resource type="PackedScene" uid="uid://db1opy57oufaf" path="res://features/world/scenes/objects/office_chair.tscn" id="38_office_chair"]
 [ext_resource type="PackedScene" path="res://features/world/scenes/objects/laptop.tscn" id="39_laptop"]
 [ext_resource type="PackedScene" path="res://features/world/scenes/npcs/random_coworker.tscn" id="40_random_coworker"]
+[ext_resource type="PackedScene" uid="uid://b5pgsn8den3j8" path="res://features/world/scenes/objects/visitor_token.tscn" id="41_visitor_token"]
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cloth_cream_linen"]
-resource_name = "cloth_cream_linen"
-albedo_color = Color(0.9019608, 0.85882354, 0.7529412, 1)
-roughness = 0.9
+[sub_resource type="BoxShape3D" id="BoxShape3D_front_bin"]
+size = Vector3(0.34, 0.5, 0.02)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wood_ink_trim"]
 resource_name = "wood_ink_trim"
 albedo_color = Color(0.3529412, 0.22745098, 0.13333334, 1)
 roughness = 0.9
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_paint_sage_dark"]
-resource_name = "paint_sage_dark"
-albedo_color = Color(0.4, 0.45882353, 0.3529412, 1)
-roughness = 0.9
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_front_station"]
-size = Vector3(0.46, 0.5, 0.02)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_front_bin"]
-size = Vector3(0.34, 0.5, 0.02)
 
 [sub_resource type="BoxMesh" id="BoxMesh_cable_kiosk"]
 material = SubResource("StandardMaterial3D_wood_ink_trim")
@@ -68,9 +57,42 @@ size = Vector3(0.04, 0.91, 0.015)
 material = SubResource("StandardMaterial3D_wood_ink_trim")
 size = Vector3(0.04, 0.015, 2.58)
 
+[sub_resource type="BoxMesh" id="BoxMesh_cable_visitor_kiosk"]
+material = SubResource("StandardMaterial3D_wood_ink_trim")
+size = Vector3(0.04, 0.015, 0.28)
+
+[sub_resource type="BoxMesh" id="BoxMesh_cable_visitor_desk"]
+material = SubResource("StandardMaterial3D_wood_ink_trim")
+size = Vector3(1.37, 0.015, 0.04)
+
+[sub_resource type="BoxMesh" id="BoxMesh_cable_visitor_drop"]
+material = SubResource("StandardMaterial3D_wood_ink_trim")
+size = Vector3(0.04, 0.72, 0.02)
+
+[sub_resource type="BoxMesh" id="BoxMesh_cable_visitor_floor"]
+material = SubResource("StandardMaterial3D_wood_ink_trim")
+size = Vector3(0.04, 0.015, 6)
+
+[sub_resource type="BoxMesh" id="BoxMesh_cable_visitor_back"]
+material = SubResource("StandardMaterial3D_wood_ink_trim")
+size = Vector3(3.42, 0.015, 0.04)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cloth_cream_linen"]
+resource_name = "cloth_cream_linen"
+albedo_color = Color(0.9019608, 0.85882354, 0.7529412, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_paint_sage_dark"]
+resource_name = "paint_sage_dark"
+albedo_color = Color(0.4, 0.45882353, 0.3529412, 1)
+roughness = 0.9
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_front_station"]
+size = Vector3(0.46, 0.5, 0.02)
+
 [node name="Floor03VisitorLogNook" type="Node3D" unique_id=367534013]
 script = ExtResource("21_floor_object_config")
-interactive_objects = Array[NodePath]([NodePath("Props/LogDesk/VisitorTray"), NodePath("Props/LogDesk/VisitorToken"), NodePath("Props/Stock/CardTray"), NodePath("Props/Stock/CardToken"), NodePath("Props/Queue/GuestTray"), NodePath("Props/Queue/GuestToken"), NodePath("Props/CopyPoint/GuestCounter"), NodePath("Props/CopyPoint/VisitorCounter"), NodePath("Props/CopyPoint/CardCounter")])
+interactive_objects = Array[NodePath]([NodePath("Props/LogDesk/SignInTray"), NodePath("Props/LogDesk/SignInToken"), NodePath("Props/Visitors/VisitorTray"), NodePath("Props/Visitors/VisitorToken"), NodePath("Props/Stock/CardTray"), NodePath("Props/Stock/CardToken"), NodePath("Props/Queue/GuestTray"), NodePath("Props/Queue/GuestToken"), NodePath("Props/CopyPoint/GuestCounter"), NodePath("Props/CopyPoint/VisitorCounter"), NodePath("Props/CopyPoint/CardCounter"), NodePath("Props/CopyPoint/CopyPaper")])
 
 [node name="RoomShellArched" parent="." unique_id=2074677981 instance=ExtResource("1_room_shell_arched")]
 room_theme = ExtResource("2_floor_03_visitor_log_nook")
@@ -106,6 +128,8 @@ fov = 40.0
 transform = Transform3D(1.875, 0, 0, 0, 1.875, 0, 0, 0, 1.875, 0, 0, -4.3)
 
 [node name="Copier" parent="Props/CopyPoint" unique_id=1330300202 instance=ExtResource("32_copier_sorter")]
+metadata/object_label = "Copier"
+metadata/copy_sectionas = [&"guest_counter", &"visitor_counter", &"card_counter"]
 
 [node name="GuestCounter" parent="Props/CopyPoint" unique_id=1330300203 instance=ExtResource("33_copy_sheet")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.36, 0.62, 0.11)
@@ -124,7 +148,14 @@ shape = SubResource("BoxShape3D_front_bin")
 [node name="VisitorCounter" parent="Props/CopyPoint" unique_id=1330300206 instance=ExtResource("33_copy_sheet")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.62, 0.11)
 metadata/object_label = "Log Copy"
-metadata/code_variable = {1: "copy", 4: "intake"}
+metadata/code_variable = {
+1: "copy",
+4: "intake"
+}
+metadata/copy_source = {
+1: "sign_in_tray",
+4: "visitor_tray"
+}
 
 [node name="Caption" parent="Props/CopyPoint/VisitorCounter" index="2" unique_id=1912280204]
 text = "LOG"
@@ -170,6 +201,26 @@ mesh = SubResource("BoxMesh_cable_drop")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.018, -2.58)
 mesh = SubResource("BoxMesh_cable_floor")
 
+[node name="VisitorKioskRun" type="MeshInstance3D" parent="Props/Cable" unique_id=1330300270]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.73, 0.735, 2.43)
+mesh = SubResource("BoxMesh_cable_visitor_kiosk")
+
+[node name="VisitorDeskRun" type="MeshInstance3D" parent="Props/Cable" unique_id=1330300271]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.065, 0.735, 2.29)
+mesh = SubResource("BoxMesh_cable_visitor_desk")
+
+[node name="VisitorDrop" type="MeshInstance3D" parent="Props/Cable" unique_id=1330300272]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.4, 0.36, 2.25)
+mesh = SubResource("BoxMesh_cable_visitor_drop")
+
+[node name="VisitorFloorRun" type="MeshInstance3D" parent="Props/Cable" unique_id=1330300273]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.4, 0.018, -0.75)
+mesh = SubResource("BoxMesh_cable_visitor_floor")
+
+[node name="VisitorBackRun" type="MeshInstance3D" parent="Props/Cable" unique_id=1330300274]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.71, 0.018, -3.75)
+mesh = SubResource("BoxMesh_cable_visitor_back")
+
 [node name="LogDesk" type="Node3D" parent="Props" unique_id=1330300102]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0, -0.85)
 
@@ -182,35 +233,37 @@ surface_material_override/1 = SubResource("StandardMaterial3D_wood_ink_trim")
 
 [node name="SignInDesk" parent="Props/LogDesk" unique_id=1330300218 instance=ExtResource("23_registration_desk")]
 
-[node name="registration_desk_body" parent="Props/LogDesk/SignInDesk/Model" index="0"]
+[node name="registration_desk_body" parent="Props/LogDesk/SignInDesk/Model" parent_id_path=PackedInt32Array(1330300218, 214400581) index="0" unique_id=1356202024]
 surface_material_override/2 = SubResource("StandardMaterial3D_paint_sage_dark")
 
-[node name="VisitorTray" parent="Props/LogDesk" unique_id=1330300219 instance=ExtResource("34_sign_in_kiosk")]
+[node name="SignInTray" parent="Props/LogDesk" unique_id=1330300219 instance=ExtResource("34_sign_in_kiosk")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.48, 0.6, 0.05)
 metadata/object_label = "Sign-in Kiosk"
-metadata/code_variable = {1: "signed"}
+metadata/code_variable = {
+1: "signed"
+}
 
-[node name="Body" type="StaticBody3D" parent="Props/LogDesk/VisitorTray" unique_id=1330300220]
+[node name="Body" type="StaticBody3D" parent="Props/LogDesk/SignInTray" unique_id=1330300220]
 
-[node name="FrontCollision" type="CollisionShape3D" parent="Props/LogDesk/VisitorTray/Body" unique_id=1330300221]
+[node name="FrontCollision" type="CollisionShape3D" parent="Props/LogDesk/SignInTray/Body" unique_id=1330300221]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.32, 0.24)
 shape = SubResource("BoxShape3D_front_station")
 
-[node name="VisitorToken" parent="Props/LogDesk" unique_id=1330300222 instance=ExtResource("35_guest_pass")]
+[node name="SignInToken" parent="Props/LogDesk" unique_id=1330300222 instance=ExtResource("35_guest_pass")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.48, 0.6, 0.1)
 metadata/endless_supply = true
 metadata/object_label = "Guest Passes"
 
-[node name="Body" type="StaticBody3D" parent="Props/LogDesk/VisitorToken" unique_id=1330300223]
+[node name="Body" type="StaticBody3D" parent="Props/LogDesk/SignInToken" unique_id=1330300223]
 
-[node name="FrontCollision" type="CollisionShape3D" parent="Props/LogDesk/VisitorToken/Body" unique_id=1330300224]
+[node name="FrontCollision" type="CollisionShape3D" parent="Props/LogDesk/SignInToken/Body" unique_id=1330300224]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.32, 0.19)
 shape = SubResource("BoxShape3D_front_station")
 
 [node name="ClerkChair" parent="Props/LogDesk" unique_id=1330300241 instance=ExtResource("38_office_chair")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.12, 0, -0.5667)
 
-[node name="office_chair_seat" parent="Props/LogDesk/ClerkChair/Model/office_chair_base" index="0"]
+[node name="office_chair_seat" parent="Props/LogDesk/ClerkChair/Model/office_chair_base" parent_id_path=PackedInt32Array(1330300241, 761936203, 2052294830) index="0" unique_id=896155145]
 surface_material_override/2 = SubResource("StandardMaterial3D_cloth_cream_linen")
 
 [node name="ClerkLaptop" parent="Props/LogDesk" unique_id=1330300242 instance=ExtResource("39_laptop")]
@@ -233,7 +286,7 @@ transform = Transform3D(0.75, 0, 0, 0, 1, 0, 0, 0, 0.8, 0, 0, -0.175)
 
 [node name="QueueDesk" parent="Props/Queue" unique_id=1330300160 instance=ExtResource("23_registration_desk")]
 
-[node name="registration_desk_body" parent="Props/Queue/QueueDesk/Model" index="0"]
+[node name="registration_desk_body" parent="Props/Queue/QueueDesk/Model" parent_id_path=PackedInt32Array(1330300160, 214400581) index="0" unique_id=1356202024]
 surface_material_override/2 = SubResource("StandardMaterial3D_paint_sage_dark")
 
 [node name="GuestTray" parent="Props/Queue" unique_id=1330300161 instance=ExtResource("27_badge_stand_4")]
@@ -264,7 +317,7 @@ shape = SubResource("BoxShape3D_front_station")
 [node name="ClerkChair" parent="Props/Queue" unique_id=1330300243 instance=ExtResource("38_office_chair")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.12, 0, -0.5667)
 
-[node name="office_chair_seat" parent="Props/Queue/ClerkChair/Model/office_chair_base" index="0"]
+[node name="office_chair_seat" parent="Props/Queue/ClerkChair/Model/office_chair_base" parent_id_path=PackedInt32Array(1330300243, 761936203, 2052294830) index="0" unique_id=896155145]
 surface_material_override/2 = SubResource("StandardMaterial3D_cloth_cream_linen")
 
 [node name="ClerkLaptop" parent="Props/Queue" unique_id=1330300244 instance=ExtResource("39_laptop")]
@@ -285,7 +338,7 @@ surface_material_override/1 = SubResource("StandardMaterial3D_wood_ink_trim")
 
 [node name="StockDesk" parent="Props/Stock" unique_id=1330300171 instance=ExtResource("23_registration_desk")]
 
-[node name="registration_desk_body" parent="Props/Stock/StockDesk/Model" index="0"]
+[node name="registration_desk_body" parent="Props/Stock/StockDesk/Model" parent_id_path=PackedInt32Array(1330300171, 214400581) index="0" unique_id=1356202024]
 surface_material_override/2 = SubResource("StandardMaterial3D_paint_sage_dark")
 
 [node name="CardTray" parent="Props/Stock" unique_id=1330300172 instance=ExtResource("29_form_tray")]
@@ -316,7 +369,7 @@ shape = SubResource("BoxShape3D_front_station")
 [node name="ClerkChair" parent="Props/Stock" unique_id=1330300246 instance=ExtResource("38_office_chair")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.12, 0, -0.5667)
 
-[node name="office_chair_seat" parent="Props/Stock/ClerkChair/Model/office_chair_base" index="0"]
+[node name="office_chair_seat" parent="Props/Stock/ClerkChair/Model/office_chair_base" parent_id_path=PackedInt32Array(1330300246, 761936203, 2052294830) index="0" unique_id=896155145]
 surface_material_override/2 = SubResource("StandardMaterial3D_cloth_cream_linen")
 
 [node name="ClerkLaptop" parent="Props/Stock" unique_id=1330300247 instance=ExtResource("39_laptop")]
@@ -357,6 +410,50 @@ transform = Transform3D(0, 0, 1.5, 0, 1.5, 0, -1.5, 0, 0, -6.15, 0, 3.05)
 
 [node name="visitor_chair_body" parent="Props/Waiting/ChairRight/Model" parent_id_path=PackedInt32Array(1330300123, 989375164) index="0" unique_id=1129643895]
 surface_material_override/3 = SubResource("StandardMaterial3D_cloth_cream_linen")
+
+[node name="Visitors" type="Node3D" parent="Props" unique_id=1330300260]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -4.25, 0, 2.6)
+
+[node name="Rug" parent="Props/Visitors" unique_id=1330300261 instance=ExtResource("13_rug")]
+transform = Transform3D(0.7, 0, 0, 0, 1, 0, 0, 0, 0.75, 0, 0, 0.2133)
+
+[node name="rug_body" parent="Props/Visitors/Rug/Model" parent_id_path=PackedInt32Array(1330300261, 426682380) index="0" unique_id=1713339335]
+surface_material_override/0 = SubResource("StandardMaterial3D_cloth_cream_linen")
+surface_material_override/1 = SubResource("StandardMaterial3D_wood_ink_trim")
+
+[node name="VisitorDesk" parent="Props/Visitors" unique_id=1330300262 instance=ExtResource("23_registration_desk")]
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 0, 0, 0)
+
+[node name="registration_desk_body" parent="Props/Visitors/VisitorDesk/Model" parent_id_path=PackedInt32Array(1330300262, 214400581) index="0" unique_id=1356202024]
+surface_material_override/2 = SubResource("StandardMaterial3D_paint_sage_dark")
+
+[node name="VisitorTray" parent="Props/Visitors" unique_id=1330300263 instance=ExtResource("34_sign_in_kiosk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.32, 0.485, 0.1)
+metadata/object_label = "Visitor Kiosk"
+metadata/code_variable = {
+4: "visitors"
+}
+
+[node name="Title" parent="Props/Visitors/VisitorTray" index="5" unique_id=1912280308]
+pixel_size = 0.00168
+text = "VISITORS"
+
+[node name="Body" type="StaticBody3D" parent="Props/Visitors/VisitorTray" unique_id=1330300264]
+
+[node name="FrontCollision" type="CollisionShape3D" parent="Props/Visitors/VisitorTray/Body" unique_id=1330300265]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, 0.13)
+shape = SubResource("BoxShape3D_front_station")
+
+[node name="VisitorToken" parent="Props/Visitors" unique_id=1330300266 instance=ExtResource("41_visitor_token")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.38, 0.485, 0.0667)
+metadata/endless_supply = true
+metadata/object_label = "Visitor Stickers"
+
+[node name="Body" type="StaticBody3D" parent="Props/Visitors/VisitorToken" unique_id=1330300267]
+
+[node name="FrontCollision" type="CollisionShape3D" parent="Props/Visitors/VisitorToken/Body" unique_id=1330300268]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, 0.1633)
+shape = SubResource("BoxShape3D_front_station")
 
 [node name="RightWall" type="Node3D" parent="Props" unique_id=1330300231]
 
@@ -404,25 +501,31 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.95, 0, -0.85)
 
 [node name="SignInClerk" parent="Props/Staff" unique_id=1330300252 instance=ExtResource("40_random_coworker")]
 transform = Transform3D(1.34, 0, 0, 0, 1.34, 0, 0, 0, 1.34, 0.18, 0.12, -1.65)
-seated = true
-using_computer = true
 gender = 1
 look_seed = 6465
 accessory_1 = "None"
+seated = true
+using_computer = true
 
 [node name="QueueClerk" parent="Props/Staff" unique_id=1330300253 instance=ExtResource("40_random_coworker")]
 transform = Transform3D(1.34, 0, 0, 0, 1.34, 0, 0, 0, 1.34, -4.32, 0.12, -2.05)
-seated = true
-using_computer = true
 gender = 2
 look_seed = 6466
+seated = true
+using_computer = true
 
 [node name="StockClerk" parent="Props/Staff" unique_id=1330300254 instance=ExtResource("40_random_coworker")]
 transform = Transform3D(1.34, 0, 0, 0, 1.34, 0, 0, 0, 1.34, 5.08, 0.12, -3.5)
-seated = true
-using_computer = true
 gender = 1
 look_seed = 6467
+seated = true
+using_computer = true
+
+[node name="OperationsManager" parent="." unique_id=1165369037 instance=ExtResource("31_0vw6l")]
+transform = Transform3D(1.34, 0, 0, 0, 1.34, 0, 0, 0, 1.34, -6.2, 0, 0.5)
+walk_speed = 2.5
+walk_animation_speed = 2.45
+collide_with_world = true
 
 [editable path="RoomShellArched"]
 [editable path="Props/CopyPoint/GuestCounter"]
@@ -452,3 +555,8 @@ look_seed = 6467
 [editable path="Props/Waiting/ChairLeft/Model"]
 [editable path="Props/Waiting/ChairRight"]
 [editable path="Props/Waiting/ChairRight/Model"]
+[editable path="Props/Visitors/Rug"]
+[editable path="Props/Visitors/Rug/Model"]
+[editable path="Props/Visitors/VisitorDesk"]
+[editable path="Props/Visitors/VisitorDesk/Model"]
+[editable path="Props/Visitors/VisitorTray"]

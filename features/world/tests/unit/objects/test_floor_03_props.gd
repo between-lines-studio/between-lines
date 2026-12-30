@@ -1,7 +1,6 @@
 extends SceneTree
 
-## Headless test for floor 3's props (docs/design/rooms/floor_03_visitor_log_nook.md, revision 5
-## fix round).
+## Headless test for floor 3's props (docs/design/rooms/floor_03_visitor_log_nook.md, revision 6).
 ##
 ## Usage:
 ##   godot --headless --path . -s res://features/world/tests/unit/objects/test_floor_03_props.gd
@@ -44,9 +43,9 @@ const STAFF := [
 const COUNTS := {
 	"copier_sorter.tscn": 1,
 	"copy_sheet.tscn": 3,
-	"sign_in_kiosk.tscn": 1,
+	"sign_in_kiosk.tscn": 2,
 	"guest_pass.tscn": 1,
-	"registration_desk.tscn": 3,
+	"registration_desk.tscn": 4,
 	"form_tray.tscn": 1,
 	"form_token.tscn": 1,
 	"badge_stand_4.tscn": 1,
@@ -54,7 +53,7 @@ const COUNTS := {
 	"visitor_chair.tscn": 2,
 	"floor_spill.tscn": 1,
 	"wet_floor_sign.tscn": 1,
-	"rug.tscn": 3,
+	"rug.tscn": 4,
 	"floor_lamp.tscn": 3,
 	"floor_planter.tscn": 5,
 	"office_chair.tscn": 3,
@@ -68,7 +67,7 @@ const COUNTS := {
 	"snapshot_camera.tscn": 0,
 	"office_desk.tscn": 0,
 	"visitor_sheet.tscn": 0,
-	"visitor_token.tscn": 0,
+	"visitor_token.tscn": 1,
 	"numeric_counter.tscn": 0,
 	"record_card.tscn": 0,
 	"guest_monitor.tscn": 0,
@@ -83,6 +82,8 @@ const REMOVED: Array[String] = [
 	"Props/LogDesk/VisitorCounter",
 	"Props/Queue/GuestCounter",
 	"Props/Stock/CardCounter",
+	"Props/LogDesk/VisitorTray",
+	"Props/LogDesk/VisitorToken",
 ]
 
 const POSITIONS := {
@@ -95,8 +96,13 @@ const POSITIONS := {
 	"Props/CopyPoint/CopyPaper": Vector3(-0.656, 1.6125, -4.525),
 	"Props/LogDesk/Rug": Vector3(0, 0, -1.1125),
 	"Props/LogDesk/SignInDesk": Vector3(0, 0, -0.85),
-	"Props/LogDesk/VisitorTray": Vector3(-0.72, 0.9, -0.775),
-	"Props/LogDesk/VisitorToken": Vector3(0.72, 0.9, -0.7),
+	"Props/LogDesk/SignInTray": Vector3(-0.72, 0.9, -0.775),
+	"Props/LogDesk/SignInToken": Vector3(0.72, 0.9, -0.7),
+	"Props/Visitors": Vector3(-4.25, 0, 2.6),
+	"Props/Visitors/Rug": Vector3(-4.25, 0, 2.92),
+	"Props/Visitors/VisitorDesk": Vector3(-4.25, 0, 2.6),
+	"Props/Visitors/VisitorTray": Vector3(-4.73, 0.7275, 2.75),
+	"Props/Visitors/VisitorToken": Vector3(-3.68, 0.7275, 2.7),
 	"Props/LogDesk/ClerkChair": Vector3(0.18, 0, -1.7),
 	"Props/LogDesk/ClerkLaptop": Vector3(0.18, 0.903, -1.0),
 	"Props/Spill/FloorSpill": Vector3(-1.95, 0.007, 0),
@@ -136,7 +142,7 @@ const POSITIONS := {
 
 ## Each station: its desk, then the holder (with its drop spots) and the supply.
 const STATIONS := {
-	"LogDesk/SignInDesk": ["LogDesk/VisitorTray:3", "LogDesk/VisitorToken"],
+	"LogDesk/SignInDesk": ["LogDesk/SignInTray:3", "LogDesk/SignInToken"],
 	"Stock/StockDesk": ["Stock/CardTray:5", "Stock/CardToken"],
 	"Queue/QueueDesk": ["Queue/GuestTray:4", "Queue/GuestToken"],
 }
@@ -144,26 +150,36 @@ const STATIONS := {
 ## Sorter bins from left to right: caption, label, and the holder whose count each copies.
 const BINS := [
 	["CopyPoint/GuestCounter", "QUEUE", "Queue Copy", "Queue/GuestTray"],
-	["CopyPoint/VisitorCounter", "LOG", "Log Copy", "LogDesk/VisitorTray"],
+	["CopyPoint/VisitorCounter", "LOG", "Log Copy", "Visitors/VisitorTray"],
 	["CopyPoint/CardCounter", "CARDS", "Cards Copy", "Stock/CardTray"],
 ]
 
 const BIN_MIRRORS := [
 	[&"guest_counter", &"guests"], [&"visitor_counter", &"visitors"], [&"card_counter", &"cards"]
 ]
+## Challenge, token, tray, bin, live count before the copy, live count after, values RUN reads.
+const COPY_RUNS := [
+	[1, &"sign_in_token", &"sign_in_tray", &"visitor_counter", 4, 6, {"signed": 6, "copy": 4}],
+	[2, &"card_token", &"card_tray", &"card_counter", 3, 5, {"stock": 5, "saved": 3}],
+	[3, &"guest_token", &"guest_tray", &"guest_counter", 2, 1, {"queue": 1, "snapshot": 2}],
+	[4, &"visitor_token", &"visitor_tray", &"visitor_counter", 7, 9, {"visitors": 9, "intake": 7}],
+]
 
 const LABELS := {
-	"LogDesk/VisitorTray": "Sign-in Kiosk",
-	"LogDesk/VisitorToken": "Guest Passes",
+	"LogDesk/SignInTray": "Sign-in Kiosk",
+	"LogDesk/SignInToken": "Guest Passes",
+	"Visitors/VisitorTray": "Visitor Kiosk",
+	"Visitors/VisitorToken": "Visitor Stickers",
 	"Stock/CardTray": "Card Stock",
 	"Stock/CardToken": "Fresh Pack",
 	"Queue/GuestTray": "Waiting Hooks",
 	"Queue/GuestToken": "Waiting Badges",
 }
 
-## The only labels that may show a number: the kiosk screen, two plates and three sheets.
+## The only labels that may show a number: two kiosk screens, two plates and three sheets.
 const DISPLAY_TEXTS: Array[String] = [
-	"LogDesk/VisitorTray/CountPlate/Text",
+	"LogDesk/SignInTray/CountPlate/Text",
+	"Visitors/VisitorTray/CountPlate/Text",
 	"Stock/CardTray/CountPlate/Text",
 	"Queue/GuestTray/CountPlate/Text",
 	"CopyPoint/GuestCounter/Text",
@@ -172,8 +188,10 @@ const DISPLAY_TEXTS: Array[String] = [
 ]
 
 const INTERACTIVE_OBJECTS: Array[String] = [
-	"Props/LogDesk/VisitorTray",
-	"Props/LogDesk/VisitorToken",
+	"Props/LogDesk/SignInTray",
+	"Props/LogDesk/SignInToken",
+	"Props/Visitors/VisitorTray",
+	"Props/Visitors/VisitorToken",
 	"Props/Stock/CardTray",
 	"Props/Stock/CardToken",
 	"Props/Queue/GuestTray",
@@ -181,16 +199,44 @@ const INTERACTIVE_OBJECTS: Array[String] = [
 	"Props/CopyPoint/GuestCounter",
 	"Props/CopyPoint/VisitorCounter",
 	"Props/CopyPoint/CardCounter",
+	"Props/CopyPoint/CopyPaper",
 ]
 
-const CABLE_RUNS: Array[String] = ["KioskRun", "DeskRun", "Drop", "FloorRun"]
+const CABLE_RUNS: Array[String] = [
+	"KioskRun",
+	"DeskRun",
+	"Drop",
+	"FloorRun",
+	"VisitorKioskRun",
+	"VisitorDeskRun",
+	"VisitorDrop",
+	"VisitorFloorRun",
+	"VisitorBackRun",
+]
+## Visitor cable runs: world centre and size, from the spec's layout table.
+const VISITOR_CABLE := {
+	"VisitorKioskRun": [Vector3(-4.73, 0.735, 2.43), Vector3(0.04, 0.015, 0.28)],
+	"VisitorDeskRun": [Vector3(-4.065, 0.735, 2.29), Vector3(1.37, 0.015, 0.04)],
+	"VisitorDrop": [Vector3(-3.4, 0.36, 2.25), Vector3(0.04, 0.72, 0.02)],
+	"VisitorFloorRun": [Vector3(-3.4, 0.018, -0.75), Vector3(0.04, 0.015, 6.0)],
+	"VisitorBackRun": [Vector3(-1.71, 0.018, -3.75), Vector3(3.42, 0.015, 0.04)],
+}
+const VISITOR_SCALE := 1.5
+const VISITOR_DESK_SCALE := 1.2
+const VISITOR_PANEL_FRONT_Z := 2.96
+const VISITOR_TITLE := "VISITORS"
+const VISITOR_TITLE_PIXEL := 0.00168
+const LANDING_FRONT_Z := 1.85
+const FRAME := Vector2(1600, 900)
 const WOOD_INK_TRIM := Color("#5a3a22")
 
 ## The sign stands in the spill's front edge; each front panel touches its desk or the copier.
 const ALLOWED_OVERLAPS: Array[String] = [
 	"Spill/FloorSpill+Spill/WetFloorSign",
-	"LogDesk/SignInDesk+LogDesk/VisitorTray",
-	"LogDesk/SignInDesk+LogDesk/VisitorToken",
+	"LogDesk/SignInDesk+LogDesk/SignInTray",
+	"LogDesk/SignInDesk+LogDesk/SignInToken",
+	"Visitors/VisitorDesk+Visitors/VisitorTray",
+	"Visitors/VisitorDesk+Visitors/VisitorToken",
 	"Queue/QueueDesk+Queue/GuestTray",
 	"Queue/QueueDesk+Queue/GuestToken",
 	"Stock/StockDesk+Stock/CardTray",
@@ -207,6 +253,7 @@ const CREAM_LINEN_OVERRIDES := {
 	"Arrival/CoatStand/Model/coat_stand_body": 4,
 	"LogDesk/Rug/Model/rug_body": 0,
 	"Stock/Rug/Model/rug_body": 0,
+	"Visitors/Rug/Model/rug_body": 0,
 	"LogDesk/ClerkChair/Model/office_chair_base/office_chair_seat": 2,
 	"Queue/ClerkChair/Model/office_chair_base/office_chair_seat": 2,
 	"Stock/ClerkChair/Model/office_chair_base/office_chair_seat": 2,
@@ -237,6 +284,7 @@ func _run_test() -> void:
 	_check_pip(floor_scene, failures)
 	_check_cream_linen(props, failures)
 	_check_stations(props, failures)
+	_check_visitor_corner(floor_scene, failures)
 	_check_workstations(props, failures)
 	_check_staff(props, failures)
 	_check_bins(props, failures)
@@ -361,13 +409,102 @@ func _check_stations(props: Node, failures: Array[String]) -> void:
 		var token := props.get_node_or_null(str(pieces[1])) as Node
 		if token == null or not token.get_meta(&"endless_supply", false):
 			failures.append("%s should be an endless supply" % pieces[1])
-	var kiosk := props.get_node_or_null("LogDesk/VisitorTray") as Node
+	var kiosk := props.get_node_or_null("LogDesk/SignInTray") as Node
 	if kiosk == null or kiosk.scene_file_path != OBJECTS_DIR + "sign_in_kiosk.tscn":
-		failures.append("LogDesk/VisitorTray should be the sign-in kiosk")
+		failures.append("LogDesk/SignInTray should be the sign-in kiosk")
+	elif kiosk.get_meta(&"code_variable", {}) != {1: "signed"}:
+		failures.append("LogDesk/SignInTray should own signed in C1")
 	for tray in ["Queue/GuestTray", "Stock/CardTray"]:
 		var plate := props.get_node_or_null(tray + "/CountPlate") as Node3D
 		if plate == null or absf(plate.scale.x - PLATE_SCALE) > 0.001:
 			failures.append("%s/CountPlate should be scaled %s" % [tray, PLATE_SCALE])
+
+
+## The self-service visitor corner: rug, smaller desk, VISITORS kiosk and endless stickers,
+## clear of the landing and the waiting chairs, both visible with the LOG sheet in one view.
+func _check_visitor_corner(floor_scene: Node, failures: Array[String]) -> void:
+	var group := floor_scene.get_node_or_null("Props/Visitors") as Node3D
+	var desk := floor_scene.get_node_or_null("Props/Visitors/VisitorDesk") as Node3D
+	var kiosk := floor_scene.get_node_or_null("Props/Visitors/VisitorTray") as Node3D
+	var token := floor_scene.get_node_or_null("Props/Visitors/VisitorToken") as Node3D
+	var rug := floor_scene.get_node_or_null("Props/Visitors/Rug") as Node3D
+	if group == null or desk == null or kiosk == null or token == null or rug == null:
+		failures.append("Props/Visitors should hold Rug, VisitorDesk, VisitorTray, VisitorToken")
+		return
+	if absf(group.scale.x - VISITOR_SCALE) > TOLERANCE or group.rotation != Vector3.ZERO:
+		failures.append("Props/Visitors should be scaled %s, unturned" % VISITOR_SCALE)
+	if absf(desk.global_basis.get_scale().x - VISITOR_DESK_SCALE) > TOLERANCE:
+		failures.append("VisitorDesk should be placed at scale %s" % VISITOR_DESK_SCALE)
+	if group.get_node_or_null("Staff") != null or group.find_children("*Chair*").size() > 0:
+		failures.append("the visitor corner is self-service: no clerk or chair")
+	if kiosk.scene_file_path != OBJECTS_DIR + "sign_in_kiosk.tscn":
+		failures.append("Visitors/VisitorTray should be a sign-in kiosk")
+	if kiosk.get_meta(&"code_variable", {}) != {4: "visitors"}:
+		failures.append("Visitors/VisitorTray should own visitors in C4")
+	var title := kiosk.get_node_or_null("Title") as Label3D
+	if (
+		title == null
+		or title.text != VISITOR_TITLE
+		or absf(title.pixel_size - VISITOR_TITLE_PIXEL) > 0.00001
+	):
+		failures.append("the visitor kiosk Title should read '%s'" % VISITOR_TITLE)
+	if token.scene_file_path != OBJECTS_DIR + "visitor_token.tscn":
+		failures.append("Visitors/VisitorToken should be the visitor sticker")
+	if not token.get_meta(&"endless_supply", false):
+		failures.append("Visitors/VisitorToken should be an endless supply")
+	_check_holder(kiosk, "Visitors/VisitorTray", 3, failures)
+	var top := _mesh_bounds(desk)
+	for piece: Node3D in [kiosk, token]:
+		var path := "Visitors/" + str(piece.name)
+		if piece.get_meta(&"object_label", "") != LABELS[path]:
+			failures.append("%s should be labelled '%s'" % [path, LABELS[path]])
+		var bounds := _mesh_bounds(piece)
+		if (
+			bounds.position.x < top.position.x - TOLERANCE
+			or bounds.end.x > top.end.x + TOLERANCE
+			or bounds.position.z < top.position.z - TOLERANCE
+			or bounds.end.z > top.end.z + TOLERANCE
+		):
+			failures.append("%s overhangs the visitor desk" % path)
+		var panel := piece.get_node_or_null("Body/FrontCollision") as CollisionShape3D
+		if panel == null or absf(_world_box(panel).end.z - VISITOR_PANEL_FRONT_Z) > TOLERANCE:
+			failures.append("%s front panel should face z %s" % [path, VISITOR_PANEL_FRONT_Z])
+	if _mesh_bounds(kiosk).end.x >= _mesh_bounds(token).position.x:
+		failures.append("the visitor kiosk should sit left of the stickers")
+	var mat := (
+		(
+			(desk.get_node("Model/registration_desk_body") as MeshInstance3D)
+			. get_surface_override_material(2)
+		)
+		as StandardMaterial3D
+	)
+	if mat == null or not mat.albedo_color.is_equal_approx(PAINT_SAGE_DARK):
+		failures.append("VisitorDesk should have a paint_sage_dark top")
+	var rug_plan := _plan(_mesh_bounds(rug))
+	if rug_plan.position.y <= LANDING_FRONT_Z:
+		failures.append("the visitor rug reaches the lift landing (z %.3f)" % rug_plan.position.y)
+	for chair in ["Props/Waiting/ChairLeft", "Props/Waiting/ChairRight"]:
+		var body := floor_scene.get_node_or_null(chair + "/Body/Collision") as CollisionShape3D
+		if body != null and _plan(_world_box(body)).intersects(rug_plan):
+			failures.append("the visitor rug runs under %s" % chair)
+	var camera := floor_scene.get_node_or_null("PreviewCamera") as Camera3D
+	var sheet := floor_scene.get_node_or_null("Props/CopyPoint/VisitorCounter/Text") as Node3D
+	var digit := kiosk.get_node_or_null("CountPlate/Text") as Node3D
+	if camera != null and sheet != null and digit != null:
+		for label: Node3D in [digit, sheet]:
+			if not _in_frame(camera, label.global_position):
+				failures.append("%s is outside the camera frame" % label.get_path())
+
+
+func _in_frame(camera: Camera3D, point: Vector3) -> bool:
+	var projection := Projection.create_perspective(
+		camera.fov, FRAME.x / FRAME.y, camera.near, camera.far
+	)
+	var view := camera.global_transform.affine_inverse() * point
+	var clip := projection * Vector4(view.x, view.y, view.z, 1.0)
+	if clip.w <= 0.0:
+		return false
+	return absf(clip.x / clip.w) <= 1.0 and absf(clip.y / clip.w) <= 1.0
 
 
 ## Each station: a rug at the shared size, a dark sage desk top, and the clerk's chair and
@@ -517,6 +654,17 @@ func _check_cable(props: Node, failures: Array[String]) -> void:
 		var box := floor_run.global_transform * floor_run.get_aabb()
 		if absf(box.get_center().x) > TOLERANCE:
 			failures.append("the floor cable should run on the centre line")
+	for run: String in VISITOR_CABLE:
+		var mesh := props.get_node_or_null("Cable/" + run) as MeshInstance3D
+		if mesh == null:
+			continue
+		var box := mesh.global_transform * mesh.get_aabb()
+		var spec: Array = VISITOR_CABLE[run]
+		if (
+			box.get_center().distance_to(spec[0]) > TOLERANCE
+			or not box.size.is_equal_approx(spec[1])
+		):
+			failures.append("Cable/%s should be %s at %s" % [run, spec[1], spec[0]])
 
 
 func _check_wiring(floor_scene: Node, failures: Array[String]) -> void:
@@ -626,10 +774,10 @@ func _check_concept_roles(failures: Array[String]) -> void:
 	actions.bind_room_slots(
 		WorldFloorInteractableBinder.new().bind_floor_root(floor_scene, registry)
 	)
-	for id: StringName in [&"visitor_tray", &"card_tray", &"guest_tray"]:
+	for id: StringName in [&"sign_in_tray", &"visitor_tray", &"card_tray", &"guest_tray"]:
 		if actions.get_prop_role(id) != ROLE.TRAY:
 			failures.append("%s should classify as TRAY" % id)
-	for id: StringName in [&"visitor_token", &"card_token", &"guest_token"]:
+	for id: StringName in [&"sign_in_token", &"visitor_token", &"card_token", &"guest_token"]:
 		if actions.get_prop_role(id) != ROLE.TOKEN:
 			failures.append("%s should classify as TOKEN" % id)
 	for pair: Array in BIN_MIRRORS:
@@ -637,14 +785,42 @@ func _check_concept_roles(failures: Array[String]) -> void:
 			failures.append("%s should classify as COUNTER_DISPLAY" % pair[0])
 		if not concepts.has_concept_key(pair[1]):
 			failures.append("%s mirrors %s, which no holder owns" % pair)
+	actions.challenge_id = 4
 	actions.use_object(&"visitor_token")
 	actions.use_object(&"visitor_tray")
 	actions.use_object(&"visitor_counter")
 	var sheet := floor_scene.get_node("Props/CopyPoint/VisitorCounter/Text") as Label3D
-	var screen := floor_scene.get_node("Props/LogDesk/VisitorTray/CountPlate/Text") as Label3D
+	var screen := floor_scene.get_node("Props/Visitors/VisitorTray/CountPlate/Text") as Label3D
 	if sheet.text != "1" or screen.text != "1":
-		failures.append("one pass should show 1 on the kiosk and the LOG sheet")
+		failures.append("one sticker should show 1 on the visitor kiosk and the LOG sheet")
+	_check_copies_hold(actions, failures)
 	floor_scene.free()
+
+
+## Each challenge acted out: set the live count, press its bin, change the live count.
+## The bin keeps the old number and RUN reads both under the challenge's names.
+func _check_copies_hold(actions: RoomConceptActions, failures: Array[String]) -> void:
+	for run: Array in COPY_RUNS:
+		var challenge_id := run[0] as int
+		actions.challenge_id = challenge_id
+		actions.reset_room_objects()
+		_set_tray_count(actions, run[1], run[2], run[4])
+		actions.use_object(run[3])
+		_set_tray_count(actions, run[1], run[2], run[5])
+		var values := RoomCodeValues.read(actions, challenge_id)
+		if values != run[6]:
+			failures.append("C%d should read %s, got %s" % [challenge_id, run[6], values])
+
+
+func _set_tray_count(
+	actions: RoomConceptActions, token: StringName, tray: StringName, count: int
+) -> void:
+	while actions.get_tray_token_count(tray) < count:
+		actions.use_object(token)
+		actions.use_object(tray)
+	while actions.get_tray_token_count(tray) > count:
+		actions.use_object(tray)
+		actions.return_held_items()
 
 
 func _mesh_bounds(piece: Node3D) -> AABB:

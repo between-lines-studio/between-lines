@@ -6,11 +6,248 @@
 | Room shell and lighting | `room_shell_arched.tscn` (`RoomShellArched`, board "FLOOR 3 · VISITOR LOG NOOK" / "COPYING VALUES", banner "LOBBY & ADMIN", lobby emblem at (4.92, 3, -5.07)), `lighting_afternoon.tscn` (`LightingAfternoon`, no lamp tint), `PreviewCamera` at (0, 18.99, 9.9) pitched -60° (keep all as is) |
 | Theme | `features/world/resources/office/themes/floor_03_visitor_log_nook.tres` (walls sage cream #b1c0a3, tiles olive cream #898c71 / #767961, trim sage #779380) |
 | Concept | **(r5)** "The Copy Point": one office photocopier with a three-bin sorter (QUEUE, LOG, CARDS) stands on the centre line under the floor board and copies all three counts; the sign-in kiosk in front of it is wired to it by a floor cable. (r0-r3: "Live and copy", one log desk with a LIVE and a COPY display) |
-| Status | **Revision 5 fix round, approved by the user 2026-12-28, built 2026-12-28** (see its "Build notes") (muted tops on all three desks, coworker looks as listed; seated clerks with their own workstations added the same day; see "Revision 5 fix round"). Before that: **revision 5, built 2026-12-27** (approved by the user the same day with the designer's recommendations; see "Revision 5" and its "Build notes"; sections marked **(r5)** win over everything below them). Before that: **revision 4, built 2026-12-27** (approved by the user the same day; see "Revision 4"). Built without the optional desk phone; the variable names come from the holders (`visitors`, `cards`, `guests`) and the queue uses badges on hooks, as recommended. Before that: revision 3, built: revision 1 plus two planters and a clearer desk top (see "Revision 3" at the end). The rest of revision 2 stays proposed, and the tables below still describe it. Revision 1 scored 4.2 (R1 5, R2 4, R3 4, R4 4, R5 5, R6 4, R7 4, R8 4, R9 4, R10 4); the critic and the user found the room on the sparse side, so revision 2 adds planters and a coat stand and folds in the critic's polish (see "Revision 2" at the end). Revision 0 was approved and built with the designer's recommendations (fixed "LIVE" and "COPY" captions, three blank uncounted sign-in cards, no floor arrows, cream-seated chairs, a real low blocking collision on the spill, the overview camera); revision 1 answered the room-critic's 3.8 (R5, R6) |
-| Test path | `features/world/tests/unit/objects/test_floor_03_props.gd` (r5 checklist, see "Props test (r5)") |
+| Status | **Revision 6: Proposed** (2026-12-30; see "Revision 6"). Everything from "Revision 5 fix round" down is the approved, built room and stays as history. **Revision 5 fix round, approved by the user 2026-12-28, built 2026-12-28** (see its "Build notes") (muted tops on all three desks, coworker looks as listed; seated clerks with their own workstations added the same day; see "Revision 5 fix round"). Before that: **revision 5, built 2026-12-27** (approved by the user the same day with the designer's recommendations; see "Revision 5" and its "Build notes"; sections marked **(r5)** win over everything below them). Before that: **revision 4, built 2026-12-27** (approved by the user the same day; see "Revision 4"). Built without the optional desk phone; the variable names come from the holders (`visitors`, `cards`, `guests`) and the queue uses badges on hooks, as recommended. Before that: revision 3, built: revision 1 plus two planters and a clearer desk top (see "Revision 3" at the end). The rest of revision 2 stays proposed, and the tables below still describe it. Revision 1 scored 4.2 (R1 5, R2 4, R3 4, R4 4, R5 5, R6 4, R7 4, R8 4, R9 4, R10 4); the critic and the user found the room on the sparse side, so revision 2 adds planters and a coat stand and folds in the critic's polish (see "Revision 2" at the end). Revision 0 was approved and built with the designer's recommendations (fixed "LIVE" and "COPY" captions, three blank uncounted sign-in cards, no floor arrows, cream-seated chairs, a real low blocking collision on the spill, the overview camera); revision 1 answered the room-critic's 3.8 (R5, R6) |
+| Test path | `features/world/tests/unit/objects/test_floor_03_props.gd` (r5 checklist, see "Props test (r5)"; r6 changes in "Props test (r6)") |
+| Revision 6 (2026-12-30) | **"The Visitor Corner". Proposed.** User request: "create another kiosk for visitors. maybe an area for visitors only." C4's `visitors` gets its own home: a self-service visitor kiosk (a second `sign_in_kiosk`, titled VISITORS) with an endless stack of visitor stickers (`visitor_token`) on a small unstaffed desk, on its own rug in the front-left corner by the lift, beside the waiting chairs. It is cabled to the copier like the staff kiosk. The staff sign-in desk keeps C1 (`signed`). How the LOG bin reaches the new kiosk on C4 is left to the gameplay-engineer (see "Revision 6, open questions"). Sections marked **(r6)** win over everything below them |
 | Revision 4 (2026-12-27) | **"The Snapshot", playable nook. Approved and built 2026-12-27.** User request: "redesign floor 3 that matches with the lore." The typed LIVE/COPY pair and the three blank cards go. Three lore stations take their place, each set out the same way, side by side from the front: the **holder** that shows the live value, an **instant snapshot camera** that copies the value once onto its print, and the **endless supply**. The visitor log is on the log desk (C1 `signed`, C4 `visitors`), the card stock is by the records (C2 `stock`), and the waiting hooks are by the lift (C3 `queue`). Pip stands by RUN. Sections marked **(r4)** win over everything below them. See "Revision 4" |
 | Revision 5 (2026-12-27) | **"The Copy Point". Approved and built 2026-12-27.** The user's decisions (2026-12-27): remove all three snapshot cameras; one office photocopier with a 3-bin sorter (option A) copies all three counts; guest sign-in becomes a digital kiosk wired to the copier (the user leaned toward it over a book); keep the card tray and fresh pack (C2) and the hooks and badges (C3) where they are, now holder plus supply. Also fixes the room-critic's r4 findings (3.8: R10 plate digits, R4 unmatched desks, R7 bare corners, R2 focus). See "Revision 5" |
 | Revision 5 fix round (2026-12-28) | **Approved and built 2026-12-28.** Answers the room-critic's 3.7 on the r5 build (R2, R4 and R10 at 3) and the user's request of 2026-12-28: three unnamed coworkers staff the three desks, each seated and typing at their own chair and laptop, and every desk gets room around it. Lore cleanup applied to the challenge and asset guides. Sections marked **(r5 fix)** win over everything below them. See "Revision 5 fix round" |
+
+## Revision 6 (proposed 2026-12-30): "The Visitor Corner"
+
+**Why.** Today C1 (`signed = 4; copy = signed; signed = 6`) and C4 (`visitors = 7; intake = visitors; visitors = 9`) share one kiosk, `Props/LogDesk/VisitorTray`. It is named for visitors, but its `code_variable` is `{1: "signed"}`, and C4 only gets `visitors` from the name fallback. **The user (2026-12-30):** "create another kiosk for visitors. maybe an area for visitors only." So `visitors` gets its own home, in its own corner, apart from the staff sign-in desk.
+
+**What does not change.** The staff sign-in desk with its kiosk and guest passes (C1), the card tray and fresh pack (C2), the hooks and badges (C3), the copier with its QUEUE, LOG and CARDS sheets, `CopyPaper`, the spill and wet-floor sign, the clerks and their chairs and laptops, the lift landing, Pip and RUN all stay exactly as built. Nothing already in the room moves.
+
+**How it was checked.** Every position comes from `measure_room.gd` (the scene as it is now, including the editor's uncommitted `OperationsManager` and `CopyPaper`) and `measure_objects.gd`. The plan was mocked in memory with a scratch GDScript outside the repository: the new group, rug, desk, kiosk, stickers and cable added to the loaded scene, rendered from the `PreviewCamera` and from the top, with sizes from `Camera3D.unproject_position` at 1600 × 900. The mock set the new kiosk to 9 and the LOG sheet to 7 (the end of C4).
+
+### Story (r6)
+
+**Upstairs from reception, the sage nook keeps ByteWorks' visitor log. Booked guests sign in with a guest pass at the clerk's desk. Walk-in visitors step off the lift into their own corner, sit on the waiting chairs, and sign themselves in at the self-service visitor kiosk with a visitor sticker. Both kiosks are cabled to the photocopier under the floor board. One press on a sorter bin prints a count onto a sheet that keeps it.**
+
+The accent is unchanged: **sage green** three times (queue rug, copier bins, filing cabinets). The visitor corner uses the station language and the muted base colours: a cream linen rug with ink trim, and a `paint_sage_dark` desk top. The visitor stickers are the yellow of `visitor_token` (see Decisions).
+
+### Sources (r6)
+
+| Guide | Requires | r6 |
+| --- | --- | --- |
+| Challenge guide, floor 3 | sign-in kiosk with guest passes; card tray with fresh pack; waiting hooks with badges; copier with three bins (QUEUE, LOG, CARDS); spill and wet-floor sign on the direct path to the sign-in desk; C1 `signed`/`copy`, C2 `stock`/`saved`, C3 `queue`/`snapshot`, C4 `visitors`/`intake` | all kept. Adds a second kiosk for C4's `visitors`. The guide rows change; see "Guide changes (r6, proposals)" |
+| Asset guide, floor 3 row | `copier_sorter`, three `copy_sheet`s, three `registration_desk` stations, `sign_in_kiosk` + `guest_pass`, the decor kit | adds a second `sign_in_kiosk`, `visitor_token` (back on the floor), a fourth `registration_desk` and a fourth `rug` |
+| Object scenes | `sign_in_kiosk` faces +Z with its tablet tilted 60° back; `Title` is a `Label3D` (overridable through Editable Children, as the copier captions are); `visitor_token` is a flat round peel-off sticker with a tick, face up, `Model` only | reused as is; no new model |
+
+### Room measurements (r6)
+
+Only what the visitor corner touches (world metres; the full room is in "Revision 5 fix round" and below):
+
+| Feature | Bounds |
+| --- | --- |
+| Floor | x -7.15 to 7.15, z -5.25 to 4.45 (front edge, camera side) |
+| Lift opening (left wall) | z 0.10 to 1.70; landing kept clear x -6.85 to -5.35, z 0.0 to 1.85 |
+| `OperationsManager` (uncommitted, on the landing) | x -6.62 to -5.76, z 0.30 to 0.70 |
+| Coat stand | x -6.65 to -6.05, z -0.55 to 0.05 |
+| Waiting chairs (facing +X) | x -6.56 to -5.81, z 1.89 to 2.61 and 2.69 to 3.41 |
+| Front-left planter (shell group `Planters/CornerFrontLeft`) | x -6.54 to -5.85, z 3.50 to 4.19 |
+| Left-front window and heater | window z 2.42 to 3.50; heater x -6.85 to -6.60, z 2.48 to 3.44 |
+| Queue rug / queue desk | x -6.03 to -2.97, z -2.60 to -0.42 / x -5.70 to -3.30, z -1.67 to -0.83 |
+| Spill (collision) / wet-floor sign | x -2.36 to -1.54, z -0.78 to 0.72 / x -2.17 to -1.73, z 0.38 to 0.83 |
+| RUN console / Pip | x -0.34 to 0.34, z 1.78 to 2.42 / x 0.33 to 1.27, z 2.40 to 2.80 |
+| Copier body front / bin panels front / existing floor cable | z -3.826 / z -3.606 / x 0, z -3.87 to -1.29 |
+| `registration_desk` (native) | 1.600 × 0.612 × 0.560, top 0.606 |
+| `sign_in_kiosk` (native) | 0.468 × 0.325 × 0.446, z -0.322 to 0.124; cable anchor (0, 0.02, -0.12) |
+| `visitor_token` (native) | 0.139 × 0.020 × 0.139 |
+| `rug` (native) | 2.716 × 0.025 × 1.816 |
+
+The front-left strip between the landing, the waiting chairs and the spill (x -5.7 to -2.8, z 1.9 to 4.0) is bare tile today. It is the only free area next to the entrance.
+
+### Where the corner goes (r6)
+
+| | Front-left, by the lift (chosen) | Front-right, by the windows |
+| --- | --- | --- |
+| Lore | visitors step off the lift into their own corner; the waiting chairs already stand there | visitors cross the whole room, past RUN and Pip, to reach their kiosk; not "visitors only" |
+| R9 / R1 | arrival zone at the entrance | far from the entrance |
+| R6 | adds a low group to the heavier left side (the desk top is 0.73 m, the kiosk 1.22 m) | balances the empty front-right |
+| C4 walk | about 11 m from the kiosk to the LOG bin, through the 0.94 m gap between the queue desk and the spill | about 8 m |
+| Cable | L-shaped run hidden under the queue rug and desk for 2.2 m | crosses the walkway to the sign-in desk front |
+
+**Front-left** wins on lore and R9. The mock shows the left side still reads balanced against the bright front-right windows, lamp and planter.
+
+### Top-down plan (r6)
+
+One character is 0.25 m; x runs from -7.0 (left) to 7.0; each row's z is on the right; the back wall is at the top. `:` outlines the four zones and the RUN spot. Generated from the r5 fix plan with the r6 pieces drawn in from the coordinates below.
+
+```text
+===bbbbbbbbbbb=====BBBBBBBBBBBBBBBBBBB=======mmmmmmm======   z -5.12
+| :PPP:SSSSS:::::::::::::::::::::::::::: :xxxFFFFFFF:::  |   z -4.87
+| :PPP SSSSS      ::     CCCCCCCC      : :xxxFFFFFFF  :  |   z -4.62
+| :PPP            ::     qqCllCrr      : :xxxFFFFFFF  :  |   z -4.37
+| :               ::     qqlllrrr      : :   FFFFFFF  :  |   z -4.12
+w :            ccccccccccnnnnnnnn      : :-----HHHH-LLL  |   z -3.87
+whh            c  ::     nnnnnnnn      : :-----HWWH-LLLhhw   z -3.62
+whh            c  ::         c         : :-----HWWH--L-hhw   z -3.37
+whh            c  ::         c         : :--TTTTTaTTT--hhw   z -3.12
+whh            c  ::         c         : :--tttTaaaTTT-hhw   z -2.87
+whh  ~~~~~~~~~~~~ ::         c         : :--ttttaaTfTT-  |   z -2.62
+whh  ~~~~~HHHH~~~ ::         c         : :--tttTTTTfTT-  |   z -2.37
+whh  LLL~~HWWH~~~ ::   -----HHH----    : :-------------  |   z -2.12
+whh  LLL~~HHHH~~~ ::   -----HHHH---    : : ------------  |   z -1.87
+whh  ~QQQQQaaQQQ~ ::   -----HWWH---    : ::::::::::::::  |   z -1.62
+| :  ~ooooaaaQQQ~ ::   -----HHHH---    :             PPhhw   z -1.37
+| :  ~ooooQQQggQ~ ::   -kkkkaaaDDD-PPP :            PPPhhw   z -1.12
+| :  ~QQQQQQQQQQ~ :%%%%-kkkkaaaDDD-PPP :            PPPhhw   z -0.87
+| :  ~~~~~~~~~~~~ :%%%%-DkkkDDDDDD-PPP :             PPhhw   z -0.62
+| KKK~~~~~~~~~~~~::%%%%--DDDDDDDD--    :               hhw   z -0.37
+| KKK::::::::::c:::%%%%------------    :               hhw   z -0.12
+E >>>>>        c  :%%%%                :               hhw   z  0.13
+E>>>>>>        c  :%!!%                :               hhw   z  0.38
+E>>>>>>        c  :%!!%                :            LLLhhw   z  0.63
+E>>>>>>        c  :: !                 :            LLLhhw   z  0.88
+E>>>>>>        c  ::::::::::::::::::::::               h w   z  1.13
+E>>>>>>        c  :     ::::::::::::                     |   z  1.38
+E>>>>>>        c  :     :          :                     |   z  1.63
+| :vvv------------:     :  RRRR    :                     |   z  1.88
+| :vvv------------:     :  RRRR    :                     |   z  2.13
+| :vvv--yyyyVVVV--:     :   RR     :                   hhw   z  2.38
+whhvvv--yyyyVVsV--:     :      ii  :                   hhw   z  2.63
+whhvvv--yyyyVVVV--:     :          :                   hhw   z  2.88
+whhvvv------------:     ::::::::::::                   hhw   z  3.13
+whhvvv------------:                                    h w   z  3.38
+| :PPP------------:                                 PPP  |   z  3.63
+| :PPP------------:                                 PPP  |   z  3.88
+| :PPP:::::::::::::                                 PPP  |   z  4.13
+|                                                        |   z  4.38
+```
+
+| Mark | Meaning |
+| --- | --- |
+| `=` `\|` `w` `h` | walls, windows, heater cabinets |
+| `B` `b` `m` | floor board; banner and clock; lobby emblem |
+| `E` `>` | lift; landing kept clear (the `OperationsManager` stands on it) |
+| `~` `-` | sage rug (queue); cream rugs (sign-in, stock, **visitor corner**) |
+| `W` `H` `a` | a seated, typing clerk in an `office_chair`; the clerk's `laptop` |
+| `L` `P` `S` `K` `v` | floor lamp; `floor_planter`; archive shelf; coat stand; waiting chairs (facing +X, toward the visitor desk) |
+| `Q` `o` `g` | queue desk; waiting hooks (`GuestTray`); badge supply (`GuestToken`) |
+| `C` `q` `l` `r` `n` | copier; its QUEUE, LOG and CARDS bins; the caption ledge |
+| `c` | floor cables where they show on open tile: the existing one (x 0) and **the new visitor run** (x -3.40, then along z -3.75 into the copier port; hidden under the queue rug and desk, the visitor rug and the copier ledge) |
+| `D` `k` `p` | staff sign-in desk; staff kiosk (C1); guest passes |
+| **`V` `y` `s`** | **visitor desk; visitor kiosk "VISITORS" (C4); visitor stickers** |
+| `%` `!` | spill; wet-floor sign |
+| `F` `x` `T` `t` `f` | filing cabinets; archive box; stock desk; card tray; fresh pack |
+| `R` `i` | RUN console; Pip |
+
+### Zones (r6)
+
+| Zone | Job | Anchor | Contents |
+| --- | --- | --- | --- |
+| 1 Arrival and visitors (front left, new) | step off the lift, hang a coat, sit, sign yourself in as a visitor; **C4** | the cream visitor rug under the visitor desk | lift landing (clear); coat stand; the two waiting chairs (unchanged, now facing the visitor desk); rug, `VisitorDesk` with the visitor kiosk and the visitor stickers, no clerk (self-service); front-left planter |
+| 2 Queue (left) | hang a waiting badge; C3 | the sage rug under the staffed queue desk | rug, queue desk with hooks and badges, queue clerk at his laptop and chair, floor lamp; archive shelf; back-left planter |
+| 3 Copy point and sign-in (centre, focal) | sign booked guests in and copy every count; C1 and every copy step | the photocopier under the floor board | copier with the QUEUE, LOG and CARDS bins, copy paper, both cables' ends; cream rug, staff sign-in desk with kiosk and guest passes, sign-in clerk, planter; spill and sign |
+| 4 Records and card stock (back right) | the cards are kept with the records; C2 | the sage filing cabinets | unchanged |
+| RUN spot (front centre, a station on open floor) | run and check | the RUN console | Pip; the front-right lamp and planter close the corner |
+
+Zone 1 used to be "Arrival and queue". The queue desk keeps its own rug and becomes zone 2; the waiting chairs now belong to the visitors. The coat stand sits on the 1/2 border, beside the lift.
+
+### Layout (r6)
+
+**Set-dresser** (floor scene only). Group origins are world positions; children are local to their group (the group is at scale 1.5, like the other stations, so the kiosk and its digit match the staff kiosk). Turns are about Y; 0° faces +Z, toward the camera.
+
+| Group | Piece | Scene or model | Asset ID or "decor" | Purpose | Position | Turn | Faces | Collision |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `Props/Visitors` (new `Node3D`) | group | - | - | the visitor corner | world **(-4.25, 0, 2.60)**, scale **1.5** | 0° | +Z | no |
+| `Visitors` | `Rug` | `rug.tscn` | decor | zone anchor | local (0, 0, **0.2133**), scale **(0.70, 1, 0.75)**; `rug_body` surface 0 → `cloth_cream_linen`, surface 1 → `wood_ink_trim` (the floor's existing sub-resources), through Editable Children. World x -5.676 to -2.824, z 1.899 to 3.941 | 0° | - | no |
+| `Visitors` | `VisitorDesk` | `registration_desk.tscn` | FUR-01, decor | the self-service counter | local (0, 0, 0), scale **0.8** (1.2 placed); `registration_desk_body` surface 2 → `paint_sage_dark`, like the other three desks. World x -5.21 to -3.29, z 2.264 to 2.936, top y 0.727 | 0° | +Z | yes (the scene's own) |
+| `Visitors` | `VisitorTray` (see "open questions" for the name) | `sign_in_kiosk.tscn` | UI-02 variant | **C4 `visitors`**: tap a visitor sticker on it to sign a visitor in | local **(-0.32, 0.485, 0.10)**; world (-4.73, 0.7275, 2.75); x -5.081 to -4.379, z 2.267 to 2.936 (inside the desk top). `Title` text **"VISITORS"**, `pixel_size` **0.00168** (0.408 m wide native, inside the 0.42 header band; the 0.0021 of "SIGN IN" would make it 0.51). `metadata/object_label` "Visitor Kiosk"; `metadata/code_variable` `{4: "visitors"}` | 0° | +Z (tablet 60° back) | front panel only: `Body/FrontCollision`, `BoxShape3D_front_station`, at kiosk-local **(0, -0.20, 0.13)**: world centre (-4.73, 0.43, 2.945), x -5.075 to -4.385, front face z 2.96, just in front of the desk front (2.936) |
+| `Visitors` | `VisitorToken` (see "open questions") | `visitor_token.tscn` | PRP-01 | endless visitor stickers for the kiosk | local **(0.38, 0.485, 0.0667)**; world (-3.68, 0.7275, 2.70); x -3.785 to -3.575. `metadata/endless_supply` true, `object_label` "Visitor Stickers" | 0° | up | front panel only: `Body/FrontCollision`, `BoxShape3D_front_station`, at token-local **(0, -0.20, 0.167)**: x -4.025 to -3.335, front face z 2.96. 0.36 m between the two panels |
+| `Props/Cable` (existing) | `VisitorKioskRun` | `MeshInstance3D`, new `BoxMesh` (0.04, 0.015, 0.28), the existing cable material | decor | kiosk socket to the desk's back edge | world (-4.73, 0.735, 2.43) | - | - | no |
+| `Props/Cable` | `VisitorDeskRun` | `BoxMesh` (1.37, 0.015, 0.04) | decor | along the desk top's back edge | world (-4.065, 0.735, 2.29): x -4.75 to -3.38 | - | - | no |
+| `Props/Cable` | `VisitorDrop` | `BoxMesh` (0.04, 0.72, 0.02) | decor | down the desk's back at its right end | world (-3.40, 0.36, 2.25) | - | - | no |
+| `Props/Cable` | `VisitorFloorRun` | `BoxMesh` (0.04, 0.015, 6.0) | decor | north along the floor | world (-3.40, 0.018, -0.75): z -3.75 to 2.25. Under the visitor rug, then 2.3 m on open tile, then under the queue rug and the queue desk's right end (z -2.60 to -0.42; checked in a close top render: hidden), then 1.15 m on open tile | - | - | no |
+| `Props/Cable` | `VisitorBackRun` | `BoxMesh` (3.42, 0.015, 0.04) | decor | east into the copier | world (-1.71, 0.018, -3.75): x -3.42 to 0.0. Its last 1.04 m runs under the caption ledge and meets the existing `FloorRun` (x 0) 0.12 m in front of `copier_sorter_cable_port_anchor`, so both kiosks plug into the same port | - | - | no |
+| floor root | `interactive_objects` | - | - | - | add `Props/Visitors/VisitorTray` and `Props/Visitors/VisitorToken` (12 paths with `CopyPaper`); the `LogDesk` paths change only if the gameplay-engineer renames them | - | - | - |
+
+Unchanged on purpose: the waiting chairs (they already face +X, toward the new desk's left end, 0.60 m away), the coat stand, the front-left planter, the landing, the spill, and every C1-C3 prop. No clerk, chair or laptop at the visitor desk: it is self-service, and the empty staff side says so.
+
+### Clearances and routes (r6)
+
+- **Landing:** the rug's back edge (z 1.899) is 0.05 m in front of the landing (z ≤ 1.85) and 1.2 m from the `OperationsManager`. The desk is 0.41 m further in.
+- **Corridor from the lift into the room:** 2.32 m of open tile between the queue rug (front z -0.42) and the visitor rug (back z 1.899); 1.43 m between the wet-floor sign (z ≤ 0.83) and the visitor desk's back (z 2.264). The spill still closes the direct line to the staff kiosk; the detour round its front is unchanged.
+- **At the visitor desk:** 1.0 m of rug in front of the desk (z 2.936 to 3.941) and 1.51 m to the floor's front edge. The waiting chairs are 0.60 m from the desk's left end and 0.13 m from the rug; the rug is 0.17 m from the front-left planter. The desk's right end is 2.95 m from the RUN console.
+- **C4 walk:** kiosk front (-4.73, 3.1) → east to x -2.8 → north through the 0.94 m gap between the queue desk's end and the spill → the LOG panel at (0, -3.6). About 11 m each way, all on open floor; the visitor cable is flat and has no collision.
+- **Overlaps:** none, except the new rug under its desk, the cable under the two rugs, the queue desk's end and the copier's ledge, the kiosk and stickers on the desk, and the front panels in front of the desk.
+- **Clear floor:** about 64 % (was 68 %; the new rug is 5.8 m² of 139 m²).
+
+### Camera check (r6)
+
+Rendered mock (`f3_r6_mock_cam.png`, `f3_r6_mock_top.png`, `f3_r6_mock_zoom_left.png`):
+
+| Item | Screen position | Size |
+| --- | --- | --- |
+| Visitor kiosk digit | (496, 622) | em 28.9 px, about cap 20 (the staff kiosk's is em 26.7, cap 18.7) |
+| "VISITORS" title | (496, 605) | em 10.4 px at `pixel_size` 0.00168 (SIGN IN is 12.0) |
+| Visitor stickers | (566, 634) | a small yellow tick-sticker stack, clear of the kiosk |
+| LOG sheet | (800, 273) | cap 22.2 px (unchanged) |
+
+The visitor kiosk and the LOG sheet are both in the one fixed view, about 480 px apart, with nothing between them: the C4 comparison (9 on the kiosk, 7 on the sheet) reads at a glance. The player standing at the kiosk is below the camera ray to the screen (the ray is 2.7 m up where the player stands). The cable reads as a thin line from the visitor desk to the copier, square to the walls, parallel to the staff kiosk's cable.
+
+### Guide changes (r6, proposals)
+
+Proposals only; nothing in the guides is edited in this revision.
+
+**`floor-challenge-guide.md`, floor 3:**
+
+- **Props:** "A staffed sign-in desk with a kiosk and guest passes; a self-service visitor kiosk with visitor stickers in the visitor corner by the lift; a card tray with a fresh pack; waiting hooks with badges; a photocopier with three sorter bins (QUEUE, LOG, CARDS)."
+- **Items and purpose** (names follow the recommended wiring; see open questions): "SignInTray, VisitorTray, CardTray, GuestTray (check_and_contain); SignInToken, VisitorToken, CardToken, GuestToken (removable, endless_supply); GuestCounter, VisitorCounter, CardCounter (check_only: each copies a count when pressed; the LOG sheet copies the sign-in kiosk in C1 and the visitor kiosk in C4); RunConsole (run_trigger)."
+- **Obstacle:** unchanged (the spill guards the staff sign-in desk, not the visitor corner).
+- **Story:** add one sentence after the kiosk sentence: "Walk-in visitors have their own corner by the lift, with a self-service visitor kiosk that is wired to the copier too."
+- **C4:** story line: "Walk-in visitors sign themselves in at the visitor kiosk by the lift. The intake form needs the count as it stood at nine o'clock." Steps: "Tap seven visitor stickers on the visitor kiosk, press the LOG bin, then tap two more. Run and compare the visitor kiosk with the LOG sheet. Explain why intake stayed at seven."
+- **C1:** "Tap four guest passes on the kiosk" becomes "on the sign-in kiosk at the clerk's desk" (one word of disambiguation; nothing else changes).
+
+**`floor-asset-guide.md`, floor 3 row and the `LogDesk` table:** add the `Visitors` group (a second `sign_in_kiosk` titled VISITORS, `visitor_token` as the endless sticker supply, a fourth `registration_desk` at 1.2, a fourth `rug`, no clerk), and the visitor cable. In the object-scene counts, `sign_in_kiosk` becomes 2 and `visitor_token` 1.
+
+### Props test (r6)
+
+Update `test_floor_03_props.gd` (gameplay-engineer), after the wiring decision:
+
+- **Counts:** `sign_in_kiosk.tscn` 2, `visitor_token.tscn` 1 (was 0), `registration_desk.tscn` 4, `rug.tscn` 4; `guest_pass.tscn` stays 1.
+- **Positions:** `Props/Visitors` at (-4.25, 0, 2.60) × 1.5; the kiosk at world (-4.73, 0.7275, 2.75), the stickers at (-3.68, 0.7275, 2.70); the kiosk `Title` reads "VISITORS".
+- **Geometry:** the visitor rug clear of the landing (z > 1.85) and the chairs; the kiosk inside the desk top; both front panels' front faces at z 2.96; the visitor kiosk and the LOG sheet both unproject inside the 1600 × 900 frame.
+- **C4 run** (the existing `[4, …, 7, 9, {"visitors": 9, "intake": 7}]` row): tokens and tray become the new visitor pair; the C1 row moves to the renamed staff pair if option A is chosen.
+- **Unchanged:** every C1-C3 check, the copier, cable and spill checks.
+
+### Style check (r6)
+
+| Rule | How the design meets it | Expected |
+| --- | --- | --- |
+| R1 Zones | four zones plus the RUN spot; the new visitor corner has one job (visitors sign themselves in) and its own rug; the queue desk keeps its own rug; zones do not overlap (the coat stand sits on the 1/2 border) | 4 |
+| R2 Focal point | the copier stays on the centre line with the largest digits (cap 22); the visitor desk is low, muted and at the front-left edge, out of every sight line to the copier | 4 |
+| R3 Alignment | the new group is at 0°, on the 0.05 m grid at its origin; the desk, kiosk and stickers follow the stations' holder-left, supply-right order; the cable runs square to the walls | 4 |
+| R4 Groupings | rug + desk + kiosk + supply, with the waiting chairs at its end and the planter at its corner: a waiting-and-sign-in group, like the other stations | 4 |
+| R5 Clearance | the landing stays clear; 2.32 m corridor between the queue and visitor rugs; 1.0 m of rug in front of the desk; no walkway under 0.9 m (the 0.60 m chair gap is not a required route) | 4 |
+| R6 Balance | the left side gains a low group (0.73 m desk, 1.22 m kiosk top); the front-right keeps its lamp, planter and bright windows, and Pip and RUN sit centre-right. Risk: a critic may find the left heavier | 4 (risk 3) |
+| R7 Restraint | no new decor; zone 1 has coat stand, two chairs and the planter; about 64 % of the floor is clear; the stickers are the only round yellow items (nothing looks like a sticker, pass, card or badge) | 4 |
+| R8 Palette | sage accent still three times; the new rug and desk use the base cream and dark sage-grey; the stickers add a small yellow, the real-world visitor-sticker colour (see Decisions) | 4 |
+| R9 Storytelling | booked guests sign in with the clerk, walk-in visitors sign themselves in by the lift; both kiosks visibly cabled to the copier that keeps the log | 5 |
+| R10 Readability | visitor kiosk digit cap about 20 px; the LOG sheet (cap 22) is in the same view; "VISITORS" is em 10.4 px, a little smaller than "SIGN IN" (12.0) | 4 |
+
+Expected average: about **4.1**.
+
+### Missing models (r6)
+
+None. The corner reuses `sign_in_kiosk`, `visitor_token`, `registration_desk` and `rug`.
+
+Optional, only if the user wants a physical "visitors only" boundary beyond the rug: **visitor rope stanchions** for the `environment-artist`. Purpose: two posts and a slack rope across the corner's open side. Size: posts 0.30 m base diameter × 0.95 m tall, rope 1.6 m between posts, sagging to 0.75 m. Materials: `brass` posts on a `wood_ink_trim` base, rope `cloth_sage` (it would be a fourth sage, so pick `cloth_cream_linen` instead to keep the accent at three). Silhouette: two slim posts with ball tops, a rope hanging in a shallow U. No `Label3D`. Not recommended: the rug, the kiosk title and the chairs already define the area, and a rope across the corridor would narrow the 2.32 m arrival path.
+
+### Decisions and open questions (r6)
+
+| Topic | Options | Recommendation |
+| --- | --- | --- |
+| **How C4's copy reaches the new kiosk** (gameplay-engineer; nothing is decided in the scene) | **A. The LOG sheet copies a different kiosk per challenge.** The visitor kiosk owns `visitors` (named `VisitorTray`, key `visitors` from its name, as today); the staff pair is renamed `SignInTray` / `SignInToken` (key `sign_ins`, `code_variable` `{1: "signed"}`). `VisitorCounter` keeps its name (key `visitors` by its name) and gets a per-challenge copy source, for example `metadata/copy_source = {1: "sign_in_tray"}`, read where `_counter_mirror_keys` is filled (`room_prop_setup.gd`) or in `_get_mirrored_snapshot`. A few lines and a test. No model change. **B. A fourth bin.** The LOG sheet is renamed `SignInCounter` (copies `sign_ins` for C1) and a new `VisitorCounter` sheet "VISITORS" copies `visitors` for C4. No logic change (the name convention does it), but it needs a four-bin `copier_sorter` model (about 1.48 native wide, 2.78 m placed, still under the 4.0 m board ledge), a fourth `copy_sheet`, a new caption, and the guide's "three sorter bins" story changes | **A.** It keeps the built copier, its captions (R10 was hard-won at 12 px) and the guide's three-bin story; the LOG bin is "the visitor log", fed by both kiosks, and the two cables into one port show it. B is the fallback if the engineer wants zero logic change and the user accepts a wider copier |
+| Node names | under A as above; under B the kiosk names are the same, plus the two sheet names | decide together with the wiring; the layout's paths use the A names |
+| Sticker or pass | `visitor_token` (yellow round tick-sticker) vs a second `guest_pass` stack | **`visitor_token`.** A second pass stack would look exactly like C1's supply; the sticker says "visitor" and differs in shape and colour. The cost is a small yellow, which r5 kept for the wet-floor sign; the stickers are 0.21 m and sit on the desk, far from the sign. If the critic flags R8, override `paper_highlight` on the sticker to `paper_warm` cream and keep the tick |
+| C4's start value | the visitor kiosk starts at 0 (C1 used the staff kiosk) | tap seven stickers, copy, tap two more: the player acts every line, as on the other three challenges. No reset question (r5 noted there is no in-game reset; C4 no longer starts from C1's 6) |
+| Kiosk title | "VISITORS" at 0.00168 vs "VISITOR" at 0.0019 | **"VISITORS"**: it is the variable's own word. "VISITOR" would read 12 px but no longer match `visitors` |
+| Corner location | front-left by the lift vs front-right by the windows | **front-left** (see "Where the corner goes") |
+| Cable | the L-shaped run vs no cable | **keep it**: "wired to the copier" is the lore that makes the LOG bin able to read the new kiosk. It hides under the kiosk, the desk's back, two rugs, the queue desk and the ledge for about 4.5 m of its 11.8 m; the visible parts are straight and square to the walls |
+| `OperationsManager` | it stands on the landing in the uncommitted scene | not touched; it is 1.2 m from the new rug. If it is an NPC that walks, its `walk_area` should leave the visitor rug's front clear for the player at the kiosk |
 
 ## Revision 5 fix round (approved and built 2026-12-28)
 

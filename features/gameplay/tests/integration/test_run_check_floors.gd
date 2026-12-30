@@ -118,9 +118,9 @@ func _test_floor_2() -> void:
 
 func _test_floor_3_copies() -> void:
 	var actions := _load_floor(3)
-	_place(actions, &"visitor_token", &"visitor_tray", 4)
+	_place(actions, &"sign_in_token", &"sign_in_tray", 4)
 	actions.use_object(&"visitor_counter")
-	_place(actions, &"visitor_token", &"visitor_tray", 2)
+	_place(actions, &"sign_in_token", &"sign_in_tray", 2)
 	_expect(_passes(1), "floor 3 C1: copy keeps 4 while signed becomes 6")
 	_place(actions, &"card_token", &"card_tray", 3)
 	actions.use_object(&"card_counter")
@@ -131,15 +131,16 @@ func _test_floor_3_copies() -> void:
 	actions.use_object(&"guest_tray")
 	actions.use_object(&"guest_token")
 	_expect(_passes(3), "floor 3 C3: snapshot 2, queue 1")
-	_place(actions, &"visitor_token", &"visitor_tray", 1)
+	_runtime.challenge_id = 4
+	_place(actions, &"visitor_token", &"visitor_tray", 7)
 	actions.use_object(&"visitor_counter")
 	_place(actions, &"visitor_token", &"visitor_tray", 2)
-	_expect(_passes(4), "floor 3 C4: intake 7, visitors 9")
+	_expect(_passes(4), "floor 3 C4: intake 7 from the visitor kiosk, visitors 9")
 
 
 func _test_floor_3_wrong_copy_then_retry() -> void:
 	var actions := _load_floor(3)
-	_place(actions, &"visitor_token", &"visitor_tray", 6)
+	_place(actions, &"sign_in_token", &"sign_in_tray", 6)
 	actions.use_object(&"visitor_counter")
 	var late_copy := _runtime.check_run(1)
 	_expect(not bool(late_copy["passed"]), "copying after signed = 6 must fail")
@@ -149,9 +150,9 @@ func _test_floor_3_wrong_copy_then_retry() -> void:
 	)
 	actions.reset_room_objects()
 	_expect(not _passes(1), "a reset room must not pass")
-	_place(actions, &"visitor_token", &"visitor_tray", 4)
+	_place(actions, &"sign_in_token", &"sign_in_tray", 4)
 	actions.use_object(&"visitor_counter")
-	_place(actions, &"visitor_token", &"visitor_tray", 2)
+	_place(actions, &"sign_in_token", &"sign_in_tray", 2)
 	_expect(_passes(1), "the retry after reset must pass")
 
 

@@ -185,12 +185,12 @@ static func needs_confirm(actions: RoomConceptActions, object_id: StringName) ->
 	return false
 
 
-## The count holding E would confirm, and the variable it goes to.
+## The count Enter would confirm, and the variable it goes to.
 static func pending_count(actions: RoomConceptActions, object_id: StringName) -> Dictionary:
 	var role := actions.get_prop_role(object_id)
 	if role == RoomConceptActions.PropRole.TRAY:
 		return {
-			"variable": String(actions._tray_variable_keys_by_id[object_id]),
+			"variable": RoomCodeValues.variable_name(actions, object_id, actions.challenge_id),
 			"count": actions.get_tray_token_count(object_id),
 		}
 	if role == RoomConceptActions.PropRole.COUNTER_DISPLAY:

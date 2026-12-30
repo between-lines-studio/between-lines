@@ -30,15 +30,14 @@ enum PropRole {
 const ACTION := ConceptInteractionRegistry.InteractionAction
 const INDICATOR_STATE := InteractionIndicatorSnapshot.IndicatorState
 const INTERACTION := ObjectInteractionType.InteractionType
-## Marks a countable prop that stays hidden until the player sets it out.
 const SPARE_PROP_META := &"spare_prop"
-## Overrides a tray's automatic kind + "s" variable name.
 const VARIABLE_KEY_META := &"variable_key"
-## Makes a prop open the number input instead of acting on E (e.g. chairs that are typed).
 const TYPED_INPUT_META := &"typed_input"
-## Makes a counter count up on E and confirm on a held E instead of taking typed input.
 const TAP_COUNT_META := &"tap_count"
+const COPY_SECTIONS_META := &"copy_sections"
+const COPY_SOURCE_META := &"copy_source"
 
+var challenge_id: int = 1
 var _concept_registry: ConceptInteractionRegistry = null
 var _interaction_registry: WorldInteractionRegistry = null
 var _slots_by_id: Dictionary = {}
@@ -257,6 +256,8 @@ func _refine_interaction_types() -> void:
 		var node := _get_visual_node(prop_id)
 		if node != null and node.get_meta(TYPED_INPUT_META, false):
 			_interaction_types_by_id[prop_id] = INTERACTION.INPUT_NEEDED
+		if node != null and node.has_meta(COPY_SECTIONS_META):
+			_interaction_types_by_id[prop_id] = INTERACTION.INPUT_NEEDED
 		if node != null and node.get_meta(TAP_COUNT_META, false):
 			_interaction_types_by_id[prop_id] = INTERACTION.CHECK_AND_CONTAIN
 	if _spare_prop_ids.is_empty():
@@ -468,9 +469,22 @@ func _is_counter_blank(counter_id: StringName) -> bool:
 
 ## The variable a counter display copies on use, or null when it copies nothing.
 func _get_mirrored_snapshot(counter_id: StringName) -> ConceptObjectSnapshot:
-	var mirror_key := _counter_mirror_keys.get(counter_id, &"") as StringName
-	var mirrored := _concept_registry.get_concept_snapshot_by_key(mirror_key)
+	var mirrored: ConceptObjectSnapshot = null
+	var source := _get_copy_source(counter_id)
+	if source != &"":
+		mirrored = _concept_registry.get_concept_snapshot(source)
+	else:
+		var mirror_key := _counter_mirror_keys.get(counter_id, &"") as StringName
+		mirrored = _concept_registry.get_concept_snapshot_by_key(mirror_key)
 	return mirrored if mirrored != null and mirrored.object_id != counter_id else null
+
+
+func _get_copy_source(counter_id: StringName) -> StringName:
+	var node := _get_visual_node(counter_id)
+	var source: Variant = node.get_meta(COPY_SOURCE_META, "") if node != null else ""
+	if source is Dictionary:
+		source = (source as Dictionary).get(challenge_id, "")
+	return StringName(source) if source is String or source is StringName else &""
 
 
 func _sync_chairs(k: StringName, n: int) -> void:

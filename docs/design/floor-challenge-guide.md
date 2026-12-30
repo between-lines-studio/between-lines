@@ -13,11 +13,11 @@ In the challenges a badge is a number. `badges` on Floor 1 is how many badges ar
 ## Interactable item purpose key
 
 - **input_needed:** Opens the numeric input UI so the player can enter and confirm a predicted value.
-- **tap_count:** A counter that adds one on each E (a blank one opens at 0 on its first E), steps back on Z, and takes its value only when E is held to confirm it.
+- **tap_count:** A counter that adds one on each E (a blank one opens at 0 on its first E), steps back on Z, and takes its value only when Enter confirms it.
 - **check_only:** Inspect or count only; records a check prediction without holding removable items.
 - **check_and_contain:** Holds placed removable items and can also be checked directly (including when empty, e.g., 0 items).
 - **removable:** Picked up and carried by the player to place into containers or stations.
-- **stackable:** Combines with emovable so matching items stack in hand (e.g. `Badge Token (x2)`) and drop into a container as one Action Order.
+- **stackable:** Combines with `removable` so matching items stack in hand (e.g. `Badge Token (x2)`) and drop into a container as one Action Order.
 - **toggle_gate:** Toggles an access or boolean gate/reader state.
 - **group_count:** Press `[E]` on each item in the group to tally a count in a thinking bubble, then press `Enter` to confirm as one Action Order.
 - **run_trigger:** Global `RunConsole` present on every floor; resets room objects to their initial state and runs Pip's shortest-path retrace.
@@ -33,7 +33,7 @@ In the challenges a badge is a number. `badges` on Floor 1 is how many badges ar
 | Objective | Open the visitor register and welcome the first guests.                                 |
 | Concept   | Variables and assignment.                                                               |
 | Props     | Registration screen with a counter, badges, visitor stickers, guest chairs.             |
-| Items and purpose | GuestCounter, the registration screen (tap_count: the first E opens the blank register at 0, each E after adds a guest, Z undoes, holding E confirms the count); NumericCounter (check_only); BadgeTray, VisitorTray (check_and_contain); BadgeToken, VisitorToken (removable, endless_supply); VisitorChair1-8 (check_and_contain: E sets a chair out, holding E confirms the count); RunConsole (run_trigger). |
+| Items and purpose | GuestCounter, the registration screen (tap_count: the first E opens the blank register at 0, each E after adds a guest, Z undoes, Enter confirms the count); NumericCounter (check_only); BadgeTray, VisitorTray (check_and_contain); BadgeToken, VisitorToken (removable, endless_supply); VisitorChair1-8 (check_and_contain: E sets a chair out, Enter confirms the count); RunConsole (run_trigger). |
 | Obstacle  | A delivery trolley blocks the left lift door. The player enters through the right door. |
 
 **Story: Opening Day.** It's opening morning at ByteWorks, and your first day as Operations Manager. A delivery trolley is stuck across the left lift door, so you step out through the right one. Pip is waiting inside to host the guest area and check your work each time you press RUN. A model of the ByteWorks tower stands in the corner, showing the floors you'll climb. The visitor register is blank and the doors open in a few minutes. Get the guest area ready, then welcome the first visitor.
@@ -52,7 +52,7 @@ guests = 0
 
 **Pip, on RUN:** Right: "guests is 0, and the register finally shows a number instead of a blank. That's a match!" Wrong: "The code says guests = 0, but the register doesn't match yet. Did you open it on the screen?"
 
-**Steps:** Read the request. The guide points to the registration screen. No guests have arrived, so hold E at it to confirm `guests = 0` (a tap of E adds a guest, Z undoes it). The register changes from blank to 0. Run the code and check the counter.
+**Steps:** Read the request. The guide points to the registration screen. No guests have arrived, so press Enter at it to confirm `guests = 0` (a tap of E adds a guest, Z undoes it). The register changes from blank to 0. Run the code and check the counter.
 
 #### C2: Act
 
@@ -84,7 +84,7 @@ chairs = 4
 
 **Pip, on RUN:** Right: "Four chairs, and the record says 4. The Director will be pleased." Wrong: "The code says chairs = 4, but that's not what's set out. Count the chairs again."
 
-**Steps:** Press E at the chair on the rug four times to set four chairs out, then hold E to confirm `chairs = 4`. Run and compare the displayed count.
+**Steps:** Press E at the chair on the rug four times to set four chairs out, then press Enter to confirm `chairs = 4`. Run and compare the displayed count.
 
 #### C4: Explain
 
@@ -113,7 +113,7 @@ visitors = 1
 | Objective | Keep visitor counts current as guests arrive.                    |
 | Concept   | Reassignment practice.                                           |
 | Props     | Visitor counter, badge reader, reception board.                  |
-| Items and purpose | GuestCounter (tap_count: E adds a guest, Z undoes, holding E confirms the count); BadgeTray, FormTray (check_and_contain); BadgeToken, FormToken (removable, endless_supply); BadgeReader (toggle_gate); ChairDolly and VisitorChair1-6 (spare_chairs); RunConsole (run_trigger). |
+| Items and purpose | GuestCounter (tap_count: E adds a guest, Z undoes, Enter confirms the count); BadgeTray, FormTray (check_and_contain); BadgeToken, FormToken (removable, endless_supply); BadgeReader (toggle_gate); ChairDolly and VisitorChair1-6 (spare_chairs); RunConsole (run_trigger). |
 | Obstacle  | A lobby sign flickers. Follow the floor markings to the counter. |
 
 **Story: The Morning Rush.** The doors downstairs are open, and every guest signed in on the guest floor comes up here next. Reception is ByteWorks' front desk: Ana, the receptionist, sits at the centre of the counter typing at her laptop and runs the floor. The company sign above the desk keeps flickering (maintenance says "after lunch"), so new arrivals follow the blue floor arrows from the lift, past the check-in board and the badge reader, to the counter. Every number on this desk shows what is true right now. When something changes, the old number is wiped and the new one goes up. Nothing is added on top.
@@ -135,7 +135,7 @@ guests = 5
 
 **Pip, on RUN:** Right: "guests was 2, then it became 5. The 2 is gone, and the counter shows 5. That's reassignment!" Wrong: "The last line says guests = 5. What does the counter show? Only the newest value stays."
 
-**Steps:** Tap E at the guest monitor twice and hold E to confirm `guests = 2`, then tap three more times and hold E to confirm `guests = 5`. Run and check which value remains.
+**Steps:** Tap E at the guest monitor twice and press Enter to confirm `guests = 2`, then tap three more times and press Enter to confirm `guests = 5`. Run and check which value remains.
 
 #### C2: Act
 
@@ -199,11 +199,11 @@ forms = 5
 | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
 | Objective | Copy each count while the live numbers keep changing.                                                                                            |
 | Concept   | Assigning a value from another variable.                                                                                                         |
-| Props     | Sign-in kiosk with guest passes, card tray with fresh pack, waiting hooks with badges, a photocopier with three sorter bins (QUEUE, LOG, CARDS). |
-| Items and purpose | GuestTray, VisitorTray, CardTray (check_and_contain); GuestToken, VisitorToken, CardToken (removable, endless_supply); GuestCounter, VisitorCounter, CardCounter (check_only: each copies its tray's count when pressed); RunConsole (run_trigger). |
+| Props     | Staff sign-in kiosk with guest passes, a visitor corner by the lift with a VISITORS kiosk and visitor stickers, card tray with fresh pack, waiting hooks with badges, a photocopier with three sorter bins (QUEUE, LOG, CARDS). |
+| Items and purpose | SignInTray (the staff kiosk, `signed` in C1), VisitorTray (the VISITORS kiosk, `visitors` in C4), CardTray, GuestTray (check_and_contain; Enter confirms the count); SignInToken, VisitorToken, CardToken, GuestToken (removable, endless_supply); GuestCounter, CardCounter (check_only: each copies its tray's count when pressed); VisitorCounter, the LOG sheet (check_only: copies the staff kiosk in C1 and the VISITORS kiosk in C4); RunConsole (run_trigger). |
 | Obstacle  | A coffee spill and its wet-floor sign block the direct path to the sign-in desk. Walk round them.                                                |
 
-**Story: The Copy Point.** Upstairs from reception, in a quiet nook, ByteWorks keeps its visitor log. Down on floor 2 the counters change all day, and each new number wipes out the last. That's fine at the front desk, but the office also needs a record of how things stood at a moment in time. The nook does this with its photocopier. The sign-in kiosk is wired to it, and its sorter has a bin for each count: the queue, the log and the card stock. Press a bin and the copier prints that count on a sheet, once. The sheet keeps the number while the live count moves on. Someone knocked a coffee over on the way in this morning, so the direct path to the desk is wet; walk round the spill and its sign. Pip has come up to help you set the log up.
+**Story: The Copy Point.** Upstairs from reception, in a quiet nook, ByteWorks keeps its visitor log. Down on floor 2 the counters change all day, and each new number wipes out the last. That's fine at the front desk, but the office also needs a record of how things stood at a moment in time. The nook does this with its photocopier. Both sign-in kiosks are wired to it: the staff kiosk at the clerk's desk, where booked guests sign in, and the VISITORS kiosk in the visitor corner by the lift, where walk-in visitors sign themselves in. Its sorter has a bin for each count: the queue, the log and the card stock. Press a bin and the copier prints that count on a sheet, once. The sheet keeps the number while the live count moves on. Someone knocked a coffee over on the way in this morning, so the direct path to the desk is wet; walk round the spill and its sign. Pip has come up to help you set the log up.
 
 **Pip's rule:** "A photocopy, not a live feed. The copy keeps the number the count had when you pressed Copy."
 
@@ -211,7 +211,7 @@ forms = 5
 
 **Story:** Four guests have signed in so far. The intake log needs the count as it stood when the nook opened, before the next arrivals.
 
-**Pip:** "Tap four guest passes on the kiosk, then press the LOG bin on the copier to print a copy. Then tap two more. The copy should stay at four."
+**Pip:** "Four booked guests have signed in. Put four passes on the sign-in kiosk, then press the LOG bin on the copier to print a copy. Then add two more. The copy should stay at four."
 
 ```python
 signed = 4
@@ -223,7 +223,7 @@ signed = 6
 
 **Pip, on RUN:** Right: "copy got 4 when you copied it, and it kept 4. signed moved on to 6. Two numbers, one copy." Wrong: "copy = signed happened while signed was still 4. Did the sheet change when the kiosk did? It can't."
 
-**Steps:** Tap four passes on the kiosk, press the LOG bin, tap two more. Run and compare.
+**Steps:** At the sign-in desk, place four guest passes on the kiosk, then press Enter to confirm `signed = 4`. Press the LOG bin. Place two more passes and press Enter to confirm `signed = 6`. Run and compare.
 
 #### C2: Act
 
@@ -241,7 +241,7 @@ stock = 5
 
 **Pip, on RUN:** Right: "saved is 3 and stock is 5, so the log still knows how many cards we started with." Wrong: "saved = stock ran before the new pack arrived. What was stock then?"
 
-**Steps:** Record the original stock, press the CARDS bin, then update stock. Run and check both.
+**Steps:** Put three cards from the fresh pack in the stock tray, then press Enter to confirm `stock = 3`. Press the CARDS bin. Add two more and press Enter to confirm `stock = 5`. Run and check both.
 
 #### C3: Act
 
@@ -259,7 +259,7 @@ queue = 1
 
 **Pip, on RUN:** Right: "The copy remembers the two who were waiting, and the queue shows the one still here." Wrong: "If the copy followed the queue down to 1, it isn't a copy. Check when you pressed the bin."
 
-**Steps:** Set the queue, press the QUEUE bin, then change the queue. Run and check.
+**Steps:** Hang two badges on the waiting hooks, then press Enter to confirm `queue = 2`. Press the QUEUE bin. Take one badge off and press Enter to confirm `queue = 1`. Run and check.
 
 #### C4: Explain
 
@@ -269,9 +269,19 @@ intake = visitors
 visitors = 9
 ```
 
+**Story:** Walk-in visitors sign themselves in at the VISITORS kiosk by the lift. Seven have signed in. The intake log copies that number, then two more walk in.
+
+**Pip:** "Last one before we head up. Walk-in visitors sign themselves in at the VISITORS kiosk by the lift. Seven so far: copy that to the intake log, then two more walk in. Act out all three lines."
+
 **Expected:** intake is 7 and visitors is 9.
 
-**Steps:** Act out all three lines at the kiosk and the LOG bin. Run and compare the kiosk with the copy. Explain why the intake value stayed at seven.
+**Pip, on RUN:** Right: "intake kept 7 and visitors moved on to 9. The sheet is a photocopy, not a live feed." Wrong: "intake says the same as the kiosk. Was the VISITORS kiosk showing 7 when you pressed the LOG bin? The copy is taken at that moment."
+
+**Steps:** In the visitor corner, place seven visitor stickers on the VISITORS kiosk and press Enter to confirm `visitors = 7`. Press the LOG bin. Place two more stickers and press Enter to confirm `visitors = 9`. Run and compare the VISITORS kiosk with the copy. Explain why the intake value stayed at seven.
+
+**Explain question, Pip:** "Before we go up, tell me: visitors changed to 9, so why does intake still say 7?"
+
+**Ending, Pip:** "The log has its copies, and the live counts kept moving without them. Next is the supply counter, where the morning rush left the shelves nearly bare."
 
 ### Floor 4: Supply Counter
 

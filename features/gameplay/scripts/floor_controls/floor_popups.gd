@@ -8,6 +8,7 @@ extends RefCounted
 signal counter_value_confirmed(object_id: StringName, raw_value: String)
 signal counter_value_cleared(object_id: StringName)
 signal counter_input_closed
+signal section_chosen(section_id: StringName)
 signal result_modal_retry
 signal result_modal_quit
 signal result_modal_next
@@ -17,6 +18,8 @@ const CONFIRM_MEMO_PATH := "res://features/ui/scenes/ui/dialogs/office_confirm_m
 
 var _counter_input_dialog: PredictionInputDialog = null
 var _result_modal: OfficeConfirmMemo = null
+# shortcut: untyped and never mounted until the section picker scene exists; type it then.
+var _section_picker = null
 var _hold_ring: HoldProgressRing = null
 var _offers_next := false
 var _thought_bubble_root: Node3D = null
@@ -99,6 +102,11 @@ func open_input(
 		_counter_input_dialog.open_for_target(
 			object_id, object_label, "", value_type, placeholder_override
 		)
+
+
+func open_picker(object_id: StringName, sections: Array) -> void:
+	if _section_picker != null:
+		_section_picker.open_for(object_id, sections)
 
 
 func close_input() -> void:

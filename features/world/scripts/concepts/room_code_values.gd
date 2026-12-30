@@ -34,6 +34,13 @@ static func variable_name(
 	return String(_concept_key(room, object_id))
 
 
+static func copy_sections(room: RoomConceptActions, object_id: StringName) -> Variant:
+	var node := room._get_visual_node(object_id)
+	if node == null or not node.has_meta(RoomConceptActions.COPY_SECTIONS_META):
+		return null
+	return node.get_meta(RoomConceptActions.COPY_SECTIONS_META)
+
+
 static func _concept_key(room: RoomConceptActions, object_id: StringName) -> StringName:
 	var snapshot := room._concept_registry.get_concept_snapshot(object_id)
 	var own_key := snapshot.concept_key if snapshot != null else object_id
