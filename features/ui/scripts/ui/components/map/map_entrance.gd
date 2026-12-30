@@ -1,8 +1,8 @@
 class_name MapEntrance
 extends Control
 
-## The way in from the main menu: lift doors slide open onto the map. The movement is the "open"
-## animation on Animation. Any key or click skips it, so nothing behind the doors gets pressed.
+## Brings the map in while the LiftTransition doors open on it. The movement is the "open" animation
+## on Animation. Any key or click skips it, and that press does nothing else.
 
 @onready var _animation: AnimationPlayer = $Animation
 
@@ -12,7 +12,7 @@ func play() -> void:
 	_animation.play(&"open")
 	_animation.advance(0.0)
 	_animation.pause()
-	# Loading the map makes the first frames long, so the doors wait for them to pass.
+	# Loading the map makes the first frames long, so the animation waits for them to pass.
 	await get_tree().process_frame
 	await get_tree().process_frame
 	_animation.play(&"open")

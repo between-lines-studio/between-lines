@@ -42,134 +42,114 @@ grow_vertical = 2
 mouse_filter = 2
 color = Color(0.1686, 0.1137, 0.0627, 1)
 
-[node name="RidePlate" type="PanelContainer" parent="."]
+[node name="RideBand" type="PanelContainer" parent="."]
+custom_minimum_size = Vector2(0, 54)
 layout_mode = 1
-anchors_preset = 7
-anchor_left = 0.5
+anchors_preset = 12
 anchor_top = 1.0
-anchor_right = 0.5
+anchor_right = 1.0
 anchor_bottom = 1.0
-offset_bottom = -24.0
 grow_horizontal = 2
 grow_vertical = 0
 mouse_filter = 2
-theme_type_variation = &"RidePlate"
+theme_type_variation = &"MapHintBand"
 
-[node name="Column" type="VBoxContainer" parent="RidePlate"]
+[node name="Row" type="HBoxContainer" parent="RideBand"]
 layout_mode = 2
 mouse_filter = 2
-theme_override_constants/separation = 4
+theme_override_constants/separation = 12
 
-[node name="Floor" type="Label" parent="RidePlate/Column"]
+[node name="Floor" type="Label" parent="RideBand/Row"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_type_variation = &"RidePlateQuiet"
-horizontal_alignment = 1
+theme_type_variation = &"HintText"
 text = "Floor 01"
 uppercase = true
 
-[node name="Title" type="Label" parent="RidePlate/Column"]
+[node name="Title" type="Label" parent="RideBand/Row"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_type_variation = &"RidePlateTitle"
-horizontal_alignment = 1
+theme_type_variation = &"RideTitle"
 text = "Guest Area"
-uppercase = true
 
-[node name="Status" type="Label" parent="RidePlate/Column"]
+[node name="Status" type="Label" parent="RideBand/Row"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_type_variation = &"RidePlateText"
-horizontal_alignment = 1
+theme_type_variation = &"HintText"
+size_flags_horizontal = 3
 accessibility_live = 1
-text = "Going up"
 
-[node name="Gap" type="Control" parent="RidePlate/Column"]
-custom_minimum_size = Vector2(0, 4)
-layout_mode = 2
-mouse_filter = 2
-
-[node name="KeyboardHints" type="HBoxContainer" parent="RidePlate/Column"]
+[node name="KeyboardHints" type="HBoxContainer" parent="RideBand/Row"]
 unique_name_in_owner = true
 layout_mode = 2
-size_flags_horizontal = 4
+size_flags_vertical = 4
 mouse_filter = 2
 theme_override_constants/separation = 8
 
-[node name="EnterKey" type="Label" parent="RidePlate/Column/KeyboardHints"]
+[node name="EnterKey" type="Label" parent="RideBand/Row/KeyboardHints"]
+custom_minimum_size = Vector2(28, 28)
 layout_mode = 2
-theme_type_variation = &"RideKeyCap"
-horizontal_alignment = 1
+theme_type_variation = &"KeyCap"
 text = "ENTER"
-
-[node name="Or" type="Label" parent="RidePlate/Column/KeyboardHints"]
-layout_mode = 2
-theme_type_variation = &"RidePlateQuiet"
 horizontal_alignment = 1
-text = "or"
+vertical_alignment = 1
 
-[node name="ClickKey" type="Label" parent="RidePlate/Column/KeyboardHints"]
+[node name="ClickKey" type="Label" parent="RideBand/Row/KeyboardHints"]
+custom_minimum_size = Vector2(28, 28)
 layout_mode = 2
-theme_type_variation = &"RideKeyCap"
-horizontal_alignment = 1
+theme_type_variation = &"KeyCap"
 text = "CLICK"
-
-[node name="Skip" type="Label" parent="RidePlate/Column/KeyboardHints"]
-layout_mode = 2
-theme_type_variation = &"RidePlateQuiet"
 horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Skip" type="Label" parent="RideBand/Row/KeyboardHints"]
+layout_mode = 2
+theme_type_variation = &"HintText"
 text = "Skip"
 
-[node name="Gap" type="Control" parent="RidePlate/Column/KeyboardHints"]
-custom_minimum_size = Vector2(16, 0)
+[node name="EscKey" type="Label" parent="RideBand/Row/KeyboardHints"]
+custom_minimum_size = Vector2(28, 28)
 layout_mode = 2
-mouse_filter = 2
-
-[node name="EscKey" type="Label" parent="RidePlate/Column/KeyboardHints"]
-layout_mode = 2
-theme_type_variation = &"RideKeyCap"
-horizontal_alignment = 1
+theme_type_variation = &"KeyCap"
 text = "ESC"
-
-[node name="Back" type="Label" parent="RidePlate/Column/KeyboardHints"]
-layout_mode = 2
-theme_type_variation = &"RidePlateQuiet"
 horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Back" type="Label" parent="RideBand/Row/KeyboardHints"]
+layout_mode = 2
+theme_type_variation = &"HintText"
 text = "Back to map"
 
-[node name="JoypadHints" type="HBoxContainer" parent="RidePlate/Column"]
+[node name="JoypadHints" type="HBoxContainer" parent="RideBand/Row"]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
-size_flags_horizontal = 4
+size_flags_vertical = 4
 mouse_filter = 2
 theme_override_constants/separation = 8
 
-[node name="SkipKey" type="Label" parent="RidePlate/Column/JoypadHints"]
+[node name="SkipKey" type="Label" parent="RideBand/Row/JoypadHints"]
+custom_minimum_size = Vector2(28, 28)
 layout_mode = 2
-theme_type_variation = &"RideKeyCap"
-horizontal_alignment = 1
+theme_type_variation = &"KeyCap"
 text = "A"
-
-[node name="Skip" type="Label" parent="RidePlate/Column/JoypadHints"]
-layout_mode = 2
-theme_type_variation = &"RidePlateQuiet"
 horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Skip" type="Label" parent="RideBand/Row/JoypadHints"]
+layout_mode = 2
+theme_type_variation = &"HintText"
 text = "Skip"
 
-[node name="Gap" type="Control" parent="RidePlate/Column/JoypadHints"]
-custom_minimum_size = Vector2(16, 0)
+[node name="BackKey" type="Label" parent="RideBand/Row/JoypadHints"]
+custom_minimum_size = Vector2(28, 28)
 layout_mode = 2
-mouse_filter = 2
-
-[node name="BackKey" type="Label" parent="RidePlate/Column/JoypadHints"]
-layout_mode = 2
-theme_type_variation = &"RideKeyCap"
-horizontal_alignment = 1
+theme_type_variation = &"KeyCap"
 text = "B"
-
-[node name="Back" type="Label" parent="RidePlate/Column/JoypadHints"]
-layout_mode = 2
-theme_type_variation = &"RidePlateQuiet"
 horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Back" type="Label" parent="RideBand/Row/JoypadHints"]
+layout_mode = 2
+theme_type_variation = &"HintText"
 text = "Back to map"

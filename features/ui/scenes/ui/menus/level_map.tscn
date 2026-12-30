@@ -4,15 +4,13 @@
 [ext_resource type="PackedScene" path="res://features/ui/scenes/ui/components/map/approval_card.tscn" id="approval"]
 [ext_resource type="PackedScene" path="res://features/ui/scenes/ui/components/map/floor_card.tscn" id="card"]
 [ext_resource type="AudioStream" uid="uid://bcx4fhigkb8k0" path="res://shared/assets/audio/sfx/ui_click.wav" id="click"]
-[ext_resource type="AudioStream" uid="uid://kvbpiytyvv31" path="res://shared/assets/audio/sfx/lift_ding.wav" id="ding"]
-[ext_resource type="PackedScene" path="res://features/ui/scenes/ui/components/map/lift_door.tscn" id="door"]
-[ext_resource type="AudioStream" uid="uid://dlv6m4c4cmlw4" path="res://shared/assets/audio/sfx/lift_door_open.wav" id="door_open"]
 [ext_resource type="Script" uid="uid://dqxvemg8h8r6n" path="res://features/ui/scripts/ui/components/map/map_entrance.gd" id="entrance"]
 [ext_resource type="Texture2D" uid="uid://bvnamqt5f5v55" path="res://features/ui/assets/ui/icons/forward.png" id="go"]
 [ext_resource type="Texture2D" uid="uid://b3vrat10be8l5" path="res://features/ui/assets/ui/icons/info.png" id="info"]
 [ext_resource type="PackedScene" path="res://features/ui/scenes/ui/components/map/map_legend.tscn" id="legend"]
 [ext_resource type="PackedScene" path="res://features/ui/scenes/ui/components/map/lift_view.tscn" id="lift_view"]
 [ext_resource type="PackedScene" path="res://features/ui/scenes/ui/components/map/lift_ride_host.tscn" id="ride"]
+[ext_resource type="AudioStream" uid="uid://bkimqk777hilk" path="res://shared/assets/audio/music/map_theme.ogg" id="music"]
 [ext_resource type="Theme" uid="uid://cjjilikgyys42" path="res://features/ui/resources/themes/level_map_theme.tres" id="theme"]
 [ext_resource type="PackedScene" uid="uid://chqkj8mpv7wlb" path="res://features/ui/scenes/ui/components/map/floor_tree.tscn" id="tree"]
 
@@ -37,7 +35,6 @@ height = 4
 
 [sub_resource type="Animation" id="entrance_open"]
 resource_name = "open"
-length = 1.6
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -45,7 +42,7 @@ tracks/0/path = NodePath("Entrance:visible")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 1.25),
+"times": PackedFloat32Array(0, 0.75),
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
 "values": [true, false]
@@ -53,94 +50,39 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("Entrance/Cover:modulate")
+tracks/1/path = NodePath("LiftView:offset_transform_scale")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.3),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("Entrance/LeftDoor:offset_transform_position_ratio")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0.55, 1.2),
-"transitions": PackedFloat32Array(-2.2, 1),
-"update": 0,
-"values": [Vector2(0, 0), Vector2(-1.03, 0)]
-}
-tracks/3/type = "value"
-tracks/3/imported = false
-tracks/3/enabled = true
-tracks/3/path = NodePath("Entrance/RightDoor:offset_transform_position_ratio")
-tracks/3/interp = 1
-tracks/3/loop_wrap = true
-tracks/3/keys = {
-"times": PackedFloat32Array(0.55, 1.2),
-"transitions": PackedFloat32Array(-2.2, 1),
-"update": 0,
-"values": [Vector2(0, 0), Vector2(1.03, 0)]
-}
-tracks/4/type = "value"
-tracks/4/imported = false
-tracks/4/enabled = true
-tracks/4/path = NodePath("LiftView:offset_transform_scale")
-tracks/4/interp = 1
-tracks/4/loop_wrap = true
-tracks/4/keys = {
-"times": PackedFloat32Array(0, 0.55, 1.4),
+"times": PackedFloat32Array(0, 0.05, 0.9),
 "transitions": PackedFloat32Array(1, 0.4, 1),
 "update": 0,
 "values": [Vector2(1.14, 1.14), Vector2(1.14, 1.14), Vector2(1, 1)]
 }
-tracks/5/type = "value"
-tracks/5/imported = false
-tracks/5/enabled = true
-tracks/5/path = NodePath("Rail:offset_transform_position_ratio")
-tracks/5/interp = 1
-tracks/5/loop_wrap = true
-tracks/5/keys = {
-"times": PackedFloat32Array(0, 0.8, 1.3),
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Rail:offset_transform_position_ratio")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.8),
 "transitions": PackedFloat32Array(1, 0.35, 1),
 "update": 0,
 "values": [Vector2(-1.05, 0), Vector2(-1.05, 0), Vector2(0, 0)]
 }
-tracks/6/type = "value"
-tracks/6/imported = false
-tracks/6/enabled = true
-tracks/6/path = NodePath("Board:modulate")
-tracks/6/interp = 1
-tracks/6/loop_wrap = true
-tracks/6/keys = {
-"times": PackedFloat32Array(0, 0.9, 1.45),
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Board:modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.4, 0.95),
 "transitions": PackedFloat32Array(1, -2, 1),
 "update": 0,
 "values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
 }
-tracks/7/type = "audio"
-tracks/7/imported = false
-tracks/7/enabled = true
-tracks/7/path = NodePath("Entrance/Sounds")
-tracks/7/interp = 1
-tracks/7/loop_wrap = true
-tracks/7/keys = {
-"clips": [{
-"end_offset": 0.0,
-"start_offset": 0.0,
-"stream": ExtResource("ding")
-}, {
-"end_offset": 0.0,
-"start_offset": 0.0,
-"stream": ExtResource("door_open")
-}],
-"times": PackedFloat32Array(0.2, 0.55)
-}
-tracks/7/use_blend = true
 
 [sub_resource type="AnimationLibrary" id="entrance_library"]
 _data = {
@@ -157,12 +99,19 @@ grow_vertical = 2
 theme = ExtResource("theme")
 script = ExtResource("1")
 
+[node name="Music" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
+stream = ExtResource("music")
+volume_db = -15.0
+autoplay = true
+bus = &"Music"
+
 [node name="ButtonClickSfx" type="AudioStreamPlayer" parent="." unique_id=1621944811]
 unique_name_in_owner = true
 stream = ExtResource("click")
 bus = &"SFX"
 
-[node name="LiftView" parent="." instance=ExtResource("lift_view")]
+[node name="LiftView" parent="." unique_id=317446523 instance=ExtResource("lift_view")]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 15
@@ -435,54 +384,6 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("entrance")
 
-[node name="LeftDoor" parent="Entrance" unique_id=1189871689 instance=ExtResource("door")]
-layout_mode = 1
-anchors_preset = -1
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_right = 0.0
-offset_bottom = 0.0
-
-[node name="RightDoor" parent="Entrance" unique_id=1848051565 instance=ExtResource("door")]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.5
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_right = 0.0
-offset_bottom = 0.0
-
-[node name="Cardboard" parent="Entrance/RightDoor" index="0"]
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="TrimLeft" parent="Entrance/RightDoor" index="1"]
-grow_vertical = 2
-
-[node name="TrimRight" parent="Entrance/RightDoor" index="2"]
-grow_horizontal = 0
-grow_vertical = 2
-
-[node name="Edge" parent="Entrance/RightDoor" index="3"]
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="Word" parent="Entrance/RightDoor/Print" index="1"]
-text = "UP"
-
-[node name="Cover" type="ColorRect" parent="Entrance" unique_id=768768802]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-color = Color(0.07, 0.06, 0.05, 1)
-
-[node name="Sounds" type="AudioStreamPlayer" parent="Entrance" unique_id=1201876660]
-bus = &"SFX"
-
 [node name="Animation" type="AnimationPlayer" parent="Entrance" unique_id=726379092]
 root_node = NodePath("../..")
 libraries/ = SubResource("entrance_library")
@@ -500,5 +401,3 @@ layout_mode = 1
 [connection signal="cancelled" from="LiftRideHost" to="." method="_on_ride_cancelled"]
 [connection signal="finished" from="LiftRideHost" to="." method="_on_ride_finished"]
 [connection signal="visibility_changed" from="LiftRideHost" to="." method="_on_ride_visibility_changed"]
-
-[editable path="Entrance/RightDoor"]

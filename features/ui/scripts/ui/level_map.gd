@@ -8,6 +8,7 @@ extends Control
 const MAIN_MENU_SCENE := "res://features/ui/scenes/ui/menus/main_menu.tscn"
 const MainMenu := preload("res://features/ui/scripts/ui/main_menu.gd")
 const MAP_THEME := preload("res://features/ui/resources/themes/level_map_theme.tres")
+const MUSIC_FADE_TIME := 1.0
 const LOAD_ERROR_NOTE := "That floor's files are missing. Try another floor."
 
 ## The floor being played, if it wasn't approved yet when the player entered it, otherwise 0.
@@ -18,6 +19,7 @@ var _profile: PlayerProfile
 var _selected: FloorStop
 ## The challenge to open, 1 to 4. Choosing the floor itself opens its next one.
 var _challenge := 1
+var _music_fade: Tween
 
 @onready var _tree: FloorTree = %FloorTree
 @onready var _card: FloorCard = %FloorCard
@@ -30,6 +32,8 @@ var _challenge := 1
 @onready var _entrance: MapEntrance = %Entrance
 @onready var _ride: LiftRideHost = %LiftRideHost
 @onready var _click: AudioStreamPlayer = %ButtonClickSfx
+@onready var _music: AudioStreamPlayer = %Music
+@onready var _music_volume := _music.volume_linear
 @onready var _settings: Node = get_node(^"/root/UserSettings")
 
 
@@ -39,9 +43,8 @@ func _ready() -> void:
 	_settings.connect(&"setting_changed", _on_setting_changed)
 	_apply_settings()
 	_show_progress()
-	if not FloorEntry.in_floor and not _tree.reduce_motion:
+	if get_node(^"/root/LiftTransition").visible:
 		_entrance.play()
-	FloorEntry.in_floor = false
 	# The board has its size only after the first layout.
 	await get_tree().process_frame
 	_tree.focus_floor(first_floor(_profile, FloorEntry.last_entered_floor))
@@ -149,9 +152,15 @@ func _on_ride_cancelled() -> void:
 	_tree.focus_floor(_selected.floor_number)
 
 
-# The ride covers the map, so the lift behind the map needn't be drawn.
+# The ride covers the map, so the lift behind the map needn't be drawn. The music fades out for the
+# ride's own sounds, and back in if the player returns to the map.
 func _on_ride_visibility_changed() -> void:
 	_lift_view.visible = not _ride.visible
+	if _music_fade != null:
+		_music_fade.kill()
+	_music_fade = create_tween()
+	var volume := 0.0 if _ride.visible else _music_volume
+	_music_fade.tween_property(_music, ^"volume_linear", volume, MUSIC_FADE_TIME)
 
 
 func _on_back_pressed() -> void:

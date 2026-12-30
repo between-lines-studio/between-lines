@@ -266,17 +266,8 @@ func _continue_floor() -> void:
 
 ## Opens the floor directory.
 func _open_level_map() -> void:
-	_change_scene(LEVEL_MAP_SCENE)
-
-
-func _change_scene(scene_path: String) -> void:
-	if _leaving:
-		return
 	_status_note.hide_note()
-	_leaving = true
-	await _fade_out()
-	if get_tree().change_scene_to_file(scene_path) != OK:
-		_cancel_leave()
+	get_node(^"/root/LiftTransition").change_scene(LEVEL_MAP_SCENE)
 
 
 ## Fades the whole menu to dark and blocks input meanwhile, so leaving reads as one smooth

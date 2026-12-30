@@ -92,6 +92,11 @@ it stays soft and cheap. The board covers the whole right side with a 76% dark t
 the theme); don't go below about 70%, or the drawings get hard to read over the window. Reduced
 motion holds the camera still, and the lift isn't drawn during a ride.
 
+Bossa nova elevator music plays while the map is open: the `Music` node in `level_map.tscn`, on the
+`Music` bus so the Music volume controls it. It fades out during a lift ride. `map_theme.ogg` is
+[Buy Something!](https://opengameart.org/content/shop-theme) by CleytonKauffman (CC0, no credit
+needed), turned down.
+
 The board has ruled lines like a notebook (`Ledger` in `floor_tree.tscn`), which scroll with the floors.
 The left side has cardboard ridges (`Corrugation` in `level_map.tscn`).
 
@@ -185,15 +190,16 @@ ride.
 
 ## Lift doors (transition from the main menu)
 
-The main menu fades to dark, then the map opens on two closed cardboard lift doors printed GOING and
-UP. There is a ding, the doors slide apart onto the lift, the left side slides in,
-and the floors fade in over the lift. It takes 1.6 seconds.
+Two cardboard lift doors printed GOING and UP close over the main menu, the scene changes behind them,
+and they open on the map. As they open, the left side slides in and the floors fade in over the lift.
 
-- **Where:** the `Entrance` node in `level_map.tscn`, hidden in the editor so it doesn't cover the
-  map. The timing is the `open` animation on `Entrance/Animation`. One door is `lift_door.tscn`.
-- **Script:** `map_entrance.gd` only plays and skips it. Any key or click skips, and that press does
-  nothing else, so a double click on the menu can't start a floor.
-- **When it doesn't play:** coming back from a floor (`FloorEntry.in_floor`), and with reduced motion.
+- **Doors:** the `LiftTransition` autoload (`lift_transition.tscn`), which stays alive while the scene
+  changes. `change_scene(path)` runs it from any scene. The timing is its `close` animation, played
+  backwards to open. No key or click reaches the scenes until the doors have closed and opened again.
+- **Map coming in:** the `open` animation on `Entrance/Animation` in `level_map.tscn`, 1 second.
+  `map_entrance.gd` plays it, and any key or click skips it without doing anything else.
+- **When it doesn't play:** coming back from a floor, which doesn't use the doors, and with reduced
+  motion, which changes scene straight away.
 - Movement uses `offset_transform`, which changes only how a node is drawn, not the layout.
 
 ## Lift ride (transition into a floor)
@@ -270,16 +276,15 @@ A lift-shaft view from outside was rejected: it shows mostly empty shaft and the
 - **Arrival view:** `lift_shaft_landing.glb` sits outside the doors and is seen only when they
   open in beat 4. Its `Landing_DoorBackLeft` / `Landing_DoorBackRight` slide open together with the
   car leaves. `Landing_NumberPlate` shows the target number as a `Label3D`.
-- **2D layer on top: the ride plate.** It is in `lift_ride_host.tscn`. The plate is the same dark box
-  with a kraft border as the map's `RailBox`, bottom centre:
-  1. `Floor`: "FLOOR 12" in sand, 16 (19).
-  2. `Title`: "ESCORT CHECKPOINT", Fredoka caps 24 (29), `cream`. It is the biggest line.
-  3. `Status`: "Going up", or "Loading" if the floor is still loading at the end. It is a **polite
-     live region**; screen readers hear "Taking the lift to Floor 12".
-  4. The keys, drawn as cream key caps (`RideKeyCap`): ENTER or CLICK to skip, ESC to go back to the
-     map. A controller shows A and B instead.
+- **2D layer on top: the ride bar.** `RideBand` in `lift_ride_host.tscn` is one slim bar along the
+  bottom, 54 px high, in the same style as the map's hint bar (`MapHintBand`), so the lift stays in view.
+  - **Left:** `Floor` ("FLOOR 12", sand) and `Title` ("Escort Checkpoint", Fredoka 22, `cream`), the
+    brightest text on the bar. `Status` next to it is empty, and shows "Loading" at the end of the ride.
+    It is a **polite live region**; screen readers hear "Taking the lift to Floor 12".
+  - **Right:** the keys, with the map's `KeyCap` style: ENTER or CLICK to skip, ESC to go back to the
+    map. A controller shows A and B instead.
 
-  No dots between words and no full stops on this plate.
+  No dots between words and no full stops on this bar.
 
   Nothing else from the menu is shown.
 
@@ -287,10 +292,10 @@ A lift-shaft view from outside was rejected: it shows mostly empty shaft and the
 
 | # | Beat | Time | Picture | Sound | Text cue |
 | --- | --- | --- | --- | --- | --- |
-| 0 | Cut in | 0.20 s | map fades to the car interior, doors open, landing at G, indicator "G" | — | ride plate: floor, name, "Going up" (live) and the keys |
+| 0 | Cut in | 0.20 s | map fades to the car interior, doors open, landing at G, indicator "G" | — | ride bar: floor, name and the keys |
 | 1 | Doors close | 0.50 s | both leaves slide to centre, ease-in-out | `lift_door_close` | — |
 | 2 | Travel | 1.20 s | doors stay shut; the indicator steps from G to the target and the direction arrow is lit; **start jolt** at the start, then travel sway, hum and bumps on `ShakePivot` | `lift_motor_loop` (fades in 0.15 s, out 0.2 s) | indicator |
-| 3 | Arrive | 0.30 s | indicator holds the target with its amber ▲/▼ arrow switched off; **stop jolt** at the start, settled within 0.30 s, before the doors open | `lift_ding` | the floor-name plate is already up |
+| 3 | Arrive | 0.30 s | indicator holds the target with its amber ▲/▼ arrow switched off; **stop jolt** at the start, settled within 0.30 s, before the doors open | `lift_ding` | the floor's name is already up |
 | 4 | Doors open | 0.40 s | car leaves and the landing's `Landing_DoorBackLeft/Right` slide apart together; the camera tilts down to −12° onto the open doorway and corridor floor | `lift_door_open` | — |
 | 5 | Hand-off | 0.20 s | fade to `ink`, then `FloorEntry.enter` | — | — |
 
@@ -308,7 +313,7 @@ A lift-shaft view from outside was rejected: it shows mostly empty shaft and the
 - **Back cancels:** `ui_cancel` (Esc, B) stops the ride at any beat before the hand-off.
   - The sound stops and the map is back at once, with focus on the same floor.
   - No progress changes, because entry only happens at the hand-off.
-- No hint band is shown; the ride plate's skip lines replace it.
+- The map's hint bar is covered; the ride bar takes its place.
 
 ### Ride reduced motion
 
@@ -351,16 +356,16 @@ only when the scene visibly changes". The cues are short, warm and mechanical, n
 | --- | --- |
 | Door close / open | the leaves moving; with `reduce_motion`, the closed doors |
 | Motor hum | the indicator stepping and the lit direction arrow |
-| Ding | the indicator stopping on the target, the ▲/▼ arrow switching off, and the floor-name plate |
+| Ding | the indicator stopping on the target, the ▲/▼ arrow switching off, and the floor's name on the ride bar |
 
 ### Ride accessibility
 
-- The ride plate's live
+- The ride bar's live
   label (polite) announces "Taking the lift to Floor 12." once at the start. Nothing is
   announced per indicator step.
 - There is no flashing, as described under Indicator steps. The lamp and the landing are steady.
 - Text cues are at least 14 px and stay at most the board's size, and `large_text` applies to the
-  plate.
+  bar.
 - The ride never runs for a refused floor, so a locked floor gives no false sense of progress.
 
 ## Open questions

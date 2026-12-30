@@ -32,7 +32,7 @@ func start(floor_number: int, reduce_motion: bool, joypad: bool) -> void:
 	_ending = false
 	_floor.text = "Floor %02d" % floor_number
 	_title.text = FloorDirectory.title_for(floor_number)
-	_status.text = "Going up"
+	_status.text = ""
 	_status.accessibility_name = "Taking the lift to Floor %d" % floor_number
 	_keyboard_hints.visible = not joypad
 	_joypad_hints.visible = joypad
