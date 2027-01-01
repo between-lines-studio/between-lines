@@ -1,114 +1,61 @@
 [gd_scene format=3 uid="uid://dne4rwbq5ea68"]
 
-[ext_resource type="PackedScene" uid="uid://de07c7vmu373a" path="res://features/world/assets/objects/supply_shelf.glb" id="1_sshelf"]
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_supply_shelf"]
-size = Vector3(1.1, 1.285, 0.42)
+[ext_resource type="PackedScene" uid="uid://bt7vwtxgs83h" path="res://features/world/scenes/objects/paper_cart.tscn" id="1_paper_cart"]
+[ext_resource type="PackedScene" uid="uid://clqoeoy63ngin" path="res://features/world/scenes/objects/pen_display_tray.tscn" id="2_pen_display_tray"]
+[ext_resource type="PackedScene" uid="uid://cjmyuhwg3x14h" path="res://features/world/scenes/objects/staple_bin_rack.tscn" id="3_staple_bin_rack"]
 
 [node name="SupplyShelf" type="Node3D" unique_id=1940500101]
 
-[node name="Model" parent="." unique_id=1940500102 instance=ExtResource("1_sshelf")]
-
-[node name="supply_shelf_row_1" parent="Model" index="1"]
-visible = false
-
-[node name="supply_shelf_row_2" parent="Model" index="3"]
-visible = false
-
-[node name="supply_shelf_row_3" parent="Model" index="5"]
-visible = false
-
-[node name="Body" type="StaticBody3D" parent="." unique_id=1940500103]
-
-[node name="Collision" type="CollisionShape3D" parent="Body" unique_id=1940500104]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6425, 0)
-shape = SubResource("BoxShape3D_supply_shelf")
-
 [node name="ReamTray" type="Node3D" parent="." unique_id=1940500110]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.24, 0)
-metadata/object_label = "Paper Shelf"
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.15, 0, -0.25)
+metadata/object_label = "Paper Cart"
 metadata/variable_key = "paper_reams"
 metadata/hide_value_readout = true
 
-[node name="Row" parent="ReamTray" unique_id=1940500111 instance=ExtResource("1_sshelf")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.24, 0)
-
-[node name="supply_shelf_frame" parent="ReamTray/Row" index="0"]
-visible = false
-
-[node name="supply_shelf_row_2" parent="ReamTray/Row" index="3"]
-visible = false
-
-[node name="supply_shelf_row_3" parent="ReamTray/Row" index="5"]
-visible = false
+[node name="Row" parent="ReamTray" unique_id=1940500111 instance=ExtResource("1_paper_cart")]
 
 [node name="DropSpot1" type="Node3D" parent="ReamTray" unique_id=1940500112]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.015, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.015, 0.85, 0.07)
 
 [node name="DropSpot2" type="Node3D" parent="ReamTray" unique_id=1940500113]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.015, 0.07, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.015, 0.94, 0.07)
 
 [node name="DropSpot3" type="Node3D" parent="ReamTray" unique_id=1940500114]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.015, 0.14, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.015, 1.03, 0.07)
 
 [node name="DropSpot4" type="Node3D" parent="ReamTray" unique_id=1940500115]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.015, 0.21, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.015, 1.12, 0.07)
 
 [node name="DropSpot5" type="Node3D" parent="ReamTray" unique_id=1940500116]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.015, 0.28, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.015, 1.21, 0.07)
 
 [node name="PenBoxTray" type="Node3D" parent="." unique_id=1940500120]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
-metadata/object_label = "Pen Shelf"
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 0, -0.2)
+metadata/object_label = "Pen Tray"
 metadata/variable_key = "pen_boxes"
 metadata/hide_value_readout = true
 
-[node name="Row" parent="PenBoxTray" unique_id=1940500121 instance=ExtResource("1_sshelf")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.7, 0)
-
-[node name="supply_shelf_frame" parent="PenBoxTray/Row" index="0"]
-visible = false
-
-[node name="supply_shelf_row_1" parent="PenBoxTray/Row" index="1"]
-visible = false
-
-[node name="supply_shelf_row_3" parent="PenBoxTray/Row" index="5"]
-visible = false
+[node name="Row" parent="PenBoxTray" unique_id=1940500121 instance=ExtResource("2_pen_display_tray")]
 
 [node name="DropSpot1" type="Node3D" parent="PenBoxTray" unique_id=1940500122]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.16, 0, 0.08)
+transform = Transform3D(1, 0, 0, 0, 0.939693, -0.34202, 0, 0.34202, 0.939693, 0, 0.88, 0.08)
 
 [node name="DropSpot2" type="Node3D" parent="PenBoxTray" unique_id=1940500123]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.16, 0, 0.08)
+transform = Transform3D(1, 0, 0, 0, 0.939693, -0.34202, 0, 0.34202, 0.939693, 0, 0.93, -0.06)
 
 [node name="StapleBoxTray" type="Node3D" parent="." unique_id=1940500130]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.16, 0)
-metadata/object_label = "Staple Shelf"
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4, 0, -0.16)
+metadata/object_label = "Staple Bins"
 metadata/variable_key = "staple_boxes"
 metadata/hide_value_readout = true
 
-[node name="Row" parent="StapleBoxTray" unique_id=1940500131 instance=ExtResource("1_sshelf")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.16, 0)
-
-[node name="supply_shelf_frame" parent="StapleBoxTray/Row" index="0"]
-visible = false
-
-[node name="supply_shelf_row_1" parent="StapleBoxTray/Row" index="1"]
-visible = false
-
-[node name="supply_shelf_row_2" parent="StapleBoxTray/Row" index="3"]
-visible = false
+[node name="Row" parent="StapleBoxTray" unique_id=1940500131 instance=ExtResource("3_staple_bin_rack")]
 
 [node name="DropSpot1" type="Node3D" parent="StapleBoxTray" unique_id=1940500132]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.17, 0, 0.07)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.26, 0.78, 0)
 
 [node name="DropSpot2" type="Node3D" parent="StapleBoxTray" unique_id=1940500133]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.07)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.78, 0)
 
 [node name="DropSpot3" type="Node3D" parent="StapleBoxTray" unique_id=1940500134]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.17, 0, 0.07)
-
-[editable path="Model"]
-[editable path="ReamTray/Row"]
-[editable path="PenBoxTray/Row"]
-[editable path="StapleBoxTray/Row"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.26, 0.78, 0)

@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://clqoeoy63ngin"]
+
+[ext_resource type="PackedScene" uid="uid://b5vccmsb5imoq" path="res://features/world/assets/objects/pen_display_tray.glb" id="1_pen_display_tray"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pen_display_tray"]
+size = Vector3(0.46, 1, 0.37)
+
+[node name="PenDisplayTray" type="Node3D" unique_id=1950700201]
+
+[node name="Model" parent="." unique_id=1950700202 instance=ExtResource("1_pen_display_tray")]
+
+[node name="Body" type="StaticBody3D" parent="." unique_id=1950700203]
+
+[node name="Collision" type="CollisionShape3D" parent="Body" unique_id=1950700204]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0.01)
+shape = SubResource("BoxShape3D_pen_display_tray")

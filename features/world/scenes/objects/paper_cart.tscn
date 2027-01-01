@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://bt7vwtxgs83h"]
+
+[ext_resource type="PackedScene" uid="uid://c210153x6sjwv" path="res://features/world/assets/objects/paper_cart.glb" id="1_paper_cart"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_paper_cart"]
+size = Vector3(0.62, 0.89, 0.5)
+
+[node name="PaperCart" type="Node3D" unique_id=1950700101]
+
+[node name="Model" parent="." unique_id=1950700102 instance=ExtResource("1_paper_cart")]
+
+[node name="Body" type="StaticBody3D" parent="." unique_id=1950700103]
+
+[node name="Collision" type="CollisionShape3D" parent="Body" unique_id=1950700104]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.02, 0.445, 0)
+shape = SubResource("BoxShape3D_paper_cart")

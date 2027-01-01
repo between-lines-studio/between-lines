@@ -1,15 +1,8 @@
 extends SceneTree
 
-## Headless test for floor 4's props, revision 5 (docs/design/rooms/floor_04_supply_counter.md).
-##
-## Checks the six containers (variable keys, kinds, drop spots, hidden numbers, no captions),
-## that the three shelf rows bind from inside the instanced supply shelf, that every supply
-## is finite and exact except the endless empty box, that stacked supplies have no colliders
-## and are listed top item first, the interactive list, the finishes that keep sage at three,
-## the obstacle pallet shutting the short aisle, the working forms clerk, that every enabled
-## collision box stays inside the room, clears the pilaster feet and the lift landing and
-## overlaps no other box, that each walkthrough stand spot is free and in reach, and that a
-## colliding OperationsManager starts at the lift.
+## Headless test for floor 4's props, revision 9 fix round 2
+## (docs/design/rooms/floor_04_supply_counter.md): counts, positions, containers and shelf rows,
+## supplies, interactive list, finishes, obstacle, clerks, collisions, stands, facings, binding.
 ##
 ## Usage:
 ##   godot --headless --path . -s res://features/world/tests/unit/objects/test_floor_04_props.gd
@@ -30,12 +23,17 @@ const LIFT_LANDING_MAX := Vector2(-5.45, 1.7)
 const PLAYER_WIDTH := 0.44
 
 const COUNTS := {
-	"open_rack.tscn": 2,
+	"open_rack.tscn": 1,
+	"stock_shelving.tscn": 1,
 	"supply_shelf.tscn": 1,
-	"side_table.tscn": 2,
+	"folder_rack.tscn": 1,
+	"paper_cart.tscn": 1,
+	"pen_display_tray.tscn": 1,
+	"staple_bin_rack.tscn": 1,
+	"side_table.tscn": 4,
 	"floor_lamp.tscn": 3,
 	"office_trolley.tscn": 1,
-	"cardboard_box_open.tscn": 1,
+	"cardboard_box_open.tscn": 0,
 	"file_folder.tscn": 6,
 	"paper_ream.tscn": 5,
 	"pen_box.tscn": 2,
@@ -44,53 +42,56 @@ const COUNTS := {
 	"form_token.tscn": 7,
 	"parcel_token.tscn": 1,
 	"paper_tray.tscn": 1,
-	"job_card.tscn": 1,
-	"laptop.tscn": 2,
-	"table_plant.tscn": 6,
-	"cardboard_box.tscn": 9,
+	"job_card.tscn": 2,
+	"laptop.tscn": 3,
+	"table_plant.tscn": 5,
+	"cardboard_box.tscn": 14,
 	"pallet.tscn": 1,
-	"office_desk.tscn": 4,
-	"work_table.tscn": 1,
+	"office_desk.tscn": 1,
+	"reception_counter.tscn": 1,
+	"registration_desk.tscn": 1,
+	"work_table.tscn": 0,
+	"workbench.tscn": 1,
 	"rug.tscn": 1,
-	"office_pier.tscn": 2,
 	"floor_planter.tscn": 3,
 	"filing_cabinet.tscn": 1,
-	"cubicle_workstation.tscn": 2,
-	"cubicle_partition.tscn": 4,
-	"office_chair.tscn": 2,
+	"cubicle_workstation.tscn": 0,
+	"cubicle_partition.tscn": 0,
+	"office_chair.tscn": 3,
 	"paper_stack.tscn": 0,
 	"welcome_mat.tscn": 0,
 	"storage_shelf.tscn": 0,
 	"office_cart.tscn": 0,
-	"storage_bin.tscn": 0,
+	"storage_bin.tscn": 2,
 	"numeric_counter.tscn": 0,
 	"display_board.tscn": 0,
+	"office_pier.tscn": 0,
 }
 
 const SHELF := "Props/DeliveryBay/SupplyShelf"
 ## Container: variable_key, object_label, drop spots, expected answer.
 const CONTAINERS := {
-	"Props/DeliveryBay/SupplyShelf/ReamTray": ["paper_reams", "Paper Shelf", 5, 5],
+	"Props/DeliveryBay/SupplyShelf/ReamTray": ["paper_reams", "Paper Cart", 5, 5],
 	"Props/FormsDesk/FormTray": ["visitor_forms", "Forms Tray", 7, 7],
-	"Props/DeliveryBay/SupplyShelf/PenBoxTray": ["pen_boxes", "Pen Shelf", 2, 2],
-	"Props/DeliveryBay/SupplyShelf/StapleBoxTray": ["staple_boxes", "Staple Shelf", 3, 3],
+	"Props/DeliveryBay/SupplyShelf/PenBoxTray": ["pen_boxes", "Pen Tray", 2, 2],
+	"Props/DeliveryBay/SupplyShelf/StapleBoxTray": ["staple_boxes", "Staple Bins", 3, 3],
 	"Props/SupplyCounter/BoxTray": ["boxes_delivered", "Received Tray", 7, 5],
-	"Props/DeliveryBay/FolderTray": ["manila_folders", "Folder Shelf", 7, 6],
+	"Props/DeliveryBay/FolderTray": ["manila_folders", "Folder Rack", 7, 6],
 }
-## Shelf row, the GLB mesh it shows, and the item scene that belongs on it.
+## Shelf row, the holder scene its Row instances, and the item scene that belongs on it.
 const ROWS := {
-	"ReamTray": ["supply_shelf_row_1", "paper_ream.tscn"],
-	"PenBoxTray": ["supply_shelf_row_2", "pen_box.tscn"],
-	"StapleBoxTray": ["supply_shelf_row_3", "staple_box.tscn"],
+	"ReamTray": ["paper_cart.tscn", "paper_ream.tscn"],
+	"PenBoxTray": ["pen_display_tray.tscn", "pen_box.tscn"],
+	"StapleBoxTray": ["staple_bin_rack.tscn", "staple_box.tscn"],
 }
 
 ## World y of the first and last drop spot, and the world scale items land at.
 const SPOT_SPANS := {
-	"Props/DeliveryBay/SupplyShelf/ReamTray": [1.24, 1.52, 1.0],
-	"Props/DeliveryBay/SupplyShelf/PenBoxTray": [0.70, 0.70, 1.0],
-	"Props/DeliveryBay/SupplyShelf/StapleBoxTray": [0.16, 0.16, 1.0],
-	"Props/SupplyCounter/BoxTray": [1.357, 1.885, 1.1],
-	"Props/DeliveryBay/FolderTray": [1.26, 1.374, 0.85],
+	"Props/DeliveryBay/SupplyShelf/ReamTray": [0.85, 1.21, 1.0],
+	"Props/DeliveryBay/SupplyShelf/PenBoxTray": [0.88, 0.93, 1.0],
+	"Props/DeliveryBay/SupplyShelf/StapleBoxTray": [0.78, 0.78, 1.0],
+	"Props/SupplyCounter/BoxTray": [0.933, 1.461, 1.1],
+	"Props/DeliveryBay/FolderTray": [0.85, 0.957, 0.85],
 }
 
 ## Supply label to the number of items: "what's left", "what came in", "found".
@@ -153,125 +154,145 @@ const FORBIDDEN_IDS := ["dolly", "counter", "gate", "reader", "board"]
 
 ## World positions from the spec's Layout table.
 const POSITIONS := {
-	"Props/IntakeTable/WorkTable": Vector3(-4.4, 0, -0.75),
-	"Props/IntakeTable/TablePlant": Vector3(-4.7, 0.93, -1.65),
-	"Props/IntakeTable/LogLaptop": Vector3(-4.25, 0.93, -0.45),
-	"Props/Obstacle/Pallet": Vector3(-6.05, 0, -0.75),
-	"Props/DeliveryBay/BayLamp": Vector3(-6.3, 0, -4.55),
-	"Props/DeliveryBay/FolderStand": Vector3(-5.75, 0, -4.66),
-	"Props/DeliveryBay/FolderToken": Vector3(-5.75, 0.42, -4.547),
-	"Props/DeliveryBay/FolderTray": Vector3(-4.9, 0, -4.66),
-	"Props/DeliveryBay/Trolley": Vector3(-3.5, 0, -4.1),
-	"Props/DeliveryBay/FolderBox": Vector3(-3.58, 0.31, -4.085),
-	"Props/DeliveryBay/FolderToken3": Vector3(-3.58, 0.42, -3.9765),
-	"Props/DeliveryBay/FolderToken6": Vector3(-4.135, 0.03, -4.62),
-	"Props/DeliveryBay/ReamToken4": Vector3(-3.3, 0.38, -4.54),
-	"Props/DeliveryBay/ReamToken5": Vector3(-3.3, 0.31, -4.54),
-	"Props/DeliveryBay/PenBoxToken": Vector3(-3.19, 0.31, -4.1),
-	"Props/DeliveryBay/PenBoxToken2": Vector3(-3.19, 0.37, -4.1),
-	"Props/DeliveryBay/StapleBoxToken": Vector3(-3.21, 0.31, -3.74),
-	"Props/DeliveryBay/StapleBoxToken3": Vector3(-3.21, 0.55, -3.74),
-	"Props/DeliveryBay/SupplyShelf": Vector3(-2.1, 0, -4.66),
-	"Props/DeliveryBay/SupplyShelf/ReamTray": Vector3(-2.1, 1.24, -4.66),
-	"Props/DeliveryBay/SupplyShelf/PenBoxTray": Vector3(-2.1, 0.7, -4.66),
-	"Props/DeliveryBay/SupplyShelf/StapleBoxTray": Vector3(-2.1, 0.16, -4.66),
-	"Props/DeliveryBay/ReamStand": Vector3(-1.25, 0, -4.66),
-	"Props/DeliveryBay/ReamToken": Vector3(-1.25, 0.4, -4.66),
-	"Props/DeliveryBay/ReamToken3": Vector3(-1.25, 0.54, -4.66),
-	"Props/SupplyCounter/DeskLeft": Vector3(-1.11, 0, -2.0),
-	"Props/SupplyCounter/DeskRight": Vector3(1.11, 0, -2.0),
-	"Props/SupplyCounter/BoxTray": Vector3(0, 1.32375, -1.625),
-	"Props/SupplyCounter/DeliveryNote": Vector3(-0.6, 1.32375, -1.45),
-	"Props/SupplyCounter/BoxToken": Vector3(0.6, 1.32375, -1.55),
-	"Props/SupplyCounter/DeskPlantLeft": Vector3(-1.65, 0.93, -2.15),
-	"Props/SupplyCounter/DeskPlantRight": Vector3(1.65, 0.93, -2.15),
-	"Props/Piers/PierLeft": Vector3(-3.0, 0, 1.4),
-	"Props/Piers/PierRight": Vector3(3.0, 0, 1.4),
-	"Props/BackStock/OpenRack": Vector3(4.9, 0, -4.65),
-	"Props/BackStock/FilingCabinet": Vector3(6.24, 0, -2.1),
-	"Props/CubicleRear/Workstation": Vector3(4.3, 0, -2.1),
-	"Props/CubicleFront/Workstation": Vector3(4.3, 0, 0.05),
-	"Props/FormsDesk/FormTray": Vector3(4.55, 1.324, 0.425),
-	"Props/FormsDesk/FormToken": Vector3(3.95, 1.324, 0.425),
-	"Props/FormsDesk/FormToken4": Vector3(3.95, 1.36, 0.425),
-	"Props/FormsDesk/FormToken5": Vector3(5.15, 1.324, 0.425),
-	"Props/FormsDesk/FormsLaptop": Vector3(4.3, 0.93, -0.1),
+	"Props/IntakeTable/WorkTable": Vector3(-5.95, 0, -1.15),
+	"Props/IntakeTable/Carton": Vector3(-5.95, 0.93, -0.85),
+	"Props/Receiving/Desk": Vector3(-4.70, 0, 2.1),
+	"Props/Receiving/ReceivingLaptop": Vector3(-4.70, 0.62, 2.24),
+	"Props/Receiving/Docket": Vector3(-5.20, 0.62, 2.26),
+	"Props/Receiving/Chair": Vector3(-4.70, 0, 2.95),
+	"Props/Obstacle/Pallet": Vector3(-4.70, 0, -0.75),
+	"Props/DeliveryBay/BayLamp": Vector3(6.30, 0, -2.20),
+	"Props/DeliveryBay/FolderToken": Vector3(-1.17, 0.85, -4.61),
+	"Props/DeliveryBay/FolderTray": Vector3(-1.00, 0, -4.61),
+	"Props/DeliveryBay/StockShelving": Vector3(-3.60, 0, -4.625),
+	"Props/DeliveryBay/ShelfCarton": Vector3(-3.95, 0.12, -4.60),
+	"Props/DeliveryBay/ShelfCarton2": Vector3(-3.25, 0.58, -4.60),
+	"Props/DeliveryBay/TopCarton1": Vector3(-3.95, 1.86, -4.60),
+	"Props/DeliveryBay/StockBin1": Vector3(-4.00, 1.50, -4.56),
+	"Props/DeliveryBay/StockBin2": Vector3(-3.20, 1.50, -4.56),
+	"Props/DeliveryBay/Trolley": Vector3(1.20, 0, -3.30),
+	"Props/DeliveryBay/FolderBox": Vector3(-1.05, 0, -4.05),
+	"Props/DeliveryBay/FolderToken3": Vector3(-1.05, 0.426, -3.94),
+	"Props/DeliveryBay/FolderToken6": Vector3(0.50, 0.03, -3.75),
+	"Props/DeliveryBay/ReamToken4": Vector3(3.25, 0.49, -4.58),
+	"Props/DeliveryBay/ReamToken5": Vector3(3.25, 0.40, -4.58),
+	"Props/DeliveryBay/PenBoxToken": Vector3(1.60, 0.31, -3.61),
+	"Props/DeliveryBay/PenBoxToken2": Vector3(1.60, 0.38, -3.61),
+	"Props/DeliveryBay/StapleBoxToken": Vector3(1.20, 0.31, -3.60),
+	"Props/DeliveryBay/StapleBoxToken3": Vector3(1.20, 0.65, -3.60),
+	"Props/DeliveryBay/SupplyShelf": Vector3(1.40, 0, -4.35),
+	"Props/DeliveryBay/SupplyShelf/ReamTray": Vector3(2.55, 0, -4.60),
+	"Props/DeliveryBay/SupplyShelf/PenBoxTray": Vector3(1.80, 0, -4.55),
+	"Props/DeliveryBay/SupplyShelf/StapleBoxTray": Vector3(1.00, 0, -4.51),
+	"Props/DeliveryBay/ReamStand": Vector3(3.25, 0, -4.66),
+	"Props/DeliveryBay/ReamToken": Vector3(2.535, 0.85, -4.53),
+	"Props/DeliveryBay/ReamToken3": Vector3(2.535, 1.03, -4.53),
+	"Props/SupplyCounter/Counter": Vector3(0, 0, -1.15),
+	"Props/SupplyCounter/Rug": Vector3(0, 0, -1.40),
+	"Props/SupplyCounter/BoxTray": Vector3(0, 0.90, -0.96),
+	"Props/SupplyCounter/DeliveryNote": Vector3(-0.6, 0.90, -0.80),
+	"Props/SupplyCounter/BoxToken": Vector3(0.6, 0.90, -0.85),
+	"Props/SupplyCounter/DeskPlantLeft": Vector3(-1.95, 0.90, -1.35),
+	"Props/SupplyCounter/DeskPlantRight": Vector3(1.95, 0.90, -1.35),
+	"Props/SupplyCounter/CounterChair": Vector3(0, 0, -2.00),
+	"Props/SupplyCounter/CounterLaptop": Vector3(0, 0.90, -1.39),
+	"Props/BackStock/OpenRack": Vector3(4.65, 0, -4.55),
+	"Props/BackStock/FilingCabinet": Vector3(-5.00, 0, -4.50),
+	"Props/FormsDesk/Desk": Vector3(4.5, 0, -1.15),
+	"Props/FormsDesk/FormTray": Vector3(4.5, 0.903, -0.965),
+	"Props/FormsDesk/FormToken": Vector3(4.255, 1.089, -1.008),
+	"Props/FormsDesk/FormToken4": Vector3(4.660, 1.089, -1.008),
+	"Props/FormsDesk/FormToken5": Vector3(5.25, 0.903, -0.935),
+	"Props/FormsDesk/FormsLaptop": Vector3(4.5, 0.903, -1.39),
+	"Props/FormsDesk/FormsChair": Vector3(4.5, 0, -2.00),
+	"Props/FormsDesk/SideTable": Vector3(6.10, 0, 1.70),
+	"Props/FormsDesk/SidePlant": Vector3(6.10, 0.60, 1.70),
+	"Props/FrontPlants/SideTableLeft": Vector3(-3.0, 0, 2.1),
+	"Props/FrontPlants/SideTableRight": Vector3(3.0, 0, 2.1),
 	"Props/Planters/PlanterFrontLeft": Vector3(-6.2, 0, 3.85),
 	"Props/Planters/PlanterFrontRight": Vector3(6.2, 0, 3.85),
 	"Props/Planters/PlanterBackRight": Vector3(6.2, 0, -4.55),
 	"Props/ArrivalCorner/FloorLamp": Vector3(-6.25, 0, 2.95),
 	"Props/RightCorner/FloorLamp": Vector3(6.25, 0, 2.95),
-	"Coworkers/RearClerk": Vector3(4.3, 0.12, -2.9),
-	"Coworkers/FrontClerk": Vector3(4.3, 0.12, -0.75),
+	"Coworkers/RearClerk": Vector3(0, 0.12, -1.95),
+	"Coworkers/FrontClerk": Vector3(4.5, 0.12, -1.95),
 }
 
 ## Turned pieces and the world direction of their local +Z.
 const FACINGS := {
 	"Props/IntakeTable/WorkTable": Vector3(1, 0, 0),
-	"Props/IntakeTable/LogLaptop": Vector3(-1, 0, 0),
+	"Props/Receiving/Desk": Vector3(0, 0, -1),
+	"Props/Receiving/Chair": Vector3(0, 0, -1),
+	"Props/Receiving/ReceivingLaptop": Vector3(0, 0, -1),
 	"Props/Obstacle/Pallet": Vector3(1, 0, 0),
-	"Props/BackStock/FilingCabinet": Vector3(-1, 0, 0),
+	"Props/BackStock/FilingCabinet": Vector3(0, 0, 1),
 	"Props/DeliveryBay/ReamToken4": Vector3(0, 0, 1),
-	"Props/DeliveryBay/Trolley": Vector3(0, 0, 1),
-	"Props/DeliveryBay/PenBoxToken": Vector3(1, 0, 0),
+	"Props/DeliveryBay/Trolley": Vector3(-1, 0, 0),
+	"Props/DeliveryBay/PenBoxToken": Vector3(0, 0, 1),
 	"Props/SupplyCounter/DeliveryNote": Vector3(0, 0.642788, 0.766044),
 	"Props/FormsDesk/FormsLaptop": Vector3(0, 0, 1),
 }
 
-const PIER_SURFACES := {0: "Office_Pilaster", 1: "Office_Trim", 2: "Office_ArchStone"}
-const PIERS := ["Props/Piers/PierLeft", "Props/Piers/PierRight"]
 const LAMP_SHADES := [
-	"Props/DeliveryBay/BayLamp/Model/floor_lamp_body",
 	"Props/ArrivalCorner/FloorLamp/Model/floor_lamp_body",
 	"Props/RightCorner/FloorLamp/Model/floor_lamp_body",
+]
+const BAY_LAMP := "Props/DeliveryBay/BayLamp/Model/floor_lamp_body"
+const COUNTER_BODY := "Props/SupplyCounter/Counter/Model/reception_counter_body"
+const THEME_TRIM := MATERIALS_DIR + "Office_ThemeTrim.tres"
+const RUG_BODY := "Props/SupplyCounter/Rug/Model/rug_body"
+const FORMS_DESK_BODY := "Props/FormsDesk/Desk/Model/registration_desk_body"
+const BACK_RACK := "Props/BackStock/OpenRack/Model/open_rack_body"
+const CHAIR_SEATS := [
+	"Props/SupplyCounter/CounterChair/Model/office_chair_base/office_chair_seat",
+	"Props/FormsDesk/FormsChair/Model/office_chair_base/office_chair_seat",
+	"Props/Receiving/Chair/Model/office_chair_base/office_chair_seat",
 ]
 const PAPER_WARM := Color("#f4ecd8")
 const WOOD_WARM := Color("#a86e3c")
 const WOOD_INK_TRIM := Color("#5a3a22")
+const CREAM_LINEN := Color("#e6dbc0")
+const MANILA := Color("#efcf7c")
 const COLOR_TOLERANCE := 0.002
 const RACK_BOXES := ["StockBox1", "StockBox2", "StockBox3", "StockBox4", "StockBox5", "StockBox6"]
 
 ## The walkthrough's stand spots and what each must reach (paths under Props).
 const STANDS := {
-	Vector2(-1.50, -4.20): ["DeliveryBay/SupplyShelf/ReamTray", "DeliveryBay/ReamToken3"],
-	Vector2(-2.85, -4.10):
+	Vector2(2.95, -4.05): ["DeliveryBay/SupplyShelf/ReamTray", "DeliveryBay/ReamToken4"],
+	Vector2(1.40, -3.95):
 	[
-		"DeliveryBay/SupplyShelf/ReamTray",
 		"DeliveryBay/SupplyShelf/PenBoxTray",
 		"DeliveryBay/SupplyShelf/StapleBoxTray",
-		"DeliveryBay/ReamToken4",
-		"DeliveryBay/ReamToken5",
 		"DeliveryBay/PenBoxToken2",
 		"DeliveryBay/StapleBoxToken3",
 	],
-	# The spec's (0.30, -1.17) is 0.215 m from the desk front; the body stops 5 mm south.
-	Vector2(0.30, -1.16): ["SupplyCounter/BoxTray", "SupplyCounter/BoxToken"],
-	Vector2(4.00, 0.95): ["FormsDesk/FormTray", "FormsDesk/FormToken4"],
-	Vector2(5.10, 0.95): ["FormsDesk/FormTray", "FormsDesk/FormToken7"],
-	Vector2(-5.49, -4.23): ["DeliveryBay/FolderTray", "DeliveryBay/FolderToken2"],
-	Vector2(-4.14, -4.23):
-	["DeliveryBay/FolderTray", "DeliveryBay/FolderToken3", "DeliveryBay/FolderToken6"],
+	Vector2(0.45, -0.45): ["SupplyCounter/BoxTray", "SupplyCounter/BoxToken"],
+	Vector2(3.75, -0.45): ["FormsDesk/FormTray"],
+	Vector2(5.25, -0.45): ["FormsDesk/FormTray", "FormsDesk/FormToken7"],
+	Vector2(-0.50, -4.05): ["DeliveryBay/FolderTray", "DeliveryBay/FolderToken3"],
+	Vector2(0.10, -3.95): ["DeliveryBay/FolderToken6"],
 }
 const REACH := 0.5
 const PLAYER_RADIUS := 0.22
 const PLAYER_SPAWN := Vector3(-6.2, 0, 0.5)
-## The pier hides anything on the forms desk ledge west of this x from the camera.
-const PIER_SIGHT_X := 3.80
 ## The bay stand where the body stops beside the trolley, and the trolley lots top first.
-const BAY_STAND := Vector3(-2.85, 0, -4.10)
+const BAY_STAND := Vector3(1.40, 0, -3.95)
+## C1: the three leftover reams start on the shelf; the delivered ones wait on the stand.
+const C1_STAND := Vector3(2.95, 0, -4.05)
 const LEFTOVER_REAMS: Array[StringName] = [&"ream_token_3", &"ream_token_2", &"ream_token"]
+const DELIVERED_REAMS: Array[StringName] = [&"ream_token_4", &"ream_token_5"]
+## C2 and C4 leftovers that start in their holder: the count and the top token.
+const START_STOCK := {&"form_tray": [4, &"form_token_4"], &"folder_tray": [2, &"folder_token_2"]}
 const TROLLEY_LOTS := {
-	&"ream": [&"ream_token_4", &"ream_token_5"],
 	&"pen_box": [&"pen_box_token_2", &"pen_box_token"],
 	&"staple_box": [&"staple_box_token_3", &"staple_box_token_2", &"staple_box_token"],
 }
 ## C4 stands (where the body stops) and the folder lots, top first.
-const C4_BOX_STAND := Vector3(-4.14, 0, -4.23)
-const C4_LEFTOVER_STAND := Vector3(-5.49, 0, -4.23)
+const C4_BOX_STAND := Vector3(-0.50, 0, -4.05)
+const C4_FOUND_STAND := Vector3(0.10, 0, -3.95)
 const FOLDER_LOTS := {
 	&"box": [&"folder_token_3", &"folder_token_4", &"folder_token_5"],
 	&"found": [&"folder_token_6"],
-	&"stand": [&"folder_token_2", &"folder_token"],
 }
 const FACINGS_8: Array[Vector2] = [
 	Vector2(0, -1),
@@ -318,6 +339,7 @@ func _run_test() -> void:
 		_check_clerks(floor_scene, failures)
 		_check_collisions(floor_scene, props, failures)
 		_check_stands(props, failures)
+		_check_start_forms(floor_scene, failures)
 	_check_player(floor_scene, failures)
 	_check_binding(floor_scene, failures)
 	floor_scene.queue_free()
@@ -405,29 +427,25 @@ func _check_drop_spots(
 			break
 
 
-## Each row shows only its own board, the frame shows only the posts and back, the one
-## collider sits on the shelf root, and an item on a row's spots fits under the row above.
+## The supply shelf is a plain group: no model, no collider. Each row's Row is its own holder
+## scene with exactly one collider, and the rows' keys live in supply_shelf.tscn.
 func _check_shelf(floor_scene: Node, failures: Array[String]) -> void:
 	var shelf := floor_scene.get_node_or_null(SHELF) as Node3D
 	if shelf == null:
 		failures.append("missing " + SHELF)
 		return
-	var frame_meshes := _visible_meshes(shelf.get_node("Model"))
-	if frame_meshes != ["supply_shelf_frame"]:
-		failures.append("the shelf Model should show only the frame, shows %s" % [frame_meshes])
-	var row_tops: Array[float] = []
+	if shelf.has_node("Model") or shelf.has_node("Body"):
+		failures.append("the supply shelf should be a plain group with no model or collider")
 	for row: String in ROWS:
-		var tray := shelf.get_node_or_null(row) as Node3D
-		if tray == null:
+		var holder := shelf.get_node_or_null(row + "/Row")
+		if holder == null or holder.scene_file_path != OBJECTS_DIR + ROWS[row][0]:
+			failures.append("%s/Row should be an instance of %s" % [row, ROWS[row][0]])
 			continue
-		row_tops.append(tray.global_position.y)
-		var shown := _visible_meshes(tray)
-		if shown != [ROWS[row][0]]:
-			failures.append("%s should show only %s, shows %s" % [row, ROWS[row][0], shown])
-		for node in _descendants(tray):
-			if node is CollisionObject3D or node is CollisionShape3D:
-				failures.append("%s has a collider; only the shelf root may" % row)
-				break
+		var shapes := _descendants(holder).filter(
+			func(n: Node) -> bool: return n is CollisionShape3D
+		)
+		if shapes.size() != 1 or holder.get_node_or_null("Body/Collision") == null:
+			failures.append("%s's holder needs exactly one collider, on its Body" % row)
 	# The rows' keys live in supply_shelf.tscn, so a floor re-save cannot drop them.
 	var own := (load(OBJECTS_DIR + "supply_shelf.tscn") as PackedScene).instantiate()
 	for row: String in ROWS:
@@ -439,22 +457,6 @@ func _check_shelf(floor_scene: Node, failures: Array[String]) -> void:
 		):
 			failures.append("supply_shelf.tscn should set %s's variable_key and label" % row)
 	own.free()
-	var bodies := 0
-	for node in _descendants(shelf):
-		if node is CollisionShape3D:
-			bodies += 1
-	if bodies != 1 or shelf.get_node_or_null("Body/Collision") == null:
-		failures.append("the supply shelf needs exactly one collider, on its root Body")
-	# Rows are listed top first: an item on row i+1 must clear the board of row i.
-	for index in range(1, row_tops.size()):
-		var row: String = ROWS.keys()[index]
-		var scene := load(OBJECTS_DIR + ROWS[row][1]) as PackedScene
-		var item := scene.instantiate() as Node3D
-		root.add_child(item)
-		var height := _mesh_box(item).size.y
-		item.free()
-		if row_tops[index] + height > row_tops[index - 1] - 0.06:
-			failures.append("a %s does not fit under the row above" % ROWS[row][1])
 
 
 func _check_supplies(floor_scene: Node, props: Node, failures: Array[String]) -> void:
@@ -511,11 +513,6 @@ func _check_supplies(floor_scene: Node, props: Node, failures: Array[String]) ->
 	var box_body := floor_scene.get_node_or_null("Props/DeliveryBay/FolderBox/Body/Collision")
 	if box_body == null or not (box_body as CollisionShape3D).disabled:
 		failures.append("the folder box on the trolley should have its collision off")
-	# Every forms-desk ledge item starts east of the pier's sight line.
-	for path in ["Props/FormsDesk/FormTray", "Props/FormsDesk/FormToken"]:
-		var node := floor_scene.get_node_or_null(path)
-		if node != null and _mesh_box(node).position.x < PIER_SIGHT_X:
-			failures.append("%s hides behind the right pier" % path)
 
 
 func _check_interactive(floor_scene: Node, failures: Array[String]) -> void:
@@ -550,38 +547,73 @@ func _check_interactive(floor_scene: Node, failures: Array[String]) -> void:
 
 
 func _check_finishes(floor_scene: Node, failures: Array[String]) -> void:
-	for path: String in PIERS:
-		var mesh := floor_scene.get_node_or_null(path + "/Model/office_pier_body") as MeshInstance3D
-		if mesh == null:
-			failures.append("missing pier mesh under " + path)
-			continue
-		for surface: int in PIER_SURFACES:
-			var expected: String = MATERIALS_DIR + PIER_SURFACES[surface] + ".tres"
-			var material := mesh.get_surface_override_material(surface)
-			if material == null or material.resource_path != expected:
-				failures.append("%s surface %d should use %s" % [path, surface, expected])
 	for path: String in LAMP_SHADES:
 		_check_surface(floor_scene, path, 2, PAPER_WARM, failures)
-	# Sage stays at three (rug, back rack, cabinet): the bay's rack and stands are wood.
-	var rack := "Props/DeliveryBay/FolderTray/Model/open_rack_body"
-	_check_surface(floor_scene, rack, 0, WOOD_WARM, failures)
-	_check_surface(floor_scene, rack, 3, WOOD_INK_TRIM, failures)
-	for stand in ["FolderStand", "ReamStand"]:
-		var body := "Props/DeliveryBay/%s/Model/side_table_body" % stand
-		_check_surface(floor_scene, body, 0, WOOD_INK_TRIM, failures)
-	for path in [SHELF, "Props/DeliveryBay/PenBoxToken", "Props/DeliveryBay/StapleBoxToken"]:
+	# Sage stays at three: the bay lamp's native shade, the counter panels and the cabinet.
+	var bay_lamp := floor_scene.get_node_or_null(BAY_LAMP) as MeshInstance3D
+	if bay_lamp == null or bay_lamp.get_surface_override_material(2) != null:
+		failures.append("the bay lamp should keep its native sage shade")
+	var counter := floor_scene.get_node_or_null(COUNTER_BODY) as MeshInstance3D
+	var panels := counter.get_surface_override_material(1) if counter else null
+	if panels == null or panels.resource_path != THEME_TRIM:
+		failures.append("the counter's front panels should use " + THEME_TRIM)
+	_check_surface(floor_scene, COUNTER_BODY, 0, WOOD_WARM, failures)
+	_check_surface(floor_scene, COUNTER_BODY, 2, WOOD_INK_TRIM, failures)
+	_check_surface(floor_scene, RUG_BODY, 0, CREAM_LINEN, failures)
+	_check_surface(floor_scene, RUG_BODY, 1, WOOD_INK_TRIM, failures)
+	_check_surface(floor_scene, FORMS_DESK_BODY, 3, WOOD_INK_TRIM, failures)
+	for seat: String in CHAIR_SEATS:
+		_check_surface(floor_scene, seat, 2, CREAM_LINEN, failures)
+	_check_surface(floor_scene, BACK_RACK, 0, WOOD_WARM, failures)
+	_check_surface(floor_scene, BACK_RACK, 3, WOOD_INK_TRIM, failures)
+	var cradle := "Props/DeliveryBay/FolderTray/Model/folder_rack_mesh"
+	_check_surface(floor_scene, cradle, 0, WOOD_INK_TRIM, failures)
+	_check_surface(floor_scene, cradle, 2, PAPER_WARM, failures)
+	for folder in ["", "2", "3", "4", "5", "6"]:
+		var body := "Props/DeliveryBay/FolderToken%s/Model/file_folder_body" % folder
+		_check_surface(floor_scene, body, 3, MANILA, failures)
+	var unit := floor_scene.get_node_or_null("Props/DeliveryBay/StockShelving/Model")
+	for mesh in _descendants(unit) if unit else []:
+		if mesh is MeshInstance3D and mesh.get_surface_override_material(2) != null:
+			failures.append("the decor steel unit's label strips should stay blank")
+	var ream_stand := "Props/DeliveryBay/ReamStand/Model/side_table_body"
+	_check_surface(floor_scene, ream_stand, 0, WOOD_INK_TRIM, failures)
+	for table in ["FrontPlants/SideTableLeft", "FrontPlants/SideTableRight", "FormsDesk/SideTable"]:
+		var body := "Props/%s/Model/side_table_body" % table
+		_check_surface(floor_scene, body, 0, WOOD_WARM, failures)
+	for path in [
+		"Props/SupplyCounter/Rug",
+		"Props/FrontPlants/SideTableLeft",
+		"Props/FrontPlants/SideTableRight",
+		"Props/FormsDesk/SideTable",
+		"Props/BackStock/OpenRack",
+		SHELF,
+		"Props/DeliveryBay/FolderTray",
+		SHELF + "/ReamTray/Row",
+		SHELF + "/PenBoxTray/Row",
+		SHELF + "/StapleBoxTray/Row",
+		"Props/DeliveryBay/FolderToken",
+		"Props/IntakeTable/WorkTable",
+		"Props/DeliveryBay/PenBoxToken",
+		"Props/DeliveryBay/StapleBoxToken",
+	]:
 		var node := floor_scene.get_node_or_null(path)
 		if node == null:
 			failures.append("missing " + path)
+		elif _shows_sage(node):
+			failures.append("%s adds a fourth sage accent" % path)
+
+
+func _shows_sage(node: Node) -> bool:
+	for child in _descendants(node):
+		var mesh := child as MeshInstance3D
+		if mesh == null or mesh.mesh == null:
 			continue
-		for child in _descendants(node):
-			var mesh := child as MeshInstance3D
-			if mesh == null or mesh.mesh == null:
-				continue
-			for surface in mesh.mesh.get_surface_count():
-				var material := mesh.get_active_material(surface)
-				if material != null and material.resource_name.contains("sage"):
-					failures.append("%s adds a fourth sage accent" % path)
+		for surface in mesh.mesh.get_surface_count():
+			var material := mesh.get_active_material(surface)
+			if material != null and material.resource_name.contains("sage"):
+				return true
+	return false
 
 
 func _check_surface(
@@ -604,8 +636,10 @@ func _check_obstacle(floor_scene: Node, failures: Array[String]) -> void:
 		return
 	var pallet := _world_box(collision as CollisionShape3D)
 	var table_box := _world_box(table as CollisionShape3D)
-	var west_gap := pallet.position.x - ROOM_MIN.x
-	var east_gap := table_box.position.x - pallet.end.x
+	var first := pallet if pallet.position.x < table_box.position.x else table_box
+	var second := table_box if first == pallet else pallet
+	var west_gap := first.position.x - ROOM_MIN.x
+	var east_gap := second.position.x - first.end.x
 	if west_gap >= PLAYER_WIDTH or east_gap >= PLAYER_WIDTH:
 		failures.append("the short aisle stays open (gaps %.2f and %.2f m)" % [west_gap, east_gap])
 	if table_box.position.z > pallet.position.z or table_box.end.z < pallet.end.z:
@@ -624,13 +658,11 @@ func _check_clerks(floor_scene: Node, failures: Array[String]) -> void:
 		return
 	for clerk in [front, rear]:
 		if not clerk.get(&"seated") or float(clerk.get(&"stroll_distance")) != 0.0:
-			failures.append("%s should sit still at the cubicle desk" % clerk.name)
-	if not front.get(&"using_computer"):
-		failures.append("the forms clerk should be working at her laptop")
+			failures.append("%s should sit still at her desk" % clerk.name)
+		if not clerk.get(&"using_computer"):
+			failures.append("%s should be working at her laptop" % clerk.name)
 	if int(front.get(&"look_seed")) != 23 or int(rear.get(&"look_seed")) != 11:
 		failures.append("the clerks should keep look_seed 23 (front) and 11 (rear)")
-	if rear.get(&"using_computer"):
-		failures.append("the rear clerk should stay as built")
 
 
 ## Every stand spot leaves room for the player's body and reaches what it is for.
@@ -666,6 +698,21 @@ func _check_player(floor_scene: Node, failures: Array[String]) -> void:
 		failures.append("the OperationsManager should start at the lift %s" % PLAYER_SPAWN)
 
 
+## The leftover forms are authored where bind seats them, so the editor shows the runtime tray.
+func _check_start_forms(floor_scene: Node3D, failures: Array[String]) -> void:
+	var names := ["FormToken", "FormToken2", "FormToken3", "FormToken4"]
+	for index in names.size():
+		var token := floor_scene.get_node("Props/FormsDesk/" + names[index]) as Node3D
+		var spot := floor_scene.get_node("Props/FormsDesk/FormTray/DropSpot%d" % (index + 1))
+		var expected := (spot as Node3D).global_transform
+		var actual := token.global_transform
+		var basis_off := (actual.basis.z - expected.basis.z).length()
+		if actual.origin.distance_to(expected.origin) > TOLERANCE or basis_off > TOLERANCE:
+			failures.append(
+				"%s should stand on the forms tray's DropSpot%d" % [token.name, index + 1]
+			)
+
+
 ## FloorObjectConfig binds the rows nested inside the instanced shelf, and a pen box lands
 ## on its row's first spot.
 func _check_binding(floor_scene: Node3D, failures: Array[String]) -> void:
@@ -686,6 +733,7 @@ func _check_binding(floor_scene: Node3D, failures: Array[String]) -> void:
 	elif token.global_position.distance_to(spot.global_position) > TOLERANCE:
 		failures.append("a placed pen box should sit on the pen row's first spot")
 	_check_facings(runtime, actions, failures)
+	_check_c1_reams(runtime, actions, failures)
 	_check_folder_facings(runtime, actions, failures)
 	runtime.free()
 
@@ -693,64 +741,93 @@ func _check_binding(floor_scene: Node3D, failures: Array[String]) -> void:
 ## From the bay stand, in every state of unloading, the top item of each lot still on the
 ## trolley must be the picked target in at least one of the eight keyboard facings.
 func _check_facings(runtime: FloorSessionRuntime, actions: RoomConceptActions, failures) -> void:
-	for leftovers_shelved in [false, true]:
-		for reams in 3:
-			for pens in 3:
-				for staples in 4:
-					actions.reset_room_objects()
-					var left := {&"ream": reams, &"pen_box": pens, &"staple_box": staples}
-					if leftovers_shelved:
-						_shelve(actions, LEFTOVER_REAMS, &"ream_tray", 3)
-					for kind: StringName in TROLLEY_LOTS:
-						var lot: Array = TROLLEY_LOTS[kind]
-						_shelve(actions, lot, StringName("%s_tray" % kind), lot.size() - left[kind])
-					var seen := {}
-					for facing: Vector2 in FACINGS_8:
-						runtime._player_facing_direction = facing
-						seen[_focus_at(runtime, BAY_STAND)] = true
-					for kind: StringName in TROLLEY_LOTS:
-						var lot: Array = TROLLEY_LOTS[kind]
-						if left[kind] > 0 and not seen.has(lot[lot.size() - left[kind]]):
-							failures.append(
-								(
-									"no facing at the bay stand picks %s (left: %s)"
-									% [lot[lot.size() - left[kind]], left]
-								)
-							)
+	for pens in 3:
+		for staples in 4:
+			actions.reset_room_objects()
+			var left := {&"pen_box": pens, &"staple_box": staples}
+			for kind: StringName in TROLLEY_LOTS:
+				var lot: Array = TROLLEY_LOTS[kind]
+				_shelve(actions, lot, StringName("%s_tray" % kind), lot.size() - left[kind])
+			var seen := _picked(runtime, BAY_STAND)
+			for kind: StringName in TROLLEY_LOTS:
+				var lot: Array = TROLLEY_LOTS[kind]
+				if left[kind] > 0 and not seen.has(lot[lot.size() - left[kind]]):
+					failures.append(
+						(
+							"no facing at the bay stand picks %s (left: %s)"
+							% [lot[lot.size() - left[kind]], left]
+						)
+					)
 	actions.reset_room_objects()
 
 
-## C4: at the box spot the delivered box stack and the found folder, at the stand spot the
-## leftover stack, must each win a keyboard facing whatever has been shelved.
+## C1: the shelf opens with the three leftover reams, a leftover taken off and returned goes
+## back onto the shelf, and from the C1 stand each delivered ream wins at least two facings.
+func _check_c1_reams(runtime: FloorSessionRuntime, actions: RoomConceptActions, failures) -> void:
+	actions.reset_room_objects()
+	if actions.get_tray_token_count(&"ream_tray") != 3:
+		failures.append("the paper shelf should open with the three leftover reams")
+	actions.use_object(LEFTOVER_REAMS[0])
+	actions.return_held_items()
+	if actions.get_tray_token_count(&"ream_tray") != 3:
+		failures.append("a returned leftover ream should go back onto the shelf")
+	# C2 and C4 open the same way: the leftovers start in their holder and return there.
+	for tray: StringName in START_STOCK:
+		actions.reset_room_objects()
+		var spec: Array = START_STOCK[tray]
+		if actions.get_tray_token_count(tray) != spec[0]:
+			failures.append("%s should open with %d leftovers" % [tray, spec[0]])
+		actions.use_object(spec[1])
+		actions.return_held_items()
+		if actions.get_tray_token_count(tray) != spec[0]:
+			failures.append("a returned leftover should go back into %s" % tray)
+	for taken in DELIVERED_REAMS.size():
+		actions.reset_room_objects()
+		_shelve(actions, DELIVERED_REAMS, &"ream_tray", taken)
+		var wins := 0
+		for facing: Vector2 in FACINGS_8:
+			runtime._player_facing_direction = facing
+			if _focus_at(runtime, C1_STAND) == DELIVERED_REAMS[taken]:
+				wins += 1
+		if wins < 2:
+			failures.append(
+				"only %d facings at the C1 stand pick %s" % [wins, DELIVERED_REAMS[taken]]
+			)
+	actions.reset_room_objects()
+
+
+## C4: at the box spot the delivered box stack and at the found spot the found folder must each
+## win a keyboard facing whatever has been shelved.
 func _check_folder_facings(
 	runtime: FloorSessionRuntime, actions: RoomConceptActions, failures
 ) -> void:
 	for bay_cleared in [false, true]:
 		for box in 4:
 			for found in 2:
-				for stand in 3:
-					actions.reset_room_objects()
-					if bay_cleared:
-						_shelve(actions, LEFTOVER_REAMS, &"ream_tray", 3)
-						for kind: StringName in TROLLEY_LOTS:
-							var lot: Array = TROLLEY_LOTS[kind]
-							_shelve(actions, lot, StringName("%s_tray" % kind), lot.size())
-					var left := {&"box": box, &"found": found, &"stand": stand}
-					for lot_name: StringName in FOLDER_LOTS:
-						var lot: Array = FOLDER_LOTS[lot_name]
-						_shelve(actions, lot, &"folder_tray", lot.size() - left[lot_name])
-					var at_box := _picked(runtime, C4_BOX_STAND)
-					var at_stand := _picked(runtime, C4_LEFTOVER_STAND)
-					for lot_name: StringName in FOLDER_LOTS:
-						var lot: Array = FOLDER_LOTS[lot_name]
-						var seen := at_stand if lot_name == &"stand" else at_box
-						if left[lot_name] > 0 and not seen.has(lot[lot.size() - left[lot_name]]):
-							failures.append(
-								(
-									"no C4 facing picks %s (left: %s)"
-									% [lot[lot.size() - left[lot_name]], left]
-								)
+				actions.reset_room_objects()
+				if bay_cleared:
+					_shelve(actions, DELIVERED_REAMS, &"ream_tray", 2)
+					for kind: StringName in TROLLEY_LOTS:
+						var lot: Array = TROLLEY_LOTS[kind]
+						_shelve(actions, lot, StringName("%s_tray" % kind), lot.size())
+				var left := {&"box": box, &"found": found}
+				for lot_name: StringName in FOLDER_LOTS:
+					var lot: Array = FOLDER_LOTS[lot_name]
+					_shelve(actions, lot, &"folder_tray", lot.size() - left[lot_name])
+				var picks := {
+					&"box": _picked(runtime, C4_BOX_STAND),
+					&"found": _picked(runtime, C4_FOUND_STAND)
+				}
+				for lot_name: StringName in FOLDER_LOTS:
+					var lot: Array = FOLDER_LOTS[lot_name]
+					var seen: Dictionary = picks[lot_name]
+					if left[lot_name] > 0 and not seen.has(lot[lot.size() - left[lot_name]]):
+						failures.append(
+							(
+								"no C4 facing picks %s (left: %s)"
+								% [lot[lot.size() - left[lot_name]], left]
 							)
+						)
 	actions.reset_room_objects()
 
 
@@ -766,15 +843,6 @@ func _shelve(actions: RoomConceptActions, tokens: Array, tray: StringName, count
 	for index in count:
 		actions.use_object(tokens[index])
 		actions.use_object(tray)
-
-
-func _visible_meshes(node: Node) -> Array[String]:
-	var names: Array[String] = []
-	for child in _descendants(node):
-		var mesh := child as MeshInstance3D
-		if mesh != null and mesh.is_visible_in_tree():
-			names.append(String(mesh.name))
-	return names
 
 
 func _rect_distance(rect: Rect2, point: Vector2) -> float:
@@ -831,27 +899,35 @@ func _check_collisions(floor_scene: Node, props: Node, failures: Array[String]) 
 		failures.append("no collision boxes found under Props")
 
 
-## The obstacle is a stack (boxes rest on the pallet), and a cubicle's chair tucks under
-## its desk between its partitions; pieces of one assembly may touch.
+## The obstacle is a stack (boxes rest on the pallet); its pieces may touch.
 func _same_assembly(a: String, b: String) -> bool:
-	for group in ["Obstacle/", "CubicleRear/", "CubicleFront/"]:
-		if a.begins_with(group) and b.begins_with(group):
-			return true
-	return false
+	return a.begins_with("Obstacle/") and b.begins_with("Obstacle/")
 
 
-## Decor cartons on the back rack have their bodies off and sit inside the rack's box.
+## Decor cartons have their bodies off: the back-rack ones inside the rack's box, the bench one,
+## and the stock-wall cartons (the two deck ones inside the decor steel unit's box).
 func _check_boxes_off(props: Node, failures: Array[String]) -> void:
-	var rack := props.get_node_or_null("BackStock/OpenRack/Body/Collision") as CollisionShape3D
 	for box: String in RACK_BOXES:
-		var shape := props.get_node_or_null("BackStock/%s/Body/Collision" % box) as CollisionShape3D
-		if shape == null or not shape.disabled:
-			failures.append("%s should have its collision turned off" % box)
-		elif (
-			rack != null
-			and not _world_box(rack).grow(OVERLAP_TOLERANCE).encloses(_world_box(shape))
-		):
-			failures.append("%s should sit inside the rack's collision box" % box)
+		_check_off(props, "BackStock/" + box, "BackStock/OpenRack/Body/Collision", failures)
+	_check_off(props, "IntakeTable/Carton", "", failures)
+	for box: String in ["ShelfCarton", "ShelfCarton2"]:
+		_check_off(
+			props, "DeliveryBay/" + box, "DeliveryBay/StockShelving/Body/Collision", failures
+		)
+	_check_off(props, "DeliveryBay/TopCarton1", "", failures)
+
+
+## A decor carton's body is off and, when a holder is named, inside the holder's box.
+func _check_off(props: Node, path: String, holder_path: String, failures: Array[String]) -> void:
+	var shape := props.get_node_or_null(path + "/Body/Collision") as CollisionShape3D
+	var holder := props.get_node_or_null(holder_path) as CollisionShape3D
+	if shape == null or not shape.disabled:
+		failures.append("%s should have its collision turned off" % path)
+	elif (
+		holder != null
+		and not _world_box(holder).grow(OVERLAP_TOLERANCE).encloses(_world_box(shape))
+	):
+		failures.append("%s should sit inside %s" % [path, holder_path])
 
 
 ## The room's object id is the node name in snake case; the kind is the part before the suffix.
