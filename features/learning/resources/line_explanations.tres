@@ -1,0 +1,318 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://features/learning/scripts/learning/explanation_catalog.gd" id="1_catalog"]
+
+[resource]
+script = ExtResource("1_catalog")
+questions = {
+4: {
+    "target": "visitors",
+    "prompt": "What does this line store in the visitor register?",
+    "choices": {
+        "A": {"text":"Adds 1 to the current visitor count.","misconception":"Adding would require using the previous count."},
+        "B": {"text":"Stores 1 in visitors."},
+        "C": {"text":"Displays 1 on the screen.","misconception":"There is no output command here."}
+    },
+    "correct_id": "B",
+    "meaning": "The assignment gives visitors its first value, 1."
+},
+8: {
+    "target": "forms = 5",
+    "prompt": "What happens to the previous form count?",
+    "choices": {
+        "A": {"text":"Replaces the value 2 with 5."},
+        "B": {"text":"Adds 5 to the previous count of 2.","misconception":"The expression has no addition."},
+        "C": {"text":"Keeps a history of 0, 2 and 5.","misconception":"A single number holds only the current count."}
+    },
+    "correct_id": "A",
+    "meaning": "The latest assignment sets forms to 5. The same variable now holds the new count."
+},
+12: {
+    "target": "intake",
+    "prompt": "Why does intake still hold 7 when visitors changes?",
+    "choices": {
+        "A": {"text":"Links intake to every future change in visitors.","misconception":"Copying a number creates no ongoing link."},
+        "B": {"text":"Moves 7 out of visitors, leaving it empty.","misconception":"Reading a variable leaves its value in place."},
+        "C": {"text":"Copies the current number into intake."}
+    },
+    "correct_id": "C",
+    "meaning": "The line reads visitors while it holds 7. Changing visitors later leaves the copy in intake unchanged."
+},
+16: {
+    "target": "trays + per_tray + extra",
+    "prompt": "How does this line calculate the total?",
+    "choices": {
+        "A": {"text":"Adds trays, per_tray and extra together."},
+        "B": {"text":"Multiplies trays by per_tray, then adds extra.","misconception":"Multiplication would need a * operator."},
+        "C": {"text":"Adds only trays and per_tray.","misconception":"The final plus sign includes extra too."}
+    },
+    "correct_id": "A",
+    "meaning": "The two plus signs combine all three values. The total is 2 + 3 + 1, which gives 6."
+},
+20: {
+    "target": "trays * items_per_tray",
+    "prompt": "Why does this line use multiplication?",
+    "choices": {
+        "A": {"text":"Adds five trays to two items.","misconception":"Adding 5 and 2 counts different kinds of things together."},
+        "B": {"text":"Divides five items between two trays.","misconception":"Division would split a known total into groups."},
+        "C": {"text":"Counts five groups of two items each."}
+    },
+    "correct_id": "C",
+    "meaning": "Each of the five trays holds two items. Multiplying 5 by 2 gives 10 items."
+},
+24: {
+    "target": "base * rate + extra",
+    "prompt": "Which calculation happens first?",
+    "choices": {
+        "A": {"text":"Add rate and extra, then multiply by base.","misconception":"Adding those two first would require parentheses."},
+        "B": {"text":"Multiply base by rate, then add extra."},
+        "C": {"text":"Multiply base by both rate and extra.","misconception":"The plus sign adds extra once."}
+    },
+    "correct_id": "B",
+    "meaning": "Multiplication takes priority over addition. The line calculates 6 × 2 first, then adds 4 to get 16."
+},
+28: {
+    "target": "base * copies - used",
+    "prompt": "How does this line account for used copies?",
+    "choices": {
+        "A": {"text":"Subtracts 3 from 2 before multiplying by 5.","misconception":"The subtraction has lower priority than multiplication."},
+        "B": {"text":"Multiplies 5 by 2 before subtracting 3."},
+        "C": {"text":"Subtracts 3 from each group of 5.","misconception":"The line subtracts used once from the whole product."}
+    },
+    "correct_id": "B",
+    "meaning": "The product gives 10 copies. Subtracting the three used copies leaves 7."
+},
+36: {
+    "target": "badge > 0",
+    "prompt": "Why does the gate stay at zero?",
+    "choices": {
+        "A": {"text":"The test accepts 0 as a positive value.","misconception":"Zero equals the boundary and falls outside a strict greater-than test."},
+        "B": {"text":"The test sets the badge value to 0.","misconception":"A comparison only checks the value."},
+        "C": {"text":"The test requires a badge value greater than 0."}
+    },
+    "correct_id": "C",
+    "meaning": "The badge is 0. The comparison fails, so the line that opens the gate is skipped."
+},
+40: {
+    "target": "badge > 1",
+    "prompt": "Why does this test send the visitor to gate 2?",
+    "choices": {
+        "A": {"text":"The updated badge equals 1, so the test fails."},
+        "B": {"text":"The test still reads the original badge value of 3.","misconception":"The earlier assignment already changed the badge."},
+        "C": {"text":"A badge of 1 passes this test.","misconception":"The > operator excludes equality."}
+    },
+    "correct_id": "A",
+    "meaning": "Subtracting 2 changed the badge from 3 to 1. The test requires more than 1, so the else branch sets gate to 2."
+},
+44: {
+    "target": "priority > 2",
+    "prompt": "Why does this test lead to lane 3 instead of lane 1?",
+    "choices": {
+        "A": {"text":"Both matching branches run in sequence.","misconception":"These branches form one chain and only one can run."},
+        "B": {"text":"The first match runs and skips the later tests."},
+        "C": {"text":"The code tests the smaller threshold first.","misconception":"Conditions run in the order written."}
+    },
+    "correct_id": "B",
+    "meaning": "The updated priority is 3, so the first condition succeeds. The later test for a positive priority is skipped."
+},
+48: {
+    "target": "badge ==",
+    "prompt": "What must be true for this line to allow admission?",
+    "choices": {
+        "A": {"text":"Both badge and escort must equal 1."},
+        "B": {"text":"A badge alone is enough.","misconception":"The escort check is required too."},
+        "C": {"text":"Matching badge and escort values are enough.","misconception":"Each value is compared to 1 independently."}
+    },
+    "correct_id": "A",
+    "meaning": "The condition requires both checks to pass. With both values at 0, admitted stays at 0."
+},
+52: {
+    "target": "badge ==",
+    "prompt": "Why does this condition deny admission?",
+    "choices": {
+        "A": {"text":"Both checks must pass together.","misconception":"One successful check would be enough here."},
+        "B": {"text":"Having equal values grants admission.","misconception":"The comparisons look for 1 in either variable."},
+        "C": {"text":"Neither badge nor escort equals 1."}
+    },
+    "correct_id": "C",
+    "meaning": "Either check could grant admission. Both values are 0, so neither check passes."
+},
+56: {
+    "target": "for",
+    "occurrence": 2,
+    "prompt": "How does the second loop affect the copy count?",
+    "choices": {
+        "A": {"text":"It runs three times, including index 2.","misconception":"The upper bound of 2 is excluded."},
+        "B": {"text":"It runs twice and adds two copies in total."},
+        "C": {"text":"It resets copies before counting again.","misconception":"Only the loop counter restarts."}
+    },
+    "correct_id": "B",
+    "meaning": "The first loop adds 6 over three passes. This loop adds 1 on each of two more passes, giving 8 after five passes."
+},
+60: {
+    "target": "batch = batch - 1",
+    "prompt": "Why does batch change even on the last pass?",
+    "choices": {
+        "A": {"text":"It runs only when batch is greater than 2.","misconception":"Only the addition belongs to the conditional block."},
+        "B": {"text":"It runs once after the loop ends.","misconception":"The update is still inside the loop."},
+        "C": {"text":"The update runs on every pass of the loop."}
+    },
+    "correct_id": "C",
+    "meaning": "The update sits outside the condition. The final batch of 2 is skipped by the sum but still drops to 1."
+},
+64: {
+    "target": "remaining > 0",
+    "prompt": "Why is the loop body skipped?",
+    "choices": {
+        "A": {"text":"The first check fails because remaining is 0."},
+        "B": {"text":"The loop always runs once before checking.","misconception":"A while loop checks its condition before entering the body."},
+        "C": {"text":"The later delivery starts the loop again.","misconception":"The later assignment cannot send execution back to this loop."}
+    },
+    "correct_id": "A",
+    "meaning": "The loop checks remaining before every pass. The later delivery of 3 arrives after the loop has ended."
+},
+72: {
+    "target": "[urgent, 1, 3]",
+    "prompt": "What does this assignment change about the tickets?",
+    "choices": {
+        "A": {"text":"It sorts all tickets from smallest to largest.","misconception":"The line builds a specific order without sorting."},
+        "B": {"text":"It adds another ticket 4 to the end.","misconception":"The new sequence replaces the old sequence."},
+        "C": {"text":"It puts urgent ticket 4 first, ahead of 1 and 3."}
+    },
+    "correct_id": "C",
+    "meaning": "The new order is 4, 1, 3. It gives ticket 4 priority while keeping tickets 1 and 3 in their relative order."
+},
+76: {
+    "target": "folders[0]",
+    "prompt": "Which folder sets the starting value of picked?",
+    "choices": {
+        "A": {"text":"A folder containing the number 0.","misconception":"The brackets specify a position rather than a search value."},
+        "B": {"text":"The first folder, which holds 3."},
+        "C": {"text":"The last folder, which holds 7.","misconception":"The last folder is at index 2."}
+    },
+    "correct_id": "B",
+    "meaning": "Index 0 selects the first entry. The loop can then compare the entries at indexes 0, 1 and 2 to find 7."
+},
+80: {
+    "target": "stock[i] + 1",
+    "prompt": "What does this line update on each pass?",
+    "choices": {
+        "A": {"text":"It adds 1 to the entry at the current index."},
+        "B": {"text":"It adds 1 to every entry on every pass.","misconception":"One index selects a single entry per pass."},
+        "C": {"text":"It replaces the current entry with its index.","misconception":"The expression reads the entry's value before adding 1."}
+    },
+    "correct_id": "A",
+    "meaning": "Each index is visited once. The three entries become 3, 5 and 2, and the middle entry is now 5."
+},
+84: {
+    "target": "(amount)",
+    "prompt": "Where does this line put the new amount?",
+    "choices": {
+        "A": {"text":"At the beginning, pushing 4 back.","misconception":"Adding at the front would shift every existing entry."},
+        "B": {"text":"In place of the existing last entry.","misconception":"This operation increases the length by one."},
+        "C": {"text":"At the end, after the entries already in stock."}
+    },
+    "correct_id": "C",
+    "meaning": "The two passes add 2 and then 3 to the end. The original 4 stays first, giving 4, 2, 3."
+},
+88: {
+    "target": "count <",
+    "prompt": "What determines how many times this loop runs?",
+    "choices": {
+        "A": {"text":"The value 7 inside the first entry.","misconception":"The condition uses the length of the sequence."},
+        "B": {"text":"The number of entries in stock."},
+        "C": {"text":"The sum of all the stock values.","misconception":"This check never adds the values together."}
+    },
+    "correct_id": "B",
+    "meaning": "The sequence contains one entry. After one pass count reaches 1 and the loop stops."
+},
+92: {
+    "target": "amount > biggest",
+    "prompt": "Why does biggest stay at 6 after the last two entries?",
+    "choices": {
+        "A": {"text":"Only a larger amount can replace the current maximum."},
+        "B": {"text":"Every new amount replaces the previous one.","misconception":"The condition controls whether the replacement runs."},
+        "C": {"text":"The test compares each amount only with its neighbor.","misconception":"The comparison uses the largest value seen so far."}
+    },
+    "correct_id": "A",
+    "meaning": "The comparison accepts 6 after 2. Both 3 and 5 fail to beat 6, so the maximum stays at 6."
+},
+96: {
+    "target": "waiting",
+    "prompt": "How does this line find the waiting count?",
+    "choices": {
+        "A": {"text":"It adds up the values stored in the queue.","misconception":"The length counts entries regardless of their values."},
+        "B": {"text":"It counts the ready items a second time.","misconception":"The calculation reuses the ready count from the loop."},
+        "C": {"text":"It subtracts the ready count from the queue length."}
+    },
+    "correct_id": "C",
+    "meaning": "Three positive items are ready. Subtracting them from all four entries leaves the zero entry waiting, without another loop."
+},
+100: {
+    "target": "load < limit",
+    "prompt": "How does this test decide which loads clear?",
+    "choices": {
+        "A": {"text":"Only loads strictly below the limit pass."},
+        "B": {"text":"It includes loads equal to the limit.","misconception":"The strict comparison excludes equality."},
+        "C": {"text":"Only loads greater than the limit pass.","misconception":"The less-than sign points toward the smaller value."}
+    },
+    "correct_id": "A",
+    "meaning": "At the displayed limit of 1, no load clears. Raising it to 3 lets 2 and 1 pass while 4 still fails."
+},
+104: {
+    "target": "total - next_batch()",
+    "prompt": "What does the final call to next_batch do?",
+    "choices": {
+        "A": {"text":"It defines a new version of next_batch.","misconception":"The definition is at the top of the snippet."},
+        "B": {"text":"It subtracts the number of calls so far.","misconception":"The function returns a batch size of 2 each time."},
+        "C": {"text":"It calls the function again and subtracts its result."}
+    },
+    "correct_id": "C",
+    "meaning": "The definition describes the function. Three calls bring the total to 6, and this fourth call returns 2, leaving 4."
+},
+108: {
+    "target": "invoice_total(3, 2, 10)",
+    "prompt": "Why does the second call produce a different total?",
+    "choices": {
+        "A": {"text":"The function sorts its arguments before calculating.","misconception":"The parameters receive the arguments in the supplied order."},
+        "B": {"text":"The positions assign 3 to base and 10 to count."},
+        "C": {"text":"The call automatically adds the first invoice.","misconception":"Each call computes its own total from its arguments."}
+    },
+    "correct_id": "B",
+    "meaning": "Argument order matters. The second call gives 3 + 2 × 10 = 23, while the first gives 10 + 2 × 3 = 16."
+},
+112: {
+    "target": "stock[key]",
+    "occurrence": 2,
+    "prompt": "Why does this lookup still return 3?",
+    "choices": {
+        "A": {"text":"It reads the last entry added to stock.","misconception":"The lookup uses the requested name regardless of insertion order."},
+        "B": {"text":"The key still names the folders entry."},
+        "C": {"text":"It looks up a numbered position.","misconception":"The key holds a string that names a record."}
+    },
+    "correct_id": "B",
+    "meaning": "The lookup uses the name folders. Adding badges leaves the value stored under folders unchanged."
+},
+116: {
+    "target": "forms.add_items(2)",
+    "prompt": "Which bin changes when this method runs?",
+    "choices": {
+        "A": {"text":"Both bins gain two items.","misconception":"The call targets the forms instance alone."},
+        "B": {"text":"The call creates a new bin with two items.","misconception":"The method updates a bin that already exists."},
+        "C": {"text":"Only the forms bin gains two items."}
+    },
+    "correct_id": "C",
+    "meaning": "SupplyBin defines the shared behavior. Each instance has its own count, so forms goes from 3 to 5 and badges stays at 1."
+},
+120: {
+    "target": "return 0",
+    "prompt": "Why does this return value leave one item uncounted?",
+    "choices": {
+        "A": {"text":"It contributes zero when one item still remains."},
+        "B": {"text":"It causes another recursive call.","misconception":"This return ends the current branch immediately."},
+        "C": {"text":"It resets the count in every earlier call.","misconception":"The earlier calls still add 1 each as they return."}
+    },
+    "correct_id": "A",
+    "meaning": "This base case ends the recursion with one item left. Returning 1 here would count it and bring the total from 2 to 3."
+}
+}
