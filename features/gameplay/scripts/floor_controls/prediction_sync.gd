@@ -9,6 +9,7 @@ const CHALLENGE_LOADER = preload("res://features/puzzles/scripts/puzzles/challen
 
 static func setup_floor_predictions(
 	floor_number: int,
+	challenge_number: int,
 	language_id: String,
 	slots_by_id: Dictionary,
 	state_slots_by_id: Dictionary,
@@ -17,7 +18,7 @@ static func setup_floor_predictions(
 	prediction_session: OutcomePredictionSession,
 	run_console_id: StringName
 ) -> Array[TraceExecutionStep]:
-	var data := CHALLENGE_LOADER.load_challenge(floor_number, 1, language_id)
+	var data := CHALLENGE_LOADER.load_challenge(floor_number, challenge_number, language_id)
 	var code_text := String(data.get("code", ""))
 	var key_map: Dictionary = {}
 	var label_map: Dictionary = {}

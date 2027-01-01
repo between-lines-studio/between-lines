@@ -31,8 +31,7 @@ const _TEXT_META := &"office_text_style"
 ## Every control that draws a focus ring joins this group and has refresh_focus_ring(), which
 ## redraws it when the focus-visible state changes.
 const FOCUS_RING_GROUP := &"office_focus_ring"
-## Keyboard and controller moves that show the focus ring again. Page Up and Page Down jump
-## a chapter on the floor directory.
+## Keyboard and controller moves that show the focus ring again.
 const NAVIGATION_ACTIONS: Array[StringName] = [
 	&"ui_up",
 	&"ui_down",
@@ -40,8 +39,6 @@ const NAVIGATION_ACTIONS: Array[StringName] = [
 	&"ui_right",
 	&"ui_focus_next",
 	&"ui_focus_prev",
-	&"ui_page_up",
-	&"ui_page_down",
 ]
 ## A mouse must move at least this far (logical px) from where it rested at the last
 ## navigation input to hide the rings, so a resting or jittery mouse can't hide them.
@@ -114,6 +111,11 @@ static func style_text(
 	_apply_text(control, base, text_size(base_size, large_text), caps)
 
 
+## Like style_text, but only the size: the font comes from the control's theme.
+static func style_text_size(control: Control, base_size: int, large_text: bool = false) -> void:
+	style_text(control, null, base_size, false, large_text)
+
+
 ## Rescales every control under root (root included) that was styled with style_text.
 static func apply_large_text(root: Node, large_text: bool) -> void:
 	if root is Control and root.has_meta(_TEXT_META):
@@ -134,7 +136,8 @@ static func clear_text(control: Control) -> void:
 
 
 static func _apply_text(control: Control, base: Font, font_size: int, caps: bool) -> void:
-	control.add_theme_font_override(&"font", bold(base, font_size, caps))
+	if base != null:
+		control.add_theme_font_override(&"font", bold(base, font_size, caps))
 	control.add_theme_font_size_override(&"font_size", font_size)
 
 

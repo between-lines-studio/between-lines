@@ -36,7 +36,7 @@ const NOTHING_TO_CONTINUE_TEXT := "Nothing to resume yet. Choose NEW GAME to sta
 const CONTINUE_LOCKED_TEXT := "That floor is locked. Choose NEW GAME to pick a floor."
 const FLOOR_LOAD_FAILED_TEXT := "That floor's files are missing. Choose NEW GAME to pick another."
 ## ERR_UNAVAILABLE: the floor needs interpreter features the game lacks (floors 26-30).
-const CONTINUE_NOT_READY_TEXT := OfficeFloorCard.NOT_READY_NOTE
+const CONTINUE_NOT_READY_TEXT := FloorCard.NOT_READY_NOTE
 
 ## Set by a screen that returns here (the floor directory sets NEW GAME): the rail action to
 ## focus when the menu opens. Cleared once used.
@@ -264,21 +264,10 @@ func _continue_floor() -> void:
 		_show_status(FLOOR_LOAD_FAILED_TEXT)
 
 
-## The floor directory, opened from here: it plays its lift intro once per session.
+## Opens the floor directory.
 func _open_level_map() -> void:
-	if not _leaving:
-		LevelMap.open_reason = LevelMap.OpenReason.MAIN_MENU
-	_change_scene(LEVEL_MAP_SCENE)
-
-
-func _change_scene(scene_path: String) -> void:
-	if _leaving:
-		return
 	_status_note.hide_note()
-	_leaving = true
-	await _fade_out()
-	if get_tree().change_scene_to_file(scene_path) != OK:
-		_cancel_leave()
+	get_node(^"/root/LiftTransition").change_scene(LEVEL_MAP_SCENE)
 
 
 ## Fades the whole menu to dark and blocks input meanwhile, so leaving reads as one smooth

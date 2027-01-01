@@ -13,6 +13,7 @@ const RUN_CONSOLE_OBJECT_ID := &"run_console"
 const ROOM_ZOOM_MAX_DISTANCE := 21.4
 
 var floor_number: int = 1
+var challenge_number: int = 1
 var language_id: String = "python"
 
 var _binder: WorldFloorInteractableBinder = WorldFloorInteractableBinder.new()
@@ -53,9 +54,15 @@ var _held_item_banner: HeldItemBanner = null
 var _sidebar_open: bool = false
 
 
-func setup(p_floor_root: Node, p_floor_number: int = 1, p_language_id: String = "python") -> void:
+func setup(
+	p_floor_root: Node,
+	p_floor_number: int = 1,
+	p_language_id: String = "python",
+	p_challenge_number: int = 1
+) -> void:
 	_floor_root = p_floor_root
 	floor_number = maxi(p_floor_number, 1)
+	challenge_number = maxi(p_challenge_number, 1)
 	language_id = p_language_id if not p_language_id.is_empty() else "python"
 
 
@@ -104,6 +111,7 @@ func _ready() -> void:
 	var hud := FloorHudSetup.setup_hud_overlays(
 		self,
 		floor_number,
+		challenge_number,
 		language_id,
 		_concept_actions,
 		_on_backdrop_gui_input,
@@ -207,6 +215,7 @@ func _bind_floor_interactables() -> void:
 func _setup_floor_predictions() -> void:
 	_expected_steps = FloorPredictionSync.setup_floor_predictions(
 		floor_number,
+		challenge_number,
 		language_id,
 		_slots_by_id,
 		_state_slots_by_id,
@@ -316,5 +325,4 @@ func _restore_gameplay_input() -> void:
 
 
 func _on_result_modal_quit() -> void:
-	LevelMap.open_reason = LevelMap.OpenReason.FROM_FLOOR
 	get_tree().change_scene_to_file(LEVEL_MAP_SCENE_PATH)

@@ -1,0 +1,10 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://d2h1qqrr1vsb5"]
+
+[ext_resource type="Texture2D" uid="uid://6mrnhwn70nr5" path="res://features/world/assets/environments/office/textures/office_paper_grain.png" id="1_0w254"]
+
+[resource]
+resource_name = "Office_LiftCarpetInner"
+albedo_color = Color(0.41568628, 0.14117648, 0.14117648, 1)
+albedo_texture = ExtResource("1_0w254")
+roughness = 0.95
+texture_filter = 5

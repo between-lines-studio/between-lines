@@ -1,0 +1,17 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://cgrwx2mies0nj"]
+
+[ext_resource type="Texture2D" uid="uid://um0o2u53ut0g" path="res://features/world/assets/environments/office/textures/office_corrugated.png" id="1_d1jrf"]
+[ext_resource type="Texture2D" uid="uid://6mrnhwn70nr5" path="res://features/world/assets/environments/office/textures/office_paper_grain.png" id="2_grain"]
+[ext_resource type="Texture2D" uid="uid://b8iyjubr1vao" path="res://features/world/resources/office/materials/lift_ridge_strength.tres" id="3_strength"]
+
+[resource]
+resource_name = "Office_LiftFrame"
+albedo_color = Color(0.2088, 0.1737, 0.1473, 1)
+albedo_texture = ExtResource("2_grain")
+roughness = 0.95
+detail_enabled = true
+detail_mask = ExtResource("3_strength")
+detail_blend_mode = 3
+detail_albedo = ExtResource("1_d1jrf")
+uv1_scale = Vector3(2, 2, 1)
+texture_filter = 5

@@ -1,34 +1,42 @@
-[gd_resource type="Resource" format=3]
+[gd_resource type="Resource" format=3 uid="uid://fflk4fr6wf3k"]
 
-[ext_resource type="Script" path="res://features/puzzles/scripts/puzzles/floor_data.gd" id="1_floor"]
-[ext_resource type="Script" path="res://features/puzzles/scripts/puzzles/challenge_data.gd" id="2_challenge"]
-[ext_resource type="Resource" path="res://features/puzzles/content/puzzles/python/variables/floor_02.tres" id="python"]
+[ext_resource type="Script" uid="uid://c6bfu8t4j4ga2" path="res://features/puzzles/scripts/puzzles/floor_data.gd" id="1_floor"]
+[ext_resource type="Script" uid="uid://dvj8e2lhmfmy6" path="res://features/puzzles/scripts/puzzles/challenge_data.gd" id="2_challenge"]
 [ext_resource type="Resource" path="res://features/puzzles/content/puzzles/javascript/variables/floor_02.tres" id="javascript"]
+[ext_resource type="Resource" path="res://features/puzzles/content/puzzles/python/variables/floor_02.tres" id="python"]
 [ext_resource type="Resource" path="res://features/puzzles/content/puzzles/typescript/variables/floor_02.tres" id="typescript"]
 
 [sub_resource type="Resource" id="Challenge_1"]
 script = ExtResource("2_challenge")
 mode = "Act"
 instruction = "Set the counter to two, then update it to five. Run and check which value remains."
-expected = {"guests":5}
+expected = {
+"guests": 5
+}
 
 [sub_resource type="Resource" id="Challenge_2"]
 script = ExtResource("2_challenge")
 mode = "Act"
 instruction = "Set one badge on the counter, replace it with four, then Run and Check."
-expected = {"badges":4}
+expected = {
+"badges": 4
+}
 
 [sub_resource type="Resource" id="Challenge_3"]
 script = ExtResource("2_challenge")
 mode = "Act"
 instruction = "Set six chairs on the display, update the display to three, then Run and Check."
-expected = {"chairs":3}
+expected = {
+"chairs": 3
+}
 
 [sub_resource type="Resource" id="Challenge_4"]
 script = ExtResource("2_challenge")
 mode = "Explain"
 instruction = "Follow each update on the form counter. Run and check. Explain why the earlier values are no longer stored in forms."
-expected = {"forms":5}
+expected = {
+"forms": 5
+}
 
 [resource]
 script = ExtResource("1_floor")

@@ -12,7 +12,7 @@ signal result_modal_retry
 signal result_modal_quit
 
 const INPUT_DIALOG_PATH := "res://features/ui/scenes/ui/components/prediction_input_dialog.tscn"
-const CONFIRM_MEMO_PATH := "res://features/ui/scenes/ui/components/office_confirm_memo.tscn"
+const CONFIRM_MEMO_PATH := "res://features/ui/scenes/ui/dialogs/office_confirm_memo.tscn"
 
 var _counter_input_dialog: PredictionInputDialog = null
 var _result_modal: OfficeConfirmMemo = null
@@ -56,7 +56,7 @@ func mount_on(host: Node) -> void:
 
 
 func is_input_open() -> bool:
-	return _counter_input_dialog != null and _counter_input_dialog.is_open()
+	return _counter_input_dialog != null and _counter_input_dialog.visible
 
 
 func is_result_open() -> bool:
@@ -74,8 +74,8 @@ func open_input(
 	placeholder_override: String = ""
 ) -> void:
 	if _counter_input_dialog != null:
-		_counter_input_dialog.open_for_object(
-			object_id, object_label, value_type, "", placeholder_override
+		_counter_input_dialog.open_for_target(
+			object_id, object_label, "", value_type, placeholder_override
 		)
 
 

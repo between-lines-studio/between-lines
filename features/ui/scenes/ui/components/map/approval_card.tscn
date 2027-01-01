@@ -1,0 +1,254 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" uid="uid://cjjilikgyys42" path="res://features/ui/resources/themes/level_map_theme.tres" id="theme"]
+[ext_resource type="Script" path="res://features/ui/scripts/ui/components/map/approval_card.gd" id="1"]
+
+[node name="ApprovalCard" type="PanelContainer" groups=["map_theme"]]
+custom_minimum_size = Vector2(332, 0)
+offset_right = 332.0
+offset_bottom = 84.0
+mouse_filter = 2
+theme_type_variation = &"RailBox"
+theme = ExtResource("theme")
+script = ExtResource("1")
+
+[node name="Row" type="HBoxContainer" parent="."]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Total" type="VBoxContainer" parent="Row"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_constants/separation = -2
+
+[node name="Count" type="Label" parent="Row/Total"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"RailCount"
+text = "0/30"
+
+[node name="Note" type="Label" parent="Row/Total"]
+layout_mode = 2
+theme_type_variation = &"RailCountNote"
+text = "approved"
+
+[node name="Spots" type="GridContainer" parent="Row"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_constants/h_separation = 6
+theme_override_constants/v_separation = 6
+columns = 10
+
+[node name="Floor01" type="Panel" parent="Row/Spots"]
+self_modulate = Color(0.4353, 0.7176, 0.8667, 1)
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"SpotEmpty"
+
+[node name="Floor02" type="Panel" parent="Row/Spots"]
+self_modulate = Color(0.4353, 0.7176, 0.8667, 1)
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"SpotEmpty"
+
+[node name="Floor03" type="Panel" parent="Row/Spots"]
+self_modulate = Color(0.4353, 0.7176, 0.8667, 1)
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"SpotEmpty"
+
+[node name="Floor04" type="Panel" parent="Row/Spots"]
+self_modulate = Color(0.4353, 0.7176, 0.8667, 1)
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"SpotEmpty"
+
+[node name="Floor05" type="Panel" parent="Row/Spots"]
+self_modulate = Color(0.4353, 0.7176, 0.8667, 1)
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"SpotEmpty"
+
+[node name="Floor06" type="Panel" parent="Row/Spots"]
+self_modulate = Color(0.4353, 0.7176, 0.8667, 1)
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"SpotEmpty"
+
+[node name="Floor07" type="Panel" parent="Row/Spots"]
+self_modulate = Color(0.4353, 0.7176, 0.8667, 1)
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"SpotEmpty"
+
+[node name="Floor08" type="Panel" parent="Row/Spots"]
+self_modulate = Color(0.4353, 0.7176, 0.8667, 1)
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"SpotEmpty"
+
+[node name="Floor09" type="Panel" parent="Row/Spots"]
+self_modulate = Color(0.9255, 0.5608, 0.6275, 1)
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"SpotEmpty"
+
+[node name="Floor10" type="Panel" parent="Row/Spots"]
+self_modulate = Color(0.9255, 0.5608, 0.6275, 1)
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"SpotEmpty"
+
+[node name="Floor11" type="Panel" parent="Row/Spots"]
+self_modulate = Color(0.9255, 0.5608, 0.6275, 1)
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"SpotEmpty"
+
+[node name="Floor12" type="Panel" parent="Row/Spots"]
+self_modulate = Color(0.9255, 0.5608, 0.6275, 1)
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"SpotEmpty"
+
+[node name="Floor13" type="Panel" parent="Row/Spots"]
+self_modulate = Color(0.9255, 0.5608, 0.6275, 1)
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"SpotEmpty"
+
+[node name="Floor14" type="Panel" parent="Row/Spots"]
+self_modulate = Color(0.949, 0.6, 0.3608, 1)
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"SpotEmpty"
+
+[node name="Floor15" type="Panel" parent="Row/Spots"]
+self_modulate = Color(0.949, 0.6, 0.3608, 1)
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"SpotEmpty"
+
+[node name="Floor16" type="Panel" parent="Row/Spots"]
+self_modulate = Color(0.949, 0.6, 0.3608, 1)
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"SpotEmpty"
+
+[node name="Floor17" type="Panel" parent="Row/Spots"]
+self_modulate = Color(0.949, 0.6, 0.3608, 1)
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"SpotEmpty"
+
+[node name="Floor18" type="Panel" parent="Row/Spots"]
+self_modulate = Color(0.4353, 0.8275, 0.7529, 1)
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"SpotEmpty"
+
+[node name="Floor19" type="Panel" parent="Row/Spots"]
+self_modulate = Color(0.4353, 0.8275, 0.7529, 1)
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"SpotEmpty"
+
+[node name="Floor20" type="Panel" parent="Row/Spots"]
+self_modulate = Color(0.4353, 0.8275, 0.7529, 1)
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"SpotEmpty"
+
+[node name="Floor21" type="Panel" parent="Row/Spots"]
+self_modulate = Color(0.4353, 0.8275, 0.7529, 1)
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"SpotEmpty"
+
+[node name="Floor22" type="Panel" parent="Row/Spots"]
+self_modulate = Color(0.4353, 0.8275, 0.7529, 1)
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"SpotEmpty"
+
+[node name="Floor23" type="Panel" parent="Row/Spots"]
+self_modulate = Color(0.4353, 0.8275, 0.7529, 1)
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"SpotEmpty"
+
+[node name="Floor24" type="Panel" parent="Row/Spots"]
+self_modulate = Color(0.4353, 0.8275, 0.7529, 1)
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"SpotEmpty"
+
+[node name="Floor25" type="Panel" parent="Row/Spots"]
+self_modulate = Color(0.4353, 0.8275, 0.7529, 1)
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"SpotEmpty"
+
+[node name="Floor26" type="Panel" parent="Row/Spots"]
+self_modulate = Color(0.7255, 0.6275, 0.9255, 1)
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"SpotEmpty"
+
+[node name="Floor27" type="Panel" parent="Row/Spots"]
+self_modulate = Color(0.7255, 0.6275, 0.9255, 1)
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"SpotEmpty"
+
+[node name="Floor28" type="Panel" parent="Row/Spots"]
+self_modulate = Color(0.7255, 0.6275, 0.9255, 1)
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"SpotEmpty"
+
+[node name="Floor29" type="Panel" parent="Row/Spots"]
+self_modulate = Color(0.7255, 0.6275, 0.9255, 1)
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"SpotEmpty"
+
+[node name="Floor30" type="Panel" parent="Row/Spots"]
+self_modulate = Color(0.7255, 0.6275, 0.9255, 1)
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"SpotEmpty"
