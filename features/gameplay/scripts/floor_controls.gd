@@ -189,7 +189,13 @@ func activate_run_console() -> bool:
 func check_run(challenge_id: int) -> Dictionary:
 	var challenge := CHALLENGE_LOADER.load_challenge(floor_number, challenge_id, language_id)
 	var expected: Dictionary = challenge.get("expected", {})
-	return RunCheck.compare(expected, RoomCodeValues.read(_concept_actions, challenge_id))
+	var result := RunCheck.compare(expected, RoomCodeValues.read(_concept_actions, challenge_id))
+	# Multiplying means equal groups, so the right total in uneven groups is still wrong.
+	var groups := RoomPropStock.unequal_groups(_concept_actions)
+	if not groups.is_empty():
+		result["passed"] = false
+		result["groups"] = groups
+	return result
 
 
 func is_sidebar_open() -> bool:
@@ -326,10 +332,12 @@ func _on_counter_input_confirmed(object_id: StringName, raw_value: String) -> vo
 
 func _on_count_confirmed(object_id: StringName) -> void:
 	var count := TokenAndTrayActions.confirm_count(_concept_actions, object_id)
-	var is_chairs := _concept_actions.get_prop_role(object_id) in PipTraceFlow.CHAIR_ROLES
 	if not _prediction_session.is_locked():
 		FloorPredictionSync.record_sequential_prediction(
-			_prediction_session, _expected_steps, &"group_chairs" if is_chairs else object_id, count
+			_prediction_session,
+			_expected_steps,
+			RoomCodeValues.line_object_id(_concept_actions, object_id),
+			count
 		)
 
 

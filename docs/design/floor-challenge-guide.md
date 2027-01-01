@@ -23,6 +23,8 @@ In the challenges a badge is a number. `badges` on Floor 1 is how many badges ar
 - **run_trigger:** Global `RunConsole` present on every floor; resets room objects to their initial state and runs Pip's shortest-path retrace.
 - **endless_supply:** One supply piece that never runs out; each piece placed is a copy, so a container can hold as many as the code needs.
 - **spare_chairs:** Chairs stay hidden until the player sets one out (from the chair on show or the chair dolly); each set-out or put-away changes `chairs` at once.
+- **spare_props:** The same set-out and put-away as spare_chairs for other props, such as boxes from a flat-pack stock or trays from a tray stack; the stock confirms the count to its own variable.
+- **copy_group:** Copies the sample's current count into the player's hand as one bundle of that many endless supply pieces. The sample is unchanged, and a bundle keeps its size if the sample changes later (the copy rule from Floor 3).
 
 ## Chapter 1: Lobby and Administration
 
@@ -289,19 +291,19 @@ visitors = 9
 | --------- | ----------------------------------------------------------------------------------------- |
 | Objective | Add deliveries to existing stock.                                                         |
 | Concept   | Addition.                                                                                 |
-| Props     | Three-row supply shelf, forms desk, delivery trolley, received tray, folder shelf.         |
-| Items and purpose | ReamTray, PenBoxTray, StapleBoxTray (shelf rows), FormTray, BoxTray, FolderTray (check_and_contain); ReamToken1-5, FormToken1-7, PenBoxToken1-2, StapleBoxToken1-3, FolderToken1-6 (removable, stackable); BoxToken (removable, endless_supply); RunConsole (run_trigger). |
+| Props     | Paper cart, pen tray, staple bins, folder rack, forms desk, delivery trolley, received tray. |
+| Items and purpose | ReamTray (paper cart), PenBoxTray (pen tray), StapleBoxTray (staple bins), FolderTray (folder rack), FormTray, BoxTray (check_and_contain); ReamToken1-5, FormToken1-7, PenBoxToken1-2, StapleBoxToken1-3, FolderToken1-6 (removable, stackable); BoxToken (removable, endless_supply); RunConsole (run_trigger). |
 | Obstacle  | Boxes block the short aisle. Take the alternate aisle.                                    |
 
-**Story: Running Low.** The supply counter keeps the whole lobby stocked, and after the morning rush the shelves are nearly bare. Everything was taken down for the morning count, so you put back what's left, then add what came up in the lift on the delivery trolley. The trick of this floor is that a delivery doesn't replace what's on the shelf; it goes on top of it. Nothing on this floor adds for you: you stack every item yourself, and the pile is the number. Boxes from the last drop are stacked across the short aisle, so take the long way round.
+**Story: Running Low.** The supply counter keeps the whole lobby stocked, and after the morning rush the shelves are nearly bare. Everything but the paper was taken down for the morning count, so you put back what's left and add what came up in the lift on the delivery trolley. The trick of this floor is that a delivery doesn't replace what's on the shelf; it goes on top of it. Nothing on this floor adds for you: you stack every item yourself, and the pile is the number. Boxes from the last drop are stacked across the short aisle, so take the long way round.
 
 **Pip's rule:** "New stock goes on top of old stock. Don't clear the shelf; stack what came in on what's there."
 
 #### C1: Guided
 
-**Story:** Only three reams of bond paper are left after the rush, and two more just came up on the delivery trolley.
+**Story:** Only three reams of bond paper are left on the paper cart after the rush, and the two that came up on the delivery trolley were set down on the stand beside it.
 
-**Pip:** "Put the three reams we have left on the shelf. Then grab the two from the trolley and stack them on top, so we have the real stock."
+**Pip:** "The three reams we have left are already on the cart. Confirm them, then grab the two from the stand and stack them on top, so we have the real stock."
 
 ```python
 paper_reams = 3
@@ -310,15 +312,15 @@ paper_reams = paper_reams + 2
 
 **Expected:** paper_reams is 5.
 
-**Pip, on RUN:** Right: "3 reams, plus 2 on top, and paper_reams is 5!" Wrong: "paper_reams = paper_reams + 2 means start from what's on the shelf. How many were there before the delivery?"
+**Pip, on RUN:** Right: "3 reams, plus 2 on top, and paper_reams is 5!" Wrong: "paper_reams = paper_reams + 2 starts from what's on the cart. Did the three reams stay there when the delivery arrived?"
 
-**Steps:** The guide highlights the paper shelf. Stack three reams on it, then carry the two delivered reams from the trolley and stack them on top without clearing the shelf. Run and Check.
+**Steps:** The guide highlights the paper cart. It already holds the three leftover reams: press Enter at it to confirm `paper_reams = 3`. Then take the two delivered reams from the stand beside it, stack them on top without clearing the cart, and press Enter to confirm `paper_reams = 5`. Run and Check.
 
 #### C2: Act
 
-**Story:** Four visitor forms are left after the rush, and a pad of three more turns up.
+**Story:** Four visitor forms are left in the forms tray after the rush, and a pad of three more turns up.
 
-**Pip:** "Put the four forms in the tray, then three more on top. Same tray, new total."
+**Pip:** "The four forms we have left are already in the tray. Confirm them, then stack the three from the pad on top. Same tray, new total."
 
 ```python
 visitor_forms = 4
@@ -327,15 +329,15 @@ visitor_forms = visitor_forms + 3
 
 **Expected:** visitor_forms is 7.
 
-**Pip, on RUN:** Right: "visitor_forms is 7. The new forms joined the old ones." Wrong: "Count again: four that were there, plus three. What does that make?"
+**Pip, on RUN:** Right: "visitor_forms is 7. The new forms joined the old ones." Wrong: "visitor_forms = visitor_forms + 3 starts from what's in the tray. Did the four forms stay there when the pad turned up?"
 
-**Steps:** At the forms clerk's desk, put four forms in the form tray, then stack three more from the pad on top. Run and Check.
+**Steps:** At the forms clerk's desk, the form tray already holds the four leftover forms: press Enter at it to confirm `visitor_forms = 4`. Then stack the three from the pad on top without clearing the tray, and press Enter to confirm `visitor_forms = 7`. Run and Check.
 
 #### C3: Act
 
-**Story:** The afternoon drop came in two lots: two boxes of pens and three boxes of staples. Shelve each lot on its own row of the supply shelf. The delivery note then needs the number of boxes delivered, but the pens and staples stay on their rows.
+**Story:** The afternoon drop came in two lots: two boxes of pens and three boxes of staples. Each lot goes in its own holder: the pens in the pen tray, the staples in the staple bins. The delivery note then needs the number of boxes delivered, but the pens and staples stay in their holders.
 
-**Pip:** "Shelve the pens and the staples on their rows. Then count both and stack the count in the received tray from the empty boxes beside it. Don't move the pens or staples: they keep their own counts."
+**Pip:** "Pens go in the pen tray, staples in the staple bins. Then count both and stack the count in the received tray from the empty boxes beside it. Don't move the pens or staples: they keep their own counts."
 
 ```python
 pen_boxes = 2
@@ -347,13 +349,13 @@ boxes_delivered = pen_boxes + staple_boxes
 
 **Pip, on RUN:** Right: "pen_boxes 2, staple_boxes 3, boxes_delivered 5. Two lots read, one new pile built." Wrong: "boxes_delivered is pen_boxes plus staple_boxes. Did you count both lots, and are they both still there?"
 
-**Steps:** Shelve two boxes of pens on the pen row and three boxes of staples on the staple row. Count both, then stack five empty boxes in the received tray on the counter. Leave the pens and staples where they are. Run and Check.
+**Steps:** Put two boxes of pens in the pen tray and press Enter to confirm `pen_boxes = 2`. Put three boxes of staples in the staple bins and press Enter to confirm `staple_boxes = 3`. Count both, then stack five empty boxes in the received tray on the counter and press Enter to confirm `boxes_delivered = 5`. Leave the pens and staples where they are. Run and Check.
 
 #### C4: Explain
 
-**Story:** Every guest who signs in gets a visitor file: a manila folder that holds their visitor form from reception and their sheet from the visitor log nook, so the records floors upstairs can file it later. The morning rush used most of them. Two manila folders are left, a box of three was just delivered, and one more was found behind the trolley.
+**Story:** Every guest who signs in gets a visitor file: a manila folder that holds their visitor form from reception and their sheet from the visitor log nook, so the records floors upstairs can file it later. The morning rush used most of them. Two manila folders are left in the folder rack, a box of three was just delivered, and one more was found behind the trolley.
 
-**Pip:** "Last one. Put the two we have left on the folder shelf, then the delivered folders, then the one you found. Then tell me where every folder came from."
+**Pip:** "Last one. The two folders we have left are already in the rack. Confirm them, then add the delivered folders, then the one you found. Then tell me where every folder came from."
 
 ```python
 manila_folders = 2
@@ -363,11 +365,11 @@ manila_folders = manila_folders + 1
 
 **Expected:** manila_folders is 6.
 
-**Pip, on RUN:** Right: "2 on the shelf, 3 delivered, 1 found: manila_folders is 6. Every folder counted once." Wrong: "manila_folders started at 2, then got 3, then 1. Which one didn't make it onto the shelf?"
+**Pip, on RUN:** Right: "2 in the rack, 3 delivered, 1 found: manila_folders is 6. Every folder counted once." Wrong: "manila_folders starts from the 2 already in the rack, then gets 3, then 1. Which one didn't make it into the rack?"
 
-**Steps:** Put two folders on the folder shelf. Stack the three folders from the delivery box on top, then the one found behind the trolley. Run and Check. Explain where each folder came from.
+**Steps:** The folder rack already holds the two leftover folders: press Enter at it to confirm `manila_folders = 2`. Stack the three folders from the delivery box on top and press Enter to confirm `manila_folders = 5`. Then add the one found behind the trolley and press Enter to confirm `manila_folders = 6`. Run and Check. Explain where each folder came from.
 
-**Explain question, Pip:** "There are 6 folders on the shelf. Where did each of them come from, and what did each line add?"
+**Explain question, Pip:** "There are 6 folders in the rack. Where did each of them come from, and what did each line add?"
 
 **Ending, Pip:** "Shelves full again! Next up is copy prep. They're packing forms into boxes, and adding one at a time would take all day."
 
@@ -377,87 +379,89 @@ manila_folders = manila_folders + 1
 | --------- | -------------------------------------------------------------------------------------------------- |
 | Objective | Calculate forms packed across boxes.                                                               |
 | Concept   | Multiplication.                                                                                    |
-| Props     | Form bundles, labeled boxes, a pack-spec stand, box and tray stocks, a TOTAL display you write on. |
-| Items and purpose | TotalCounter (input_needed); BoxA, BoxB, BoxC, Tray1-5 (check_and_contain); Form1-12, Item1-10 (removable, stackable); RunConsole (run_trigger). |
+| Props     | Flat-pack box stock, open boxes, a sample tray on a stand beside the photocopier, a stack of outgoing trays, form pads, parcels. |
+| Items and purpose | BoxStock, the flat-pack stock (spare_props: each E sets one open box out on the box line, each put-away folds one back; Enter at the stock confirms `boxes`); BoxA-C (check_and_contain: each takes the bundles packed into it, and only copier bundles: a loose pad is refused with "Print a bundle at the copier"; Enter at any box confirms `forms_packed`, the forms across every box); SampleTray (check_and_contain: the sample group, `forms_per_box`, `forms_per_department` or `parcels_per_tray`); Pad1-5 (removable, stackable: loose pads for the sample); Photocopier (copy_group); PrintedPad (endless_supply: what the copier prints); TrayStack (spare_props: sets out Tray1-5; Enter confirms `departments` in C3 and `trays` in C4); Tray1-5 (check_and_contain: in C3 they take only copier bundles, in C4 parcels; Enter at any tray confirms `forms_sent` in C3 and `parcels_loaded` in C4); Parcel1-12 (removable, stackable); RunConsole (run_trigger). |
 | Obstacle  | A stuck trolley narrows the route. Go around by the open walkway.                                  |
 
-**Story: Box It Up.** Copy prep packs forms into boxes for every floor of ByteWorks. Each box holds the same number, so nobody counts form by form; they count boxes and multiply. You pack one sample on the pack-spec stand, set out the boxes, and write the total on the TOTAL display yourself: nothing here multiplies for you. On RUN every box is packed like the sample, so you see whether your total was right. A stuck trolley narrows the main route, so go round by the open walkway.
+**Story: Box It Up.** Copy prep prints the forms and packs them for every floor of ByteWorks. Every box in an order holds the same number of pads, so nobody counts pad by pad. You set out the boxes, stack one sample group on the sample tray by hand, and then make the same group again for every box. The photocopier copies the sample, the way the copier in the visitor log nook copied a count: each press prints one bundle the size of the sample as it is now, and the sample itself never moves. How many copies you make, and where each one goes, is up to you. Nothing on this floor multiplies for you: the packed boxes are the total. A stuck trolley narrows the main route, so go round by the open walkway.
 
-**Pip's rule:** "Same size groups? Don't add them one by one. Multiply the groups by the size."
+**Pip's rule:** "Same size groups? Don't add them one by one. Make the group once, then once more for every box."
+
+On RUN, Pip also checks that every group matches the sample: the right total in uneven groups is still wrong, because multiplying means equal groups.
 
 #### C1: Guided
 
-**Story:** Three boxes need four forms each.
+**Story:** An order of three boxes, four pads of forms in each.
 
-**Pip:** "Three boxes, four forms in each. Count the boxes, not the forms."
+**Pip:** "Three boxes, four pads in each. Make one sample of four, then one copy per box. Count the boxes, not the pads."
 
 ```python
 boxes = 3
 forms_per_box = 4
-total = boxes * forms_per_box
+forms_packed = boxes * forms_per_box
 ```
 
-**Expected:** boxes is 3, forms_per_box is 4 and total is 12.
+**Expected:** boxes is 3, forms_per_box is 4 and forms_packed is 12.
 
-**Pip, on RUN:** Right: "3 boxes of 4 is 12. You counted boxes, not forms." Wrong: "7 is boxes plus forms_per_box. Three boxes, four in each: count the forms that just landed." Swapped: "Right total, wrong order. boxes is 3 and forms_per_box is 4. Check both plates."
+**Pip, on RUN:** Right: "3 boxes of 4 is 12. You made the group once and copied it once per box." Wrong (the sample was packed into a box): "The sample went into a box, so forms_per_box is 0. Reading the sample never moves it." Wrong (four copies): "Four copies, three boxes. One copy per box." Wrong (a box left empty): "Box C is empty. Every box gets a copy of the sample." Wrong (uneven boxes): "Twelve pads, but not three boxes of four. Every box matches the sample."
 
-**Steps:** The guide points to the box stock and the pack-spec stand. Set out three boxes on the BOXES line, stack four forms on the sample, write the total on TOTAL, Run, and Check.
+**Steps:** The guide points to the flat-pack stock. Press E at it three times to set three boxes out, then press Enter at the stock to confirm `boxes = 3`. Stack four loose pads on the sample tray and press Enter to confirm `forms_per_box = 4`. Press the photocopier: it prints a bundle of four into your hand. Drop it in box A. Do the same for box B and box C, then press Enter at a box to confirm `forms_packed = 12`. Leave the sample on its tray. Run and Check.
 
 #### C2: Act
 
-**Story:** A smaller order: two boxes of five.
+**Story:** A smaller order: two boxes, five pads in each.
 
-**Pip:** "Two boxes, five forms in each. What's the total?"
+**Pip:** "Two boxes of five. The third box isn't part of this order."
 
 ```python
 boxes = 2
 forms_per_box = 5
-total = boxes * forms_per_box
+forms_packed = boxes * forms_per_box
 ```
 
-**Expected:** boxes is 2, forms_per_box is 5 and total is 10.
+**Expected:** boxes is 2, forms_per_box is 5 and forms_packed is 10.
 
-**Pip, on RUN:** Right: "2 × 5 = 10. Spot on." Wrong: "Two boxes of five isn't two plus five. Count the boxes, then times five."
+**Pip, on RUN:** Right: "2 boxes of 5 is 10. Spot on." Wrong (three boxes packed): "boxes is 2. Box C wasn't set out for this order." Wrong (seven pads): "Two boxes of five isn't two plus five. One copy of the five for each box." Wrong (the sample changed between copies): "Box B has more than box A. The sample changed after you copied it, and the first copy kept the old size."
 
-**Steps:** Set out two boxes, stack five forms on the sample, and write the total. Run and check the total.
+**Steps:** Set out two boxes and press Enter at the stock to confirm `boxes = 2`. Stack five pads on the sample tray and press Enter to confirm `forms_per_box = 5`. Press the copier once for each box and pack each bundle, then press Enter at a box to confirm `forms_packed = 10`. Run and Check.
 
 #### C3: Act
 
-**Story:** The forms come in stacks this time: four stacks of three.
+**Story:** Four departments upstairs have each asked for three pads of forms. Each department gets its own outgoing tray.
 
-**Pip:** "Stacks or boxes, it's the same idea. Four groups of three."
+**Pip:** "Four departments, three pads each. Same idea as the boxes, grouped the other way."
 
 ```python
-stacks = 4
-forms_per_stack = 3
-total = stacks * forms_per_stack
+departments = 4
+forms_per_department = 3
+forms_sent = departments * forms_per_department
 ```
 
-**Expected:** stacks is 4, forms_per_stack is 3 and total is 12.
+**Expected:** departments is 4, forms_per_department is 3 and forms_sent is 12.
 
-**Pip, on RUN:** Right: "4 stacks of 3, total 12. The same 12 as the boxes, grouped the other way." Wrong: "stacks is 4 and forms_per_stack is 3. Did you add them, or multiply?"
+**Pip, on RUN:** Right: "4 departments of 3 is 12: the same 12 as the three boxes of four, grouped the other way." Wrong (seven pads): "departments is 4 and forms_per_department is 3. Did you add them, or make the group once per department?" Wrong (a tray left empty or uneven): "Every department's tray matches the sample."
 
-**Steps:** Set out four bundles on the STACKS spots, stack three forms on the sample (now PER STACK), and write the total. Run and compare.
+**Steps:** Set out four trays from the tray stack and press Enter at the stack to confirm `departments = 4`. Stack three pads on the sample tray and press Enter to confirm `forms_per_department = 3`. Press the copier once for each tray and put one bundle in each, then press Enter at a tray to confirm `forms_sent = 12`. Run and compare with C1.
 
 #### C4: Explain
 
-**Story:** Five trays, two items each, ready for the mail room.
+**Story:** Five trays of parcels for the mail room, two parcels in each. The copier can't copy parcels, so this time you carry every group yourself.
 
-**Pip:** "Set them out, then tell me why we multiply here instead of adding."
+**Pip:** "No copier for parcels. Two per trip, one trip per tray. Then tell me why we multiply here instead of adding."
 
 ```python
 trays = 5
-items_per_tray = 2
-total = trays * items_per_tray
+parcels_per_tray = 2
+parcels_loaded = trays * parcels_per_tray
 ```
 
-**Expected:** trays is 5, items_per_tray is 2 and total is 10.
+**Expected:** trays is 5, parcels_per_tray is 2 and parcels_loaded is 10.
 
-**Pip, on RUN:** Right: "5 × 2 = 10, every tray the same size. And look: the trolley's free." Wrong: "Five trays of two. Which number did you leave out?"
+**Pip, on RUN:** Right: "5 trays of 2 is 10, every tray the same size. And look: the trolley's free." Wrong (uneven trays): "Ten parcels, but not five trays of two. Every tray matches the sample." Wrong (seven parcels): "Five trays of two isn't five plus two. Which tray didn't get its trip?"
 
-**Steps:** Set out five trays from the tray rack, put two parcels on the sample (now PER TRAY), and write the total. Run and check. On success the trays load onto the stuck trolley and it rolls into the lift. Explain why multiplication fits this grouping.
+**Steps:** Set out five trays from the tray stack and press Enter at the stack to confirm `trays = 5`. Put two parcels on the sample tray and press Enter to confirm `parcels_per_tray = 2`. Pick up two parcels, the size of the sample, and put them in a tray; make the same trip for every tray, then press Enter at a tray to confirm `parcels_loaded = 10`. Run and check. On success the trays load onto the stuck trolley and it rolls into the lift. Explain why multiplication fits this grouping.
 
-**Explain question, Pip:** "Why is multiplication the right tool for five trays of two?"
+**Explain question, Pip:** "You made the same trip five times, two parcels each. Why is that five times two, and not five plus two?"
 
 **Ending, Pip:** "All boxed and labelled. Next stop: the invoice corner. Their numbers have fees on top, and the order you work them out matters."
 

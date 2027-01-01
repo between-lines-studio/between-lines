@@ -9,26 +9,39 @@
 [sub_resource type="Resource" id="Challenge_1"]
 script = ExtResource("2_challenge")
 mode = "Guided"
-instruction = "The guide points to the box stock and the pack-spec stand. Set out three boxes, stack four forms on the sample, write the total, Run, and Check."
-expected = {"boxes":3,"forms_per_box":4,"total":12}
+instruction = "The guide points to the flat-pack stock. Press E at it three times to set three boxes out, then press Enter at the stock to confirm boxes = 3. Stack four loose pads on the sample tray and press Enter to confirm forms_per_box = 4. Press the photocopier: it prints a bundle of four into your hand. Drop it in box A. Do the same for box B and box C, then press Enter at a box to confirm forms_packed = 12. Leave the sample on its tray. Run and Check."
+expected = {"boxes":3,"forms_per_box":4,"forms_packed":12}
+pip_request = "Three boxes, four pads in each. Make one sample of four, then one copy per box. Count the boxes, not the pads."
+pip_right = "3 boxes of 4 is 12. You made the group once and copied it once per box."
+pip_wrong = "The sample went into a box, so forms_per_box is 0. Reading the sample never moves it."
 
 [sub_resource type="Resource" id="Challenge_2"]
 script = ExtResource("2_challenge")
 mode = "Act"
-instruction = "Set out two boxes, stack five forms on the sample, and write the total. Run and check the total."
-expected = {"boxes":2,"forms_per_box":5,"total":10}
+instruction = "Set out two boxes and press Enter at the stock to confirm boxes = 2. Stack five pads on the sample tray and press Enter to confirm forms_per_box = 5. Press the copier once for each box and pack each bundle, then press Enter at a box to confirm forms_packed = 10. Run and Check."
+expected = {"boxes":2,"forms_per_box":5,"forms_packed":10}
+pip_request = "Two boxes of five. The third box isn't part of this order."
+pip_right = "2 boxes of 5 is 10. Spot on."
+pip_wrong = "boxes is 2. Box C wasn't set out for this order."
 
 [sub_resource type="Resource" id="Challenge_3"]
 script = ExtResource("2_challenge")
 mode = "Act"
-instruction = "Set out four bundles, stack three forms on the sample, and write the total. Run and compare."
-expected = {"stacks":4,"forms_per_stack":3,"total":12}
+instruction = "Set out four trays from the tray stack and press Enter at the stack to confirm departments = 4. Stack three pads on the sample tray and press Enter to confirm forms_per_department = 3. Press the copier once for each tray and put one bundle in each, then press Enter at a tray to confirm forms_sent = 12. Run and compare with C1."
+expected = {"departments":4,"forms_per_department":3,"forms_sent":12}
+pip_request = "Four departments, three pads each. Same idea as the boxes, grouped the other way."
+pip_right = "4 departments of 3 is 12: the same 12 as the three boxes of four, grouped the other way."
+pip_wrong = "departments is 4 and forms_per_department is 3. Did you add them, or make the group once per department?"
 
 [sub_resource type="Resource" id="Challenge_4"]
 script = ExtResource("2_challenge")
 mode = "Explain"
-instruction = "Set out five trays, put two parcels on the sample, and write the total. Run and check. Explain why multiplication fits this grouping."
-expected = {"trays":5,"items_per_tray":2,"total":10}
+instruction = "Set out five trays from the tray stack and press Enter at the stack to confirm trays = 5. Put two parcels on the sample tray and press Enter to confirm parcels_per_tray = 2. Pick up two parcels, the size of the sample, and put them in a tray; make the same trip for every tray, then press Enter at a tray to confirm parcels_loaded = 10. Run and check. On success the trays load onto the stuck trolley and it rolls into the lift. Explain why multiplication fits this grouping."
+expected = {"trays":5,"parcels_per_tray":2,"parcels_loaded":10}
+pip_request = "No copier for parcels. Two per trip, one trip per tray. Then tell me why we multiply here instead of adding."
+pip_right = "5 trays of 2 is 10, every tray the same size. And look: the trolley's free."
+pip_wrong = "Ten parcels, but not five trays of two. Every tray matches the sample."
+explain_question = "You made the same trip five times, two parcels each. Why is that five times two, and not five plus two?"
 
 [resource]
 script = ExtResource("1_floor")
@@ -36,6 +49,7 @@ floor_id = 5
 room_name = "Copy Prep"
 objective = "Calculate forms packed across boxes."
 concept = "Multiplication."
+ending = "All boxed and labelled. Next stop: the invoice corner. Their numbers have fees on top, and the order you work them out matters."
 challenges = Array[ExtResource("2_challenge")]([SubResource("Challenge_1"), SubResource("Challenge_2"), SubResource("Challenge_3"), SubResource("Challenge_4")])
 python = ExtResource("python")
 javascript = ExtResource("javascript")

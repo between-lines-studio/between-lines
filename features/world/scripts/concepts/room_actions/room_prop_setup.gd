@@ -11,6 +11,15 @@ static func classify_prop(object_id: StringName, prop_node: Node3D) -> int:
 	var id_lower := String(object_id).to_lower()
 	var scene_file := prop_node.scene_file_path.get_file().to_lower() if prop_node != null else ""
 
+	if prop_node != null:
+		if prop_node.has_meta(RoomPropStock.SPARES_META):
+			return RoomConceptActions.PropRole.PROP_STOCK
+		if prop_node.has_meta(RoomCopyGroup.COPY_GROUP_META):
+			return RoomConceptActions.PropRole.COPIER
+		if prop_node.has_meta(RoomConceptActions.HOLDS_META):
+			return RoomConceptActions.PropRole.TRAY
+		if prop_node.has_meta(RoomConceptActions.TOKEN_KIND_META):
+			return RoomConceptActions.PropRole.TOKEN
 	if id_lower.contains("dolly") or scene_file == "chair_dolly.tscn":
 		return RoomConceptActions.PropRole.SPARE_STORE
 	if id_lower.contains("token") or scene_file.contains("token"):
@@ -38,6 +47,8 @@ static func register_role_concept(
 	match role:
 		RoomConceptActions.PropRole.TOKEN:
 			var kind := RoomActionHistory.extract_kind_prefix(object_id, "token")
+			if prop_node != null:
+				kind = str(prop_node.get_meta(RoomConceptActions.TOKEN_KIND_META, kind))
 			actions._token_kinds_by_id[object_id] = kind
 			if prop_node != null:
 				actions._token_home_parents[object_id] = prop_node.get_parent()
@@ -56,7 +67,9 @@ static func register_role_concept(
 				)
 			)
 		RoomConceptActions.PropRole.TRAY:
-			var kind := RoomActionHistory.extract_kind_prefix(object_id, "tray")
+			var explicit := prop_node != null and prop_node.has_meta(RoomConceptActions.HOLDS_META)
+			# An explicit container's kind comes from its holds meta, so its name says nothing.
+			var kind := "" if explicit else RoomActionHistory.extract_kind_prefix(object_id, "tray")
 			var key_meta := String(
 				(
 					prop_node.get_meta(RoomConceptActions.VARIABLE_KEY_META, "")
@@ -67,7 +80,7 @@ static func register_role_concept(
 			var variable_key := (
 				StringName(key_meta)
 				if not key_meta.is_empty()
-				else RoomActionHistory.pluralize_kind(kind)
+				else (object_id if explicit else RoomActionHistory.pluralize_kind(kind))
 			)
 			actions._tray_kinds_by_id[object_id] = kind
 			actions._tray_variable_keys_by_id[object_id] = variable_key
@@ -159,3 +172,7 @@ static func register_role_concept(
 			)
 		RoomConceptActions.PropRole.SPARE_STORE:
 			actions._spare_stores.append(object_id)
+		RoomConceptActions.PropRole.PROP_STOCK:
+			RoomPropStock.register_stock(actions, slot)
+		RoomConceptActions.PropRole.COPIER:
+			RoomCopyGroup.register_copier(actions, slot)

@@ -5,9 +5,6 @@ extends RefCounted
 ## Pip walking/arrival/halt-on-mismatch callbacks, snippet line highlights,
 ## and post-run Retry resets for a floor session.
 
-const CHAIR_ROLES := [
-	RoomConceptActions.PropRole.COUNTABLE, RoomConceptActions.PropRole.SPARE_STORE
-]
 const HELPER_ACTIONS := [
 	&"pick_token",
 	&"stack_token",
@@ -23,6 +20,8 @@ var pending_execution_finish: Dictionary = {}
 var pending_modal_result: Dictionary = {}
 var clear_retrace_on_next_action: bool = false
 var camera_following_pip: bool = false
+## The room's uneven groups when RUN was pressed (RoomPropStock.unequal_groups), or {}.
+var group_issue: Dictionary = {}
 
 
 func activate_run_console(rt: FloorSessionRuntime) -> bool:
@@ -65,6 +64,8 @@ func activate_run_console(rt: FloorSessionRuntime) -> bool:
 	if not bool(result["started"]):
 		return false
 
+	# Read before the reset: Pip's replay rebuilds the groups evenly.
+	group_issue = RoomPropStock.unequal_groups(rt._concept_actions)
 	rt._concept_actions.reset_room_objects()
 	rt._last_counter_input_by_id.clear()
 	active_retrace_step = null
@@ -177,6 +178,14 @@ func on_trace_execution_finished(
 func finalize_trace_execution(
 	rt: FloorSessionRuntime, all_matched: bool, first_mismatch_step: int
 ) -> void:
+	if all_matched and not group_issue.is_empty():
+		all_matched = false
+		first_mismatch_step = rt._expected_steps.size() - 1
+		for index in rt._expected_steps.size():
+			if rt._expected_steps[index].object_id == group_issue["object_id"]:
+				first_mismatch_step = index
+	if all_matched:
+		RoomStockDeparture.depart(rt._concept_actions)
 	if rt._memo_panel != null and rt._memo_panel.has_method(&"highlight_line"):
 		rt._memo_panel.call(&"highlight_line", 0)
 	if rt._memo_panel != null and rt._memo_panel.has_method(&"set_phase"):
@@ -222,6 +231,7 @@ func show_result_modal(
 
 func reset_for_retry(rt: FloorSessionRuntime) -> void:
 	clear_retrace_on_next_action = false
+	group_issue.clear()
 	rt._last_counter_input_by_id.clear()
 	active_retrace_step = null
 	pending_execution_finish.clear()
@@ -289,9 +299,7 @@ func _build_player_retrace_steps(
 			or act in TokenAndTrayActions.UNCONFIRMED_ACTIONS
 		):
 			continue
-		var obj_id := (
-			&"group_chairs" if rt._concept_actions.get_prop_role(raw_id) in CHAIR_ROLES else raw_id
-		)
+		var obj_id := RoomCodeValues.line_object_id(rt._concept_actions, raw_id)
 		if expected_lists_by_object.has(obj_id):
 			var expected_list: Array = expected_lists_by_object[obj_id]
 			var cursor := int(expected_cursor_by_id.get(obj_id, 0))

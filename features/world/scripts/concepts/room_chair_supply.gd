@@ -42,16 +42,12 @@ static func use_spare_store(room: RoomConceptActions, store_id: StringName) -> b
 
 
 static func sync_chair_props(room: RoomConceptActions, chair_count: int) -> void:
-	var loaded := room._spare_prop_ids.size()
-	for spare_id in room._spare_prop_ids:
-		loaded -= 1 if room._counted_prop_ids.has(spare_id) else 0
 	for store_id in room._spare_stores:
 		room._apply_value_display(store_id, str(chair_count))
-		var store := room._get_visual_node(store_id)
-		if store == null:
-			continue
-		for load_node: Node3D in store.find_children("Load*", "Node3D", true, false):
-			load_node.visible = load_node.name.trim_prefix("Load").to_int() <= loaded
+		_show_loads(room, store_id, _spares_left(room, &""))
+	for stock_id: StringName in room._stock_spares_by_id:
+		room._apply_value_display(stock_id, str(RoomPropStock.set_out_count(room, stock_id)))
+		_show_loads(room, stock_id, _spares_left(room, stock_id))
 	for counter_id: StringName in room._counter_mirror_keys:
 		if room._counter_mirror_keys[counter_id] == &"chairs":
 			RoomActionHistory.set_counter_label_text(
@@ -59,11 +55,34 @@ static func sync_chair_props(room: RoomConceptActions, chair_count: int) -> void
 			)
 
 
-static func find_free_spare(room: RoomConceptActions) -> StringName:
+## A store shows the spares still in it as its LoadN children: LoadN is on while N <= left.
+static func _show_loads(room: RoomConceptActions, store_id: StringName, left: int) -> void:
+	var store := room._get_visual_node(store_id)
+	if store == null:
+		return
+	for load_node: Node3D in store.find_children("Load*", "Node3D", true, false):
+		load_node.visible = load_node.name.trim_prefix("Load").to_int() <= left
+
+
+## Spare chairs have no stock (&""); a prop stock's spares name it.
+static func _spares_left(room: RoomConceptActions, stock_id: StringName) -> int:
+	var left := 0
 	for spare_id in room._spare_prop_ids:
-		if room._counted_prop_ids.has(spare_id):
+		if room._spare_store_by_id.get(spare_id, &"") == stock_id:
+			left += 0 if room._counted_prop_ids.has(spare_id) else 1
+	return left
+
+
+static func find_free_spare(room: RoomConceptActions, stock_id: StringName = &"") -> StringName:
+	for spare_id in room._spare_prop_ids:
+		if (
+			room._counted_prop_ids.has(spare_id)
+			or room._spare_store_by_id.get(spare_id, &"") != stock_id
+		):
 			continue
 		var node := room._get_visual_node(spare_id)
+		if node == null:
+			continue
 		var player := room._player_node
 		if player != null and is_instance_valid(player):
 			var offset := node.global_position - player.global_position
@@ -135,7 +154,7 @@ static func stop_prop_tween(room: RoomConceptActions, prop_id: StringName) -> vo
 static func animate_set_down(room: RoomConceptActions, prop_id: StringName) -> void:
 	stop_prop_tween(room, prop_id)
 	var model := _get_prop_model(room, prop_id)
-	if not _can_animate(model):
+	if not can_animate(model):
 		return
 	model.position = Vector3.UP * DROP_HEIGHT
 	model.scale = Vector3.ONE * 0.6
@@ -158,7 +177,7 @@ static func animate_set_down(room: RoomConceptActions, prop_id: StringName) -> v
 static func animate_put_away(room: RoomConceptActions, prop_id: StringName) -> void:
 	stop_prop_tween(room, prop_id)
 	var model := _get_prop_model(room, prop_id)
-	if not _can_animate(model):
+	if not can_animate(model):
 		set_spare_shown(room, prop_id, false)
 		return
 	var tween := model.create_tween().set_parallel()
@@ -173,7 +192,7 @@ static func _get_prop_model(room: RoomConceptActions, prop_id: StringName) -> No
 	return node.get_node_or_null(^"Model") as Node3D if node != null else null
 
 
-static func _can_animate(model: Node3D) -> bool:
+static func can_animate(model: Node3D) -> bool:
 	if model == null or not model.is_inside_tree():
 		return false
 	var settings := model.get_node_or_null(^"/root/UserSettings")

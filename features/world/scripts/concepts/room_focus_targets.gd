@@ -16,7 +16,10 @@ static func find_held_kind_tray(
 	var best_id: StringName = &""
 	var best_reach := INF
 	for tray_id: StringName in room._tray_kinds_by_id:
-		if String(room._tray_kinds_by_id[tray_id]) != kind or not room.is_object_focusable(tray_id):
+		if (
+			TokenAndTrayActions.tray_kind(room, tray_id) != kind
+			or not room.is_object_focusable(tray_id)
+		):
 			continue
 		var slot := room._slots_by_id.get(tray_id) as InteractableObjectSlot
 		if slot == null or not is_instance_valid(slot):

@@ -25,6 +25,8 @@ enum PropRole {
 	GATE,
 	INFO_BOARD,
 	SPARE_STORE,
+	PROP_STOCK,
+	COPIER,
 }
 
 const ACTION := ConceptInteractionRegistry.InteractionAction
@@ -36,6 +38,11 @@ const TYPED_INPUT_META := &"typed_input"
 const TAP_COUNT_META := &"tap_count"
 const COPY_SECTIONS_META := &"copy_sections"
 const COPY_SOURCE_META := &"copy_source"
+const START_TRAY_META := &"start_tray"
+## A piece's kind when its name does not give it, such as "pad" or "parcel".
+const TOKEN_KIND_META := &"token_kind"
+## The kind a container takes: a String, or challenge number to String.
+const HOLDS_META := &"holds"
 
 var challenge_id: int = 1
 var _concept_registry: ConceptInteractionRegistry = null
@@ -55,6 +62,11 @@ var _countable_group_by_id: Dictionary = {}
 var _counted_prop_ids: Dictionary = {}
 var _spare_prop_ids: Array[StringName] = []
 var _spare_stores: Array[StringName] = []
+var _stock_spares_by_id: Dictionary = {}
+var _spare_store_by_id: Dictionary = {}
+var _copy_groups_by_id: Dictionary = {}
+## Nodes a stock sent off on a right RUN -> [home parent, home transform].
+var _departures: Dictionary = {}
 var _prop_tweens: Dictionary = {}
 ## The player, so spare props are never set down on top of them.
 var _player_node: Node3D = null
@@ -180,7 +192,7 @@ func return_held_items() -> bool:
 		var first_id := _held_token_ids[0]
 		var label := get_held_item_label()
 		for held_id in _held_token_ids:
-			TokenAndTrayActions.restore_token_home(self, held_id)
+			TokenAndTrayActions.return_token(self, held_id)
 		_held_token_ids.clear()
 		var detail := "%s returned" % label
 		_record_interaction_order(first_id, &"return_token", detail)
@@ -225,6 +237,9 @@ func is_object_focusable(object_id: StringName) -> bool:
 		return false
 	if _spare_prop_ids.has(object_id) and not _counted_prop_ids.has(object_id):
 		return false
+	# The copier is the only way to take what it prints.
+	if RoomCopyGroup.is_copy_supply(self, object_id):
+		return false
 	var visual_node := _get_visual_node(object_id)
 	return visual_node == null or visual_node.visible
 
@@ -242,8 +257,11 @@ func bind_room_slots(slots: Array[InteractableObjectSlot]) -> void:
 			slot.object_id, prop_node
 		)
 		RoomPropSetup.register_role_concept(self, slot, role)
+	for spare_id: StringName in _spare_store_by_id:
+		RoomChairSupply.set_spare_shown(self, spare_id, false)
 	_refine_interaction_types()
 	RoomChairSupply.sync_chair_props(self, 0)
+	TokenAndTrayActions.place_start_tokens(self)
 
 
 ## Mirror counters copy a variable on use instead of taking typed input, and spare chairs
@@ -283,6 +301,7 @@ func use_object(object_id: StringName) -> bool:
 
 
 func reset_room_objects() -> void:
+	RoomStockDeparture.recall(self)
 	_held_token_ids.clear()
 	for tok_var in _token_home_transforms.keys():
 		var tok_id := tok_var as StringName
@@ -323,6 +342,7 @@ func reset_room_objects() -> void:
 	for counter_node in _display_counters:
 		RoomActionHistory.set_counter_label_text(counter_node, "0")
 	RoomActionHistory.update_display_counters(_display_counters, 0)
+	TokenAndTrayActions.place_start_tokens(self)
 	held_item_changed.emit(get_held_item_label())
 	recorded_steps_changed.emit(get_recorded_steps())
 	if not _start_state.is_empty():
@@ -373,13 +393,20 @@ func _dispatch_role_use(object_id: StringName, role: int) -> bool:
 		PropRole.TOKEN:
 			handled = TokenAndTrayActions.use_token(self, object_id)
 		PropRole.TRAY:
-			handled = TokenAndTrayActions.use_tray(self, object_id)
+			handled = (
+				RoomPropStock.put_away(self, object_id)
+				or TokenAndTrayActions.use_tray(self, object_id)
+			)
 		PropRole.COUNTABLE:
 			handled = _use_countable_prop(object_id)
 		PropRole.COUNTER_DISPLAY:
 			handled = _use_counter_display(object_id)
 		PropRole.SPARE_STORE:
 			handled = RoomChairSupply.use_spare_store(self, object_id)
+		PropRole.PROP_STOCK:
+			handled = RoomPropStock.use_stock(self, object_id)
+		PropRole.COPIER:
+			handled = RoomCopyGroup.use_copier(self, object_id)
 		PropRole.GATE:
 			var before := _concept_registry.get_concept_snapshot(object_id)
 			var was_open := bool(before.value_current) if before != null else false
@@ -512,6 +539,10 @@ func _clear_bindings() -> void:
 		_prop_tweens,
 		_counter_mirror_keys,
 		_start_state,
+		_stock_spares_by_id,
+		_spare_store_by_id,
+		_copy_groups_by_id,
+		_departures,
 	]:
 		(d as Dictionary).clear()
 	_display_counters.clear()

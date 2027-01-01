@@ -35,36 +35,12 @@ static func retrace_object_value(
 		)
 		return
 
+	if RoomPropStock.retrace(actions, object_id, target_value):
+		return
 	var role := int(actions._roles_by_id.get(object_id, RoomConceptActions.PropRole.NONE))
 	if role == RoomConceptActions.PropRole.TRAY:
-		var expected_kind := String(actions._tray_kinds_by_id.get(object_id, ""))
-		var desired_count := maxi(int(target_value), 0)
+		fill_tray(actions, object_id, maxi(int(target_value), 0))
 		var placed_list := actions._tray_tokens_by_id[object_id] as Array
-		var endless_id: StringName = &""
-		for token_id_variant in actions._token_kinds_by_id.keys():
-			if placed_list.size() >= desired_count:
-				break
-			var token_id := token_id_variant as StringName
-			if actions._token_tray_by_id.has(token_id):
-				continue
-			if (
-				not expected_kind.is_empty()
-				and String(actions._token_kinds_by_id[token_id]) != expected_kind
-			):
-				continue
-			if TokenAndTrayActions.is_endless(actions, token_id):
-				endless_id = token_id
-				continue
-			placed_list.append(token_id)
-			actions._token_tray_by_id[token_id] = object_id
-			TokenAndTrayActions.snap_token_into_tray(
-				actions, token_id, object_id, placed_list.size() - 1, expected_kind
-			)
-		while endless_id != &"" and placed_list.size() < desired_count:
-			placed_list.append(endless_id)
-			TokenAndTrayActions.add_copy_to_tray(
-				actions, endless_id, object_id, placed_list.size() - 1
-			)
 		var variable_key := (
 			actions._tray_variable_keys_by_id.get(object_id, object_id) as StringName
 		)
@@ -91,6 +67,39 @@ static func retrace_object_value(
 		actions._record_interaction_order(
 			object_id, StringName("retrace_counter_%d" % actions._next_order_number), counter_detail
 		)
+
+
+## Fills a tray up to desired with free pieces of the kind it takes, then copies of an endless
+## supply of that kind; prefer_endless uses the copies first, as a copier would.
+static func fill_tray(
+	actions: RoomConceptActions, tray_id: StringName, desired: int, prefer_endless := false
+) -> void:
+	var kind := TokenAndTrayActions.tray_kind(actions, tray_id)
+	var placed_list := actions._tray_tokens_by_id[tray_id] as Array
+	var free_ids: Array[StringName] = []
+	var endless_id: StringName = &""
+	for token_id: StringName in actions._token_kinds_by_id:
+		if actions._token_tray_by_id.has(token_id):
+			continue
+		if not kind.is_empty() and String(actions._token_kinds_by_id[token_id]) != kind:
+			continue
+		if TokenAndTrayActions.is_endless(actions, token_id):
+			endless_id = token_id
+		else:
+			free_ids.append(token_id)
+	if prefer_endless and endless_id != &"":
+		free_ids.clear()
+	for token_id in free_ids:
+		if placed_list.size() >= desired:
+			break
+		placed_list.append(token_id)
+		actions._token_tray_by_id[token_id] = tray_id
+		TokenAndTrayActions.snap_token_into_tray(
+			actions, token_id, tray_id, placed_list.size() - 1, kind
+		)
+	while endless_id != &"" and placed_list.size() < desired:
+		placed_list.append(endless_id)
+		TokenAndTrayActions.add_copy_to_tray(actions, endless_id, tray_id, placed_list.size() - 1)
 
 
 static func capture_state(actions: RoomConceptActions) -> Dictionary:

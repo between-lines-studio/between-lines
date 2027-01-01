@@ -16,6 +16,7 @@ const DEFAULT_SPAWN_POSITION := Vector3(0.0, 0.0, 3.6)
 const PLAYABLE_FLOOR_SCENES: Array[String] = [
 	"res://features/gameplay/scenes/levels/floor_01_guest_area.tscn",
 	"res://features/gameplay/scenes/levels/floor_02_reception_desk.tscn",
+	"res://features/gameplay/scenes/levels/floor_05_copy_prep.tscn",
 ]
 
 var _binder: WorldFloorInteractableBinder = WorldFloorInteractableBinder.new()

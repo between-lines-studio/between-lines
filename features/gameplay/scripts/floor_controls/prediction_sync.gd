@@ -40,6 +40,9 @@ static func setup_floor_predictions(
 		var code_name := _code_variable_for(slot, challenge_id)
 		if not code_name.is_empty():
 			key_map[StringName(code_name)] = obj_id
+		var total_name := _code_variable_for(slot, challenge_id, RoomPropStock.TOTAL_VARIABLE_META)
+		if not total_name.is_empty():
+			key_map[StringName(total_name)] = RoomPropStock.total_anchor(slot.visual_root)
 
 	var built := PuzzlePredictionBuilder.build_from_assignment_lines(code_text, key_map, label_map)
 	var targets: Array[PredictionTarget] = built["targets"]
@@ -132,11 +135,7 @@ static func resync_predictions_from_room(
 		var raw_id := entry.get("object_id", &"") as StringName
 		if raw_id == &"" or entry.get("action", &"") in TokenAndTrayActions.UNCONFIRMED_ACTIONS:
 			continue
-		var obj_id := (
-			&"group_chairs"
-			if concept_actions.get_prop_role(raw_id) in PipTraceFlow.CHAIR_ROLES
-			else raw_id
-		)
+		var obj_id := RoomCodeValues.line_object_id(concept_actions, raw_id)
 		var snap := concept_registry.get_concept_snapshot(obj_id)
 		if snap == null:
 			continue
@@ -184,15 +183,16 @@ static func _pick_fallback_target_ids(
 	return ids
 
 
-## The code variable a placed object names for this challenge (its code_variable meta),
-## or "" when it has none.
-static func _code_variable_for(slot: InteractableObjectSlot, challenge_id: int) -> String:
-	if slot == null or not is_instance_valid(slot) or slot.visual_root == null:
+## The code variable a placed object names for this challenge (its code_variable meta, or
+## another such meta), or "" when it has none.
+static func _code_variable_for(
+	slot: InteractableObjectSlot,
+	challenge_id: int,
+	meta: StringName = RoomCodeValues.CODE_VARIABLE_META
+) -> String:
+	if slot == null or not is_instance_valid(slot):
 		return ""
-	var tag: Variant = slot.visual_root.get_meta(RoomCodeValues.CODE_VARIABLE_META, "")
-	if tag is Dictionary:
-		tag = (tag as Dictionary).get(challenge_id, "")
-	return tag as String if tag is String else ""
+	return RoomCodeValues.challenge_meta(slot.visual_root, meta, challenge_id)
 
 
 static func _same_value(first: Variant, second: Variant) -> bool:
