@@ -370,7 +370,7 @@ only when the scene visibly changes". The cues are short, warm and mechanical, n
 
 ## Open questions
 
-1. **Unlock rule:** levels and floors unlock one after another. `FloorDirectory.PREREQUISITES` is
-   only a proposal.
+1. **Unlock rule:** levels and floors unlock one after another. Whether side
+   branches should unlock on their own is undecided.
 2. **Saving progress per level:** only whole floors are saved in the profile today.
 3. **Pause menu:** until one exists, `FloorEntry` watches for Esc or B inside a floor.
