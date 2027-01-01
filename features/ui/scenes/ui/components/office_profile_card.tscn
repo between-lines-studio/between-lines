@@ -1,7 +1,6 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://features/ui/scripts/ui/components/office_profile_card.gd" id="1"]
-[ext_resource type="Script" path="res://features/ui/scripts/ui/components/office_chapter_stamps.gd" id="2"]
 [ext_resource type="Texture2D" path="res://features/ui/assets/ui/panels/menu_card.svg" id="3"]
 [ext_resource type="Texture2D" path="res://features/ui/assets/characters/operations_manager_portrait.png" id="4"]
 [ext_resource type="FontFile" path="res://features/ui/assets/fonts/fredoka.ttf" id="5"]
@@ -64,10 +63,6 @@ corner_radius_top_left = 8
 corner_radius_top_right = 8
 corner_radius_bottom_right = 8
 corner_radius_bottom_left = 8
-
-[sub_resource type="StyleBoxLine" id="StyleBoxLine_rule"]
-color = Color(0.7882353, 0.65882355, 0.41568628, 1)
-thickness = 2
 
 [node name="ProfileCard" type="PanelContainer"]
 custom_minimum_size = Vector2(380, 0)
@@ -171,25 +166,3 @@ theme_override_font_sizes/font_size = 16
 theme_override_styles/normal = SubResource("StyleBoxEmpty_card")
 text = "Next up: Floor 01 · Guest Area"
 autowrap_mode = 3
-
-[node name="Rule" type="HSeparator" parent="Margin/Column"]
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/separation = 2
-theme_override_styles/separator = SubResource("StyleBoxLine_rule")
-
-[node name="StampsHeading" type="Label" parent="Margin/Column"]
-unique_name_in_owner = true
-layout_mode = 2
-mouse_filter = 2
-theme_override_colors/font_color = Color(0.42745098, 0.25882354, 0.14901961, 1)
-theme_override_fonts/font = SubResource("FontVariation_display")
-theme_override_font_sizes/font_size = 14
-theme_override_styles/normal = SubResource("StyleBoxEmpty_card")
-text = "CHAPTER STAMPS"
-
-[node name="Stamps" type="Control" parent="Margin/Column"]
-unique_name_in_owner = true
-layout_mode = 2
-mouse_filter = 2
-script = ExtResource("2")

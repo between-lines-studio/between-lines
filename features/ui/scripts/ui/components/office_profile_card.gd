@@ -1,8 +1,8 @@
 class_name OfficeProfileCard
 extends PanelContainer
 
-## The title screen's welcome card: who is clocked in, floors approved, the next floor and a
-## stamp per chapter. Everything comes from the PlayerProfile. It only shows information;
+## The title screen's welcome card: who is clocked in, floors approved and the next floor.
+## Everything comes from the PlayerProfile. It only shows information;
 ## the profile chip in the top bar does the switching.
 
 @onready var _greeting: Label = %Greeting
@@ -10,8 +10,6 @@ extends PanelContainer
 @onready var _progress: ProgressBar = %Progress
 @onready var _approved: Label = %Approved
 @onready var _next_floor: Label = %NextFloor
-@onready var _stamps_heading: Label = %StampsHeading
-@onready var _stamps: OfficeChapterStamps = %Stamps
 
 
 func _ready() -> void:
@@ -21,7 +19,6 @@ func _ready() -> void:
 	OfficeUiStyle.style_text(_language, body, 15)
 	OfficeUiStyle.style_text(_approved, body, 15)
 	OfficeUiStyle.style_text(_next_floor, body, 16)
-	OfficeUiStyle.style_text(_stamps_heading, OfficeUiStyle.DISPLAY_FONT, 14, true)
 	minimum_size_changed.connect(_shrink, CONNECT_DEFERRED)
 	set_profile(null)
 
@@ -46,12 +43,10 @@ func set_profile(profile: PlayerProfile) -> void:
 		if next_floor > 0
 		else "Every open floor is approved."
 	)
-	_stamps.set_counts(OfficeChapterStamps.chapter_counts(profile))
 
 
 func set_large_text(enabled: bool) -> void:
 	OfficeUiStyle.apply_large_text(self, enabled)
-	_stamps.set_large_text(enabled)
 
 
 ## A wrapped label is very tall until it has its width, and a control never shrinks by itself.

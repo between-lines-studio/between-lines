@@ -214,16 +214,7 @@ visible = false
 z_index = 4
 layout_mode = 1
 
-[node name="SceneExit" type="ColorRect" parent="."]
-visible = false
-z_index = 10
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(0.07, 0.06, 0.05, 1)
+[node name="SceneExit" type="Node" parent="."]
 script = ExtResource("32")
 
 [node name="Overlays" type="Node" parent="." node_paths=PackedStringArray("menu", "menu_rail", "top_bar", "status_note", "profile_drop_down", "notices_panel", "exit_memo", "profile_file", "settings_memo")]

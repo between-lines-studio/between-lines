@@ -122,7 +122,6 @@ func _on_setting_changed(key: StringName) -> void:
 func _apply_reduce_motion() -> void:
 	var enabled: bool = _settings.get(&"reduce_motion")
 	_coffee_steam.set_reduced_motion(enabled)
-	_scene_exit.set_reduced_motion(enabled)
 	_overlays.set_reduced_motion(enabled)
 
 
