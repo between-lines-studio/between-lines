@@ -87,4 +87,3 @@ action_id = &"close"
 surface = 1
 icon_id = &"close"
 icon_at_left = true
-icon_box = 20.0

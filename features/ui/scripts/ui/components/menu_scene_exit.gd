@@ -24,10 +24,8 @@ func set_reduced_motion(enabled: bool) -> void:
 func open_level_map() -> void:
 	if _leaving:
 		return
-	LevelMap.open_reason = LevelMap.OpenReason.MAIN_MENU
-	await _leave()
-	if get_tree().change_scene_to_file(LEVEL_MAP_SCENE) != OK:
-		_cancel()
+	leaving.emit()
+	get_node(^"/root/LiftTransition").change_scene(LEVEL_MAP_SCENE)
 
 
 ## Opens the profile's next floor, or the level map once every floor is approved.
@@ -50,7 +48,7 @@ func continue_floor(profile: PlayerProfile) -> void:
 		failed.emit(LOCKED_TEXT)
 	elif result == ERR_UNAVAILABLE:
 		# The floor needs interpreter features the game lacks.
-		failed.emit(OfficeFloorCard.NOT_READY_NOTE)
+		failed.emit(FloorCard.NOT_READY_NOTE)
 	else:
 		failed.emit(LOAD_FAILED_TEXT)
 

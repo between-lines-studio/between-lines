@@ -23,8 +23,6 @@ action_id = &"continue"
 text_size = 20
 icon_id = &"forward"
 icon_at_left = true
-icon_box = 24.0
-edge_padding = 20.0
 
 [node name="Play" type="Button" parent="GroupOne" unique_id=427499608]
 custom_minimum_size = Vector2(0, 74)
@@ -39,8 +37,6 @@ primary = true
 text_size = 22
 icon_id = &"play"
 icon_at_left = true
-icon_box = 24.0
-edge_padding = 20.0
 
 [node name="HowToPlay" type="Button" parent="GroupOne" unique_id=758802525]
 custom_minimum_size = Vector2(0, 60)
@@ -54,8 +50,6 @@ action_id = &"how_to_play"
 text_size = 20
 icon_id = &"help"
 icon_at_left = true
-icon_box = 24.0
-edge_padding = 20.0
 
 [node name="GroupGap" type="Control" parent="." unique_id=1317397598]
 custom_minimum_size = Vector2(0, 24)
@@ -78,5 +72,3 @@ action_id = &"exit"
 text_size = 20
 icon_id = &"exit"
 icon_at_left = true
-icon_box = 24.0
-edge_padding = 20.0

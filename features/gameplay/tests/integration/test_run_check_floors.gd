@@ -140,7 +140,7 @@ func _test_floor_3_copies() -> void:
 	actions.use_object(&"guest_tray")
 	actions.use_object(&"guest_token")
 	_expect(_passes(3), "floor 3 C3: snapshot 2, queue 1")
-	_runtime.challenge_id = 4
+	_runtime.challenge_number = 4
 	_place(actions, &"visitor_token", &"visitor_tray", 7)
 	actions.use_object(&"visitor_counter")
 	_place(actions, &"visitor_token", &"visitor_tray", 2)
@@ -307,7 +307,7 @@ func _test_floor_4_take_a_pen_box_back_off_the_shelf() -> void:
 
 func _load_floor_5(challenge_id: int) -> RoomConceptActions:
 	var actions := _load_floor(5)
-	_runtime.challenge_id = challenge_id
+	_runtime.challenge_number = challenge_id
 	return actions
 
 

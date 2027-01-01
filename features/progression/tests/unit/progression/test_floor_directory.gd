@@ -1,7 +1,7 @@
 extends GutTest
 
-## The directory must list every floor scene once, in number order, with the chapter table
-## from docs/design/floor-challenge-guide.md.
+## The directory must list every floor scene once, in number order, with the briefs from
+## docs/design/floor-challenge-guide.md.
 
 const LEVELS_FOLDER := "res://features/gameplay/scenes/levels"
 const GUIDE_PATH := "res://docs/design/floor-challenge-guide.md"
@@ -9,7 +9,8 @@ const GUIDE_PATH := "res://docs/design/floor-challenge-guide.md"
 
 func test_lists_thirty_floors() -> void:
 	assert_eq(FloorDirectory.count(), 30)
-	assert_eq(FloorDirectory.TITLES.size(), FloorDirectory.count())
+	for floor_number: int in range(1, FloorDirectory.count() + 1):
+		assert_not_null(FloorDirectory.brief_for(floor_number), "floor file %d" % floor_number)
 
 
 func test_every_floor_has_an_existing_scene_named_after_its_id() -> void:
@@ -45,55 +46,18 @@ func test_titles_match_the_floor_challenge_guide() -> void:
 	assert_eq(FloorDirectory.title_for(30), "Recursive Records Vault")
 
 
-func test_chapters_follow_the_chapter_table() -> void:
-	var expected_last_floors: Array[int] = [8, 13, 17, 24, 25, 27, 30]
-	assert_eq(FloorDirectory.chapter_count(), expected_last_floors.size())
-	var first := 1
-	for chapter: int in range(1, FloorDirectory.chapter_count() + 1):
-		var last: int = expected_last_floors[chapter - 1]
-		assert_eq(FloorDirectory.chapter_first_floor(chapter), first)
-		assert_eq(FloorDirectory.chapter_last_floor(chapter), last)
-		for floor_number: int in range(first, last + 1):
-			assert_eq(FloorDirectory.chapter_for(floor_number), chapter)
-		first = last + 1
-
-
-func test_floor_25_is_its_own_chapter_in_number_order() -> void:
-	assert_eq(FloorDirectory.chapter_for(24), 4)
-	assert_eq(FloorDirectory.chapter_for(25), 5)
-	assert_eq(FloorDirectory.chapter_for(26), 6)
-	assert_eq(FloorDirectory.chapter_title(5), "B1 Core Systems")
-	assert_eq(FloorDirectory.chapter_short(5), "CORE SYSTEMS")
-
-
-func test_chapter_names() -> void:
-	assert_eq(FloorDirectory.chapter_title(1), "Lobby and Administration")
-	assert_eq(FloorDirectory.chapter_short(1), "LOBBY")
-	assert_eq(FloorDirectory.chapter_title(7), "Structured Records and Repeated Patterns")
-	assert_eq(FloorDirectory.chapter_short(7), "STRUCTURED RECORDS")
-
-
 func test_invalid_numbers_give_empty_answers() -> void:
 	for floor_number: int in [-1, 0, 31]:
 		assert_false(FloorDirectory.is_valid(floor_number))
 		assert_eq(FloorDirectory.id_for(floor_number), &"")
 		assert_eq(FloorDirectory.title_for(floor_number), "")
 		assert_eq(FloorDirectory.scene_for(floor_number), "")
-		assert_eq(FloorDirectory.chapter_for(floor_number), 0)
-	for chapter: int in [0, 8]:
-		assert_eq(FloorDirectory.chapter_title(chapter), "")
-		assert_eq(FloorDirectory.chapter_short(chapter), "")
-		assert_eq(FloorDirectory.chapter_first_floor(chapter), 0)
-		assert_eq(FloorDirectory.chapter_last_floor(chapter), 0)
 	assert_eq(FloorDirectory.number_for(&"floor_99_nowhere"), 0)
 
 
 func test_briefs_match_the_floor_challenge_guide_for_every_floor() -> void:
 	var guide := _read_guide_briefs()
 	assert_eq(guide.size(), FloorDirectory.count(), "floors briefed in the guide")
-	assert_eq(FloorDirectory.OBJECTIVES.size(), FloorDirectory.count())
-	assert_eq(FloorDirectory.CONCEPTS.size(), FloorDirectory.count())
-	assert_eq(FloorDirectory.CHALLENGE_KINDS.size(), FloorDirectory.count())
 	for floor_number: int in range(1, FloorDirectory.count() + 1):
 		var brief: Dictionary = guide.get(floor_number, {})
 		var objective: String = brief.get("objective", "")
@@ -172,3 +136,16 @@ func _read_guide_briefs() -> Dictionary:
 
 func _table_value(line: String, prefix: String) -> String:
 	return line.trim_prefix(prefix).trim_suffix("|").strip_edges()
+
+
+func test_challenge_instructions_come_from_the_floor_files() -> void:
+	assert_eq(
+		FloorDirectory.challenge_instruction(1, 2),
+		"Read the badge request. Place two badge tokens by the counter. Run and check."
+	)
+	for floor_number: int in range(1, FloorDirectory.count() + 1):
+		for challenge_number: int in range(1, 5):
+			assert_ne(FloorDirectory.challenge_instruction(floor_number, challenge_number), "")
+	assert_eq(FloorDirectory.challenge_instruction(1, 0), "")
+	assert_eq(FloorDirectory.challenge_instruction(1, 5), "")
+	assert_eq(FloorDirectory.challenge_instruction(0, 1), "")

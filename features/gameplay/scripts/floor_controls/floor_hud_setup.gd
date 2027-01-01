@@ -102,6 +102,7 @@ static func setup_camera_rig(
 static func setup_hud_overlays(
 	host: Node,
 	floor_number: int,
+	challenge_number: int,
 	language_id: String,
 	concept_actions: RoomConceptActions,
 	on_backdrop: Callable,
@@ -133,7 +134,7 @@ static func setup_hud_overlays(
 		memo = packed_memo.instantiate() as Control
 		if memo != null:
 			root_ctrl.add_child(memo)
-			memo.call(&"load_challenge", floor_number, 1, language_id)
+			memo.call(&"load_challenge", floor_number, challenge_number, language_id)
 			if memo.has_method(&"highlight_line"):
 				memo.call(&"highlight_line", 0)
 			if memo.has_signal(&"action_requested"):

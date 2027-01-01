@@ -160,7 +160,6 @@ action_id = &"view_file"
 surface = 1
 icon_id = &"profile"
 icon_at_left = true
-icon_box = 20.0
 
 [node name="ViewFileGap" type="Control" parent="Holder/Card/Content"]
 custom_minimum_size = Vector2(0, 8)
@@ -177,4 +176,3 @@ action_id = &"new_profile"
 surface = 1
 icon_id = &"plus"
 icon_at_left = true
-icon_box = 20.0

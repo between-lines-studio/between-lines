@@ -15,9 +15,9 @@ const ROOM_ZOOM_MAX_DISTANCE := 21.4
 
 var floor_number: int = 1
 ## The challenge being played: C1 first, then the next one after each correct RUN.
-var challenge_id: int = 1:
+var challenge_number: int = 1:
 	set(value):
-		challenge_id = value
+		challenge_number = value
 		_concept_actions.challenge_id = value
 var language_id: String = "python"
 
@@ -59,9 +59,15 @@ var _held_item_banner: HeldItemBanner = null
 var _sidebar_open: bool = false
 
 
-func setup(p_floor_root: Node, p_floor_number: int = 1, p_language_id: String = "python") -> void:
+func setup(
+	p_floor_root: Node,
+	p_floor_number: int = 1,
+	p_language_id: String = "python",
+	p_challenge_number: int = 1
+) -> void:
 	_floor_root = p_floor_root
 	floor_number = maxi(p_floor_number, 1)
+	challenge_number = maxi(p_challenge_number, 1)
 	language_id = p_language_id if not p_language_id.is_empty() else "python"
 
 
@@ -111,6 +117,7 @@ func _ready() -> void:
 	var hud := FloorHudSetup.setup_hud_overlays(
 		self,
 		floor_number,
+		challenge_number,
 		language_id,
 		_concept_actions,
 		_on_backdrop_gui_input,
@@ -186,10 +193,10 @@ func activate_run_console() -> bool:
 	return _trace_flow.activate_run_console(self)
 
 
-func check_run(challenge_id: int) -> Dictionary:
-	var challenge := CHALLENGE_LOADER.load_challenge(floor_number, challenge_id, language_id)
+func check_run(number: int) -> Dictionary:
+	var challenge := CHALLENGE_LOADER.load_challenge(floor_number, number, language_id)
 	var expected: Dictionary = challenge.get("expected", {})
-	var result := RunCheck.compare(expected, RoomCodeValues.read(_concept_actions, challenge_id))
+	var result := RunCheck.compare(expected, RoomCodeValues.read(_concept_actions, number))
 	# Multiplying means equal groups, so the right total in uneven groups is still wrong.
 	var groups := RoomPropStock.unequal_groups(_concept_actions)
 	if not groups.is_empty():
@@ -226,14 +233,14 @@ func _bind_floor_interactables() -> void:
 func _setup_floor_predictions() -> void:
 	_expected_steps = FloorPredictionSync.setup_floor_predictions(
 		floor_number,
+		challenge_number,
 		language_id,
 		_slots_by_id,
 		_state_slots_by_id,
 		_concept_registry,
 		_state_visualizer,
 		_prediction_session,
-		RUN_CONSOLE_OBJECT_ID,
-		challenge_id
+		RUN_CONSOLE_OBJECT_ID
 	)
 
 
@@ -361,17 +368,16 @@ func _restore_gameplay_input() -> void:
 
 
 func _on_result_modal_quit() -> void:
-	LevelMap.open_reason = LevelMap.OpenReason.FROM_FLOOR
 	get_tree().change_scene_to_file(LEVEL_MAP_SCENE_PATH)
 
 
 func current_challenge() -> Dictionary:
-	return CHALLENGE_LOADER.load_challenge(floor_number, challenge_id, language_id)
+	return CHALLENGE_LOADER.load_challenge(floor_number, challenge_number, language_id)
 
 
 func has_next_challenge() -> bool:
 	return not (
-		CHALLENGE_LOADER.load_challenge(floor_number, challenge_id + 1, language_id).is_empty()
+		CHALLENGE_LOADER.load_challenge(floor_number, challenge_number + 1, language_id).is_empty()
 	)
 
 
@@ -383,9 +389,9 @@ func _on_result_modal_next() -> void:
 		else:
 			_overlays.show_ending.call_deferred(ending)
 		return
-	challenge_id += 1
+	challenge_number += 1
 	if bool(_floor_root.get(&"keep_room_between_challenges")):
 		RoomRetrace.keep_as_start(_concept_actions)
 	if _memo_panel != null and _memo_panel.has_method(&"load_challenge"):
-		_memo_panel.call(&"load_challenge", floor_number, challenge_id, language_id)
+		_memo_panel.call(&"load_challenge", floor_number, challenge_number, language_id)
 	_trace_flow.reset_for_retry(self)

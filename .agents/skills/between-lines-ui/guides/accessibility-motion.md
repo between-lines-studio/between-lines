@@ -21,8 +21,6 @@
 
 Stamp lands from scale 1.6 to 1.0 and rests at −14°. Each motion has an instant reduced-motion equivalent. Do not block input during animation, use looping decoration, or run more than one attention-grabbing animation at once.
 
-Exception (user decision 2026-12-23, `docs/ux/level_map.md`, "Accessibility exception"): the floor directory's lift backdrop may run a gentle idle camera shake. It applies to that backdrop only, is camera-only (no 2D element moves), stays within 0.15° / 2 mm, has no flash, sound or rhythm and runs behind an opaque board, is fully off with `reduce_motion`, and pauses when the window loses focus. No other screen may cite this exception.
-
 ## Copy
 
 Use one or two short, office-appropriate sentences. Explain what happened; do not lecture or reveal the fix. Avoid exclamation stacks, emoji in body copy, and jargon beyond the card words.

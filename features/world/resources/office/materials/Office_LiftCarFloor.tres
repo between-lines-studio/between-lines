@@ -1,0 +1,10 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://kc34ajxmsgql"]
+
+[ext_resource type="Texture2D" uid="uid://6mrnhwn70nr5" path="res://features/world/assets/environments/office/textures/office_paper_grain.png" id="1_guxow"]
+
+[resource]
+resource_name = "Office_LiftCarFloor"
+albedo_color = Color(0.23137257, 0.17254902, 0.11764706, 1)
+albedo_texture = ExtResource("1_guxow")
+roughness = 0.95
+texture_filter = 5

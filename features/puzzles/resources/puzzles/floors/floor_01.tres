@@ -1,9 +1,9 @@
-[gd_resource type="Resource" format=3]
+[gd_resource type="Resource" format=3 uid="uid://bbigufrfsxarg"]
 
-[ext_resource type="Script" path="res://features/puzzles/scripts/puzzles/floor_data.gd" id="1_floor"]
-[ext_resource type="Script" path="res://features/puzzles/scripts/puzzles/challenge_data.gd" id="2_challenge"]
-[ext_resource type="Resource" path="res://features/puzzles/content/puzzles/python/variables/floor_01.tres" id="python"]
+[ext_resource type="Script" uid="uid://c6bfu8t4j4ga2" path="res://features/puzzles/scripts/puzzles/floor_data.gd" id="1_floor"]
+[ext_resource type="Script" uid="uid://dvj8e2lhmfmy6" path="res://features/puzzles/scripts/puzzles/challenge_data.gd" id="2_challenge"]
 [ext_resource type="Resource" path="res://features/puzzles/content/puzzles/javascript/variables/floor_01.tres" id="javascript"]
+[ext_resource type="Resource" path="res://features/puzzles/content/puzzles/python/variables/floor_01.tres" id="python"]
 [ext_resource type="Resource" path="res://features/puzzles/content/puzzles/typescript/variables/floor_01.tres" id="typescript"]
 
 [sub_resource type="Resource" id="Challenge_1"]

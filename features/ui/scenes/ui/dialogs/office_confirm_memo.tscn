@@ -1,6 +1,6 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene load_steps=6 format=3 uid="uid://hq5ljfuamf3r"]
 
-[ext_resource type="Script" path="res://features/ui/scripts/ui/components/office_confirm_memo.gd" id="1"]
+[ext_resource type="Script" uid="uid://mfs8jo1e3asw" path="res://features/ui/scripts/ui/components/office_confirm_memo.gd" id="1"]
 [ext_resource type="Script" path="res://features/ui/scripts/ui/components/office_label.gd" id="2"]
 [ext_resource type="Script" path="res://features/ui/scripts/ui/components/office_paper_button.gd" id="3"]
 [ext_resource type="Script" path="res://features/ui/scripts/ui/components/office_torn_tape.gd" id="4"]

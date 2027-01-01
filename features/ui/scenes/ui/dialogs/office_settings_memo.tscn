@@ -169,7 +169,6 @@ action_id = &"large_text"
 surface = 1
 icon_id = &"box_empty"
 icon_at_left = true
-icon_box = 20.0
 trailing_text = "OFF"
 
 [node name="LargeTextGap" type="Control" parent="Memo/Card/Scroll/Content/Columns/Left/Toggles"]
@@ -201,7 +200,6 @@ action_id = &"reduce_motion"
 surface = 1
 icon_id = &"box_empty"
 icon_at_left = true
-icon_box = 20.0
 trailing_text = "OFF"
 
 [node name="ReduceMotionGap" type="Control" parent="Memo/Card/Scroll/Content/Columns/Left/Toggles"]

@@ -9,16 +9,16 @@ const CHALLENGE_LOADER = preload("res://features/puzzles/scripts/puzzles/challen
 
 static func setup_floor_predictions(
 	floor_number: int,
+	challenge_number: int,
 	language_id: String,
 	slots_by_id: Dictionary,
 	state_slots_by_id: Dictionary,
 	concept_registry: ConceptInteractionRegistry,
 	state_visualizer: ObjectStateVisualizer,
 	prediction_session: OutcomePredictionSession,
-	run_console_id: StringName,
-	challenge_id: int = 1
+	run_console_id: StringName
 ) -> Array[TraceExecutionStep]:
-	var data := CHALLENGE_LOADER.load_challenge(floor_number, challenge_id, language_id)
+	var data := CHALLENGE_LOADER.load_challenge(floor_number, challenge_number, language_id)
 	var code_text := String(data.get("code", ""))
 	var key_map: Dictionary = {}
 	var label_map: Dictionary = {}
@@ -37,10 +37,12 @@ static func setup_floor_predictions(
 				label_map[concept_snap.object_id] = concept_snap.display_label
 	for obj_id: StringName in slots_by_id.keys():
 		var slot := slots_by_id[obj_id] as InteractableObjectSlot
-		var code_name := _code_variable_for(slot, challenge_id)
+		var code_name := _code_variable_for(slot, challenge_number)
 		if not code_name.is_empty():
 			key_map[StringName(code_name)] = obj_id
-		var total_name := _code_variable_for(slot, challenge_id, RoomPropStock.TOTAL_VARIABLE_META)
+		var total_name := _code_variable_for(
+			slot, challenge_number, RoomPropStock.TOTAL_VARIABLE_META
+		)
 		if not total_name.is_empty():
 			key_map[StringName(total_name)] = RoomPropStock.total_anchor(slot.visual_root)
 
