@@ -1,0 +1,155 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" uid="uid://cjjilikgyys42" path="res://features/ui/resources/themes/level_map_theme.tres" id="theme"]
+[ext_resource type="Script" path="res://features/ui/scripts/ui/components/map/lift_ride_host.gd" id="1"]
+
+[node name="LiftRideHost" type="Control" groups=["map_theme"]]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("theme")
+script = ExtResource("1")
+
+[node name="Ride" type="SubViewportContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+stretch = true
+
+[node name="RideViewport" type="SubViewport" parent="Ride"]
+unique_name_in_owner = true
+own_world_3d = true
+msaa_3d = 2
+handle_input_locally = false
+size = Vector2i(1280, 720)
+render_target_update_mode = 0
+
+[node name="Fade" type="ColorRect" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.1686, 0.1137, 0.0627, 1)
+
+[node name="RideBand" type="PanelContainer" parent="."]
+custom_minimum_size = Vector2(0, 54)
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_type_variation = &"MapHintBand"
+
+[node name="Row" type="HBoxContainer" parent="RideBand"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="Floor" type="Label" parent="RideBand/Row"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"HintText"
+text = "Floor 01"
+uppercase = true
+
+[node name="Title" type="Label" parent="RideBand/Row"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"RideTitle"
+text = "Guest Area"
+
+[node name="Status" type="Label" parent="RideBand/Row"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"HintText"
+size_flags_horizontal = 3
+accessibility_live = 1
+
+[node name="KeyboardHints" type="HBoxContainer" parent="RideBand/Row"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="EnterKey" type="Label" parent="RideBand/Row/KeyboardHints"]
+custom_minimum_size = Vector2(28, 28)
+layout_mode = 2
+theme_type_variation = &"KeyCap"
+text = "ENTER"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ClickKey" type="Label" parent="RideBand/Row/KeyboardHints"]
+custom_minimum_size = Vector2(28, 28)
+layout_mode = 2
+theme_type_variation = &"KeyCap"
+text = "CLICK"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Skip" type="Label" parent="RideBand/Row/KeyboardHints"]
+layout_mode = 2
+theme_type_variation = &"HintText"
+text = "Skip"
+
+[node name="EscKey" type="Label" parent="RideBand/Row/KeyboardHints"]
+custom_minimum_size = Vector2(28, 28)
+layout_mode = 2
+theme_type_variation = &"KeyCap"
+text = "ESC"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Back" type="Label" parent="RideBand/Row/KeyboardHints"]
+layout_mode = 2
+theme_type_variation = &"HintText"
+text = "Back to map"
+
+[node name="JoypadHints" type="HBoxContainer" parent="RideBand/Row"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="SkipKey" type="Label" parent="RideBand/Row/JoypadHints"]
+custom_minimum_size = Vector2(28, 28)
+layout_mode = 2
+theme_type_variation = &"KeyCap"
+text = "A"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Skip" type="Label" parent="RideBand/Row/JoypadHints"]
+layout_mode = 2
+theme_type_variation = &"HintText"
+text = "Skip"
+
+[node name="BackKey" type="Label" parent="RideBand/Row/JoypadHints"]
+custom_minimum_size = Vector2(28, 28)
+layout_mode = 2
+theme_type_variation = &"KeyCap"
+text = "B"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Back" type="Label" parent="RideBand/Row/JoypadHints"]
+layout_mode = 2
+theme_type_variation = &"HintText"
+text = "Back to map"

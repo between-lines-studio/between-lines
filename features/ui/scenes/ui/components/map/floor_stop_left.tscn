@@ -1,0 +1,483 @@
+[gd_scene format=3 uid="uid://c6v47i5movfrq"]
+
+[ext_resource type="Script" uid="uid://hwa4mrjqn1kg" path="res://features/ui/scripts/ui/components/map/floor_stop.gd" id="1"]
+[ext_resource type="Theme" uid="uid://cjjilikgyys42" path="res://features/ui/resources/themes/level_map_theme.tres" id="theme"]
+
+[sub_resource type="Gradient" id="twig_colors"]
+offsets = PackedFloat32Array(0, 0.2, 0.8, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="twig"]
+gradient = SubResource("twig_colors")
+width = 4
+height = 20
+fill_to = Vector2(0, 1)
+
+[sub_resource type="Animation" id="RESET"]
+resource_name = "RESET"
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Challenges:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Challenges/C1:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Challenges/C2:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Challenges/C3:scale")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Challenges/C4:scale")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="open"]
+resource_name = "open"
+length = 0.22
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Challenges:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.16, 0.22),
+"transitions": PackedFloat32Array(0.6, 0.6, 1),
+"update": 0,
+"values": [Vector2(0.62, 0.62), Vector2(1.05, 1.05), Vector2(1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Challenges/C1:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.16),
+"transitions": PackedFloat32Array(0.6, 1),
+"update": 0,
+"values": [Vector2(0.76, 0.76), Vector2(1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Challenges/C2:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.16),
+"transitions": PackedFloat32Array(0.6, 1),
+"update": 0,
+"values": [Vector2(0.76, 0.76), Vector2(1, 1)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Challenges/C3:scale")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.16),
+"transitions": PackedFloat32Array(0.6, 1),
+"update": 0,
+"values": [Vector2(0.76, 0.76), Vector2(1, 1)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Challenges/C4:scale")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.16),
+"transitions": PackedFloat32Array(0.6, 1),
+"update": 0,
+"values": [Vector2(0.76, 0.76), Vector2(1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="library"]
+_data = {
+&"RESET": SubResource("RESET"),
+&"open": SubResource("open")
+}
+
+[sub_resource type="Animation" id="moments_reset"]
+resource_name = "RESET"
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Badge:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Badge:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Floor:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath(".:modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="approve"]
+resource_name = "approve"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Badge:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.16, 0.22, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(3.2, 3.2), Vector2(0.9, 0.9), Vector2(1.15, 1.15), Vector2(1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Badge:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.16),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [-0.5, 0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Floor:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.14, 0.2, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1, 1), Vector2(0.94, 0.94), Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="light_up"]
+resource_name = "light_up"
+length = 0.85
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.55, 0.7),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(0.72, 0.67, 0.61, 1), Color(0.72, 0.67, 0.61, 1), Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Floor:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.55, 0.7, 0.85),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1, 1), Vector2(1.12, 1.12), Vector2(1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="moments"]
+_data = {
+&"RESET": SubResource("moments_reset"),
+&"approve": SubResource("approve"),
+&"light_up": SubResource("light_up")
+}
+
+[node name="FloorStopLeft" type="Control" unique_id=510188059 groups=["map_theme"]]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 72.0
+offset_bottom = 72.0
+mouse_filter = 2
+theme = ExtResource("theme")
+script = ExtResource("1")
+fog_tint = Color(0.72, 0.67, 0.61, 1)
+
+[node name="Challenges" type="Control" parent="." unique_id=404682689]
+anchors_preset = 0
+offset_left = 36.0
+offset_top = 36.0
+offset_right = 36.0
+offset_bottom = 36.0
+mouse_filter = 2
+
+[node name="Twig1" type="Line2D" parent="Challenges" unique_id=665845343]
+points = PackedVector2Array(0, 0, -44, 72)
+width = 5.0
+default_color = Color(0.7882, 0.6588, 0.4157, 1)
+texture = SubResource("twig")
+texture_mode = 2
+
+[node name="Twig2" type="Line2D" parent="Challenges" unique_id=881351781]
+points = PackedVector2Array(0, 0, -79, 31)
+width = 5.0
+default_color = Color(0.7882, 0.6588, 0.4157, 1)
+texture = SubResource("twig")
+texture_mode = 2
+
+[node name="Twig3" type="Line2D" parent="Challenges" unique_id=1531017189]
+points = PackedVector2Array(0, 0, -79, -31)
+width = 5.0
+default_color = Color(0.7882, 0.6588, 0.4157, 1)
+texture = SubResource("twig")
+texture_mode = 2
+
+[node name="Twig4" type="Line2D" parent="Challenges" unique_id=1457308448]
+points = PackedVector2Array(0, 0, -44, -72)
+width = 5.0
+default_color = Color(0.7882, 0.6588, 0.4157, 1)
+texture = SubResource("twig")
+texture_mode = 2
+
+[node name="C1" type="Button" parent="Challenges" unique_id=1503803758]
+layout_mode = 0
+offset_left = -67.0
+offset_top = 49.0
+offset_right = -21.0
+offset_bottom = 95.0
+pivot_offset = Vector2(23, 23)
+focus_neighbor_left = NodePath(".")
+focus_neighbor_top = NodePath("../C2")
+focus_neighbor_right = NodePath("../../Floor")
+focus_neighbor_bottom = NodePath(".")
+mouse_default_cursor_shape = 2
+theme_type_variation = &"ChallengeOpen"
+text = "0"
+
+[node name="Tick" type="Panel" parent="Challenges/C1" unique_id=1090548773]
+visible = false
+layout_mode = 0
+offset_left = 30.0
+offset_top = 30.0
+offset_right = 50.0
+offset_bottom = 50.0
+mouse_filter = 2
+theme_type_variation = &"BadgeApproved"
+
+[node name="C2" type="Button" parent="Challenges" unique_id=1791123829]
+layout_mode = 0
+offset_left = -102.0
+offset_top = 8.0
+offset_right = -56.0
+offset_bottom = 54.0
+pivot_offset = Vector2(23, 23)
+focus_neighbor_left = NodePath(".")
+focus_neighbor_top = NodePath("../C3")
+focus_neighbor_right = NodePath("../../Floor")
+focus_neighbor_bottom = NodePath("../C1")
+mouse_default_cursor_shape = 2
+theme_type_variation = &"ChallengeOpen"
+text = "0"
+
+[node name="Tick" type="Panel" parent="Challenges/C2" unique_id=350290442]
+visible = false
+layout_mode = 0
+offset_left = 30.0
+offset_top = 30.0
+offset_right = 50.0
+offset_bottom = 50.0
+mouse_filter = 2
+theme_type_variation = &"BadgeApproved"
+
+[node name="C3" type="Button" parent="Challenges" unique_id=1295327422]
+layout_mode = 0
+offset_left = -102.0
+offset_top = -54.0
+offset_right = -56.0
+offset_bottom = -8.0
+pivot_offset = Vector2(23, 23)
+focus_neighbor_left = NodePath(".")
+focus_neighbor_top = NodePath("../C4")
+focus_neighbor_right = NodePath("../../Floor")
+focus_neighbor_bottom = NodePath("../C2")
+mouse_default_cursor_shape = 2
+theme_type_variation = &"ChallengeOpen"
+text = "0"
+
+[node name="Tick" type="Panel" parent="Challenges/C3" unique_id=16847540]
+visible = false
+layout_mode = 0
+offset_left = 30.0
+offset_top = 30.0
+offset_right = 50.0
+offset_bottom = 50.0
+mouse_filter = 2
+theme_type_variation = &"BadgeApproved"
+
+[node name="C4" type="Button" parent="Challenges" unique_id=2065080170]
+layout_mode = 0
+offset_left = -67.0
+offset_top = -95.0
+offset_right = -21.0
+offset_bottom = -49.0
+pivot_offset = Vector2(23, 23)
+focus_neighbor_left = NodePath(".")
+focus_neighbor_top = NodePath(".")
+focus_neighbor_right = NodePath("../../Floor")
+focus_neighbor_bottom = NodePath("../C3")
+mouse_default_cursor_shape = 2
+theme_type_variation = &"ChallengeOpen"
+text = "0"
+
+[node name="Tick" type="Panel" parent="Challenges/C4" unique_id=2085798708]
+visible = false
+layout_mode = 0
+offset_left = 30.0
+offset_top = 30.0
+offset_right = 50.0
+offset_bottom = 50.0
+mouse_filter = 2
+theme_type_variation = &"BadgeApproved"
+
+[node name="Backing" type="Panel" parent="." unique_id=422684633]
+layout_mode = 0
+offset_right = 72.0
+offset_bottom = 72.0
+mouse_filter = 2
+self_modulate = Color(0.4353, 0.7176, 0.8667, 1)
+theme_type_variation = &"FloorBacking"
+
+[node name="Floor" type="Button" parent="." unique_id=1055649430]
+layout_mode = 0
+offset_right = 72.0
+offset_bottom = 72.0
+pivot_offset = Vector2(36, 36)
+focus_neighbor_left = NodePath("../Challenges/C2")
+mouse_default_cursor_shape = 2
+theme_type_variation = &"FloorOpen"
+text = "01"
+
+[node name="Badge" type="Panel" parent="." unique_id=1718307851]
+layout_mode = 0
+offset_left = 51.5
+offset_top = 51.5
+offset_right = 71.5
+offset_bottom = 71.5
+pivot_offset = Vector2(10, 10)
+mouse_filter = 2
+theme_type_variation = &"BadgeOpen"
+
+[node name="NextUpTag" type="PanelContainer" parent="." unique_id=1647694368]
+visible = false
+layout_mode = 0
+offset_left = 56.0
+offset_top = -20.0
+offset_right = 136.0
+offset_bottom = 8.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_type_variation = &"NextUpTagLeft"
+
+[node name="Text" type="Label" parent="NextUpTag" unique_id=227726515]
+layout_mode = 2
+theme_type_variation = &"NextUpText"
+text = "NEXT UP"
+horizontal_alignment = 1
+
+[node name="Animation" type="AnimationPlayer" parent="." unique_id=1575457584]
+libraries/ = SubResource("library")
+
+[node name="Moments" type="AnimationPlayer" parent="." unique_id=13159204]
+libraries/ = SubResource("moments")
+
+[connection signal="focus_entered" from="Challenges/C1" to="." method="_on_button_focused" binds= [1]]
+[connection signal="pressed" from="Challenges/C1" to="." method="_on_button_pressed" binds= [1]]
+[connection signal="focus_entered" from="Challenges/C2" to="." method="_on_button_focused" binds= [2]]
+[connection signal="pressed" from="Challenges/C2" to="." method="_on_button_pressed" binds= [2]]
+[connection signal="focus_entered" from="Challenges/C3" to="." method="_on_button_focused" binds= [3]]
+[connection signal="pressed" from="Challenges/C3" to="." method="_on_button_pressed" binds= [3]]
+[connection signal="focus_entered" from="Challenges/C4" to="." method="_on_button_focused" binds= [4]]
+[connection signal="pressed" from="Challenges/C4" to="." method="_on_button_pressed" binds= [4]]
+[connection signal="focus_entered" from="Floor" to="." method="_on_button_focused" binds= [0]]
+[connection signal="pressed" from="Floor" to="." method="_on_button_pressed" binds= [0]]

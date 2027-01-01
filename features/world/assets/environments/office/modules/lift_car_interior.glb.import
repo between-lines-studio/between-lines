@@ -39,7 +39,35 @@ import_script/path=""
 materials/extract=0
 materials/extract_format=0
 materials/extract_path=""
-_subresources={}
+_subresources={
+"materials": {
+"Office_LiftBrass": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://features/world/resources/office/materials/Office_LiftBrass.tres",
+"use_external/path": "uid://dhceq2twnein0"
+},
+"Office_LiftCar": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://features/world/resources/office/materials/Office_LiftCar.tres",
+"use_external/path": "uid://cblgtvfpfymt7"
+},
+"Office_LiftDoor": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://features/world/resources/office/materials/Office_LiftDoor.tres",
+"use_external/path": "uid://dr8gwsakatybi"
+},
+"Office_LiftFrame": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://features/world/resources/office/materials/Office_LiftFrame.tres",
+"use_external/path": "uid://cgrwx2mies0nj"
+},
+"Office_LiftRim": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://features/world/resources/office/materials/Office_LiftRim.tres",
+"use_external/path": "uid://c2xph7bwjbrd"
+}
+}
+}
 gltf/naming_version=2
-gltf/embedded_image_handling=1
+gltf/embedded_image_handling=0
 gltf/texture_map_mode=1

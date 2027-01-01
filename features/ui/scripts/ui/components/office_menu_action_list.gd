@@ -24,9 +24,6 @@ const MAX_SECONDARY_HEIGHT := 72.0
 const PRIMARY_EXTRA := 6.0
 const PRIMARY_TEXT_SIZE := 22
 const SECONDARY_TEXT_SIZE := 20
-## Fixed for every button, so captions line up at 56 (60 with large text).
-const ICON_BOX := 24.0
-const EDGE_PADDING := 20.0
 
 ## Each item: caption, action, group (1 or 2), and optionally an OfficeIcons icon.
 @export var menu_items: Array[Dictionary] = [
@@ -223,8 +220,6 @@ func _build_buttons() -> void:
 		button.action_id = action
 		button.icon_id = StringName(item.get("icon", ""))
 		button.icon_at_left = true
-		button.icon_box = ICON_BOX
-		button.edge_padding = EDGE_PADDING
 		button.focus_mode = Control.FOCUS_ALL if _focusable else Control.FOCUS_NONE
 		button.visible = not _hidden_actions.has(action)
 		button.activated.connect(_forward_action)

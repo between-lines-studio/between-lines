@@ -1,0 +1,108 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" uid="uid://cjjilikgyys42" path="res://features/ui/resources/themes/level_map_theme.tres" id="theme"]
+[ext_resource type="Script" path="res://features/ui/scripts/ui/components/map/floor_card.gd" id="1"]
+[ext_resource type="Resource" path="res://features/ui/resources/level_tasks.tres" id="tasks"]
+
+[node name="FloorCard" type="PanelContainer" groups=["map_theme"]]
+custom_minimum_size = Vector2(332, 250)
+offset_right = 332.0
+offset_bottom = 250.0
+mouse_filter = 2
+theme_type_variation = &"FloorCard"
+theme = ExtResource("theme")
+script = ExtResource("1")
+level_tasks = ExtResource("tasks")
+
+[node name="Column" type="VBoxContainer" parent="."]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="Top" type="HBoxContainer" parent="Column"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Number" type="Label" parent="Column/Top"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"CardNumber"
+text = "Floor 01"
+uppercase = true
+
+[node name="Level" type="Label" parent="Column/Top"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"CardNumber"
+text = "Level 1"
+uppercase = true
+
+[node name="Title" type="Label" parent="Column"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"CardTitle"
+text = "Floor name"
+autowrap_mode = 2
+max_lines_visible = 2
+
+[node name="Tag" type="Button" parent="Column"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 0
+focus_mode = 0
+mouse_filter = 2
+theme_type_variation = &"TagOpen"
+text = "OPEN"
+
+[node name="Note" type="Label" parent="Column"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"CardNote"
+accessibility_live = 1
+text = "Why it can't be entered."
+autowrap_mode = 3
+text_overrun_behavior = 3
+max_lines_visible = 5
+
+[node name="Concept" type="Label" parent="Column"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"CardConcept"
+text = "What the floor teaches."
+autowrap_mode = 3
+text_overrun_behavior = 3
+max_lines_visible = 2
+
+[node name="Task" type="Label" parent="Column"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"CardBody"
+text = "What to do on this level."
+autowrap_mode = 3
+text_overrun_behavior = 3
+max_lines_visible = 3
+
+[node name="Decoration" type="Control" parent="."]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="TopicLine" type="Panel" parent="Decoration"]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_bottom = 1.0
+offset_left = -11.0
+offset_right = -6.0
+mouse_filter = 2
+theme_type_variation = &"TopicLine"
+
+[node name="Tape" type="Panel" parent="Decoration"]
+layout_mode = 0
+offset_left = 146.0
+offset_top = -32.0
+offset_right = 254.0
+offset_bottom = -2.0
+rotation = -0.0436
+pivot_offset = Vector2(54, 15)
+mouse_filter = 2
+theme_type_variation = &"CardTape"

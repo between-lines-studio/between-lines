@@ -25,6 +25,7 @@ const _INK_COLOR := Color("#2B1D10")
 const _MUTED_INK_COLOR := Color("#574126")
 const _PAPER_EDGE_COLOR := Color("#D6A747")
 const _CHALK_EDGE_COLOR := Color("#6A9C75")
+const _ACTIVE_LINE_HIGHLIGHT_COLOR := Color(0.96, 0.78, 0.26, 0.28)
 
 const _DISPLAY_FONT_PATH := "res://features/ui/assets/fonts/fredoka.ttf"
 const _BODY_FONT_PATH := "res://features/ui/assets/fonts/nunito.ttf"
@@ -69,6 +70,7 @@ const _OTHER_KEYWORDS := [
 ]
 
 var _snippet: CodeSnippet
+var _highlighted_line: int = 0
 var _mono_font: Font
 var _display_font: Font
 var _body_font: Font
@@ -153,6 +155,7 @@ func get_snippet() -> CodeSnippet:
 ## Empties the viewer so it can be reused for the next challenge.
 func clear() -> void:
 	_snippet = null
+	clear_active_line_highlight()
 	if not is_node_ready():
 		return
 	_code_display.text = ""
@@ -160,6 +163,35 @@ func clear() -> void:
 	_language_label.text = ""
 	_clear_container(_variables_list)
 	_clear_container(_control_flow_list)
+
+
+## Highlights a 1-based executing code line during live trace visualization.
+## Passing 0 or a negative value clears the active highlight.
+func highlight_active_line(line_number: int) -> void:
+	clear_active_line_highlight()
+	if line_number <= 0:
+		return
+	_highlighted_line = line_number
+	if not is_node_ready() or _code_display == null:
+		return
+	var zero_based := line_number - 1
+	if zero_based < 0 or zero_based >= _code_display.get_line_count():
+		return
+	_code_display.set_line_background_color(zero_based, _ACTIVE_LINE_HIGHLIGHT_COLOR)
+	_code_display.set_caret_line(zero_based)
+	_code_display.center_viewport_to_caret()
+
+
+func clear_active_line_highlight() -> void:
+	if is_node_ready() and _code_display != null and _highlighted_line > 0:
+		var prev_index := _highlighted_line - 1
+		if prev_index >= 0 and prev_index < _code_display.get_line_count():
+			_code_display.set_line_background_color(prev_index, Color(0.0, 0.0, 0.0, 0.0))
+	_highlighted_line = 0
+
+
+func get_highlighted_line() -> int:
+	return _highlighted_line
 
 
 func _render() -> void:

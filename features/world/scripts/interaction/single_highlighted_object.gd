@@ -187,7 +187,10 @@ func _restore_previous_focus_if_focused(previous_object_id: StringName) -> void:
 	if previous_object_id == &"" or not _objects_registered.has(previous_object_id):
 		return
 	var previous_snapshot := get_indicator_snapshot(previous_object_id)
-	if previous_snapshot.indicator_state == InteractionIndicatorSnapshot.IndicatorState.FOCUSED:
+	if (
+		previous_snapshot.indicator_state == InteractionIndicatorSnapshot.IndicatorState.FOCUSED
+		or previous_snapshot.indicator_state == InteractionIndicatorSnapshot.IndicatorState.SELECTED
+	):
 		_apply_state_change(previous_object_id, InteractionIndicatorSnapshot.IndicatorState.IDLE)
 
 
