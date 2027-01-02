@@ -45,10 +45,6 @@ func start(floor_number: int, reduce_motion: bool, joypad: bool) -> void:
 	_fade_to(0.0)
 
 
-func is_active() -> bool:
-	return visible
-
-
 ## Removes the ride and shows the map again.
 func close() -> void:
 	visible = false

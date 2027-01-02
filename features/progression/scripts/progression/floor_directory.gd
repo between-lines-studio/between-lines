@@ -1,10 +1,10 @@
 class_name FloorDirectory
 extends RefCounted
 
-## The 30 office floors in number order, with their interpreter needs and a proposed
-## prerequisite graph. Floor numbers start at 1. A floor's id is its scene's base name, for
-## example &"floor_03_visitor_log_nook", and is the key of its record in
-## PlayerProfile.floor_records. Floor 25 "B1 Core Systems" stays in number order.
+## The 30 office floors in number order, with their interpreter needs. Floor numbers
+## start at 1. A floor's id is its scene's base name, for example &"floor_03_visitor_log_nook",
+## and is the key of its record in PlayerProfile.floor_records. Floor 25 "B1 Core Systems" stays
+## in number order.
 ##
 ## Each floor's brief (room name, objective, concept and its four challenges) is not copied
 ## here: it is read from the puzzles' floor file, features/puzzles/resources/puzzles/floors/
@@ -55,44 +55,6 @@ const IDS: Array[StringName] = [
 ## functions, dictionaries, classes and recursion. See "Interpreter support required for
 ## Floors 26-30" in docs/design/floor-challenge-guide.md. Every floor from here on needs them.
 const FIRST_INTERPRETER_FLOOR := 26
-
-## PROPOSAL ONLY, not used for unlocking. LevelProgress unlocks floors one after another
-## (floor n opens once floor n - 1 is approved) and never reads this graph. Kept as a design
-## proposal, see Open question 1 in docs/ux/level_map.md, which records it but is not its
-## source. Read as: each floor's prerequisites, floor 1 first; a floor would open when ALL of
-## them are approved. Every prerequisite is a lower floor number, so the graph has no cycles.
-const PREREQUISITES: Array[Array] = [
-	[],
-	[1],
-	[2],
-	[3],
-	[3],
-	[4, 5],
-	[6],
-	[7],
-	[3],
-	[9],
-	[10],
-	[9],
-	[11, 12],
-	[8],
-	[14],
-	[9, 14],
-	[15, 16],
-	[8],
-	[18],
-	[19],
-	[19],
-	[21],
-	[17, 20, 22],
-	[23],
-	[13, 24],
-	[25],
-	[26],
-	[25],
-	[27],
-	[28, 29],
-]
 
 ## Floor files already loaded, by floor number.
 static var _briefs: Dictionary = {}
@@ -149,31 +111,6 @@ static func concept_for(floor_number: int) -> String:
 	return brief.concept if brief != null else ""
 
 
-## The floor's four challenge kinds (each challenge's mode), C1 first, for example
-## ["Guided", "Act", "Act", "Explain"]. A new array each call. Empty for an invalid number.
-static func challenge_kinds_for(floor_number: int) -> Array[String]:
-	var result: Array[String] = []
-	if not is_valid(floor_number):
-		return result
-	var brief := brief_for(floor_number)
-	if brief == null:
-		return result
-	for challenge: Resource in brief.challenges:
-		result.append(challenge.mode if challenge != null else "")
-	return result
-
-
-## Challenge challenge_number's (1 to 4) instruction from the floor file, for example
-## "Read the badge request. Place two badge tokens by the counter. Run and check." "" for an
-## invalid floor or challenge.
-static func challenge_instruction(floor_number: int, challenge_number: int) -> String:
-	var brief := brief_for(floor_number)
-	if brief == null or challenge_number < 1 or challenge_number > brief.challenges.size():
-		return ""
-	var challenge: Resource = brief.challenges[challenge_number - 1]
-	return challenge.instruction if challenge != null else ""
-
-
 ## The floor's file from FLOOR_DATA_PATH, loaded once, or null for an invalid number or a
 ## missing file.
 static func brief_for(floor_number: int) -> FloorData:
@@ -188,27 +125,3 @@ static func brief_for(floor_number: int) -> FloorData:
 ## can't be played. True for floors 26-30 today. False for an invalid number.
 static func needs_interpreter(floor_number: int) -> bool:
 	return is_valid(floor_number) and floor_number >= FIRST_INTERPRETER_FLOOR
-
-
-## PROPOSAL ONLY, see PREREQUISITES: not used for unlocking. The floors that would all have to
-## be approved before this one opens, ascending. Empty for floor 1 and for an invalid number.
-static func prerequisites_for(floor_number: int) -> Array[int]:
-	var result: Array[int] = []
-	if not is_valid(floor_number):
-		return result
-	for prerequisite: int in PREREQUISITES[floor_number - 1]:
-		result.append(prerequisite)
-	result.sort()
-	return result
-
-
-## PROPOSAL ONLY, see PREREQUISITES. The floors that list this one as a prerequisite,
-## ascending. Empty for an invalid number.
-static func dependents_of(floor_number: int) -> Array[int]:
-	var result: Array[int] = []
-	if not is_valid(floor_number):
-		return result
-	for other: int in range(1, IDS.size() + 1):
-		if PREREQUISITES[other - 1].has(floor_number):
-			result.append(other)
-	return result

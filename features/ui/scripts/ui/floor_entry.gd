@@ -91,11 +91,6 @@ static func watch(
 	_attach.call_deferred(tree.root, watcher)
 
 
-## The watchers on root now (at most one once the frame's deferred calls have run).
-static func watchers(tree: SceneTree) -> Array[Node]:
-	return tree.get_nodes_in_group(WATCHER_GROUP)
-
-
 static func _attach(root: Window, watcher: FloorEntry) -> void:
 	for old: Node in root.get_tree().get_nodes_in_group(WATCHER_GROUP):
 		old.remove_from_group(WATCHER_GROUP)
