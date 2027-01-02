@@ -67,8 +67,8 @@ func test_briefs_match_the_floor_challenge_guide_for_every_floor() -> void:
 		var label := "floor %d" % floor_number
 		assert_eq(FloorDirectory.objective_for(floor_number), objective, label)
 		assert_eq(FloorDirectory.concept_for(floor_number), concept, label)
-		assert_eq(FloorDirectory.challenge_kinds_for(floor_number), kinds, label)
-		assert_eq(FloorDirectory.challenge_kinds_for(floor_number).size(), 4, label)
+		assert_eq(_challenge_kinds(floor_number), kinds, label)
+		assert_eq(_challenge_kinds(floor_number).size(), 4, label)
 		assert_ne(objective, "", label)
 		assert_ne(concept, "", label)
 
@@ -79,18 +79,10 @@ func test_briefs_spot_checks() -> void:
 	)
 	assert_eq(FloorDirectory.concept_for(1), "Variables and assignment.")
 	var floor_one: Array[String] = ["Guided", "Act", "Act", "Explain"]
-	assert_eq(FloorDirectory.challenge_kinds_for(1), floor_one)
-	assert_eq(FloorDirectory.challenge_kinds_for(24)[3], "Main request and Explain")
-	assert_eq(FloorDirectory.challenge_kinds_for(25)[3], "Debug, Main request, and Explain")
-	assert_eq(FloorDirectory.challenge_kinds_for(30)[3], "Debug, Main request, and Explain")
-
-
-func test_challenge_kinds_are_a_copy() -> void:
-	var kinds := FloorDirectory.challenge_kinds_for(1)
-	kinds[0] = "Changed"
-	kinds.append("Extra")
-	assert_eq(FloorDirectory.challenge_kinds_for(1)[0], "Guided")
-	assert_eq(FloorDirectory.challenge_kinds_for(1).size(), 4)
+	assert_eq(_challenge_kinds(1), floor_one)
+	assert_eq(_challenge_kinds(24)[3], "Main request and Explain")
+	assert_eq(_challenge_kinds(25)[3], "Debug, Main request, and Explain")
+	assert_eq(_challenge_kinds(30)[3], "Debug, Main request, and Explain")
 
 
 func test_only_floors_26_to_30_need_the_interpreter() -> void:
@@ -104,7 +96,7 @@ func test_invalid_numbers_give_empty_briefs() -> void:
 	for floor_number: int in [-1, 0, 31]:
 		assert_eq(FloorDirectory.objective_for(floor_number), "")
 		assert_eq(FloorDirectory.concept_for(floor_number), "")
-		assert_true(FloorDirectory.challenge_kinds_for(floor_number).is_empty())
+		assert_null(FloorDirectory.brief_for(floor_number))
 		assert_false(FloorDirectory.needs_interpreter(floor_number))
 
 
@@ -138,14 +130,15 @@ func _table_value(line: String, prefix: String) -> String:
 	return line.trim_prefix(prefix).trim_suffix("|").strip_edges()
 
 
-func test_challenge_instructions_come_from_the_floor_files() -> void:
-	assert_eq(
-		FloorDirectory.challenge_instruction(1, 2),
-		"Read the badge request. Place two badge tokens by the counter. Run and check."
-	)
+## Each challenge's mode in the floor's file, C1 first.
+func _challenge_kinds(floor_number: int) -> Array[String]:
+	var kinds: Array[String] = []
+	for challenge: Resource in FloorDirectory.brief_for(floor_number).challenges:
+		kinds.append(challenge.mode)
+	return kinds
+
+
+func test_every_challenge_has_an_instruction() -> void:
 	for floor_number: int in range(1, FloorDirectory.count() + 1):
-		for challenge_number: int in range(1, 5):
-			assert_ne(FloorDirectory.challenge_instruction(floor_number, challenge_number), "")
-	assert_eq(FloorDirectory.challenge_instruction(1, 0), "")
-	assert_eq(FloorDirectory.challenge_instruction(1, 5), "")
-	assert_eq(FloorDirectory.challenge_instruction(0, 1), "")
+		for challenge: Resource in FloorDirectory.brief_for(floor_number).challenges:
+			assert_ne(challenge.instruction, "", "floor %d" % floor_number)
