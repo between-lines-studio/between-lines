@@ -4,7 +4,7 @@
 
 [resource]
 script = ExtResource("1_source")
-snippets = PackedStringArray("let boxes = 3;\nlet forms_per_box = 4;\nlet total = boxes * forms_per_box;",
-"let boxes = 2;\nlet forms_per_box = 5;\nlet total = boxes * forms_per_box;",
-"let stacks = 4;\nlet forms_per_stack = 3;\nlet total = stacks * forms_per_stack;",
-"let trays = 5;\nlet items_per_tray = 2;\nlet total = trays * items_per_tray;")
+snippets = PackedStringArray("let boxes = 3;\nlet forms_per_box = 4;\nlet forms_packed = boxes * forms_per_box;",
+"let boxes = 2;\nlet forms_per_box = 5;\nlet forms_packed = boxes * forms_per_box;",
+"let departments = 4;\nlet forms_per_department = 3;\nlet forms_sent = departments * forms_per_department;",
+"let trays = 5;\nlet parcels_per_tray = 2;\nlet parcels_loaded = trays * parcels_per_tray;")

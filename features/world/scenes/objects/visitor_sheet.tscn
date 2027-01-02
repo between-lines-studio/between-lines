@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://dwbj4tit0jrq0"]
+
+[ext_resource type="PackedScene" uid="uid://q0bljkcu2tw4" path="res://features/world/assets/objects/visitor_sheet.glb" id="1_model"]
+[ext_resource type="PackedScene" uid="uid://bv0ciqysedmw6" path="res://features/world/scenes/objects/registration_counter.tscn" id="2_count_plate"]
+
+[node name="VisitorSheet" type="Node3D" unique_id=1893350420]
+
+[node name="Model" parent="." unique_id=1893350421 instance=ExtResource("1_model")]
+
+[node name="DropSpot1" type="Node3D" parent="." unique_id=1893350422]
+transform = Transform3D(1, 0, 0, 0, 0.9563048, -0.2923717, 0, 0.2923717, 0.9563048, -0.151, 0.047, 0.0582)
+
+[node name="DropSpot2" type="Node3D" parent="." unique_id=1893350423]
+transform = Transform3D(1, 0, 0, 0, 0.9563048, -0.2923717, 0, 0.2923717, 0.9563048, 0, 0.047, 0.0582)
+
+[node name="DropSpot3" type="Node3D" parent="." unique_id=1893350424]
+transform = Transform3D(1, 0, 0, 0, 0.9563048, -0.2923717, 0, 0.2923717, 0.9563048, 0.151, 0.047, 0.0582)
+
+[node name="CountPlate" parent="." unique_id=1893350425 instance=ExtResource("2_count_plate")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0.18, -0.15)

@@ -9,26 +9,39 @@
 [sub_resource type="Resource" id="Challenge_1"]
 script = ExtResource("2_challenge")
 mode = "Guided"
-instruction = "The guide highlights the stock board. Place three tokens, add two delivery tokens, Run, and Check."
-expected = {"stock":5}
+instruction = "The guide highlights the paper cart. It already holds the three leftover reams: press Enter at it to confirm paper_reams = 3. Then take the two delivered reams from the stand beside it, stack them on top without clearing the cart, and press Enter to confirm paper_reams = 5. Run and Check."
+expected = {"paper_reams":5}
+pip_request = "The three reams we have left are already on the cart. Confirm them, then grab the two from the stand and stack them on top, so we have the real stock."
+pip_right = "3 reams, plus 2 on top, and paper_reams is 5!"
+pip_wrong = "paper_reams = paper_reams + 2 starts from what's on the cart. Did the three reams stay there when the delivery arrived?"
 
 [sub_resource type="Resource" id="Challenge_2"]
 script = ExtResource("2_challenge")
 mode = "Act"
-instruction = "Set four forms, add three, then Run and check the total."
-expected = {"forms":7}
+instruction = "At the forms clerk's desk, the form tray already holds the four leftover forms: press Enter at it to confirm visitor_forms = 4. Then stack the three from the pad on top without clearing the tray, and press Enter to confirm visitor_forms = 7. Run and Check."
+expected = {"visitor_forms":7}
+pip_request = "The four forms we have left are already in the tray. Confirm them, then stack the three from the pad on top. Same tray, new total."
+pip_right = "visitor_forms is 7. The new forms joined the old ones."
+pip_wrong = "visitor_forms = visitor_forms + 3 starts from what's in the tray. Did the four forms stay there when the pad turned up?"
 
 [sub_resource type="Resource" id="Challenge_3"]
 script = ExtResource("2_challenge")
 mode = "Act"
-instruction = "Set two visitor tokens and three arrival tokens. Combine the two counts, Run, and Check."
-expected = {"total":5}
+instruction = "Put two boxes of pens in the pen tray and press Enter to confirm pen_boxes = 2. Put three boxes of staples in the staple bins and press Enter to confirm staple_boxes = 3. Count both, then stack five empty boxes in the received tray on the counter and press Enter to confirm boxes_delivered = 5. Leave the pens and staples where they are. Run and Check."
+expected = {"pen_boxes":2,"staple_boxes":3,"boxes_delivered":5}
+pip_request = "Pens go in the pen tray, staples in the staple bins. Then count both and stack the count in the received tray from the empty boxes beside it. Don't move the pens or staples: they keep their own counts."
+pip_right = "pen_boxes 2, staple_boxes 3, boxes_delivered 5. Two lots read, one new pile built."
+pip_wrong = "boxes_delivered is pen_boxes plus staple_boxes. Did you count both lots, and are they both still there?"
 
 [sub_resource type="Resource" id="Challenge_4"]
 script = ExtResource("2_challenge")
 mode = "Explain"
-instruction = "Place each value at its station, combine them in order, Run, and Check. Explain which values contributed to the result."
-expected = {"total":6}
+instruction = "The folder rack already holds the two leftover folders: press Enter at it to confirm manila_folders = 2. Stack the three folders from the delivery box on top and press Enter to confirm manila_folders = 5. Then add the one found behind the trolley and press Enter to confirm manila_folders = 6. Run and Check. Explain where each folder came from."
+expected = {"manila_folders":6}
+pip_request = "Last one. The two folders we have left are already in the rack. Confirm them, then add the delivered folders, then the one you found. Then tell me where every folder came from."
+pip_right = "2 in the rack, 3 delivered, 1 found: manila_folders is 6. Every folder counted once."
+pip_wrong = "manila_folders starts from the 2 already in the rack, then gets 3, then 1. Which one didn't make it into the rack?"
+explain_question = "There are 6 folders in the rack. Where did each of them come from, and what did each line add?"
 
 [resource]
 script = ExtResource("1_floor")
@@ -36,6 +49,7 @@ floor_id = 4
 room_name = "Supply Counter"
 objective = "Add deliveries to existing stock."
 concept = "Addition."
+ending = "Shelves full again! Next up is copy prep. They're packing forms into boxes, and adding one at a time would take all day."
 challenges = Array[ExtResource("2_challenge")]([SubResource("Challenge_1"), SubResource("Challenge_2"), SubResource("Challenge_3"), SubResource("Challenge_4")])
 python = ExtResource("python")
 javascript = ExtResource("javascript")

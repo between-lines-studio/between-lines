@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://c3w6ooungulkv"]
+
+[ext_resource type="PackedScene" uid="uid://blj4l7wdsll8u" path="res://features/world/assets/objects/staple_box.glb" id="1_model"]
+
+[node name="StapleBox" type="Node3D" unique_id=1940500401]
+
+[node name="Model" parent="." unique_id=1940500402 instance=ExtResource("1_model")]

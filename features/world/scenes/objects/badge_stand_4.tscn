@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://bnci70rsifwya"]
+
+[ext_resource type="PackedScene" uid="uid://dh0leeb7tepty" path="res://features/world/assets/objects/badge_stand_4.glb" id="1_model"]
+[ext_resource type="PackedScene" uid="uid://bv0ciqysedmw6" path="res://features/world/scenes/objects/registration_counter.tscn" id="2_count_plate"]
+
+[node name="BadgeStand4" type="Node3D" unique_id=773121001]
+
+[node name="Model" parent="." unique_id=773121002 instance=ExtResource("1_model")]
+
+[node name="DropSpot1" type="Node3D" parent="." unique_id=773121003]
+transform = Transform3D(1, 0, 0, 0, 0.7071068, -0.7071068, 0, 0.7071068, 0.7071068, -0.225, 0.1085, 0.0505)
+
+[node name="DropSpot2" type="Node3D" parent="." unique_id=773121004]
+transform = Transform3D(1, 0, 0, 0, 0.7071068, -0.7071068, 0, 0.7071068, 0.7071068, -0.075, 0.1085, 0.0505)
+
+[node name="DropSpot3" type="Node3D" parent="." unique_id=773121005]
+transform = Transform3D(1, 0, 0, 0, 0.7071068, -0.7071068, 0, 0.7071068, 0.7071068, 0.075, 0.1085, 0.0505)
+
+[node name="DropSpot4" type="Node3D" parent="." unique_id=773121006]
+transform = Transform3D(1, 0, 0, 0, 0.7071068, -0.7071068, 0, 0.7071068, 0.7071068, 0.225, 0.1085, 0.0505)
+
+[node name="CountPlate" parent="." unique_id=773121007 instance=ExtResource("2_count_plate")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0.27, -0.12)

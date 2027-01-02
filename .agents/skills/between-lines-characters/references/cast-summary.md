@@ -15,7 +15,7 @@ The lead adds each character once it passes review. Hex values come from each ch
 | ben | short dark curls framing the face | teal sweater vest `#1F8C8A` over a cream shirt, tan trousers `#CDA36C` | — | deep brown `#855133` |
 | director | silver hair, balding | navy suit `#3E5A8E` | red tie, glasses | light-medium `#D9A07A` |
 | dot | cool black hair with a fringe | mustard cardigan `#D9A21B`, grey-green trousers | red headband | light golden `#F3CD98` |
-| hana | dark bun | purple suit `#8442B4` | glasses | medium golden `#D4A06C` |
+| hana | dark high bun and side-swept fringe `#2E2330` | purple suit `#8442B4` with notched lapels and pocket flaps `#9C5CCB`, cream cuffs, purple trousers `#5A2B80` | purple glasses `#3A1D4D`, gold buttons | medium golden `#D4A06C` |
 | moe | close-cropped hair, full rounded dark beard | brick-red overshirt `#A63630` over an off-white tee | — | medium `#C8A474` |
 | cy | tall square flat-top | slate-grey turtleneck `#7D8791`, charcoal trousers | amber headphones around the neck | deep brown `#6B3F28` |
 | quinn | platinum side-swept fringe `#EEE3BF` over the right ear | mint blazer `#BFEBDC`, mid-grey trousers | black bow tie | light pink `#F2C4B0` |

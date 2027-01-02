@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://b1o7x6p2s21cw"]
+
+[ext_resource type="PackedScene" uid="uid://do5u5uax8763g" path="res://features/world/assets/objects/paper_ream.glb" id="1_model"]
+
+[node name="PaperReam" type="Node3D" unique_id=1940500201]
+
+[node name="Model" parent="." unique_id=1940500202 instance=ExtResource("1_model")]

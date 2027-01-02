@@ -1,8 +1,8 @@
 class_name OfficeMenuRail
 extends Panel
 
-## The dark menu rail on the left of the title screen: branding, the menu buttons and the
-## version footer in one column. The buttons grow to fill the space between the two section
+## The menu column on the left of the title screen: the taped cardboard sign, the menu
+## buttons and the version footer. The buttons grow to fill the space between the two section
 ## gaps (rail_layout), so there is no empty band and nothing pinned to the bottom.
 
 signal action_selected(action: StringName)
@@ -10,30 +10,20 @@ signal click_requested
 ## A rail button took focus.
 signal action_focused(action: StringName)
 
-const EDGE_WIDTH := 3
-const SHADOW_ALPHA := 0.42
-const SHADOW_SIZE := 8
-const SHADOW_OFFSET := Vector2(5, 0)
 const CONTINUE_ACTION := &"continue"
 const NEW_GAME_ACTION := &"play"
 ## Between the subtitle and the buttons, and between the buttons and the footer, at 720.
 const SECTION_GAP := 24
 const VERSION_TEXT_SIZE := 14
-
-@export var brand_text := "BYTEWORKS INC."
-@export_multiline var title_text := "BETWEEN\nLINES"
-@export var subtitle_text := "Trace the code. Understand the story."
-## CONTINUE is always shown; it is the primary button only when there is progress to resume.
-@export var menu_items: Array[Dictionary] = [
-	{"caption": "CONTINUE", "action": CONTINUE_ACTION, "icon": &"forward", "group": 1},
-	{"caption": "NEW GAME", "action": NEW_GAME_ACTION, "icon": &"play", "group": 1},
-	{"caption": "HOW TO PLAY", "action": &"how_to_play", "icon": &"help", "group": 1},
-	{"caption": "EXIT", "action": &"exit", "icon": &"exit", "group": 2},
-]
+## On tall windows a gap grows by at most this much of its base size, so the buttons stay a
+## group; section_bottom takes the rest.
+const MAX_GAP_GROWTH := 0.6
 
 var _fit_queued := false
 
 @onready var _margin: MarginContainer = $Margin
+@onready var _sign_holder: Control = %SignHolder
+@onready var _sign: PanelContainer = %Sign
 @onready var _branding: OfficeMenuBranding = %Branding
 @onready var _section_gap_top: Control = %SectionGapTop
 @onready var _actions: OfficeMenuActionList = %Actions
@@ -43,25 +33,24 @@ var _fit_queued := false
 
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_PASS
-	add_theme_stylebox_override(&"panel", _panel_style())
-	_branding.configure(brand_text, title_text, subtitle_text)
+	# The branding text and the buttons (CONTINUE is always shown; it is primary only when
+	# there is progress to resume) are nodes in office_menu_rail.tscn.
 	_actions.set_primary_action(NEW_GAME_ACTION)
-	_actions.set_actions(menu_items)
 	_actions.action_selected.connect(_forward_action)
 	_actions.click_requested.connect(_forward_click)
 	_actions.action_focused.connect(_forward_focus)
 	var version := str(ProjectSettings.get_setting("application/config/version", ""))
 	_version.text = "v%s" % version if not version.is_empty() else ""
 	OfficeUiStyle.style_text(_version, OfficeUiStyle.BODY_FONT, VERSION_TEXT_SIZE)
-	_version.add_theme_color_override(&"font_color", OfficeUiStyle.QUIET_TEXT)
+	_version.add_theme_color_override(&"font_color", OfficeUiStyle.CREAM)
 	resized.connect(_fit_buttons)
-	_branding.minimum_size_changed.connect(_queue_fit)
+	_sign.minimum_size_changed.connect(_queue_fit)
 	_version.minimum_size_changed.connect(_queue_fit)
 	_fit_buttons()
 
 
 ## The height rule (main_menu_rework.md, Rail buttons). budget is the rail height minus its
-## padding, the branding, the footer and the gaps at their base sizes; group_counts holds the
+## padding, the sign, the footer and the gaps at their base sizes; group_counts holds the
 ## shown buttons in each group. Returns the secondary button height and four gap sizes:
 ## section_top, button_gap (used between every pair of buttons in a group, so twice on the
 ## standard rail), group_gap and section_bottom. Space the buttons can't use (they stop
@@ -81,6 +70,7 @@ static func rail_layout(budget: float, group_counts: Array[int]) -> Dictionary:
 	for gap_name: StringName in bases:
 		var base := int(bases[gap_name])
 		var extra := floori(float(leftover * base) / weight) if weight > 0 else 0
+		extra = mini(extra, roundi(base * MAX_GAP_GROWTH))
 		layout[gap_name] = base + extra
 		spent += extra * _gap_count(gap_name, group_counts)
 	layout[&"section_bottom"] = int(layout[&"section_bottom"]) + leftover - spent
@@ -109,8 +99,13 @@ static func _gap_count(gap_name: StringName, group_counts: Array[int]) -> int:
 
 ## Makes CONTINUE the one primary button when there is progress, otherwise NEW GAME.
 ## CONTINUE stays shown and enabled; the menu explains when nothing can be resumed.
-func set_continue_available(available: bool) -> void:
+## floor_number is the floor it leads to, shown on the button; 0 shows none.
+func set_continue_available(available: bool, floor_number: int = 0) -> void:
 	_actions.set_primary_action(CONTINUE_ACTION if available else NEW_GAME_ACTION)
+	var button := _actions.button_for(CONTINUE_ACTION)
+	var has_floor := available and floor_number > 0
+	button.trailing_text = "FL %02d" % floor_number if has_floor else ""
+	button.accessibility_name = "Continue, floor %d" % floor_number if has_floor else ""
 
 
 func set_primary_action(action: StringName) -> void:
@@ -169,6 +164,7 @@ func set_large_text(enabled: bool) -> void:
 ## Applies the height rule for the rail's current height.
 func _fit_buttons() -> void:
 	_fit_queued = false
+	_fit_sign()
 	var counts := _actions.shown_counts()
 	var bases := _base_gaps(counts)
 	var base_total := 0
@@ -180,7 +176,7 @@ func _fit_buttons() -> void:
 	var budget := (
 		size.y
 		- padding
-		- _branding.get_combined_minimum_size().y
+		- _sign_holder.custom_minimum_size.y
 		- _version.get_combined_minimum_size().y
 		- base_total
 	)
@@ -190,6 +186,13 @@ func _fit_buttons() -> void:
 	_actions.apply_layout(
 		float(layout[&"secondary"]), int(layout[&"button_gap"]), int(layout[&"group_gap"])
 	)
+
+
+## The sign is tilted, and containers reset rotation, so it sits in a plain holder.
+func _fit_sign() -> void:
+	_sign.size = Vector2(_sign_holder.size.x, 0.0)
+	_sign.pivot_offset = _sign.size * 0.5
+	_sign_holder.custom_minimum_size.y = _sign.get_combined_minimum_size().y
 
 
 ## Text sizes settle a step after a large-text change; fit again once they have.
@@ -209,15 +212,3 @@ func _forward_click() -> void:
 
 func _forward_focus(action: StringName) -> void:
 	action_focused.emit(action)
-
-
-## Filled, with a kraft_dark edge on the right only: the window frames the other sides.
-func _panel_style() -> StyleBoxFlat:
-	var style := StyleBoxFlat.new()
-	style.bg_color = OfficeUiStyle.SIDEBAR
-	style.border_color = OfficeUiStyle.KRAFT_DARK
-	style.border_width_right = EDGE_WIDTH
-	style.shadow_color = Color(OfficeUiStyle.SIDEBAR_EDGE, SHADOW_ALPHA)
-	style.shadow_size = SHADOW_SIZE
-	style.shadow_offset = SHADOW_OFFSET
-	return style

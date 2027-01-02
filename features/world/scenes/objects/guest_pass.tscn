@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://e254q7p1t751"]
+
+[ext_resource type="PackedScene" uid="uid://c65uvbfe6d6v" path="res://features/world/assets/objects/guest_pass.glb" id="1_model"]
+
+[node name="GuestPass" type="Node3D" unique_id=1912280401]
+
+[node name="Model" parent="." unique_id=1912280402 instance=ExtResource("1_model")]

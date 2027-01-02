@@ -16,6 +16,7 @@ const DEFAULT_SPAWN_POSITION := Vector3(0.0, 0.0, 3.6)
 const PLAYABLE_FLOOR_SCENES: Array[String] = [
 	"res://features/gameplay/scenes/levels/floor_01_guest_area.tscn",
 	"res://features/gameplay/scenes/levels/floor_02_reception_desk.tscn",
+	"res://features/gameplay/scenes/levels/floor_05_copy_prep.tscn",
 ]
 
 var _binder: WorldFloorInteractableBinder = WorldFloorInteractableBinder.new()
@@ -161,6 +162,7 @@ func load_floor_scene(scene_path: String) -> bool:
 	for slot in _slots_bound:
 		_slots_by_id[slot.object_id] = slot
 	_concept_actions.bind_room_slots(_slots_bound)
+	_concept_actions._player_node = _player
 	_state_slots_by_id.clear()
 	for state_slot in _state_binder.bind_floor_from_interactables(_slots_bound, _state_visualizer):
 		_state_slots_by_id[state_slot.object_id] = state_slot
@@ -356,7 +358,12 @@ func _update_proximity_focus() -> void:
 
 
 func _on_interaction_triggered(snapshot: InteractionIndicatorSnapshot) -> void:
-	if snapshot == null:
+	if (
+		snapshot == null
+		or (
+			_active_floor_node != null and bool(_active_floor_node.get(&"interactions_visual_only"))
+		)
+	):
 		return
 	if snapshot.object_id == RUN_CONSOLE_OBJECT_ID:
 		activate_run_console()

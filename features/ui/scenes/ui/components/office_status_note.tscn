@@ -1,0 +1,70 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://features/ui/scripts/ui/components/office_status_note.gd" id="1"]
+[ext_resource type="Script" path="res://features/ui/scripts/ui/components/office_label.gd" id="2"]
+
+[sub_resource type="StyleBoxFlat" id="card"]
+content_margin_left = 14.0
+content_margin_top = 12.0
+content_margin_right = 14.0
+content_margin_bottom = 12.0
+bg_color = Color(0.9843137, 0.9529412, 0.8627451, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.16862746, 0.11372549, 0.0627451, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+shadow_color = Color(0.101960786, 0.07058824, 0.043137256, 0.42)
+shadow_size = 2
+shadow_offset = Vector2(0, 3)
+
+[sub_resource type="StyleBoxFlat" id="strip"]
+content_margin_left = 12.0
+content_margin_top = 8.0
+content_margin_right = 12.0
+content_margin_bottom = 8.0
+bg_color = Color(0.10196078, 0.070588235, 0.043137255, 1)
+border_width_top = 1
+border_color = Color(0.7882353, 0.65882355, 0.41568628, 1)
+
+[sub_resource type="StyleBoxFlat" id="tape"]
+bg_color = Color(0.9607843, 0.78431374, 0.25882354, 1)
+
+[node name="OfficeStatusNote" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+pivot_offset = Vector2(24, 0)
+mouse_filter = 2
+script = ExtResource("1")
+card_style = SubResource("card")
+strip_style = SubResource("strip")
+
+[node name="Card" type="PanelContainer" parent="."]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("card")
+
+[node name="Message" type="Label" parent="Card"]
+layout_mode = 2
+accessibility_live = 1
+text = "A short answer to the control the player just used."
+autowrap_mode = 3
+max_lines_visible = 3
+script = ExtResource("2")
+base_size = 14
+
+[node name="Tape" type="Panel" parent="."]
+layout_mode = 0
+offset_left = 4.0
+offset_top = -7.0
+offset_right = 44.0
+offset_bottom = 7.0
+rotation = -0.10471976
+pivot_offset = Vector2(20, 7)
+mouse_filter = 2
+theme_override_styles/panel = SubResource("tape")

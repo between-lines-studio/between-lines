@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://dthtvacvvp1lw"]
+
+[ext_resource type="PackedScene" uid="uid://woijy83b7brb" path="res://features/world/assets/objects/floor_spill.glb" id="1_fs5p1"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_fs5p1"]
+size = Vector3(1, 0.2, 0.55)
+
+[node name="FloorSpill" type="Node3D" unique_id=1958204716]
+
+[node name="Model" parent="." unique_id=482730551 instance=ExtResource("1_fs5p1")]
+
+[node name="Body" type="StaticBody3D" parent="." unique_id=1127659308]
+
+[node name="Collision" type="CollisionShape3D" parent="Body" unique_id=296084471]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.02, 0.1, 0)
+shape = SubResource("BoxShape3D_fs5p1")

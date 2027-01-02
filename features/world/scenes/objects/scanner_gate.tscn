@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://hfrnu17tri5y"]
+
+[ext_resource type="PackedScene" uid="uid://doc7mes4u5xvt" path="res://features/world/assets/objects/scanner_gate.glb" id="1_scgat"]
+[ext_resource type="FontFile" uid="uid://dp60b7s3umfia" path="res://features/ui/assets/fonts/fredoka.ttf" id="2_scgat"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_scanner_side"]
+size = Vector3(0.34, 2.26, 0.56)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_scanner_arm"]
+size = Vector3(1.45, 1.08, 0.08)
+
+[sub_resource type="FontVariation" id="FontVariation_lane_word"]
+base_font = ExtResource("2_scgat")
+spacing_glyph = 6
+
+[node name="ScannerGate" type="Node3D" unique_id=1914203101]
+
+[node name="Model" parent="." unique_id=1914203102 instance=ExtResource("1_scgat")]
+
+[node name="Body" type="StaticBody3D" parent="." unique_id=1914203103]
+
+[node name="LeftCollision" type="CollisionShape3D" parent="Body" unique_id=1914203104]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.895, 1.13, 0)
+shape = SubResource("BoxShape3D_scanner_side")
+
+[node name="RightCollision" type="CollisionShape3D" parent="Body" unique_id=1914203105]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.895, 1.13, 0)
+shape = SubResource("BoxShape3D_scanner_side")
+
+[node name="ArmCollision" type="CollisionShape3D" parent="Body" unique_id=1914203106]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.54, 0)
+shape = SubResource("BoxShape3D_scanner_arm")
+
+[node name="Text" type="Label3D" parent="." unique_id=1914203107]
+transform = Transform3D(0.65, 0, 0, 0, 0.45962, 0.70711, 0, -0.45962, 0.70711, 0, 2.1173, 0.4291)
+pixel_size = 0.0033
+modulate = Color(0.961, 0.784, 0.259, 1)
+outline_modulate = Color(0.961, 0.784, 0.259, 1)
+text = "0"
+font = ExtResource("2_scgat")
+font_size = 128
+outline_size = 22
+
+[node name="LaneWord" type="Label3D" parent="." unique_id=1914203108]
+transform = Transform3D(0.83, 0, 0, 0, 0.5869, 0.70711, 0, -0.5869, 0.70711, -0.003, 2.3382, 0.1996)
+pixel_size = 0.0033
+modulate = Color(0.957, 0.925, 0.847, 1)
+outline_modulate = Color(0.957, 0.925, 0.847, 1)
+text = "LANE"
+font = SubResource("FontVariation_lane_word")
+font_size = 128
+outline_size = 20
+
+[editable path="Model"]

@@ -59,3 +59,24 @@ func apply_indicator_snapshot(snapshot: InteractionIndicatorSnapshot) -> void:
 
 func get_last_indicator_snapshot() -> InteractionIndicatorSnapshot:
 	return _snapshot_latest
+
+
+## World bounds of the prop's own meshes. Indicator labels are skipped: they size to
+## their hover text, so counting them would make reach depend on the label's length.
+func get_model_bounds() -> AABB:
+	if visual_root == null or not is_instance_valid(visual_root):
+		return AABB()
+	var merged := AABB()
+	var has_bounds := false
+	var stack: Array[Node] = [visual_root]
+	while not stack.is_empty():
+		var current: Node = stack.pop_back()
+		if current is InteractionIndicatorVisual:
+			continue
+		if current is VisualInstance3D:
+			var visual := current as VisualInstance3D
+			var world_aabb := visual.global_transform * visual.get_aabb()
+			merged = world_aabb if not has_bounds else merged.merge(world_aabb)
+			has_bounds = true
+		stack.append_array(current.get_children())
+	return merged if has_bounds else AABB()

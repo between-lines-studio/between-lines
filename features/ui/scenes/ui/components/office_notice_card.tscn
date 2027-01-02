@@ -1,0 +1,42 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://features/ui/scripts/ui/components/office_notice_card.gd" id="1"]
+[ext_resource type="Script" path="res://features/ui/scripts/ui/components/office_label.gd" id="2"]
+[ext_resource type="PackedScene" path="res://features/ui/scenes/ui/components/office_tag.tscn" id="3"]
+
+[node name="OfficeNoticeCard" type="VBoxContainer"]
+mouse_filter = 2
+theme_override_constants/separation = 2
+script = ExtResource("1")
+
+[node name="Top" type="HBoxContainer" parent="."]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="NewTag" parent="Top" instance=ExtResource("3")]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Top"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Notice title"
+autowrap_mode = 0
+clip_text = true
+text_overrun_behavior = 3
+script = ExtResource("2")
+
+[node name="Body" type="Label" parent="."]
+layout_mode = 2
+text = "What the notice says, wrapped inside the card."
+autowrap_mode = 3
+script = ExtResource("2")
+base_size = 14
+
+[node name="Date" type="Label" parent="."]
+layout_mode = 2
+text = "12 Dec"
+autowrap_mode = 3
+script = ExtResource("2")
+tone = 2
+base_size = 14

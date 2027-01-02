@@ -5,6 +5,10 @@ extends PaperDollWalker
 ## with the coworkers through PaperDollWalker.
 
 var _input_enabled := true
+## Time since the last footfall in the walk clip, as of last frame; INF while standing.
+var _walk_clip_time := INF
+
+@onready var _footsteps: AudioStreamPlayer = $Footsteps
 
 
 ## While disabled, WASD does nothing and the manager stands idle where it is, for example
@@ -19,6 +23,21 @@ func is_input_enabled() -> bool:
 
 func _process(delta: float) -> void:
 	walk(_read_direction(), delta)
+	if _stepped():
+		_footsteps.play()
+
+
+## True once per step: the walk clip lands a foot at its start and again halfway through.
+func _stepped() -> bool:
+	var clip_time := INF
+	if _animation_player.current_animation == WALK_ANIMATION:
+		clip_time = fmod(
+			_animation_player.current_animation_position,
+			_animation_player.current_animation_length / 2.0
+		)
+	var stepped := clip_time < _walk_clip_time
+	_walk_clip_time = clip_time
+	return stepped
 
 
 func _read_direction() -> Vector2:

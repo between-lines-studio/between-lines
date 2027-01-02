@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://0b2kwnurgja2"]
+
+[ext_resource type="PackedScene" uid="uid://b6whuejf71b8c" path="res://features/world/assets/objects/job_card.glb" id="1_jc8k2"]
+[ext_resource type="FontFile" uid="uid://dp60b7s3umfia" path="res://features/ui/assets/fonts/fredoka.ttf" id="2_fdk"]
+
+[node name="JobCard" type="Node3D" unique_id=1380800001]
+
+[node name="Model" parent="." unique_id=1380800002 instance=ExtResource("1_jc8k2")]
+
+[node name="Title" type="Label3D" parent="." unique_id=1380800003]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.262, 0.018)
+pixel_size = 0.0011
+modulate = Color(0.353, 0.196, 0.09, 1)
+text = ""
+font = ExtResource("2_fdk")
+font_size = 26
+outline_size = 0
+
+[node name="Text" type="Label3D" parent="." unique_id=1380800004]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.13, 0.015)
+pixel_size = 0.0011
+modulate = Color(0.353, 0.196, 0.09, 1)
+text = ""
+font = ExtResource("2_fdk")
+font_size = 44
+outline_size = 0

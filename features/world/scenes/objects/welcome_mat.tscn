@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://cjs7x7jpoc7sd"]
+
+[ext_resource type="PackedScene" uid="uid://b8blp8v823n5m" path="res://features/world/assets/objects/welcome_mat.glb" id="1_wm7k3"]
+[ext_resource type="FontFile" uid="uid://dp60b7s3umfia" path="res://features/ui/assets/fonts/fredoka.ttf" id="2_fredo"]
+
+[sub_resource type="FontVariation" id="FontVariation_bold"]
+base_font = ExtResource("2_fredo")
+variation_opentype = {
+2003265652: 700.0
+}
+
+[node name="WelcomeMat" type="Node3D" unique_id=773120601]
+
+[node name="Model" parent="." unique_id=773120602 instance=ExtResource("1_wm7k3")]
+
+[node name="Title" type="Label3D" parent="." unique_id=773120603]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0.022, 0)
+pixel_size = 0.001728
+modulate = Color(0.353, 0.196, 0.09, 1)
+text = "WELCOME"
+font = SubResource("FontVariation_bold")
+font_size = 128
+outline_size = 0

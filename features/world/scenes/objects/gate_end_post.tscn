@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://jdgvn654slkg"]
+
+[ext_resource type="PackedScene" uid="uid://c8vi4tnawe83q" path="res://features/world/assets/objects/gate_end_post.glb" id="1_gendp"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_gate_end_post"]
+size = Vector3(0.22, 0.89, 0.38)
+
+[node name="GateEndPost" type="Node3D" unique_id=1914202611]
+
+[node name="Model" parent="." unique_id=1914202612 instance=ExtResource("1_gendp")]
+
+[node name="Body" type="StaticBody3D" parent="." unique_id=1914202613]
+
+[node name="Collision" type="CollisionShape3D" parent="Body" unique_id=1914202614]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.445, 0)
+shape = SubResource("BoxShape3D_gate_end_post")

@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://bmydnux681iyl"]
+
+[ext_resource type="PackedScene" uid="uid://c7g681w4ledha" path="res://features/world/assets/objects/toolbox.glb" id="1_tb5w8"]
+
+[node name="Toolbox" type="Node3D" unique_id=1370600011]
+
+[node name="Model" parent="." unique_id=1370600012 instance=ExtResource("1_tb5w8")]

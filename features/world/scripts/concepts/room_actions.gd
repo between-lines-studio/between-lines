@@ -24,11 +24,27 @@ enum PropRole {
 	COUNTER_DISPLAY,
 	GATE,
 	INFO_BOARD,
+	SPARE_STORE,
+	PROP_STOCK,
+	COPIER,
 }
 
 const ACTION := ConceptInteractionRegistry.InteractionAction
 const INDICATOR_STATE := InteractionIndicatorSnapshot.IndicatorState
+const INTERACTION := ObjectInteractionType.InteractionType
+const SPARE_PROP_META := &"spare_prop"
+const VARIABLE_KEY_META := &"variable_key"
+const TYPED_INPUT_META := &"typed_input"
+const TAP_COUNT_META := &"tap_count"
+const COPY_SECTIONS_META := &"copy_sections"
+const COPY_SOURCE_META := &"copy_source"
+const START_TRAY_META := &"start_tray"
+## A piece's kind when its name does not give it, such as "pad" or "parcel".
+const TOKEN_KIND_META := &"token_kind"
+## The kind a container takes: a String, or challenge number to String.
+const HOLDS_META := &"holds"
 
+var challenge_id: int = 1
 var _concept_registry: ConceptInteractionRegistry = null
 var _interaction_registry: WorldInteractionRegistry = null
 var _slots_by_id: Dictionary = {}
@@ -40,10 +56,22 @@ var _token_home_transforms: Dictionary = {}
 var _token_tray_by_id: Dictionary = {}
 var _tray_tokens_by_id: Dictionary = {}
 var _tray_kinds_by_id: Dictionary = {}
+var _tray_copies_by_id: Dictionary = {}
 var _tray_variable_keys_by_id: Dictionary = {}
 var _countable_group_by_id: Dictionary = {}
 var _counted_prop_ids: Dictionary = {}
+var _spare_prop_ids: Array[StringName] = []
+var _spare_stores: Array[StringName] = []
+var _stock_spares_by_id: Dictionary = {}
+var _spare_store_by_id: Dictionary = {}
+var _copy_groups_by_id: Dictionary = {}
+## Nodes a stock sent off on a right RUN -> [home parent, home transform].
+var _departures: Dictionary = {}
+var _prop_tweens: Dictionary = {}
+## The player, so spare props are never set down on top of them.
+var _player_node: Node3D = null
 var _display_counters: Array[Node3D] = []
+var _counter_mirror_keys: Dictionary = {}
 var _held_token_ids: Array[StringName] = []
 var _order_history_by_id: Dictionary = {}
 var _next_order_number: int = 1
@@ -55,6 +83,7 @@ var _pending_group_key: StringName = &""
 var _pending_group_anchor_id: StringName = &""
 var _pending_group_count: int = 0
 var _history: RoomActionHistory = RoomActionHistory.new()
+var _start_state: Dictionary = {}
 
 
 func _init(
@@ -163,7 +192,7 @@ func return_held_items() -> bool:
 		var first_id := _held_token_ids[0]
 		var label := get_held_item_label()
 		for held_id in _held_token_ids:
-			TokenAndTrayActions.restore_token_home(self, held_id)
+			TokenAndTrayActions.return_token(self, held_id)
 		_held_token_ids.clear()
 		var detail := "%s returned" % label
 		_record_interaction_order(first_id, &"return_token", detail)
@@ -206,6 +235,11 @@ func apply_history_action(action: StringName) -> bool:
 func is_object_focusable(object_id: StringName) -> bool:
 	if _held_token_ids.has(object_id) or _token_tray_by_id.has(object_id):
 		return false
+	if _spare_prop_ids.has(object_id) and not _counted_prop_ids.has(object_id):
+		return false
+	# The copier is the only way to take what it prints.
+	if RoomCopyGroup.is_copy_supply(self, object_id):
+		return false
 	var visual_node := _get_visual_node(object_id)
 	return visual_node == null or visual_node.visible
 
@@ -223,6 +257,34 @@ func bind_room_slots(slots: Array[InteractableObjectSlot]) -> void:
 			slot.object_id, prop_node
 		)
 		RoomPropSetup.register_role_concept(self, slot, role)
+	for spare_id: StringName in _spare_store_by_id:
+		RoomChairSupply.set_spare_shown(self, spare_id, false)
+	_refine_interaction_types()
+	RoomChairSupply.sync_chair_props(self, 0)
+	TokenAndTrayActions.place_start_tokens(self)
+
+
+## Mirror counters copy a variable on use instead of taking typed input, and spare chairs
+## and their store set chairs out at once instead of tallying a pending group count.
+func _refine_interaction_types() -> void:
+	for counter_id: StringName in _counter_mirror_keys:
+		if _get_mirrored_snapshot(counter_id) != null:
+			_interaction_types_by_id[counter_id] = INTERACTION.CHECK_ONLY
+	for prop_id: StringName in _slots_by_id:
+		var node := _get_visual_node(prop_id)
+		if node != null and node.get_meta(TYPED_INPUT_META, false):
+			_interaction_types_by_id[prop_id] = INTERACTION.INPUT_NEEDED
+		if node != null and node.has_meta(COPY_SECTIONS_META):
+			_interaction_types_by_id[prop_id] = INTERACTION.INPUT_NEEDED
+		if node != null and node.get_meta(TAP_COUNT_META, false):
+			_interaction_types_by_id[prop_id] = INTERACTION.CHECK_AND_CONTAIN
+	if _spare_prop_ids.is_empty():
+		return
+	for prop_id: StringName in _countable_group_by_id:
+		if _interaction_types_by_id[prop_id] != INTERACTION.INPUT_NEEDED:
+			_interaction_types_by_id[prop_id] = INTERACTION.CHECK_AND_CONTAIN
+	for store_id in _spare_stores:
+		_interaction_types_by_id[store_id] = INTERACTION.CHECK_AND_CONTAIN
 
 
 func use_object(object_id: StringName) -> bool:
@@ -239,6 +301,7 @@ func use_object(object_id: StringName) -> bool:
 
 
 func reset_room_objects() -> void:
+	RoomStockDeparture.recall(self)
 	_held_token_ids.clear()
 	for tok_var in _token_home_transforms.keys():
 		var tok_id := tok_var as StringName
@@ -247,11 +310,18 @@ func reset_room_objects() -> void:
 	for tray_var in _tray_tokens_by_id.keys():
 		var tray_id := tray_var as StringName
 		(_tray_tokens_by_id[tray_id] as Array).clear()
+		TokenAndTrayActions.clear_copies(self, tray_id)
 		_apply_value_display(tray_id, "0")
 	_counted_prop_ids.clear()
+	for spare_id in _spare_prop_ids:
+		RoomChairSupply.stop_prop_tween(self, spare_id)
+		RoomChairSupply.set_spare_shown(self, spare_id, false)
+	RoomChairSupply.sync_chair_props(self, 0)
 	for slot_var in _slots_by_id.keys():
 		var slot_id := slot_var as StringName
 		_reset_object_indicator_idle(slot_id)
+		if get_prop_role(slot_id) == PropRole.COUNTER_DISPLAY:
+			_apply_value_display(slot_id, "")
 		var slot := _slots_by_id[slot_id] as InteractableObjectSlot
 		if slot != null and is_instance_valid(slot):
 			for child in slot.get_children():
@@ -272,20 +342,25 @@ func reset_room_objects() -> void:
 	for counter_node in _display_counters:
 		RoomActionHistory.set_counter_label_text(counter_node, "0")
 	RoomActionHistory.update_display_counters(_display_counters, 0)
+	TokenAndTrayActions.place_start_tokens(self)
 	held_item_changed.emit(get_held_item_label())
 	recorded_steps_changed.emit(get_recorded_steps())
+	if not _start_state.is_empty():
+		RoomRetrace.restore_state(self, _start_state)
+		_history.clear()
 
 
 func set_counter_value(counter_id: StringName, next_value: int) -> bool:
+	if _countable_group_by_id.has(counter_id):
+		return RoomChairSupply.set_chair_count(self, counter_id, next_value)
 	var snapshot := _concept_registry.get_concept_snapshot(counter_id)
-	if snapshot == null:
+	if snapshot == null or _get_mirrored_snapshot(counter_id) != null:
 		return false
 	var before_state := RoomRetrace.capture_state(self)
 	if not _concept_registry.apply_runtime_value(snapshot.concept_key, next_value, true):
 		return false
 	_history.push_state(before_state)
-	RoomActionHistory.set_counter_label_text(_get_visual_node(counter_id), str(next_value))
-	_apply_value_display(counter_id, str(next_value))
+	_show_value(counter_id, next_value)
 	var detail := (
 		"%s\n └── %s = %d"
 		% [_get_object_label(counter_id), String(snapshot.concept_key), next_value]
@@ -318,11 +393,20 @@ func _dispatch_role_use(object_id: StringName, role: int) -> bool:
 		PropRole.TOKEN:
 			handled = TokenAndTrayActions.use_token(self, object_id)
 		PropRole.TRAY:
-			handled = TokenAndTrayActions.use_tray(self, object_id)
+			handled = (
+				RoomPropStock.put_away(self, object_id)
+				or TokenAndTrayActions.use_tray(self, object_id)
+			)
 		PropRole.COUNTABLE:
 			handled = _use_countable_prop(object_id)
 		PropRole.COUNTER_DISPLAY:
 			handled = _use_counter_display(object_id)
+		PropRole.SPARE_STORE:
+			handled = RoomChairSupply.use_spare_store(self, object_id)
+		PropRole.PROP_STOCK:
+			handled = RoomPropStock.use_stock(self, object_id)
+		PropRole.COPIER:
+			handled = RoomCopyGroup.use_copier(self, object_id)
 		PropRole.GATE:
 			var before := _concept_registry.get_concept_snapshot(object_id)
 			var was_open := bool(before.value_current) if before != null else false
@@ -353,6 +437,8 @@ func _use_countable_prop(prop_id: StringName) -> bool:
 	var group_snap := _concept_registry.get_concept_snapshot_by_key(group_key)
 	if group_snap == null:
 		return false
+	if not _spare_prop_ids.is_empty():
+		return RoomChairSupply.use_chair_supply(self, prop_id, group_snap)
 	if _pending_group_key != group_key:
 		_pending_group_key = group_key
 		_pending_group_anchor_id = prop_id
@@ -375,11 +461,24 @@ func _use_counter_display(counter_id: StringName) -> bool:
 		show_custom_operation(counter_id, detail)
 		action_message_emitted.emit(counter_id, detail, false)
 		return true
-	if not _concept_registry.perform_player_action(counter_id, ACTION.INCREMENT):
+	var mirrored := _get_mirrored_snapshot(counter_id)
+	if mirrored != null:
+		var value := int(mirrored.value_current)
+		_concept_registry.perform_player_action(counter_id, ACTION.SET_VALUE, value)
+		RoomActionHistory.set_counter_label_text(_get_visual_node(counter_id), str(value))
+		var copy_label := "%s checked" % _get_object_label(counter_id)
+		var copy_detail := "%s\n └── %s = %d" % [copy_label, String(mirrored.concept_key), value]
+		_record_interaction_order(counter_id, &"check_counter", copy_detail)
+		show_custom_operation(counter_id, copy_label)
+		action_message_emitted.emit(counter_id, copy_detail, false)
+		return true
+	# A blank counter opens at 0 on its first tap; later taps count up from there.
+	if _is_counter_blank(counter_id):
+		_concept_registry.apply_runtime_value(snapshot.concept_key, 0, true)
+	elif not _concept_registry.perform_player_action(counter_id, ACTION.INCREMENT):
 		return false
 	var next_val := int(_concept_registry.get_concept_snapshot(counter_id).value_current)
-	RoomActionHistory.set_counter_label_text(_get_visual_node(counter_id), str(next_val))
-	_apply_value_display(counter_id, str(next_val))
+	_show_value(counter_id, next_val)
 	var step_detail := (
 		"%s updated\n └── %s = %d"
 		% [_get_object_label(counter_id), String(snapshot.concept_key), next_val]
@@ -387,6 +486,32 @@ func _use_counter_display(counter_id: StringName) -> bool:
 	_record_interaction_order(counter_id, &"step_counter", step_detail)
 	show_custom_operation(counter_id, "%s updated" % _get_object_label(counter_id))
 	return true
+
+
+## No number written yet: its own label (if any) is not a number and nothing showed a value.
+func _is_counter_blank(counter_id: StringName) -> bool:
+	var own_text := RoomActionHistory.get_counter_label_text(_get_visual_node(counter_id))
+	return _get_value_display(counter_id).is_empty() and not own_text.is_valid_int()
+
+
+## The variable a counter display copies on use, or null when it copies nothing.
+func _get_mirrored_snapshot(counter_id: StringName) -> ConceptObjectSnapshot:
+	var mirrored: ConceptObjectSnapshot = null
+	var source := _get_copy_source(counter_id)
+	if source != &"":
+		mirrored = _concept_registry.get_concept_snapshot(source)
+	else:
+		var mirror_key := _counter_mirror_keys.get(counter_id, &"") as StringName
+		mirrored = _concept_registry.get_concept_snapshot_by_key(mirror_key)
+	return mirrored if mirrored != null and mirrored.object_id != counter_id else null
+
+
+func _get_copy_source(counter_id: StringName) -> StringName:
+	var node := _get_visual_node(counter_id)
+	var source: Variant = node.get_meta(COPY_SOURCE_META, "") if node != null else ""
+	if source is Dictionary:
+		source = (source as Dictionary).get(challenge_id, "")
+	return StringName(source) if source is String or source is StringName else &""
 
 
 func _sync_chairs(k: StringName, n: int) -> void:
@@ -406,14 +531,24 @@ func _clear_bindings() -> void:
 		_token_tray_by_id,
 		_tray_tokens_by_id,
 		_tray_kinds_by_id,
+		_tray_copies_by_id,
 		_tray_variable_keys_by_id,
 		_countable_group_by_id,
 		_counted_prop_ids,
 		_order_history_by_id,
+		_prop_tweens,
+		_counter_mirror_keys,
+		_start_state,
+		_stock_spares_by_id,
+		_spare_store_by_id,
+		_copy_groups_by_id,
+		_departures,
 	]:
 		(d as Dictionary).clear()
 	_display_counters.clear()
 	_held_token_ids.clear()
+	_spare_prop_ids.clear()
+	_spare_stores.clear()
 	_recorded_steps.clear()
 	_next_order_number = 1
 	_last_recorded_object_id = &""
@@ -460,10 +595,46 @@ func _record_interaction_order(
 	return assigned
 
 
+## Writes a prop's number on its own label, its count plate and prompt, and the register.
+func _show_value(object_id: StringName, value: int) -> void:
+	if get_prop_role(object_id) == PropRole.COUNTER_DISPLAY:
+		RoomActionHistory.set_counter_label_text(_get_visual_node(object_id), str(value))
+	_apply_value_display(object_id, str(value))
+	RoomActionHistory.update_display_counters(_display_counters, value)
+
+
+## Pops the numbers a confirm just wrote, so the player sees the value lock in.
+func _pulse_value(object_id: StringName) -> void:
+	var node := _get_visual_node(object_id)
+	var shown: Array[Node3D] = []
+	if node != null:
+		shown.append(node.get_node_or_null(^"CountPlate") as Node3D)
+		if get_prop_role(object_id) == PropRole.COUNTER_DISPLAY:
+			shown.append(node)
+	for counter_node in _display_counters:
+		if counter_node != node and counter_node.name.to_lower() == "numericcounter":
+			shown.append(counter_node)
+	for shown_node in shown:
+		RoomActionHistory.pulse_counter_label(shown_node)
+
+
+func _get_value_display(object_id: StringName) -> String:
+	var slot := _slots_by_id.get(object_id) as InteractableObjectSlot
+	if slot != null and is_instance_valid(slot):
+		for child in slot.get_children():
+			if child is InteractionIndicatorVisual:
+				return (child as InteractionIndicatorVisual).get_value_display()
+	return ""
+
+
 func _apply_value_display(object_id: StringName, value_text: String) -> void:
 	var slot := _slots_by_id.get(object_id) as InteractableObjectSlot
 	if slot == null or not is_instance_valid(slot):
 		return
+	if slot.visual_root != null:
+		RoomActionHistory.set_counter_label_text(
+			slot.visual_root.get_node_or_null(^"CountPlate") as Node3D, value_text
+		)
 	for child in slot.get_children():
 		if child is InteractionIndicatorVisual:
 			(child as InteractionIndicatorVisual).set_value_display(value_text)

@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://bqn28nrwtmavd"]
+
+[ext_resource type="PackedScene" uid="uid://cf3hew4y80hev" path="res://features/world/assets/objects/flat_pack_stock.glb" id="1_fps4k"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_flat_pack_stock"]
+size = Vector3(1, 0.95, 0.45)
+
+[node name="FlatPackStock" type="Node3D" unique_id=1850500301]
+
+[node name="Model" parent="." unique_id=1850500302 instance=ExtResource("1_fps4k")]
+
+[node name="Body" type="StaticBody3D" parent="." unique_id=1850500303]
+
+[node name="Collision" type="CollisionShape3D" parent="Body" unique_id=1850500304]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.475, 0)
+shape = SubResource("BoxShape3D_flat_pack_stock")

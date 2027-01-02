@@ -20,6 +20,8 @@ func _ready() -> void:
 	# Until the stage calls set_home(), the spot the coworker was placed on is home.
 	_home = position
 	_stroll_target = position
+	if seated:
+		stroll_distance = 0.0
 	super()
 	if not is_processing():
 		return  # The base class found no walk/idle clips and already reported it.

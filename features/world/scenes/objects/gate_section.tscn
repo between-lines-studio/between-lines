@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://d4onqrvx8yxi"]
+
+[ext_resource type="PackedScene" uid="uid://bj5o0tgu7akx2" path="res://features/world/assets/objects/gate_section.glb" id="1_gsect"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_gate_post"]
+size = Vector3(0.23, 0.89, 0.38)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_gate_arm"]
+size = Vector3(1, 0.36, 0.06)
+
+[node name="GateSection" type="Node3D" unique_id=1914202601]
+
+[node name="Model" parent="." unique_id=1914202602 instance=ExtResource("1_gsect")]
+
+[node name="Body" type="StaticBody3D" parent="." unique_id=1914202603]
+
+[node name="PostCollision" type="CollisionShape3D" parent="Body" unique_id=1914202604]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.595, 0.445, 0)
+shape = SubResource("BoxShape3D_gate_post")
+
+[node name="ArmCollision" type="CollisionShape3D" parent="Body" unique_id=1914202605]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.01, 0.51, 0)
+shape = SubResource("BoxShape3D_gate_arm")

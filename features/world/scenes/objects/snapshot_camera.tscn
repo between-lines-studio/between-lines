@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://gfw34sh5a4nf"]
+
+[ext_resource type="PackedScene" uid="uid://c8lhkwe52yker" path="res://features/world/assets/objects/snapshot_camera.glb" id="1_model"]
+[ext_resource type="FontFile" uid="uid://dp60b7s3umfia" path="res://features/ui/assets/fonts/fredoka.ttf" id="2_fredoka"]
+
+[sub_resource type="FontVariation" id="FontVariation_bold"]
+base_font = ExtResource("2_fredoka")
+variation_opentype = {
+2003265652: 700.0
+}
+
+[node name="SnapshotCamera" type="Node3D" unique_id=1912270101]
+
+[node name="Model" parent="." unique_id=1912270102 instance=ExtResource("1_model")]
+
+[node name="Text" type="Label3D" parent="." unique_id=1912270103]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.305, 0.0095)
+pixel_size = 0.0011
+double_sided = false
+modulate = Color(0.957, 0.925, 0.847, 1)
+text = "0"
+font = SubResource("FontVariation_bold")
+font_size = 128
+outline_size = 0
+
+[node name="Caption" type="Label3D" parent="." unique_id=1912270104]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.198, 0.0095)
+pixel_size = 0.001
+double_sided = false
+modulate = Color(0.353, 0.196, 0.09, 1)
+text = "COPY"
+font = SubResource("FontVariation_bold")
+font_size = 64
+outline_size = 0

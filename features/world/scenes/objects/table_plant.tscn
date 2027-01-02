@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://bcoveplkndlkj"]
+
+[ext_resource type="PackedScene" uid="uid://c81doq0jd6ag4" path="res://features/world/assets/objects/table_plant.glb" id="1_tp4w6"]
+
+[node name="TablePlant" type="Node3D" unique_id=773120801]
+
+[node name="Model" parent="." unique_id=773120802 instance=ExtResource("1_tp4w6")]

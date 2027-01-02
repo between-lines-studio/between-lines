@@ -57,7 +57,7 @@ func _input(event: InputEvent) -> void:
 	if event.is_pressed():
 		_tree.finish_approval()
 	OfficeUiStyle.track_focus_ring(event, get_tree())
-	var device := MainMenu.input_device_of(event)
+	var device := OfficeControlHints.device_of(event)
 	if device != OfficeControlHints.InputDevice.NONE:
 		OfficeControlHints.last_device = device
 		_show_hints()

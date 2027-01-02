@@ -1,9 +1,30 @@
-[gd_scene format=3 uid="uid://hq5ljfuamf3r"]
+[gd_scene load_steps=6 format=3 uid="uid://hq5ljfuamf3r"]
 
 [ext_resource type="Script" uid="uid://mfs8jo1e3asw" path="res://features/ui/scripts/ui/components/office_confirm_memo.gd" id="1"]
+[ext_resource type="Script" path="res://features/ui/scripts/ui/components/office_label.gd" id="2"]
+[ext_resource type="Script" path="res://features/ui/scripts/ui/components/office_paper_button.gd" id="3"]
+[ext_resource type="Script" path="res://features/ui/scripts/ui/components/office_torn_tape.gd" id="4"]
 
-[node name="OfficeConfirmMemo" type="Control" unique_id=1282373284]
-visible = false
+[sub_resource type="StyleBoxFlat" id="card"]
+content_margin_left = 26.0
+content_margin_top = 26.0
+content_margin_right = 26.0
+content_margin_bottom = 26.0
+bg_color = Color(0.9843137, 0.9529412, 0.8627451, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.16862746, 0.11372549, 0.0627451, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+shadow_color = Color(0.101960786, 0.07058824, 0.043137256, 0.42)
+shadow_size = 2
+shadow_offset = Vector2(0, 3)
+
+[node name="OfficeConfirmMemo" type="Control"]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -12,3 +33,86 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("1")
+
+[node name="Dim" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.16862746, 0.13333334, 0.09803922, 0.4)
+
+[node name="Memo" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+mouse_filter = 2
+
+[node name="Card" type="PanelContainer" parent="Memo"]
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 0
+theme_override_styles/panel = SubResource("card")
+
+[node name="Content" type="VBoxContainer" parent="Memo/Card"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="Title" type="Label" parent="Memo/Card/Content"]
+layout_mode = 2
+text = "CLOCK OUT?"
+autowrap_mode = 3
+script = ExtResource("2")
+display_font = true
+base_size = 24
+caps = true
+
+[node name="TitleGap" type="Control" parent="Memo/Card/Content"]
+custom_minimum_size = Vector2(0, 8)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Body" type="Label" parent="Memo/Card/Content"]
+layout_mode = 2
+text = "This closes Between Lines. The office will still be here."
+autowrap_mode = 3
+script = ExtResource("2")
+
+[node name="BodyGap" type="Control" parent="Memo/Card/Content"]
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Buttons" type="HBoxContainer" parent="Memo/Card/Content"]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 2
+
+[node name="Cancel" type="Button" parent="Memo/Card/Content/Buttons"]
+custom_minimum_size = Vector2(150, 44)
+layout_mode = 2
+text = "STAY"
+script = ExtResource("3")
+action_id = &"cancel"
+surface = 1
+icon_id = &"back"
+
+[node name="Confirm" type="Button" parent="Memo/Card/Content/Buttons"]
+custom_minimum_size = Vector2(150, 44)
+layout_mode = 2
+text = "CLOCK OUT"
+script = ExtResource("3")
+action_id = &"confirm"
+primary = true
+surface = 1
+icon_id = &"exit"
+
+[node name="Tape" type="Control" parent="Memo"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 96.0
+offset_bottom = 24.0
+rotation = -0.05235988
+pivot_offset = Vector2(48, 12)
+mouse_filter = 2
+script = ExtResource("4")
+tape_seed = 4127

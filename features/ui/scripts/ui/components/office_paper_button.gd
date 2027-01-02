@@ -106,7 +106,7 @@ func _ready() -> void:
 		custom_minimum_size.y = DEFAULT_HEIGHT
 	focus_mode = Control.FOCUS_ALL
 	mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	OfficeUiStyle.style_text_size(self, text_size)
+	OfficeUiStyle.style_text(self, caption_font(), text_size, true)
 	pressed.connect(_emit_activation)
 	add_to_group(OfficeUiStyle.FOCUS_RING_GROUP)
 	_fit_to_text_size()
@@ -126,7 +126,7 @@ func _notification(what: int) -> void:
 		remove_theme_constant_override(&"icon_max_width")
 	elif what == NOTIFICATION_EDITOR_POST_SAVE:
 		_saving = false
-		OfficeUiStyle.style_text_size(self, text_size)
+		OfficeUiStyle.style_text(self, caption_font(), text_size, true)
 
 
 ## True while large_text has scaled the caption up.
@@ -139,6 +139,11 @@ func sink() -> float:
 	var draw_mode := get_draw_mode()
 	var sunk := draw_mode == DRAW_PRESSED or draw_mode == DRAW_HOVER_PRESSED
 	return float(PRESS_SINK) if sunk else 0.0
+
+
+## The caption font for a subclass with its own; null keeps the theme font.
+func caption_font() -> Font:
+	return null
 
 
 ## The caption colour of the button's role, from the theme.

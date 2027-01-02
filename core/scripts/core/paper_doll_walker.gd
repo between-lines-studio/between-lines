@@ -9,6 +9,13 @@ extends Node3D
 
 const WALK_ANIMATION := &"walk"
 const IDLE_ANIMATION := &"idle"
+const WALKER_GROUP := &"paper_doll_walkers"
+const SEATED_LEG_DEGREES := 80.0
+const TYPING_ARM_DEGREES := 78.0
+const TYPING_TAP_DEGREES := 13.0
+const TYPING_TAPS_PER_SECOND := 4.0
+## Seconds of typing at the start of each idle loop; the hands rest for what is left.
+const TYPING_BURST := 1.5
 
 @export_range(0.1, 5.0, 0.05) var walk_speed := 1.1
 @export_range(0.1, 3.0, 0.05) var walk_animation_speed := 1.3
@@ -17,11 +24,17 @@ const IDLE_ANIMATION := &"idle"
 ## Face the actual heading instead of side_turn_degrees; for modelled 3D figures, not flat cards.
 @export var turn_to_heading := false
 @export_range(1.0, 30.0, 0.5) var turn_speed := 12.0
-## Closest this character lets another character's feet come to its own, in metres.
+## Closest this character lets another character's feet come to its own, in metres
+## at scale 1; it grows with the character.
 @export_range(0.0, 1.0, 0.01) var personal_space := 0.4
 ## Turn back toward the camera when standing still.
 @export var face_camera_when_idle := false
 @export var collide_with_world := false
+## Sits on its spot, legs forward, instead of standing. The rig has no knees, so seat it
+## behind a desk that hides the legs. Set before the character enters the scene.
+@export var seated := false
+## Types on a computer in front of it while standing still or seated. Can be switched at any time.
+@export var using_computer := false
 @export_range(0.05, 1.0, 0.01) var body_radius := 0.22
 @export_flags_3d_physics var collision_mask := 1
 
@@ -42,6 +55,7 @@ var _animated := false
 
 
 func _ready() -> void:
+	add_to_group(WALKER_GROUP)
 	CardboardThickness.thicken_visual(_visual)
 	# The GLB clips import as one-shots.
 	for animation_name: StringName in [WALK_ANIMATION, IDLE_ANIMATION]:
@@ -56,6 +70,11 @@ func _ready() -> void:
 			return
 		_animation_player.get_animation(animation_name).loop_mode = Animation.LOOP_LINEAR
 	_animated = true
+	_animation_player.mixer_applied.connect(_pose_activity)
+	if seated:
+		for shadow_name: String in ["*_contact_shadow", "ContactShadow"]:
+			for shadow: Node3D in _visual.find_children(shadow_name):
+				shadow.hide()
 	_animation_player.play(IDLE_ANIMATION)
 	set_reduced_motion(_reduced_motion)
 	# Tests and previews run without the autoload; the figure then follows only
@@ -103,7 +122,8 @@ func set_walk_area(
 	position = _clamp_to_walk_area(position)
 
 
-## Characters this one keeps its personal space from. It is ignored if listed.
+## Limits who this one keeps its personal space from; without it, everyone in the same world.
+## It is ignored if listed.
 func set_other_characters(others: Array[PaperDollWalker]) -> void:
 	_others = others.filter(func(other: PaperDollWalker) -> bool: return other != self)
 
@@ -169,15 +189,76 @@ func _face(direction: Vector2) -> void:
 	_target_yaw = PI - side_turn if direction.y < 0.0 else side_turn
 
 
+## The clips pose every part each frame, so sitting and typing go on top after each of them.
+func _pose_activity() -> void:
+	if _animation_player.current_animation == WALK_ANIMATION:
+		return
+	if seated:
+		_turn_part("leg_l", -SEATED_LEG_DEGREES)
+		_turn_part("leg_r", -SEATED_LEG_DEGREES)
+	if using_computer:
+		var time := TYPING_BURST
+		if _animation_player.current_animation == IDLE_ANIMATION:
+			time = minf(_animation_player.current_animation_position, TYPING_BURST)
+		# The hands take turns, and every burst starts and ends with both on the keys.
+		var beat := sin(time * TYPING_TAPS_PER_SECOND * PI)
+		_turn_part("body", 3.0)
+		_turn_part("head", 5.0 + absf(beat))
+		_turn_part("arm_l", -TYPING_ARM_DEGREES - maxf(beat, 0.0) * TYPING_TAP_DEGREES)
+		_turn_part("arm_r", -TYPING_ARM_DEGREES - maxf(-beat, 0.0) * TYPING_TAP_DEGREES)
+
+
+## Tips a body part forward from its rest pose; negative swings a limb up in front. Works on
+## both rigs: skeleton bones, and the coworker rig's nodes, named ArmL for arm_l.
+func _turn_part(part: String, degrees: float) -> void:
+	var turn := Basis(Vector3.RIGHT, deg_to_rad(degrees))
+	var skeletons := _visual.find_children("*", "Skeleton3D")
+	if skeletons.is_empty():
+		(_visual.find_child(part.to_pascal_case()) as Node3D).basis = turn
+		return
+	var skeleton: Skeleton3D = skeletons[0]
+	var bone := skeleton.find_bone(part)
+	var parent := skeleton.get_bone_global_rest(skeleton.get_bone_parent(bone)).basis
+	var rest := skeleton.get_bone_global_rest(bone).basis
+	skeleton.set_bone_pose_rotation(
+		bone, (parent.inverse() * turn * rest).get_rotation_quaternion()
+	)
+
+
+func _neighbours() -> Array[PaperDollWalker]:
+	if not _others.is_empty():
+		return _others
+	var found: Array[PaperDollWalker] = []
+	for node: Node in get_tree().get_nodes_in_group(WALKER_GROUP):
+		var other := node as PaperDollWalker
+		if other != self and other.get_world_3d() == get_world_3d():
+			found.append(other)
+	return found
+
+
+func _gap_to(other: PaperDollWalker) -> float:
+	return maxf(personal_space * scale.x, other.personal_space * other.scale.x)
+
+
+## Where other stands on the floor, in this character's parent space.
+func _feet_of(other: PaperDollWalker) -> Vector2:
+	var feet := other.global_position
+	var parent := get_parent_node_3d()
+	if parent != null:
+		feet = parent.to_local(feet)
+	return Vector2(feet.x, feet.z)
+
+
 func _keep_clear(target: Vector3) -> Vector3:
-	for other: PaperDollWalker in _others:
-		var gap := maxf(personal_space, other.personal_space)
-		var offset := Vector2(target.x - other.position.x, target.z - other.position.z)
+	for other: PaperDollWalker in _neighbours():
+		var gap := _gap_to(other)
+		var other_feet := _feet_of(other)
+		var offset := Vector2(target.x, target.z) - other_feet
 		if offset.length() >= gap:
 			continue
 		if offset.is_zero_approx():
 			offset = Vector2.RIGHT
-		var pushed := Vector2(other.position.x, other.position.z) + offset.normalized() * gap
+		var pushed := other_feet + offset.normalized() * gap
 		target.x = pushed.x
 		target.z = pushed.y
 	return target
@@ -185,9 +266,9 @@ func _keep_clear(target: Vector3) -> Vector3:
 
 ## True if moving to target would end inside someone's personal space, closer than now.
 func _crowds_someone(target: Vector3) -> bool:
-	for other: PaperDollWalker in _others:
-		var gap := maxf(personal_space, other.personal_space)
-		var other_feet := Vector2(other.position.x, other.position.z)
+	for other: PaperDollWalker in _neighbours():
+		var gap := _gap_to(other)
+		var other_feet := _feet_of(other)
 		var new_distance := Vector2(target.x, target.z).distance_to(other_feet)
 		var old_distance := Vector2(position.x, position.z).distance_to(other_feet)
 		if new_distance < gap - 0.001 and new_distance < old_distance:

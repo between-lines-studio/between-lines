@@ -20,8 +20,16 @@ static func find_nearest_slot_id(
 	var front_ray_id := _raycast_front_slot_id(
 		world_3d, origin, facing_dir, slots_bound, concept_actions
 	)
+	var tray_id := RoomFocusTargets.find_held_kind_tray(
+		concept_actions,
+		front_ray_id,
+		PlayerFocusFinder._measure_horizontal_clearance.bind(origin),
+		INTERACTION_RANGE_METERS
+	)
+	if tray_id != &"":
+		return tray_id
 	if front_ray_id != &"":
-		return front_ray_id
+		return RoomFocusTargets.pick_stacked_row(concept_actions, front_ray_id)
 
 	var best_id: StringName = &""
 	var best_score := INF
@@ -39,23 +47,7 @@ static func find_nearest_slot_id(
 		if score < best_score:
 			best_score = score
 			best_id = slot.object_id
-	return best_id
-
-
-static func compute_world_aabb(root: Node3D) -> AABB:
-	var has_bounds := false
-	var merged := AABB()
-	var stack: Array[Node] = [root]
-	while not stack.is_empty():
-		var current: Node = stack.pop_back()
-		if current is VisualInstance3D:
-			var visual := current as VisualInstance3D
-			var world_aabb := visual.global_transform * visual.get_aabb()
-			merged = world_aabb if not has_bounds else merged.merge(world_aabb)
-			has_bounds = true
-		for child in current.get_children():
-			stack.append(child)
-	return merged if has_bounds else AABB()
+	return RoomFocusTargets.pick_stacked_row(concept_actions, best_id)
 
 
 static func _raycast_front_slot_id(
@@ -83,7 +75,7 @@ static func _raycast_front_slot_id(
 		var slot := _find_bound_slot_for_node(hit.get("collider") as Node, slots_bound)
 		if (
 			slot != null
-			and concept_actions.is_object_focusable(slot.object_id)
+			and RoomFocusTargets.is_aimable(concept_actions, slot.object_id)
 			and _measure_horizontal_clearance(slot, origin) <= INTERACTION_RANGE_METERS + 0.35
 		):
 			return slot.object_id
@@ -103,11 +95,7 @@ static func _find_bound_slot_for_node(
 
 
 static func _measure_horizontal_clearance(slot: InteractableObjectSlot, origin: Vector3) -> float:
-	var bounds := (
-		compute_world_aabb(slot.visual_root)
-		if slot.visual_root != null and is_instance_valid(slot.visual_root)
-		else AABB()
-	)
+	var bounds := slot.get_model_bounds()
 	if bounds.size == Vector3.ZERO:
 		var center_offset := Vector2(
 			slot.global_position.x - origin.x, slot.global_position.z - origin.z

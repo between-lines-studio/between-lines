@@ -11,6 +11,17 @@ static func classify_prop(object_id: StringName, prop_node: Node3D) -> int:
 	var id_lower := String(object_id).to_lower()
 	var scene_file := prop_node.scene_file_path.get_file().to_lower() if prop_node != null else ""
 
+	if prop_node != null:
+		if prop_node.has_meta(RoomPropStock.SPARES_META):
+			return RoomConceptActions.PropRole.PROP_STOCK
+		if prop_node.has_meta(RoomCopyGroup.COPY_GROUP_META):
+			return RoomConceptActions.PropRole.COPIER
+		if prop_node.has_meta(RoomConceptActions.HOLDS_META):
+			return RoomConceptActions.PropRole.TRAY
+		if prop_node.has_meta(RoomConceptActions.TOKEN_KIND_META):
+			return RoomConceptActions.PropRole.TOKEN
+	if id_lower.contains("dolly") or scene_file == "chair_dolly.tscn":
+		return RoomConceptActions.PropRole.SPARE_STORE
 	if id_lower.contains("token") or scene_file.contains("token"):
 		return RoomConceptActions.PropRole.TOKEN
 	if id_lower.contains("tray") or scene_file == "paper_tray.tscn":
@@ -36,6 +47,8 @@ static func register_role_concept(
 	match role:
 		RoomConceptActions.PropRole.TOKEN:
 			var kind := RoomActionHistory.extract_kind_prefix(object_id, "token")
+			if prop_node != null:
+				kind = str(prop_node.get_meta(RoomConceptActions.TOKEN_KIND_META, kind))
 			actions._token_kinds_by_id[object_id] = kind
 			if prop_node != null:
 				actions._token_home_parents[object_id] = prop_node.get_parent()
@@ -54,16 +67,34 @@ static func register_role_concept(
 				)
 			)
 		RoomConceptActions.PropRole.TRAY:
-			var kind := RoomActionHistory.extract_kind_prefix(object_id, "tray")
-			var variable_key := RoomActionHistory.pluralize_kind(kind)
+			var explicit := prop_node != null and prop_node.has_meta(RoomConceptActions.HOLDS_META)
+			# An explicit container's kind comes from its holds meta, so its name says nothing.
+			var kind := "" if explicit else RoomActionHistory.extract_kind_prefix(object_id, "tray")
+			var key_meta := String(
+				(
+					prop_node.get_meta(RoomConceptActions.VARIABLE_KEY_META, "")
+					if prop_node != null
+					else ""
+				)
+			)
+			var variable_key := (
+				StringName(key_meta)
+				if not key_meta.is_empty()
+				else (object_id if explicit else RoomActionHistory.pluralize_kind(kind))
+			)
 			actions._tray_kinds_by_id[object_id] = kind
 			actions._tray_variable_keys_by_id[object_id] = variable_key
 			actions._tray_tokens_by_id[object_id] = []
+			actions._tray_copies_by_id[object_id] = []
+			# Two challenges can each name a container the same; the registry needs unique keys.
+			var registry_key := (
+				object_id if registry.has_concept_key(variable_key) else variable_key
+			)
 			registry.register_concept_object(
 				ConceptObjectSnapshot.new(
 					object_id,
 					CONCEPT_KIND.VARIABLE,
-					variable_key,
+					registry_key,
 					slot.object_label,
 					"int",
 					0,
@@ -77,6 +108,9 @@ static func register_role_concept(
 			var group_key := &"chairs"
 			var group_object_id := &"group_chairs"
 			actions._countable_group_by_id[object_id] = group_key
+			if prop_node != null and prop_node.get_meta(RoomConceptActions.SPARE_PROP_META, false):
+				actions._spare_prop_ids.append(object_id)
+				RoomChairSupply.set_spare_shown(actions, object_id, false)
 			if not registry.has_concept_key(group_key):
 				registry.register_concept_object(
 					ConceptObjectSnapshot.new(
@@ -94,7 +128,9 @@ static func register_role_concept(
 		RoomConceptActions.PropRole.COUNTER_DISPLAY:
 			if prop_node != null:
 				actions._display_counters.append(prop_node)
-				RoomActionHistory.set_counter_label_text(prop_node, "0")
+			actions._counter_mirror_keys[object_id] = RoomActionHistory.pluralize_kind(
+				RoomActionHistory.extract_kind_prefix(object_id, "counter")
+			)
 			if not registry.has_concept_object(object_id):
 				var counter_key := object_id
 				if String(object_id).to_lower() != "numeric_counter":
@@ -134,3 +170,9 @@ static func register_role_concept(
 					false
 				)
 			)
+		RoomConceptActions.PropRole.SPARE_STORE:
+			actions._spare_stores.append(object_id)
+		RoomConceptActions.PropRole.PROP_STOCK:
+			RoomPropStock.register_stock(actions, slot)
+		RoomConceptActions.PropRole.COPIER:
+			RoomCopyGroup.register_copier(actions, slot)

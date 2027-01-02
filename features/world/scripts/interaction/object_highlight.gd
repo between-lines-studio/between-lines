@@ -192,9 +192,16 @@ func _format_world_prompt(snapshot: InteractionIndicatorSnapshot) -> String:
 		return "Locked - %s" % reason
 	if snapshot.indicator_state == INDICATOR_STATE.IN_USE:
 		return "In use - %s" % label_display
-	if not _value_display.is_empty():
+	if not _value_display.is_empty() and not _hides_value_readout():
 		return "%s: %s" % [label_display, _value_display]
 	return label_display
+
+
+func _hides_value_readout() -> bool:
+	var slot_resolved := _resolve_slot()
+	if slot_resolved == null or slot_resolved.visual_root == null:
+		return false
+	return bool(slot_resolved.visual_root.get_meta(&"hide_value_readout", false))
 
 
 func _apply_visual_root_outline(tint: Color, enabled: bool) -> void:

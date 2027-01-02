@@ -4,8 +4,80 @@
 [ext_resource type="Resource" uid="uid://ba6p0hi2r28du" path="res://features/world/resources/office/themes/floor_10_two_lane_entry.tres" id="2_floor_10_two_lane_entry"]
 [ext_resource type="PackedScene" uid="uid://lmpfccxvy3q6" path="res://features/world/assets/environments/office/modules/decor/decor_emblem_security.glb" id="3_decor_emblem_security"]
 [ext_resource type="PackedScene" uid="uid://c8sd7dur14pao" path="res://features/world/scenes/office/lighting_cloudy.tscn" id="4_lighting_cloudy"]
+[ext_resource type="Script" uid="uid://dkqvrr5pfp32f" path="res://features/gameplay/scripts/floor_object_config.gd" id="5_floor_object_config"]
+[ext_resource type="PackedScene" path="res://features/player/scenes/player/operations_manager.tscn" id="6_operations_manager"]
+[ext_resource type="PackedScene" uid="uid://hfrnu17tri5y" path="res://features/world/scenes/objects/scanner_gate.tscn" id="10_scanner_gate"]
+[ext_resource type="PackedScene" uid="uid://x4w5ybg0yuaj" path="res://features/world/scenes/objects/barrier_panel.tscn" id="14_barrier_panel"]
+[ext_resource type="PackedScene" uid="uid://cmj5bpkmcme8s" path="res://features/world/scenes/objects/rug.tscn" id="15_rug"]
+[ext_resource type="PackedScene" uid="uid://b8ob658txrpiq" path="res://features/world/scenes/objects/low_table.tscn" id="16_low_table"]
+[ext_resource type="PackedScene" uid="uid://btq63h8f77rie" path="res://features/world/scenes/objects/badge_token.tscn" id="17_badge_token"]
+[ext_resource type="PackedScene" uid="uid://dm74ik2g6fikw" path="res://features/world/scenes/objects/badge_reader.tscn" id="18_badge_reader"]
+[ext_resource type="PackedScene" uid="uid://dthtvacvvp1lw" path="res://features/world/scenes/objects/floor_spill.tscn" id="19_floor_spill"]
+[ext_resource type="PackedScene" uid="uid://ccqkktaei7gh6" path="res://features/world/scenes/objects/wet_floor_sign.tscn" id="20_wet_floor_sign"]
+[ext_resource type="PackedScene" uid="uid://bhda4i03m2o0m" path="res://features/world/scenes/objects/security_door.tscn" id="21_security_door"]
+[ext_resource type="PackedScene" uid="uid://dj6arldcnl6gp" path="res://features/world/scenes/objects/filing_cabinet.tscn" id="22_filing_cabinet"]
+[ext_resource type="PackedScene" uid="uid://dmmo7pibuuyjd" path="res://features/world/scenes/objects/floor_planter.tscn" id="23_floor_planter"]
+[ext_resource type="PackedScene" uid="uid://cytvqjodu0dij" path="res://features/world/scenes/objects/office_desk.tscn" id="24_office_desk"]
+[ext_resource type="PackedScene" uid="uid://c1hguomcdq8cm" path="res://features/world/scenes/objects/paper_stack.tscn" id="25_paper_stack"]
+[ext_resource type="PackedScene" uid="uid://db1opy57oufaf" path="res://features/world/scenes/objects/office_chair.tscn" id="26_office_chair"]
+[ext_resource type="PackedScene" uid="uid://dsa4ragpwpae1" path="res://features/world/scenes/objects/visitor_chair.tscn" id="27_visitor_chair"]
+[ext_resource type="PackedScene" uid="uid://ddsdwt0x6i3kl" path="res://features/world/scenes/objects/floor_lamp.tscn" id="28_floor_lamp"]
+[ext_resource type="PackedScene" uid="uid://boknxfo653ymx" path="res://features/world/scenes/objects/side_table.tscn" id="29_side_table"]
+[ext_resource type="FontFile" uid="uid://dp60b7s3umfia" path="res://features/ui/assets/fonts/fredoka.ttf" id="30_fredoka"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lane_cream"]
+resource_name = "lane_cream"
+albedo_color = Color(0.957, 0.925, 0.847, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lane_navy"]
+resource_name = "lane_navy"
+albedo_color = Color(0.173, 0.227, 0.306, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_runner_cream"]
+resource_name = "runner_cream"
+albedo_color = Color(0.78, 0.74, 0.66, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_trim_amber"]
+resource_name = "trim_amber"
+albedo_color = Color(0.8353, 0.6196, 0.2941, 1)
+roughness = 0.95
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cloth_slate"]
+resource_name = "cloth_slate"
+albedo_color = Color(0.298, 0.325, 0.361, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_paint_steel"]
+resource_name = "paint_steel"
+albedo_color = Color(0.56, 0.6, 0.64, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_paint_steel_dark"]
+resource_name = "paint_steel_dark"
+albedo_color = Color(0.42, 0.46, 0.5, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wood_walnut"]
+resource_name = "wood_walnut"
+albedo_color = Color(0.42, 0.275, 0.188, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kraft_walnut"]
+resource_name = "kraft_walnut"
+albedo_color = Color(0.478, 0.337, 0.22, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_no_red"]
+resource_name = "no_red"
+albedo_color = Color(0.8157, 0.3373, 0.2941, 1)
+roughness = 0.9
 
 [node name="Floor10TwoLaneEntry" type="Node3D" unique_id=633816670]
+script = ExtResource("5_floor_object_config")
+interactive_objects = Array[NodePath]([NodePath("Props/Checkpoint/ScannerGate1"), NodePath("Props/Checkpoint/ScannerGate2"), NodePath("Props/Checkpoint/BadgeToken0"), NodePath("Props/Checkpoint/BadgeToken1"), NodePath("Props/Checkpoint/BadgeToken2"), NodePath("Props/Checkpoint/BadgeReader")])
 
 [node name="RoomShellSecurity" parent="." unique_id=1373928036 instance=ExtResource("1_room_shell_security")]
 room_theme = ExtResource("2_floor_10_two_lane_entry")
@@ -47,6 +119,396 @@ transform = Transform3D(1, 0, 0, 0, 0.49999997, 0.86602545, 0, -0.86602545, 0.49
 current = true
 fov = 40.0
 
+[node name="OperationsManager" parent="." unique_id=1910000200 instance=ExtResource("6_operations_manager")]
+transform = Transform3D(1.34, 0, 0, 0, 1.34, 0, 0, 0, 1.34, -6.2, 0, 0.5)
+walk_speed = 1.85
+walk_animation_speed = 2.45
+collide_with_world = true
+
+[node name="Props" type="Node3D" parent="." unique_id=1910000001]
+
+[node name="Checkpoint" type="Node3D" parent="Props" unique_id=1910000002]
+
+[node name="ScannerGate1" parent="Props/Checkpoint" unique_id=1910000300 instance=ExtResource("10_scanner_gate")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8, 0, -2)
+
+[node name="scanner_gate_body" parent="Props/Checkpoint/ScannerGate1/Model" index="1"]
+surface_material_override/2 = SubResource("StandardMaterial3D_lane_cream")
+
+[node name="scanner_gate_lights" parent="Props/Checkpoint/ScannerGate1/Model" index="3"]
+surface_material_override/0 = SubResource("StandardMaterial3D_no_red")
+
+[node name="LaneWord" parent="Props/Checkpoint/ScannerGate1"]
+modulate = Color(0.173, 0.227, 0.306, 1)
+outline_modulate = Color(0.173, 0.227, 0.306, 1)
+text = "IF"
+
+[node name="ScannerGate2" parent="Props/Checkpoint" unique_id=1910000301 instance=ExtResource("10_scanner_gate")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, 0, -2)
+
+[node name="scanner_gate_body" parent="Props/Checkpoint/ScannerGate2/Model" index="1"]
+surface_material_override/2 = SubResource("StandardMaterial3D_lane_navy")
+
+[node name="scanner_gate_lights" parent="Props/Checkpoint/ScannerGate2/Model" index="3"]
+surface_material_override/0 = SubResource("StandardMaterial3D_no_red")
+
+[node name="LaneWord" parent="Props/Checkpoint/ScannerGate2"]
+text = "ELSE"
+
+[node name="BarrierL1" parent="Props/Checkpoint" unique_id=1910000010 instance=ExtResource("14_barrier_panel")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.85, 0, -2)
+
+[node name="barrier_panel_body" parent="Props/Checkpoint/BarrierL1/Model" index="0"]
+surface_material_override/3 = SubResource("StandardMaterial3D_trim_amber")
+
+[node name="BarrierL2" parent="Props/Checkpoint" unique_id=1910000011 instance=ExtResource("14_barrier_panel")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.8, 0, -2)
+
+[node name="barrier_panel_body" parent="Props/Checkpoint/BarrierL2/Model" index="0"]
+surface_material_override/3 = SubResource("StandardMaterial3D_trim_amber")
+
+[node name="BarrierR1" parent="Props/Checkpoint" unique_id=1910000012 instance=ExtResource("14_barrier_panel")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.85, 0, -2)
+
+[node name="barrier_panel_body" parent="Props/Checkpoint/BarrierR1/Model" index="0"]
+surface_material_override/3 = SubResource("StandardMaterial3D_trim_amber")
+
+[node name="BarrierR2" parent="Props/Checkpoint" unique_id=1910000013 instance=ExtResource("14_barrier_panel")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.8, 0, -2)
+
+[node name="barrier_panel_body" parent="Props/Checkpoint/BarrierR2/Model" index="0"]
+surface_material_override/3 = SubResource("StandardMaterial3D_trim_amber")
+
+[node name="BarrierCentre" parent="Props/Checkpoint" unique_id=1910000102 instance=ExtResource("14_barrier_panel")]
+transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, 0, 0, -2.05)
+
+[node name="barrier_panel_body" parent="Props/Checkpoint/BarrierCentre/Model" index="0"]
+surface_material_override/3 = SubResource("StandardMaterial3D_trim_amber")
+
+[node name="RailLeft" parent="Props/Checkpoint" unique_id=1910000014 instance=ExtResource("14_barrier_panel")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -2.95, 0, -0.95)
+
+[node name="barrier_panel_body" parent="Props/Checkpoint/RailLeft/Model" index="0"]
+surface_material_override/3 = SubResource("StandardMaterial3D_trim_amber")
+
+[node name="RailRight" parent="Props/Checkpoint" unique_id=1910000015 instance=ExtResource("14_barrier_panel")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 2.95, 0, -0.95)
+
+[node name="barrier_panel_body" parent="Props/Checkpoint/RailRight/Model" index="0"]
+surface_material_override/3 = SubResource("StandardMaterial3D_trim_amber")
+
+[node name="Runner1" parent="Props/Checkpoint" unique_id=1910000016 instance=ExtResource("15_rug")]
+transform = Transform3D(0, 0, 0.75, 0, 0.75, 0, -0.75, 0, 0, -1.8, 0, -1.6)
+
+[node name="rug_body" parent="Props/Checkpoint/Runner1/Model" index="0"]
+surface_material_override/0 = SubResource("StandardMaterial3D_runner_cream")
+surface_material_override/1 = SubResource("StandardMaterial3D_lane_navy")
+
+[node name="Runner2" parent="Props/Checkpoint" unique_id=1910000017 instance=ExtResource("15_rug")]
+transform = Transform3D(0, 0, 0.75, 0, 0.75, 0, -0.75, 0, 0, 1.8, 0, -1.6)
+
+[node name="rug_body" parent="Props/Checkpoint/Runner2/Model" index="0"]
+surface_material_override/0 = SubResource("StandardMaterial3D_lane_navy")
+surface_material_override/1 = SubResource("StandardMaterial3D_runner_cream")
+
+[node name="BadgeTable" parent="Props/Checkpoint" unique_id=1910000018 instance=ExtResource("16_low_table")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0, 0.3)
+
+[node name="low_table_body" parent="Props/Checkpoint/BadgeTable/Model" index="0"]
+surface_material_override/0 = SubResource("StandardMaterial3D_wood_walnut")
+surface_material_override/2 = SubResource("StandardMaterial3D_kraft_walnut")
+
+[node name="BadgeToken0" parent="Props/Checkpoint" unique_id=1910000019 instance=ExtResource("17_badge_token")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -0.45, 0.45, 0.3)
+
+[node name="Text" parent="Props/Checkpoint/BadgeToken0"]
+text = "0"
+
+[node name="BadgeToken1" parent="Props/Checkpoint" unique_id=1910000020 instance=ExtResource("17_badge_token")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0.45, 0.3)
+
+[node name="Text" parent="Props/Checkpoint/BadgeToken1"]
+text = "1"
+
+[node name="BadgeToken2" parent="Props/Checkpoint" unique_id=1910000021 instance=ExtResource("17_badge_token")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0.45, 0.45, 0.3)
+
+[node name="Text" parent="Props/Checkpoint/BadgeToken2"]
+text = "2"
+
+[node name="BadgeReader" parent="Props/Checkpoint" unique_id=1910000022 instance=ExtResource("18_badge_reader")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0, -1.3)
+
+[node name="badge_reader_reader" parent="Props/Checkpoint/BadgeReader/Model" index="1"]
+surface_material_override/2 = SubResource("StandardMaterial3D_paint_steel")
+
+[node name="LaneNumber1" type="Label3D" parent="Props/Checkpoint" unique_id=1910000023]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, -1.8, 0.03, -1.1)
+pixel_size = 0.0065
+modulate = Color(0.173, 0.227, 0.306, 1)
+outline_modulate = Color(0.173, 0.227, 0.306, 1)
+text = "1"
+font = ExtResource("30_fredoka")
+font_size = 128
+outline_size = 24
+
+[node name="LaneNumber2" type="Label3D" parent="Props/Checkpoint" unique_id=1910000024]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 1.8, 0.03, -1.1)
+pixel_size = 0.0065
+modulate = Color(0.957, 0.925, 0.847, 1)
+outline_modulate = Color(0.957, 0.925, 0.847, 1)
+text = "2"
+font = ExtResource("30_fredoka")
+font_size = 128
+outline_size = 24
+
+[node name="BadgeCaption0" type="Label3D" parent="Props/Checkpoint" unique_id=1910000025]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, -0.45, 0.456, 0.57)
+pixel_size = 0.0035
+modulate = Color(0.957, 0.925, 0.847, 1)
+outline_modulate = Color(0.957, 0.925, 0.847, 1)
+text = "0"
+font = ExtResource("30_fredoka")
+font_size = 64
+outline_size = 14
+
+[node name="BadgeCaption1" type="Label3D" parent="Props/Checkpoint" unique_id=1910000026]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0.456, 0.57)
+pixel_size = 0.0035
+modulate = Color(0.957, 0.925, 0.847, 1)
+outline_modulate = Color(0.957, 0.925, 0.847, 1)
+text = "1"
+font = ExtResource("30_fredoka")
+font_size = 64
+outline_size = 14
+
+[node name="BadgeCaption2" type="Label3D" parent="Props/Checkpoint" unique_id=1910000027]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0.45, 0.456, 0.57)
+pixel_size = 0.0035
+modulate = Color(0.957, 0.925, 0.847, 1)
+outline_modulate = Color(0.957, 0.925, 0.847, 1)
+text = "2"
+font = ExtResource("30_fredoka")
+font_size = 64
+outline_size = 14
+
+[node name="Obstacle" type="Node3D" parent="Props" unique_id=1910000028]
+
+[node name="FloorSpill" parent="Props/Obstacle" unique_id=1910000029 instance=ExtResource("19_floor_spill")]
+transform = Transform3D(0, 0, 1.5, 0, 1.5, 0, -1.5, 0, 0, -2.4, 0.007, 0.3)
+
+[node name="WetFloorSign" parent="Props/Obstacle" unique_id=1910000030 instance=ExtResource("20_wet_floor_sign")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -2.4, 0, 1.4)
+
+[node name="SecureSide" type="Node3D" parent="Props" unique_id=1910000031]
+
+[node name="Divider" parent="Props/SecureSide" unique_id=1910000032 instance=ExtResource("14_barrier_panel")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1.2, 0, 0, 0, 0, -3.55)
+
+[node name="barrier_panel_body" parent="Props/SecureSide/Divider/Model" index="0"]
+surface_material_override/3 = SubResource("StandardMaterial3D_trim_amber")
+
+[node name="SecurityDoor" parent="Props/SecureSide" unique_id=1910000033 instance=ExtResource("21_security_door")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, -5.07)
+
+[node name="security_door_body" parent="Props/SecureSide/SecurityDoor/Model" index="0"]
+surface_material_override/3 = SubResource("StandardMaterial3D_trim_amber")
+
+[node name="Cabinet1" parent="Props/SecureSide" unique_id=1910000034 instance=ExtResource("22_filing_cabinet")]
+transform = Transform3D(0, 0, 1.5, 0, 1.5, 0, -1.5, 0, 0, -6.4, 0, -4.55)
+
+[node name="filing_cabinet_body" parent="Props/SecureSide/Cabinet1/Model" index="0"]
+surface_material_override/2 = SubResource("StandardMaterial3D_paint_steel")
+surface_material_override/3 = SubResource("StandardMaterial3D_paint_steel_dark")
+
+[node name="filing_cabinet_drawer_1" parent="Props/SecureSide/Cabinet1/Model/filing_cabinet_body" index="0"]
+surface_material_override/0 = SubResource("StandardMaterial3D_paint_steel")
+surface_material_override/2 = SubResource("StandardMaterial3D_paint_steel_dark")
+
+[node name="filing_cabinet_drawer_2" parent="Props/SecureSide/Cabinet1/Model/filing_cabinet_body" index="1"]
+surface_material_override/0 = SubResource("StandardMaterial3D_paint_steel")
+surface_material_override/2 = SubResource("StandardMaterial3D_paint_steel_dark")
+
+[node name="filing_cabinet_drawer_3" parent="Props/SecureSide/Cabinet1/Model/filing_cabinet_body" index="2"]
+surface_material_override/0 = SubResource("StandardMaterial3D_paint_steel")
+surface_material_override/2 = SubResource("StandardMaterial3D_paint_steel_dark")
+
+[node name="Cabinet2" parent="Props/SecureSide" unique_id=1910000035 instance=ExtResource("22_filing_cabinet")]
+transform = Transform3D(0, 0, 1.5, 0, 1.5, 0, -1.5, 0, 0, -6.4, 0, -3.75)
+
+[node name="filing_cabinet_body" parent="Props/SecureSide/Cabinet2/Model" index="0"]
+surface_material_override/2 = SubResource("StandardMaterial3D_paint_steel")
+surface_material_override/3 = SubResource("StandardMaterial3D_paint_steel_dark")
+
+[node name="filing_cabinet_drawer_1" parent="Props/SecureSide/Cabinet2/Model/filing_cabinet_body" index="0"]
+surface_material_override/0 = SubResource("StandardMaterial3D_paint_steel")
+surface_material_override/2 = SubResource("StandardMaterial3D_paint_steel_dark")
+
+[node name="filing_cabinet_drawer_2" parent="Props/SecureSide/Cabinet2/Model/filing_cabinet_body" index="1"]
+surface_material_override/0 = SubResource("StandardMaterial3D_paint_steel")
+surface_material_override/2 = SubResource("StandardMaterial3D_paint_steel_dark")
+
+[node name="filing_cabinet_drawer_3" parent="Props/SecureSide/Cabinet2/Model/filing_cabinet_body" index="2"]
+surface_material_override/0 = SubResource("StandardMaterial3D_paint_steel")
+surface_material_override/2 = SubResource("StandardMaterial3D_paint_steel_dark")
+
+[node name="PlanterLeft" parent="Props/SecureSide" unique_id=1910000036 instance=ExtResource("23_floor_planter")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.3, 0, -4.55)
+
+[node name="PlanterRight" parent="Props/SecureSide" unique_id=1910000037 instance=ExtResource("23_floor_planter")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.3, 0, -4.55)
+
+[node name="Desk" parent="Props/SecureSide" unique_id=1910000038 instance=ExtResource("24_office_desk")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 4.9, 0, -3.6)
+
+[node name="office_desk_body" parent="Props/SecureSide/Desk/Model" index="0"]
+surface_material_override/0 = SubResource("StandardMaterial3D_wood_walnut")
+surface_material_override/3 = SubResource("StandardMaterial3D_paint_steel")
+
+[node name="office_desk_drawer_1" parent="Props/SecureSide/Desk/Model/office_desk_body" index="0"]
+surface_material_override/0 = SubResource("StandardMaterial3D_paint_steel")
+
+[node name="office_desk_drawer_2" parent="Props/SecureSide/Desk/Model/office_desk_body" index="1"]
+surface_material_override/0 = SubResource("StandardMaterial3D_paint_steel")
+
+[node name="office_desk_drawer_3" parent="Props/SecureSide/Desk/Model/office_desk_body" index="2"]
+surface_material_override/0 = SubResource("StandardMaterial3D_paint_steel")
+
+[node name="office_desk_counter" parent="Props/SecureSide/Desk/Model" index="1"]
+surface_material_override/0 = SubResource("StandardMaterial3D_wood_walnut")
+surface_material_override/2 = SubResource("StandardMaterial3D_paint_steel")
+
+[node name="DeskPapers" parent="Props/SecureSide" unique_id=1910000039 instance=ExtResource("25_paper_stack")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 5.45, 0.93, -3.7)
+
+[node name="DeskChair" parent="Props/SecureSide" unique_id=1910000040 instance=ExtResource("26_office_chair")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 4.9, 0, -4.55)
+
+[node name="office_chair_seat" parent="Props/SecureSide/DeskChair/Model/office_chair_base" index="0"]
+surface_material_override/2 = SubResource("StandardMaterial3D_cloth_slate")
+
+[node name="Waiting" type="Node3D" parent="Props" unique_id=1910000041]
+
+[node name="Rug" parent="Props/Waiting" unique_id=1910000042 instance=ExtResource("15_rug")]
+transform = Transform3D(0, 0, 1.5, 0, 1.5, 0, -1.2, 0, 0, 5.35, 0, 1.6)
+
+[node name="rug_body" parent="Props/Waiting/Rug/Model" index="0"]
+surface_material_override/0 = SubResource("StandardMaterial3D_cloth_slate")
+
+[node name="Chair1" parent="Props/Waiting" unique_id=1910000043 instance=ExtResource("27_visitor_chair")]
+transform = Transform3D(0, 0, -1.5, 0, 1.5, 0, 1.5, 0, 0, 6.3, 0, 0.8)
+
+[node name="visitor_chair_body" parent="Props/Waiting/Chair1/Model" index="0"]
+surface_material_override/3 = SubResource("StandardMaterial3D_trim_amber")
+
+[node name="Chair2" parent="Props/Waiting" unique_id=1910000044 instance=ExtResource("27_visitor_chair")]
+transform = Transform3D(0, 0, -1.5, 0, 1.5, 0, 1.5, 0, 0, 6.3, 0, 1.6)
+
+[node name="visitor_chair_body" parent="Props/Waiting/Chair2/Model" index="0"]
+surface_material_override/3 = SubResource("StandardMaterial3D_trim_amber")
+
+[node name="Chair3" parent="Props/Waiting" unique_id=1910000045 instance=ExtResource("27_visitor_chair")]
+transform = Transform3D(0, 0, -1.5, 0, 1.5, 0, 1.5, 0, 0, 6.3, 0, 2.4)
+
+[node name="visitor_chair_body" parent="Props/Waiting/Chair3/Model" index="0"]
+surface_material_override/3 = SubResource("StandardMaterial3D_trim_amber")
+
+[node name="LowTable" parent="Props/Waiting" unique_id=1910000046 instance=ExtResource("16_low_table")]
+transform = Transform3D(0, 0, 1.5, 0, 1.5, 0, -1.5, 0, 0, 4.95, 0, 1.6)
+
+[node name="low_table_body" parent="Props/Waiting/LowTable/Model" index="0"]
+surface_material_override/0 = SubResource("StandardMaterial3D_wood_walnut")
+surface_material_override/2 = SubResource("StandardMaterial3D_kraft_walnut")
+
+[node name="Papers" parent="Props/Waiting" unique_id=1910000047 instance=ExtResource("25_paper_stack")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 4.95, 0.45, 1.6)
+
+[node name="Lamp" parent="Props/Waiting" unique_id=1910000048 instance=ExtResource("28_floor_lamp")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 6.45, 0, -0.45)
+
+[node name="floor_lamp_body" parent="Props/Waiting/Lamp/Model" index="0"]
+surface_material_override/2 = SubResource("StandardMaterial3D_lane_cream")
+
+[node name="Planter" parent="Props/Waiting" unique_id=1910000049 instance=ExtResource("23_floor_planter")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.35, 0, 3.75)
+
+[node name="Arrival" type="Node3D" parent="Props" unique_id=1910000050]
+
+[node name="Lamp" parent="Props/Arrival" unique_id=1910000051 instance=ExtResource("28_floor_lamp")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -6.45, 0, -0.45)
+
+[node name="floor_lamp_body" parent="Props/Arrival/Lamp/Model" index="0"]
+surface_material_override/2 = SubResource("StandardMaterial3D_lane_cream")
+
+[node name="SideTable" parent="Props/Arrival" unique_id=1910000052 instance=ExtResource("29_side_table")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -6.4, 0, 2.95)
+
+[node name="side_table_body" parent="Props/Arrival/SideTable/Model" index="0"]
+surface_material_override/0 = SubResource("StandardMaterial3D_paint_steel")
+
+[node name="Papers" parent="Props/Arrival" unique_id=1910000053 instance=ExtResource("25_paper_stack")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -6.4, 0.6, 2.95)
+
+[node name="Planter" parent="Props/Arrival" unique_id=1910000054 instance=ExtResource("23_floor_planter")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.35, 0, 3.75)
+
 [editable path="RoomShellSecurity"]
 [editable path="LightingCloudy"]
 [editable path="LightingCloudy/WindowBackdrop"]
+[editable path="Props/Checkpoint/ScannerGate1"]
+[editable path="Props/Checkpoint/ScannerGate1/Model"]
+[editable path="Props/Checkpoint/ScannerGate2"]
+[editable path="Props/Checkpoint/ScannerGate2/Model"]
+[editable path="Props/Checkpoint/BarrierL1"]
+[editable path="Props/Checkpoint/BarrierL1/Model"]
+[editable path="Props/Checkpoint/BarrierL2"]
+[editable path="Props/Checkpoint/BarrierL2/Model"]
+[editable path="Props/Checkpoint/BarrierR1"]
+[editable path="Props/Checkpoint/BarrierR1/Model"]
+[editable path="Props/Checkpoint/BarrierR2"]
+[editable path="Props/Checkpoint/BarrierR2/Model"]
+[editable path="Props/Checkpoint/BarrierCentre"]
+[editable path="Props/Checkpoint/BarrierCentre/Model"]
+[editable path="Props/Checkpoint/RailLeft"]
+[editable path="Props/Checkpoint/RailLeft/Model"]
+[editable path="Props/Checkpoint/RailRight"]
+[editable path="Props/Checkpoint/RailRight/Model"]
+[editable path="Props/Checkpoint/Runner1"]
+[editable path="Props/Checkpoint/Runner1/Model"]
+[editable path="Props/Checkpoint/Runner2"]
+[editable path="Props/Checkpoint/Runner2/Model"]
+[editable path="Props/Checkpoint/BadgeTable"]
+[editable path="Props/Checkpoint/BadgeTable/Model"]
+[editable path="Props/Checkpoint/BadgeToken0"]
+[editable path="Props/Checkpoint/BadgeToken1"]
+[editable path="Props/Checkpoint/BadgeToken2"]
+[editable path="Props/Checkpoint/BadgeReader"]
+[editable path="Props/Checkpoint/BadgeReader/Model"]
+[editable path="Props/SecureSide/Divider"]
+[editable path="Props/SecureSide/Divider/Model"]
+[editable path="Props/SecureSide/SecurityDoor"]
+[editable path="Props/SecureSide/SecurityDoor/Model"]
+[editable path="Props/SecureSide/Cabinet1"]
+[editable path="Props/SecureSide/Cabinet1/Model"]
+[editable path="Props/SecureSide/Cabinet2"]
+[editable path="Props/SecureSide/Cabinet2/Model"]
+[editable path="Props/SecureSide/Desk"]
+[editable path="Props/SecureSide/Desk/Model"]
+[editable path="Props/SecureSide/DeskChair"]
+[editable path="Props/SecureSide/DeskChair/Model"]
+[editable path="Props/Waiting/Rug"]
+[editable path="Props/Waiting/Rug/Model"]
+[editable path="Props/Waiting/Chair1"]
+[editable path="Props/Waiting/Chair1/Model"]
+[editable path="Props/Waiting/Chair2"]
+[editable path="Props/Waiting/Chair2/Model"]
+[editable path="Props/Waiting/Chair3"]
+[editable path="Props/Waiting/Chair3/Model"]
+[editable path="Props/Waiting/LowTable"]
+[editable path="Props/Waiting/LowTable/Model"]
+[editable path="Props/Waiting/Lamp"]
+[editable path="Props/Waiting/Lamp/Model"]
+[editable path="Props/Arrival/Lamp"]
+[editable path="Props/Arrival/Lamp/Model"]
+[editable path="Props/Arrival/SideTable"]
+[editable path="Props/Arrival/SideTable/Model"]

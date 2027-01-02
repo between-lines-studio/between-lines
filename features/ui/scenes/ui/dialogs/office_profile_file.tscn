@@ -1,9 +1,64 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene load_steps=10 format=3]
 
 [ext_resource type="Script" path="res://features/ui/scripts/ui/components/office_profile_file.gd" id="1"]
+[ext_resource type="Script" path="res://features/ui/scripts/ui/components/office_label.gd" id="lab"]
+[ext_resource type="Script" path="res://features/ui/scripts/ui/components/office_paper_button.gd" id="but"]
+[ext_resource type="Script" path="res://features/ui/scripts/ui/components/office_torn_tape.gd" id="4"]
+[ext_resource type="PackedScene" path="res://features/ui/scenes/ui/components/office_personnel_record.tscn" id="5"]
+[ext_resource type="PackedScene" path="res://features/ui/scenes/ui/components/office_list_button.tscn" id="6"]
+
+[sub_resource type="StyleBoxFlat" id="card"]
+content_margin_left = 26.0
+content_margin_top = 26.0
+content_margin_right = 26.0
+content_margin_bottom = 26.0
+bg_color = Color(0.9843137, 0.9529412, 0.8627451, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.16862746, 0.11372549, 0.0627451, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+shadow_color = Color(0.101960786, 0.07058824, 0.043137256, 0.42)
+shadow_size = 2
+shadow_offset = Vector2(0, 3)
+
+[sub_resource type="StyleBoxFlat" id="field"]
+content_margin_left = 12.0
+content_margin_top = 8.0
+content_margin_right = 12.0
+content_margin_bottom = 8.0
+bg_color = Color(0.9843137, 0.9529412, 0.8627451, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.16862746, 0.11372549, 0.0627451, 1)
+corner_radius_top_left = 9
+corner_radius_top_right = 9
+corner_radius_bottom_right = 9
+corner_radius_bottom_left = 9
+
+[sub_resource type="StyleBoxFlat" id="ring"]
+draw_center = false
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.9607843, 0.78431374, 0.25882354, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+expand_margin_left = 3.0
+expand_margin_top = 3.0
+expand_margin_right = 3.0
+expand_margin_bottom = 3.0
 
 [node name="OfficeProfileFile" type="Control"]
-visible = false
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -12,3 +67,390 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("1")
+field_focus_ring = SubResource("ring")
+
+[node name="Dim" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.16862746, 0.13333334, 0.09803922, 0.4)
+
+[node name="Memo" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+mouse_filter = 2
+
+[node name="Card" type="PanelContainer" parent="Memo"]
+custom_minimum_size = Vector2(480, 0)
+layout_mode = 0
+theme_override_styles/panel = SubResource("card")
+
+[node name="Views" type="VBoxContainer" parent="Memo/Card"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="File" type="VBoxContainer" parent="Memo/Card/Views"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="Title" type="Label" parent="Memo/Card/Views/File"]
+layout_mode = 2
+text = "PERSONNEL FILE"
+autowrap_mode = 3
+script = ExtResource("lab")
+display_font = true
+base_size = 24
+caps = true
+
+[node name="TitleGap" type="Control" parent="Memo/Card/Views/File"]
+custom_minimum_size = Vector2(0, 16)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="PersonnelRecord" parent="Memo/Card/Views/File" instance=ExtResource("5")]
+layout_mode = 2
+
+[node name="ButtonsGap" type="Control" parent="Memo/Card/Views/File"]
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Buttons" type="HBoxContainer" parent="Memo/Card/Views/File"]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 2
+
+[node name="Close" type="Button" parent="Memo/Card/Views/File/Buttons"]
+custom_minimum_size = Vector2(150, 44)
+layout_mode = 2
+text = "CLOSE"
+script = ExtResource("but")
+action_id = &"close"
+surface = 1
+icon_id = &"close"
+
+[node name="Switch" type="VBoxContainer" parent="Memo/Card/Views"]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="Title" type="Label" parent="Memo/Card/Views/Switch"]
+layout_mode = 2
+text = "WHO'S CLOCKING IN?"
+autowrap_mode = 3
+script = ExtResource("lab")
+display_font = true
+base_size = 24
+caps = true
+
+[node name="TitleGap" type="Control" parent="Memo/Card/Views/Switch"]
+custom_minimum_size = Vector2(0, 8)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Body" type="Label" parent="Memo/Card/Views/Switch"]
+layout_mode = 2
+text = "Pick your profile. Each one keeps its own record."
+autowrap_mode = 3
+script = ExtResource("lab")
+base_size = 16
+
+[node name="BodyGap" type="Control" parent="Memo/Card/Views/Switch"]
+custom_minimum_size = Vector2(0, 16)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Profiles" type="VBoxContainer" parent="Memo/Card/Views/Switch"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="SampleRow1" parent="Memo/Card/Views/Switch/Profiles" instance=ExtResource("6")]
+layout_mode = 2
+
+[node name="SampleRow2" parent="Memo/Card/Views/Switch/Profiles" instance=ExtResource("6")]
+layout_mode = 2
+
+[node name="ProfileScroll" type="ScrollContainer" parent="Memo/Card/Views/Switch"]
+visible = false
+layout_mode = 2
+focus_mode = 0
+follow_focus = true
+horizontal_scroll_mode = 0
+
+[node name="Margin" type="MarginContainer" parent="Memo/Card/Views/Switch/ProfileScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_right = 16
+
+[node name="Rows" type="VBoxContainer" parent="Memo/Card/Views/Switch/ProfileScroll/Margin"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="ProfilesGap" type="Control" parent="Memo/Card/Views/Switch"]
+custom_minimum_size = Vector2(0, 8)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="NewProfile" type="Button" parent="Memo/Card/Views/Switch"]
+custom_minimum_size = Vector2(150, 44)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "NEW PROFILE"
+script = ExtResource("but")
+action_id = &"new_profile"
+surface = 1
+icon_id = &"plus"
+
+[node name="ButtonsGap" type="Control" parent="Memo/Card/Views/Switch"]
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Buttons" type="HBoxContainer" parent="Memo/Card/Views/Switch"]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 2
+
+[node name="OpenFolder" type="Button" parent="Memo/Card/Views/Switch/Buttons"]
+custom_minimum_size = Vector2(150, 44)
+layout_mode = 2
+text = "OPEN PROFILE FOLDER"
+script = ExtResource("but")
+action_id = &"open_folder"
+surface = 1
+icon_id = &"folder"
+
+[node name="Back" type="Button" parent="Memo/Card/Views/Switch/Buttons"]
+custom_minimum_size = Vector2(150, 44)
+layout_mode = 2
+text = "BACK"
+script = ExtResource("but")
+action_id = &"back"
+surface = 1
+icon_id = &"back"
+
+[node name="Code" type="VBoxContainer" parent="Memo/Card/Views"]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="Title" type="Label" parent="Memo/Card/Views/Code"]
+layout_mode = 2
+text = "CLOCK IN"
+autowrap_mode = 3
+script = ExtResource("lab")
+display_font = true
+base_size = 24
+caps = true
+
+[node name="TitleGap" type="Control" parent="Memo/Card/Views/Code"]
+custom_minimum_size = Vector2(0, 8)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Body" type="Label" parent="Memo/Card/Views/Code"]
+layout_mode = 2
+text = "Type your participant code if you have one: 2 to 8 letters or numbers, like E01."
+autowrap_mode = 3
+script = ExtResource("lab")
+base_size = 16
+
+[node name="BodyGap" type="Control" parent="Memo/Card/Views/Code"]
+custom_minimum_size = Vector2(0, 16)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="CodeField" type="LineEdit" parent="Memo/Card/Views/Code"]
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+tooltip_text = "Participant code"
+theme_override_colors/font_color = Color(0.16862746, 0.11372549, 0.0627451, 1)
+theme_override_colors/font_placeholder_color = Color(0.54117647, 0.35294118, 0.20392157, 1)
+theme_override_colors/caret_color = Color(0.16862746, 0.11372549, 0.0627451, 1)
+theme_override_styles/normal = SubResource("field")
+theme_override_styles/read_only = SubResource("field")
+theme_override_styles/focus = SubResource("ring")
+placeholder_text = "E01"
+keep_editing_on_text_submit = true
+caret_blink = true
+
+[node name="FieldGap" type="Control" parent="Memo/Card/Views/Code"]
+custom_minimum_size = Vector2(0, 8)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="CodeMessage" type="Label" parent="Memo/Card/Views/Code"]
+layout_mode = 2
+visible = false
+text = "Codes are 2 to 8 letters or numbers, like E01."
+autowrap_mode = 3
+script = ExtResource("lab")
+base_size = 14
+
+[node name="MessageGap" type="Control" parent="Memo/Card/Views/Code"]
+custom_minimum_size = Vector2(0, 8)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="NoCode" type="Button" parent="Memo/Card/Views/Code"]
+custom_minimum_size = Vector2(150, 44)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "NO CODE, JUST PLAY"
+script = ExtResource("but")
+action_id = &"no_code"
+surface = 1
+icon_id = &"forward"
+
+[node name="ButtonsGap" type="Control" parent="Memo/Card/Views/Code"]
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Buttons" type="HBoxContainer" parent="Memo/Card/Views/Code"]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 2
+
+[node name="Back" type="Button" parent="Memo/Card/Views/Code/Buttons"]
+custom_minimum_size = Vector2(150, 44)
+layout_mode = 2
+text = "BACK"
+script = ExtResource("but")
+action_id = &"back"
+surface = 1
+icon_id = &"back"
+
+[node name="ClockIn" type="Button" parent="Memo/Card/Views/Code/Buttons"]
+custom_minimum_size = Vector2(150, 44)
+layout_mode = 2
+text = "CLOCK IN"
+script = ExtResource("but")
+action_id = &"clock_in"
+primary = true
+surface = 1
+icon_id = &"check"
+
+[node name="ConfirmCode" type="VBoxContainer" parent="Memo/Card/Views"]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="Title" type="Label" parent="Memo/Card/Views/ConfirmCode"]
+layout_mode = 2
+text = "NEW PROFILE?"
+autowrap_mode = 3
+script = ExtResource("lab")
+display_font = true
+base_size = 24
+caps = true
+
+[node name="TitleGap" type="Control" parent="Memo/Card/Views/ConfirmCode"]
+custom_minimum_size = Vector2(0, 8)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Body" type="Label" parent="Memo/Card/Views/ConfirmCode"]
+layout_mode = 2
+text = "No file for E07 yet. Start a new profile?"
+autowrap_mode = 3
+script = ExtResource("lab")
+base_size = 16
+
+[node name="ButtonsGap" type="Control" parent="Memo/Card/Views/ConfirmCode"]
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Buttons" type="HBoxContainer" parent="Memo/Card/Views/ConfirmCode"]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 2
+
+[node name="CheckCode" type="Button" parent="Memo/Card/Views/ConfirmCode/Buttons"]
+custom_minimum_size = Vector2(150, 44)
+layout_mode = 2
+text = "CHECK CODE"
+script = ExtResource("but")
+action_id = &"back"
+surface = 1
+icon_id = &"back"
+
+[node name="StartProfile" type="Button" parent="Memo/Card/Views/ConfirmCode/Buttons"]
+custom_minimum_size = Vector2(150, 44)
+layout_mode = 2
+text = "START PROFILE"
+script = ExtResource("but")
+action_id = &"start_profile"
+primary = true
+surface = 1
+icon_id = &"plus"
+
+[node name="Language" type="VBoxContainer" parent="Memo/Card/Views"]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="Title" type="Label" parent="Memo/Card/Views/Language"]
+layout_mode = 2
+text = "PICK YOUR LANGUAGE"
+autowrap_mode = 3
+script = ExtResource("lab")
+display_font = true
+base_size = 24
+caps = true
+
+[node name="TitleGap" type="Control" parent="Memo/Card/Views/Language"]
+custom_minimum_size = Vector2(0, 8)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Body" type="Label" parent="Memo/Card/Views/Language"]
+layout_mode = 2
+text = "You'll keep this language for this profile. Every floor shows its code in it."
+autowrap_mode = 3
+script = ExtResource("lab")
+base_size = 16
+
+[node name="BodyGap" type="Control" parent="Memo/Card/Views/Language"]
+custom_minimum_size = Vector2(0, 16)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Languages" type="VBoxContainer" parent="Memo/Card/Views/Language"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="ButtonsGap" type="Control" parent="Memo/Card/Views/Language"]
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Buttons" type="HBoxContainer" parent="Memo/Card/Views/Language"]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 2
+
+[node name="Back" type="Button" parent="Memo/Card/Views/Language/Buttons"]
+custom_minimum_size = Vector2(150, 44)
+layout_mode = 2
+text = "BACK"
+script = ExtResource("but")
+action_id = &"back"
+surface = 1
+icon_id = &"back"
+
+[node name="Tape" type="Control" parent="Memo"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 96.0
+offset_bottom = 24.0
+rotation = 0.05235988
+pivot_offset = Vector2(48, 12)
+mouse_filter = 2
+script = ExtResource("4")
+tape_seed = 9203

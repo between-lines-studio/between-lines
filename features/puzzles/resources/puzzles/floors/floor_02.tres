@@ -9,10 +9,8 @@
 [sub_resource type="Resource" id="Challenge_1"]
 script = ExtResource("2_challenge")
 mode = "Act"
-instruction = "Set the counter to two, then update it to five. Run and check which value remains."
-expected = {
-"guests": 5
-}
+instruction = "Tap E at the guest monitor twice and press Enter to confirm 2, then tap three more times and press Enter to confirm 5. Run and check which value remains."
+expected = {"guests":5}
 
 [sub_resource type="Resource" id="Challenge_2"]
 script = ExtResource("2_challenge")

@@ -78,6 +78,7 @@ static func build_from_assignment_lines(
 	var targets: Array[PredictionTarget] = []
 	var steps: Array[TraceExecutionStep] = []
 	var counts_by_key: Dictionary = {}
+	var values_so_far: Dictionary = {}
 	var raw_lines := snippet_text.split("\n")
 
 	for line_idx in raw_lines.size():
@@ -85,6 +86,12 @@ static func build_from_assignment_lines(
 		if parsed.is_empty():
 			continue
 		var var_name := String(parsed["name"])
+		if bool(parsed.get("is_expression", false)):
+			var evaluated: Variant = _evaluate(String(parsed["value"]), values_so_far)
+			if evaluated != null:
+				parsed["value"] = evaluated
+				parsed["type_hint"] = _type_hint_of(evaluated)
+		values_so_far[var_name] = parsed["value"]
 		var key := StringName(var_name)
 		if not concept_keys_to_object_ids.has(key):
 			continue
@@ -157,6 +164,7 @@ static func _parse_simple_assignment(raw_line: String) -> Dictionary:
 
 	var type_hint := "String"
 	var parsed_val: Variant = rhs
+	var is_expression := false
 	if rhs.is_valid_int():
 		type_hint = "int"
 		parsed_val = int(rhs)
@@ -166,7 +174,33 @@ static func _parse_simple_assignment(raw_line: String) -> Dictionary:
 	elif rhs.to_lower() == "true" or rhs.to_lower() == "false":
 		type_hint = "bool"
 		parsed_val = rhs.to_lower() == "true"
-	else:
+	elif rhs.begins_with('"') or rhs.begins_with("'"):
 		parsed_val = rhs.trim_prefix('"').trim_suffix('"').trim_prefix("'").trim_suffix("'")
+	else:
+		is_expression = true
 
-	return {"name": lhs, "value": parsed_val, "type_hint": type_hint}
+	return {
+		"name": lhs, "value": parsed_val, "type_hint": type_hint, "is_expression": is_expression
+	}
+
+
+## Evaluates an expression line such as `stock + 2` with the values set by earlier lines;
+## null when it uses a name not set yet or is not plain arithmetic or logic.
+static func _evaluate(source: String, values: Dictionary) -> Variant:
+	var text := source.replace("True", "true").replace("False", "false")
+	var expression := Expression.new()
+	if expression.parse(text, PackedStringArray(values.keys())) != OK:
+		return null
+	var result: Variant = expression.execute(values.values(), null, false, true)
+	return null if expression.has_execute_failed() else result
+
+
+static func _type_hint_of(value: Variant) -> String:
+	match typeof(value):
+		TYPE_INT:
+			return "int"
+		TYPE_FLOAT:
+			return "float"
+		TYPE_BOOL:
+			return "bool"
+	return "String"

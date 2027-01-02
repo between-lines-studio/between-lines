@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://cjmyuhwg3x14h"]
+
+[ext_resource type="PackedScene" uid="uid://b8i8ook8ge88q" path="res://features/world/assets/objects/staple_bin_rack.glb" id="1_staple_bin_rack"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_staple_bin_rack"]
+size = Vector3(0.78, 0.95, 0.32)
+
+[node name="StapleBinRack" type="Node3D" unique_id=1950700301]
+
+[node name="Model" parent="." unique_id=1950700302 instance=ExtResource("1_staple_bin_rack")]
+
+[node name="Body" type="StaticBody3D" parent="." unique_id=1950700303]
+
+[node name="Collision" type="CollisionShape3D" parent="Body" unique_id=1950700304]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.475, 0)
+shape = SubResource("BoxShape3D_staple_bin_rack")

@@ -234,7 +234,13 @@ func _check_listings(hud: Node, snippet: Node) -> void:
 			_check(snippet.active_line == 1, "Reset on change")
 			_check(hud.get_node("%Memo").is_visible_in_tree(), "Memo on entry")
 			_check(hud.get_node("%Objective").text == data.objective, "Task objective")
-			_check(hud.get_node("%Instruction").text == data.instruction, "Memo text")
+			var memo_text: String = hud.get_node("%Instruction").text
+			var pip_request := String(data.get("pip_request", ""))
+			_check(memo_text.ends_with(data.instruction), "Memo text")
+			_check(
+				pip_request.is_empty() or memo_text.contains(pip_request),
+				"Memo shows Pip's request"
+			)
 			_check(_source(snippet) == data.code, "Source at level %d %s" % [level, language])
 			if level <= 4:
 				_check(snippet.line_count() == 1, "One line per beginner task")

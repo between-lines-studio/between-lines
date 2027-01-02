@@ -8,12 +8,17 @@ extends Node3D
 
 signal sidebar_visibility_changed(is_open: bool)
 
+const CHALLENGE_LOADER = preload("res://features/puzzles/scripts/puzzles/challenge_loader.gd")
 const LEVEL_MAP_SCENE_PATH := "res://features/ui/scenes/ui/menus/level_map.tscn"
 const RUN_CONSOLE_OBJECT_ID := &"run_console"
 const ROOM_ZOOM_MAX_DISTANCE := 21.4
 
 var floor_number: int = 1
-var challenge_number: int = 1
+## The challenge being played: C1 first, then the next one after each correct RUN.
+var challenge_number: int = 1:
+	set(value):
+		challenge_number = value
+		_concept_actions.challenge_id = value
 var language_id: String = "python"
 
 var _binder: WorldFloorInteractableBinder = WorldFloorInteractableBinder.new()
@@ -92,6 +97,7 @@ func _ready() -> void:
 	FloorHudSetup.ensure_run_console(_floor_root, RUN_CONSOLE_OBJECT_ID)
 	_bind_floor_interactables()
 	_player = FloorHudSetup.resolve_or_spawn_player(_floor_root)
+	_concept_actions._player_node = _player
 	if _player != null:
 		_player_initial_position = _player.global_position
 		_player_initial_rotation = _player.rotation
@@ -187,6 +193,18 @@ func activate_run_console() -> bool:
 	return _trace_flow.activate_run_console(self)
 
 
+func check_run(number: int) -> Dictionary:
+	var challenge := CHALLENGE_LOADER.load_challenge(floor_number, number, language_id)
+	var expected: Dictionary = challenge.get("expected", {})
+	var result := RunCheck.compare(expected, RoomCodeValues.read(_concept_actions, number))
+	# Multiplying means equal groups, so the right total in uneven groups is still wrong.
+	var groups := RoomPropStock.unequal_groups(_concept_actions)
+	if not groups.is_empty():
+		result["passed"] = false
+		result["groups"] = groups
+	return result
+
+
 func is_sidebar_open() -> bool:
 	return _sidebar_open
 
@@ -231,8 +249,10 @@ func _setup_prediction_overlays() -> void:
 	_overlays.counter_value_confirmed.connect(_on_counter_input_confirmed)
 	_overlays.counter_value_cleared.connect(_on_counter_input_cleared)
 	_overlays.counter_input_closed.connect(_restore_gameplay_input)
+	_overlays.section_chosen.connect(_on_section_chosen)
 	_overlays.result_modal_retry.connect(func() -> void: _trace_flow.reset_for_retry(self))
 	_overlays.result_modal_quit.connect(_on_result_modal_quit)
+	_overlays.result_modal_next.connect(_on_result_modal_next)
 
 
 func _sync_sidebar_state(is_open: bool) -> void:
@@ -305,14 +325,37 @@ func _on_counter_input_confirmed(object_id: StringName, raw_value: String) -> vo
 	var parsed: Variant = PredictionExecutionBridge.parse_predicted_value(raw_value, "int")
 	if typeof(parsed) == TYPE_INT and _concept_actions.set_counter_value(object_id, int(parsed)):
 		_last_counter_input_by_id[object_id] = str(int(parsed))
+		FloorInputHandler.mark_acting(self)
+		var is_chair := (
+			_concept_actions.get_prop_role(object_id) == RoomConceptActions.PropRole.COUNTABLE
+		)
 		FloorPredictionSync.record_sequential_prediction(
-			_prediction_session, _expected_steps, object_id, int(parsed)
+			_prediction_session,
+			_expected_steps,
+			&"group_chairs" if is_chair else object_id,
+			int(parsed)
+		)
+
+
+func _on_count_confirmed(object_id: StringName) -> void:
+	var count := TokenAndTrayActions.confirm_count(_concept_actions, object_id)
+	if not _prediction_session.is_locked():
+		FloorPredictionSync.record_sequential_prediction(
+			_prediction_session,
+			_expected_steps,
+			RoomCodeValues.line_object_id(_concept_actions, object_id),
+			count
 		)
 
 
 func _on_counter_input_cleared(object_id: StringName) -> void:
 	_last_counter_input_by_id.erase(object_id)
 	_concept_actions.set_counter_value(object_id, 0)
+
+
+func _on_section_chosen(section_id: StringName) -> void:
+	_restore_gameplay_input()
+	_concept_actions.use_object(section_id)
 
 
 func _restore_gameplay_input() -> void:
@@ -326,3 +369,29 @@ func _restore_gameplay_input() -> void:
 
 func _on_result_modal_quit() -> void:
 	get_tree().change_scene_to_file(LEVEL_MAP_SCENE_PATH)
+
+
+func current_challenge() -> Dictionary:
+	return CHALLENGE_LOADER.load_challenge(floor_number, challenge_number, language_id)
+
+
+func has_next_challenge() -> bool:
+	return not (
+		CHALLENGE_LOADER.load_challenge(floor_number, challenge_number + 1, language_id).is_empty()
+	)
+
+
+func _on_result_modal_next() -> void:
+	if not has_next_challenge():
+		var ending := String(current_challenge().get("ending", ""))
+		if ending.is_empty():
+			_on_result_modal_quit()
+		else:
+			_overlays.show_ending.call_deferred(ending)
+		return
+	challenge_number += 1
+	if bool(_floor_root.get(&"keep_room_between_challenges")):
+		RoomRetrace.keep_as_start(_concept_actions)
+	if _memo_panel != null and _memo_panel.has_method(&"load_challenge"):
+		_memo_panel.call(&"load_challenge", floor_number, challenge_number, language_id)
+	_trace_flow.reset_for_retry(self)

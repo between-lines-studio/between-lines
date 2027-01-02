@@ -72,7 +72,12 @@ func _display(data: Dictionary, language: String) -> void:
 	%Concept.text = data.concept.trim_suffix(".")
 	set_steps([])
 	_objective = data.objective
-	_instruction = data.instruction
+	var pip_request := String(data.get("pip_request", ""))
+	_instruction = (
+		'Pip: "%s"\n\n%s' % [pip_request, data.instruction]
+		if not pip_request.is_empty()
+		else String(data.instruction)
+	)
 	_show_note(&"Intro")
 	%Snippet.show_code(data.code, language)
 	_build_phases(data.mode)

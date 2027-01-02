@@ -1,3 +1,4 @@
+@tool
 class_name OfficeProfileChip
 extends OfficePaperButton
 
@@ -107,3 +108,37 @@ func _fit_width() -> void:
 	var text_width := font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x
 	var margins := content_margins()
 	custom_minimum_size.x = clampf(ceilf(text_width + margins.x + margins.y), MIN_WIDTH, MAX_WIDTH)
+
+
+## "E01 · PYTHON", or CLOCK IN with nobody clocked in.
+static func caption_for(profile: PlayerProfile) -> String:
+	return "CLOCK IN" if profile == null else OfficeProfileDropDown.profile_caption(profile)
+
+
+static func mode_for(profile: PlayerProfile, profile_count: int) -> Mode:
+	if profile != null:
+		return Mode.CLOCKED_IN
+	return Mode.CLOCK_IN if profile_count > 0 else Mode.FIRST_PROFILE
+
+
+static func accessible_name_for(profile: PlayerProfile) -> String:
+	if profile == null:
+		return "Clock in: pick or make a profile."
+	return (
+		"Profile: %s, %s. Open the profile list."
+		% [profile.display_code(), profile.language_name()]
+	)
+
+
+## Stands in for the drop-down's on-shift card.
+static func description_for(profile: PlayerProfile) -> String:
+	if profile == null:
+		return "Nobody is clocked in."
+	return (
+		"On shift: %s, %s. %s."
+		% [
+			profile.display_code(),
+			profile.language_name(),
+			OfficeProfileDropDown.record_line(profile),
+		]
+	)

@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://x4w5ybg0yuaj"]
+
+[ext_resource type="PackedScene" uid="uid://catdglnyahvuq" path="res://features/world/assets/objects/barrier_panel.glb" id="1_barpn"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_barrier_panel"]
+size = Vector3(1.9, 1.1, 0.12)
+
+[node name="BarrierPanel" type="Node3D" unique_id=1914202621]
+
+[node name="Model" parent="." unique_id=1914202622 instance=ExtResource("1_barpn")]
+
+[node name="Body" type="StaticBody3D" parent="." unique_id=1914202623]
+
+[node name="Collision" type="CollisionShape3D" parent="Body" unique_id=1914202624]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0)
+shape = SubResource("BoxShape3D_barrier_panel")

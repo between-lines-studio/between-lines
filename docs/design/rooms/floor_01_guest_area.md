@@ -4,353 +4,501 @@
 | --- | --- |
 | Scene | `features/gameplay/scenes/levels/floor_01_guest_area.tscn` |
 | Room shell and lighting | `room_shell_lounge.tscn` (`RoomShellLounge`), `lighting_golden.tscn` (`LightingGolden`), `PreviewCamera` |
-| Floor manager | the Director (`director.tscn`, node `Director` at the floor root, scale 1.8) stands behind the reception counter at (1.5, 0, -3.3), right of the staff chair, facing the camera. He has no collision and no part in the challenges |
-| Player | the Operations Manager (`operations_manager.tscn`, node `OperationsManager` at the floor root) starts at the lift landing (-6.2, 0, 0.5), scale 1.34, `walk_speed` 1.55 and `collide_with_world` on, the same as floor 2, so the shell walls, the lounge planters and the props stop it |
-| Coworker | Pip (`pip.tscn`, node `Pip` at the floor root) waits on the open floor between the counter and the lounge rug at (1.9, 0, 2.2), scale 1.34 like the player, facing the camera with the scene's small 0.1 m stroll. No collision and no part in the challenges |
 | Theme | `features/world/resources/office/themes/floor_01_guest_area.tres` (walls cream #e8ddc8, tiles warm terracotta, trim sage #789278) |
 | Concept | Variables and assignment |
-| Status | Approved and built. Revision 3 added a physical spot for every challenge step: three empty drop trays and a lettered token supply on a table in front of the counter. Revision 4 (after the revision-3 review) adds a letter to each tray, gives the C2, C4 and C1 drop positions, and removes the staff-side forms. Revision 5 gives each token kind its own recognisable model in place of `number_token`: a standing paper-doll guest figure (`guest_token`), a flat ID badge (`badge_token`) and a flat round "hello" visitor sticker (`visitor_token`). Revision 6 (the user's choice) makes the visitor sticker a speech bubble printed "HI", and moves the sticker column to local x 0.355. The set-dresser rebuilds from revision 6 |
-| Test | `features/world/tests/unit/objects/test_floor_01_props.gd` |
+| Status | **Revision 14: Built** (2026-12-27), with the straight hand-out counter amendment and the fix round (welcome mat moved off the spawn point, plant tables centred on RUN). The Director was removed from the floor by the user (2026-12-27); Pip hosts alone. Revisions 10-13 are built. Of revision 13's five models, `refreshment_station`, `guest_armchair`, `coat_stand` and `brochure_stand` are placed on floor 1; `welcome_sign` is not (the welcome mat replaced it in revision 14) |
+| Revision 14 | The user: "remove the director cubicle since its a guest area. also add more furnitures since the cubicle is gone, you can change the position of registration counter and the trays in floor 1". The cubicle goes; the Director stands in the back right beside a new ByteWorks showcase (a tower model and a bookcase). It also folds in the room-critic's required fixes on the revision 13 build (R2, R3, R6, R10 scored 3): a "WELCOME" entrance mat replaces the unreadable A-frame, two lamps frame the registration station, the lounge rug's cream border is toned down, the cloakroom gets a mat and one shared axis, and two plant tables fill the empty front. The registration station, hand-out counter, trays and supplies **stay where they are** (see Decisions). No interactive node changes name, path, position or behaviour |
+| Floor manager | **none since revision 14:** the user removed the Director from the floor (2026-12-27). Pip hosts the guest area alone; the Director's lines in the challenge guide moved to Pip |
+| Player | the Operations Manager (`operations_manager.tscn`, node `OperationsManager` at the floor root) starts at the lift landing (-6.2, 0, 0.5), just left of the welcome mat; scale 1.34, `walk_speed` 1.85, `walk_animation_speed` 2.45, `collide_with_world` on, so the shell walls, the planters and the props stop it |
+| Coworker | Pip (`pip.tscn`, node `Pip` at the floor root) hosts the guest area: gives the floor's requests and checks each RUN. Stands just right of the RUN console at (0.72, 0, 3.4), scale 1.34, with the scene's small 0.1 m stroll, no collision and no part in the challenges. **No receptionist:** guests sign themselves in; Ana works on floor 2 |
+| Test | `features/world/tests/unit/objects/test_floor_01_props.gd` (counts, positions, labels, prompts, the lift gap, chair facings and visibility, collision bounds and overlaps; run by hand) and `features/world/tests/unit/test_room_concept_actions.gd` (the interactions) |
+
+### Revision history
+
+| Revision | What it did | State |
+| --- | --- | --- |
+| 1-8 | first layouts, token kinds, tray letters, registration screen (see git history of this file) | superseded |
+| 9 | registration at the lift; the hand-out counter joins it in an L; trolley across the left lift door (0.82 m left at the right door) | built |
+| 10 | the screen itself does the C1 check; a badge stand and a sign-in sheet replace the trays | built |
+| 11 | one endless `BadgeToken` and one endless `VisitorToken` replace the six loose pieces; placed pieces fill the three drop spots, then stack three deep | built |
+| 12 | one chair shows at the start and the player sets out up to eight; the rug is 1.18 times deeper | built |
+| 13 | guest-area dressing: refreshment station, welcome sign, cloakroom, low table, second lounge lamp; the counted chairs become cushioned `guest_armchair`s | built; critic average 3.5 |
+| 14 | this spec: cubicle removed, Director standing, showcase, critic fixes | built |
+| 14 amendment | the hand-out counter turns to run side to side, in one straight run with the station | built |
+
+## Revision 14 amendment: straight hand-out counter (Approved)
+
+**The user (2026-12-27):** "fix the office desk on floor 1, its hard to pick up and put items since they are position vertically". The hand-out counter (`Reception/OfficeDesk`) ran front to back, so the badge stand, badges, sign-in sheet and stickers stood in a line going away from the camera: the stand could not be picked from the pocket at all, and each piece was reached from the side, often through its neighbour.
+
+**The change.** The hand-out counter turns to 0° and joins the station's right end in one straight run facing the camera, 4.8 m long. The run moves 1.35 m left so its right end keeps a 1.5 m route to the lounge. On the counter, the four pieces stand **side by side** along its front, left to right: badges, badge stand, sign-in sheet, stickers (fix round 2 swapped the first two; see below). Each has its own floor-owned selection panel across its own stretch of the counter front, so the player reaches every piece face-on from the front, and nothing stands in front of anything else.
+
+**Why side by side, not each supply in front of its holder:** with the supply in front, a player holding a badge and facing the stand faces the supply first, which is the same problem in a shorter line. Side by side, each piece owns its own stretch of the counter front. Each holder still has its supply right beside it.
+
+**This supersedes**, for these groups only, the Layout rows, the walkthrough positions and "How things are selected" below. It also overrides the fix round's move of `LampLeft`: both registration lamps move with the station.
+
+| Group (world origin) | Piece | Local position | World centre | Turn | Notes |
+| --- | --- | --- | --- | --- | --- |
+| `Register` (**-4.5**, 0, -0.95), was (-3.15, 0, -0.95) | `RegistrationDesk` | (0, 0, 0) | x -5.7 to -3.3, z -1.37 to -0.53 | 0° | unchanged inside the group |
+| | `GuestCounter` | (0.2, 0.6, 0) | (-4.2, 0.90, -0.95) | 0° | its front panel now spans x -5.7 to -3.525 |
+| | `NumericCounter` | (0.5, 0.856, 0.044) | (-3.75, 1.284, -0.884) | 0° | |
+| `Reception` (**-2.1**, 0, -0.95), was (-1.53, 0, -0.17) | `OfficeDesk` | (0, 0, 0) | x -3.3 to -0.9, z -1.37 to -0.53; meets the station flush at x -3.3 | **0°** (was -90°) | sage end on the left, against the station; faces +Z |
+| | `BadgeTray` | (**-0.265**, 0.602, **0**) (fix round 2; was -0.535) | (-2.4975, 0.903, -0.95) | 0° | right of the badges, beside the sheet. Was (0, 0.602, -0.62) before the amendment |
+| | `VisitorTray` | (**0.265**, 0.60, **0**) | (-1.7025, 0.90, -0.95) | 0° | was (0, 0.60, 0.20) |
+| `TokenSupply` (**-2.1**, 0, -0.95), was (-1.53, 0, -0.17) | `BadgeToken` | (**-0.665**, **0.602**, **0**) (fix round 2; was -0.135, 0.60) | (-3.0975, 0.903, -0.95) | 0° | endless; at the counter's left end, on the sage inlay (hence y 0.602). Was (0, 0.60, -0.285) before the amendment |
+| | `VisitorToken` | (**0.665**, 0.60, **0**) | (-1.1025, 0.90, -0.95) | 0° | endless; right of the sheet, at the run's right end. Was (0, 0.60, 0.50) |
+| `RegisterLamps` (**-4.5**, 0, -1.7), was (-3.15, 0, -1.7) | `LampLeft`, `LampRight` | (-0.9, 0, 0), (0.9, 0, 0) (fix round 3 restored -0.9; fix round 2 had -0.7) | (-5.85, 0, -1.7) and (-3.15, 0, -1.7) | 0° | frame the station symmetrically about x -4.5; the right lamp stands behind the joint of the two desks |
+
+Native footprints on the counter top (1.60 wide, x ±0.80), after fix round 2: badge -0.73 to -0.60, stand -0.505 to -0.025, sheet 0.025 to 0.505, sticker 0.596 to 0.735 (its tail reaches 0.586). The gaps are 0.095, 0.05 and 0.081, so no piece's bounds touch another's. The drop spots (`DropSpot1`-`3` in the holder scenes), the endless supplies, the count plates, the prompts and `interactive_objects` do not change.
+
+**Selection panels.** Replace the side panels (`LeftCollision`, `RightCollision`) under each piece's floor-owned `Body` with one `FrontCollision`. The four panels sit just in front of the counter's front face (native z 0.28), below its top, and split the front into four stretches with 0.01 gaps. All values are local to the piece, in the group's native units:
+
+| Piece | `Body` child | Position | Box size | Front stretch (counter-local x) | Placed width |
+| --- | --- | --- | --- | --- | --- |
+| `BadgeToken` | `FrontCollision` | (0, -0.32, 0.29) | 0.26 × 0.5 × 0.02 | -0.795 to -0.535 (world x -3.2925 to -2.9025) | 0.39 m |
+| `BadgeTray` | `FrontCollision` | (0, -0.32, 0.29) | 0.52 × 0.5 × 0.02 | -0.525 to -0.005 (world x -2.8875 to -2.1075) | 0.78 m |
+| `VisitorTray` | `FrontCollision` | (0, -0.32, 0.29) | 0.52 × 0.5 × 0.02 | 0.005 to 0.525 | 0.78 m |
+| `VisitorToken` | `FrontCollision` and `EndCollision` | (0, -0.32, 0.29) and (0.145, -0.32, 0) | 0.26 × 0.5 × 0.02 and 0.02 × 0.5 × 0.56 | 0.535 to 0.795, plus the run's right end | 0.39 m, plus 0.84 m on the end |
+
+Two new box shapes replace `BoxShape3D_tray_side` and `BoxShape3D_supply_side`: 0.52 × 0.5 × 0.02 and 0.26 × 0.5 × 0.02, plus the end box. The monitor's own front panel ends at x -3.525 and the counter's first panel (the badge supply's) starts at -3.2925. Each piece keeps the panel it had, so the shapes do not change; only the pieces' positions do.
+
+**Selection estimate**, in m² of floor from which each piece can be picked (8 facing directions; estimated from panel widths and a reach of about 0.6 m in front of the counter, not yet measured):
+
+| Piece | Before (r10-r14) | Amendment, from the front | From behind the counter (floor-checker, nearest-piece fallback; harmless) |
+| --- | --- | --- | --- |
+| Registration screen | x -4.2 to -2.3 along the front | about 1.2 (2.18 m of front) | - |
+| `BadgeTray` (stand) | 0 from the pocket; 0.62 from the east, 0.83 from behind | about 0.55 | about 0.40 |
+| `BadgeToken` | 0.29 from the pocket, 0 to 1.03 from the east | about 0.30 | about 0.01 |
+| `VisitorTray` (sheet) | 0.77 from the pocket, 0.75 from the east | about 0.55 | about 1.16 |
+| `VisitorToken` | 0.05 to 1.36, depending on side | about 0.30, plus about 0.45 from the run's right end | about 0.82 |
+
+Every piece is now reached face-on from the one place the player already works, the front of the run. The narrowest targets are the two supplies (0.39 m of front each, about the player's width). If the floor-checker finds them fiddly, widen them by shortening the holders' panels; the holder bounds allow down to 0.50.
+
+**Count and routes.**
+
+| Check | Result |
+| --- | --- |
+| Count in view | the count module is at (-3.75, 1.28, -0.88), just left of the badges, which now start the counter, and still faces +Z. From the chairs it is 1.35 m further left, so it stays under the open task panel as before |
+| Lift landing | the run's left end (x -5.7) is behind the landing (z -0.53 and back). The trolley (z 0.98) to the run's front leaves 1.51 m at x -5.7 to -5.18; the snake planter is 0.72 m away |
+| Route to the lounge | the run's right end (x -0.9) to chair spot 1 (x 0.62): 1.52 m; to `FloorLamp2` (x 0.665): 1.565 m |
+| Route past RUN | the run's front (z -0.53) to RUN (z 2.58): 3.1 m. The fix round's `FrontPlants` (tables at x -3.5 and 2.5, z 2.9) are unaffected |
+| Behind the run | the strip to the cloakroom mat (z -2.42) is open apart from the two lamps; `LampLeft` (x -6.135 to -5.565) and `LampRight` (x -3.435 to -2.865) stand 0.045 m behind the desks (fix round 3) |
+| Welcome mat | flat, in front of the run; the fix round's move off the spawn point does not touch the run |
+| Overlaps | the two desks meet flush at x -3.3, like the old L at x -1.95; the new panels touch only their own desk front, which `ALLOWED_OVERLAPS` already allows (`Reception/OfficeDesk+...`) |
+
+**Props test changes** (`test_floor_01_props.gd` `POSITIONS`):
+
+| Path | Old | New |
+| --- | --- | --- |
+| `Props/Register/GuestCounter` | (-2.85, 0.90, -0.95) | (-4.2, 0.90, -0.95) |
+| `Props/Register/NumericCounter` | (-2.40, 1.284, -0.884) | (-3.75, 1.284, -0.884) |
+| `Props/Reception/BadgeTray` | (-1.530, 0.903, -1.1000) | (-2.4975, 0.903, -0.95) (fix round 2; the amendment had -2.9025) |
+| `Props/Reception/VisitorTray` | (-1.530, 0.900, 0.1300) | (-1.7025, 0.900, -0.95) |
+| `Props/TokenSupply/BadgeToken` | (-1.530, 0.900, -0.5975) | (-3.0975, 0.903, -0.95) (fix round 2; the amendment had (-2.3025, 0.900, -0.95)) |
+| `Props/TokenSupply/VisitorToken` | (-1.530, 0.900, 0.5800) | (-1.1025, 0.900, -0.95) |
+
+### Fix round 2 (approved, built amendment)
+
+The floor-checker's selection probe and the room-critic's last R10 note, plus the user's removal of the Director.
+
+1. **Badges before the stand.** The player cannot select the kind they are holding, so right after taking a badge at the old badge stretch, the ray fell through, and its right part picked the sign-in sheet ("Only visitor allowed"). `BadgeTray` and `BadgeToken` swap places: left to right, badges, stand, sheet, stickers. Holding a badge, the player has the stand directly to the right. `BadgeToken` moves to local (-0.665, 0.602, 0), on the sage inlay (raised 0.002 to sit on it), world (-3.0975, 0.903, -0.95). `BadgeTray` moves to local (-0.265, 0.602, 0), world (-2.4975, 0.903, -0.95). Each keeps its own `FrontCollision` (badges 0.26 wide, stand 0.52), so the four stretches stay clean: -0.795 to -0.535, -0.525 to -0.005, 0.005 to 0.525, 0.535 to 0.795. **Left neighbour of the badge stretch:** the 0.23 m gap from the monitor panel's end (x -3.525) to the badge panel (x -3.2925) faces the station desk's right end, under the count module. Before taking, the badge panel wins there. When holding a badge, the nearest pieces within 0.5 m are the count module (about 0.34 m) and the stand (about 0.36 m). Using the count only reports it, and the stand is one step right. **Acceptable**, and much better than the sheet answering. The sticker supply at the run's right end already behaves: the sheet is on its only side.
+2. **Left lamp off the coat.** `RegisterLamps/LampLeft` moves to local (-0.7, 0, 0), world (-5.55, 0, -1.7): x -5.835 to -5.265, clear of the coat stand's coat and short of x -5.4 at its centre, so it does not cover the registration screen (x -5.07 to -3.33). The critic suggested z -1.6, but there the lamp's box (z to -1.315) would overlap the station desk (from z -1.37) and fail the props test, so z stays -1.7. To take the lamp off the cloak mat's front edge, the mat gets shallower: `CloakMat` child scale (0.5, 1, **0.3**), so z -2.81 to -1.99, still under the coat stand's foot (z -2.7 to -2.1) and the brochure stand (z -2.625 to -2.175). Frame: the left lamp is now 1.05 m left of the station's centre line and the right one 1.35 m to the right. That is close enough to read as a pair, and the critic accepted it. `LampRight` stays at (-3.15, 0, -1.7).
+3. **Welcome mat on the grid.** `Welcome` origin snaps from (-4.755, 0, 0.55) to (-4.75, 0, 0.55): mat x -5.65 to -3.85, z 0.13 to 0.97.
+4. **Director removed** by the user (2026-12-27). Pip reads the Director's note for C3 and asks the C4 Explain question (challenge guide). The showcase stays as the back-right zone without a character; history rows keep their record.
+
+**Props test changes for fix round 2:** `POSITIONS` `"Props/Reception/BadgeTray"`: (-2.4975, 0.903, -0.95); `"Props/TokenSupply/BadgeToken"`: (-3.0975, 0.903, -0.95); `"Props/Welcome/WelcomeMat"`: (-4.75, 0, 0.55); remove `"Director"` and any `seated` check if present. No count changes.
+
+### Fix round 3 (approved, built amendment)
+
+**The user (2026-12-27):** "re arrange the coat stand and brochure stand area to more space available." The cloakroom sat squeezed between the left wall, the end of the living wall, the run's back and `LampLeft`; its mat had shrunk to clear the lamp, and the lamp shade brushed the brochure stand in the camera view.
+
+**The change.** The cloakroom moves back into the open back-left floor, centred in it, between the back-wall planters (front edge z -4.05) and the registration lamps (back edge z -1.985). The mat grows and the two stands spread apart on one axis. With the coat gone from behind it, `LampLeft` returns to its symmetric spot, so the two lamps frame the station evenly again.
+
+| Group (world origin) | Piece | Local | World | Turn | Collision |
+| --- | --- | --- | --- | --- | --- |
+| `Cloakroom` (**-4.6**, 0, **-3.1**), was (-5.75, 0, -2.4) | `CloakMat` (`rug.tscn`, border override kept) | (0, 0, 0), child scale (**0.55**, 1, **0.5**), was (0.5, 1, 0.3) | x -5.72 to -3.48, z -3.78 to -2.42 (2.24 × 1.36 m) | 0° | no |
+| | `CoatStand` | (**-0.5**, 0, 0), was (-0.4, 0, 0) | (-5.35, 0, -3.1); foot x -5.65 to -5.05; box x -5.53 to -5.17, z -3.28 to -2.92 | 0° | yes |
+| | `BrochureStand` | (**0.43**, 0, 0), was (0.4, 0, 0); 0.5 in the first draft, moved in so `LampRight`'s shade clears it in the camera view | (-3.955, 0, -3.1); x -4.237 to -3.673; box x -4.255 to -3.655, z -3.325 to -2.875; 0.915 m from the coat stand's box | 0°, faces +Z | yes |
+| `RegisterLamps` (-4.5, 0, -1.7) | `LampLeft` | (**-0.9**, 0, 0), was (-0.7, 0, 0) | (-5.85, 0, -1.7); x -6.135 to -5.565, z -1.985 to -1.415 | 0° | yes |
+| | `LampRight` | (0.9, 0, 0), unchanged | (-3.15, 0, -1.7) | 0° | yes |
+
+**Clearances (fix round 3)**
+
+| Pair | Gap | Rule |
+| --- | --- | --- |
+| Coat stand foot to brochure stand | 0.92 m (boxes 1.02 m) | was 0.62 m |
+| Mat to the back-wall planters (front edge z -4.05) | 0.27 m | - |
+| Mat to the lamps (back edge z -1.985) | 0.435 m; neither lamp stands on the mat now | - |
+| Mat to the living wall (x -6.62) and the bush planter (x -2.41) | 0.90 m and 1.07 m | free strips either side |
+| Stands to the registration run (z -1.37) | 1.55 m (brochure stand) and 1.64 m (coat stand) | 0.4 m between groups |
+| Stands to the lamps | 0.55 m (brochure stand to `LampRight`), 0.94 m (coat stand to `LampLeft`) | - |
+| `LampLeft` to the registration screen (x from -5.07) | 0.495 m in x; its centre (x -5.85) stays well left of the critic's limit of -5.4 | does not cover the board |
+| `LampLeft` to the station desk (z from -1.37) | 0.045 m | as `LampRight` |
+| Every box | inside the usable area; nothing behind z -3.78 (limit -4.95); no overlaps | props test |
+
+**Sight lines and readability.**
+- The camera's line to the department banner's bottom (y 2.30) passes 4.6 m above z -3.1, and to the clock even higher. The stands are 1.88 m and 1.47 m tall, so the back-wall decor stays clear.
+- The registration screen's shadow from the camera (top y 1.82) ends at z -2.53, so the stands and almost all of the mat show above the station.
+- `LampLeft`'s shade (y 1.4-2.1 at z -1.7) can only cover heights 0 to 0.49 m at z -3.1, and only where it overlaps the coat stand's foot (0.085 m in x). The coat stays visible.
+- `LampRight` and the brochure stand no longer overlap in x.
+
+**Routes.**
+- The cloakroom is a side area reached across the open back floor from the back centre. It stays off the lift landing, the 1.5 m routes and the counter's front.
+- The strip behind the run (z -1.37 to -2.42) stays open apart from the lamps.
+
+**Props test.**
+- `POSITIONS`: no change. The cloakroom and lamp pieces are not listed, and the registration entries stay.
+- The bounds and overlap checks cover the moved boxes.
+- Optional: add `"Props/Cloakroom/CoatStand": Vector3(-5.35, 0, -3.1)` and `"Props/Cloakroom/BrochureStand": Vector3(-3.85, 0, -3.1)` to pin the new layout.
+- No count changes.
+
+No count changes. `ALLOWED_OVERLAPS` stays as it is. `test_room_concept_actions.gd` uses node paths and needs no change. Docs to update with the build: the floor 1 `Props` table in `floor-asset-guide.md` (`Register` and `Reception` positions; "a second `registration_desk` ... turned -90° ... an L" becomes "in a straight run").
+
 
 ## Story
 
-**A warm guest lounge opening for its first visitors: the visitor register stands on the left, the reception counter waits on the centre line under the floor board, four chairs sit around a leaflet table on a sage rug by the glass wall, and this morning's delivery trolley has been left parked across the lift doors.**
+**Opening Day at ByteWorks: guests step out of the lift onto a "WELCOME" mat, sign themselves in at the lamp-lit registration counter, hang up their coats, take a badge and a sticker, then wait with a coffee in cushioned armchairs beside a model of the ByteWorks tower.**
 
-The player's path matches the challenges from left to right: out of the lift, past the register board (C1), to the counter (C2 and C4), then the chairs (C3). Tokens are handed out from a supply table in front of the counter, and each variable has its own empty tray: guests at the register, badges and visitors on either side of the counter display.
+**Accent:** sage green #789278 (the theme's `theme_trim`), in three areas across the view: left (the registration desks' sage ends and the two lamp shades that frame them, the cloakroom mat), back centre (the refreshment station's band) and right (the lounge rug, its two lamp shades and the side-table top).
+
+| Who, in order | What they do | What the room gives them |
+| --- | --- | --- |
+| 1. The player | steps out of the right lift door, finds the register blank, sets the guest count to zero (C1) | the "WELCOME" mat underfoot, and the station 2.5 m inside the lift, framed by two lamps: the first thing they meet |
+| 2. Pip, hosting the guest area | sends the player to the screen, asks for badges and the visitor sticker, reads the Director's note about the chairs (C3), asks the C4 Explain question, and checks each RUN | Pip at (0.72, 0, 3.4) beside the RUN console, between two plant tables, clear of the 1.5 m routes |
+| 3. The Director (not on the floor since revision 14) | asked for the chairs in a note (C3) | nothing: the user removed the character; the back right is the showcase |
+| 4. The first visitor, from the lift | signs in, gets a badge and a sticker, sits down (C4) | one counter does all of it, then 1.5 m routes lead to the lounge |
+| 5. Waiting guests (implied, not characters) | hang up a coat, take a leaflet, pour a coffee, wait | the cloakroom behind registration, the refreshment nook under the lesson board, the lounge |
+
+**Why registration stands at the lift (amendment: one straight run, station at (-4.5, 0, -0.95)):** guests sign themselves in before they meet anyone, so registration is the first thing inside the lift. The screen faces the camera and the hand-out counter continues it in one straight run, so every piece faces the player from the front, and the count stays in view wherever the player works. Every other position tried breaks a route or the lounge (see Decisions).
 
 ## Challenge walkthrough
 
-Each step of the floor-1 challenges, as the player does it, and the physical spot it uses. Every drop tray starts empty, and all tokens start on the supply table, so no challenge looks solved before the player acts. This is interior layout only; the puzzle code that moves tokens and sets the counter is not part of this spec.
+The badge stand and the sign-in sheet start empty, and the two supplies sit on the hand-out counter, so no challenge looks solved before the player acts. Interior layout only; the puzzle code is not part of this spec.
 
 | Challenge | Step | Object or spot | World position | Starting state |
 | --- | --- | --- | --- | --- |
-| all | pick up a token | `TokenSupply/TokenTable`: three guest figures standing in a column on the left, three ID badges lying side by side in the middle, three visitor stickers in a column on the right | table centre (0, 0, 0), top at y 0.45; guests at x -0.53, badges at x -0.23, 0, 0.23, stickers at x 0.53 | 3 guests, 3 badges, 3 visitor stickers |
-| C1 `guests = 0` | "the guide points to the register board" | `Register/DisplayBoard` "VISITOR REGISTER" | (-3.8, 0, -2.0) | - |
-| C1 | "place zero guest tokens there" | `Register/GuestTray`, a paper tray marked "G" on the register's side table, right beside the board | (-5.15, 0.6, -2.0) | empty, showing its "G", which is already the right answer: nothing is put in it |
-| C1-C4 | "check the counter", "compare the displayed count" | `Reception/NumericCounter` on the centre line, facing the camera | (0, 1.32, -1.63) | shows "0" |
-| C2 `badges = 2` | "place two badge tokens by the counter" | `Reception/BadgeTray`, a paper tray marked "B" on the counter ledge, left of the display; the two badges lie side by side inside (see "Drop positions") | (-0.75, 1.34, -1.63) | empty, showing its "B" |
-| C3 `chairs = 4` | "count four visitor chairs" | `Seating/VisitorChair1`-`4`, one row on the rug | x 4.85; z -1.35, -0.45, 0.45, 1.35 | 4 chairs; nothing else looks like a visitor chair |
-| C4 `visitors = 1` | "place one visitor token" | `Reception/VisitorTray`, a paper tray marked "V" on the counter ledge, right of the display (recommended; see Decisions); the sticker lies flat, centred | (0.75, 1.34, -1.63) | empty, showing its "V" |
+| all | pick up a token | `TokenSupply/BadgeToken` left of the badge stand, `TokenSupply/VisitorToken` right of the sign-in sheet. Each is an endless supply: taking one leaves it in place | (-3.0975, 0.90, -0.77) and (-1.1025, 0.90, -0.77), moved to the counter's front edge so they are within reach (amendment, fix round 2) | one endless badge supply, one endless sticker supply |
+| C1 `guests = 0` | press Enter at the registration screen to confirm 0 (E adds a guest, Z undoes) | `Register/GuestCounter` (`tap_count`), the registration monitor headed "REGISTRATION" | (-4.2, 0.90, -0.95) | screen on, count blank ("--"); the confirmed value shows on the counter |
+| C1-C4 | check the counter | `Register/NumericCounter`, the count module in the screen beside "COUNT"; the room's only number display | (-3.75, 1.28, -0.88) | "--", then 0 guests, 2 badges, 4 chairs, 1 visitor |
+| C2 `badges = 2` | place two badges by the counter | `Reception/BadgeTray`, the badge stand; badges hang on its hooks | (-2.4975, 0.90, -0.95) | three empty hooks |
+| C3 `chairs = 4` | press E at a chair to set one out, four times, then press Enter to confirm `chairs = 4` | `Seating/VisitorChair1`-`8` (`guest_armchair`, spares `2`-`8`): each press sets the next chair out | spots in Layout | **1 chair shows** (`VisitorChair1`); `2`-`8` hidden |
+| C4 `visitors = 1` | place one visitor sticker | `Reception/VisitorTray`, the sign-in sheet with three dashed circles | (-1.7025, 0.90, -0.95) | three empty circles |
 
-The preview camera is fixed and the counter display faces it (+Z), so the display reads the same after every step, whether the player is at the register, the counter or the chairs. The supply table, the three trays and the display are all in view together in the camera render.
-
-**Accent colour:** sage green #789278 (the theme's `theme_trim`). It appears three times: the waiting rug's field, the floor lamp's shade (both on the right) and the register side table's top (on the left).
+The screen faces +Z, tilted back 30°. In play the camera follows the player at 11.5 m, held inside the room; **C** gives a 21.4 m overview. The count is unobstructed from every work spot; only the open task panel covers it while the player is at the chairs.
 
 ## Sources
 
 | Guide | What it asks for |
 | --- | --- |
-| `floor-asset-guide.md`, floor 1 row | ENV-01 (shell modules), ENV-02 (standard office door and frame), FUR-01 (desk and counter), FUR-02 (visitor and office chairs), PRP-01 (tokens), UI-01 (board), UI-02 (counter display). Material variant: warm desk and chair finishes. The register is a shared board with a Godot label. OBS-02 trolley by the entrance |
-| `floor-challenge-guide.md`, Floor 1 | Objective: open the visitor register and welcome the first guests. Props: guest tokens, register board, reception counter. Obstacle: a delivery trolley blocks the main entrance; the player enters through the marked side door |
-| C1 Guided `guests = 0` | the guide points to the register board; zero guest tokens are placed there; check the counter |
-| C2 Act `badges = 2` | two badge tokens are placed by the counter |
-| C3 Act `chairs = 4` | count four visitor chairs, so there are exactly four `VisitorChair`s and no decor that looks like a chair |
-| C4 Explain `visitors = 1` | one visitor token is placed |
-| `interior-style-guide.md` | rules R1-R10, decor kit (rug, low table, side table, floor lamp, paper stack and tray, boxes), score 4 or more on every rule |
+| `floor-asset-guide.md`, floor 1 row | ENV-01 (shell modules), FUR-01 (desk and counter), FUR-02 (chairs), PRP-01 (tokens), UI-01 (board), UI-02 (counter display). Material variant: warm desk and chair finishes. One registration station (`registration_desk`, `registration_monitor`, `registration_counter`) holds the register screen with the count built in; a second `registration_desk` hands out badges and stickers with a `badge_stand` and a `visitor_sheet`. OBS-02 trolley across the left lift door. The row also lists ENV-02 (door), which floor 1 does not use: the room has no doorway |
+| `floor-challenge-guide.md`, Floor 1 | Objective: open the visitor register and welcome the first guests. Props: registration screen with a counter, badges, visitor stickers, guest chairs. Obstacle: a delivery trolley blocks the left lift door; the player enters through the right door |
+| C1 Guided `guests = 0` | use the registration screen; the count goes from blank to 0 |
+| C2 Act `badges = 2` | place two badge tokens by the counter |
+| C3 Act `chairs = 4` | set out four visitor chairs; Pip reads a note from the Director ("Guests shouldn't have to stand. Four chairs, please.") |
+| C4 Explain `visitors = 1` | place one visitor token; Pip asks what was stored and where |
+| "Lore: ByteWorks badges" | every person wears a badge; visitors are handed one on Floor 1 when they sign in. Nothing on floor 1 looks like a badge reader or gate (floors 9-13) |
+| User rules (revisions 13-14) | no receptionist and no staff seat; no sofa, bench or any extra seating (the player sets out the visitors' seats); the cubicle goes, and so does the Director (removed by the user, 2026-12-27) |
+| How C3 counts | the code (`_classify_prop` in `room_concept_actions.gd`) counts a prop as a chair if its object id contains "visitor_chair" or its scene is `visitor_chair.tscn`. The id comes from the node name (`room_object_finder.gd`, `_build_unique_object_id`: `VisitorChair1` gives `visitor_chair_1`). So the `VisitorChairN` nodes are counted, and they instance `guest_armchair.tscn`. No other piece may be named like them or look like a chair |
+| `interior-style-guide.md` | rules R1-R10, decor kit, score 4 or more on every rule |
 
 ## Room measurements
 
-From `tools/world/measure_room.gd -- 1` and `measure_objects.gd`. Metres; +Y is up, -Z is the back wall, +Z faces the preview camera.
+From `tools/world/measure_room.gd -- 1` and `measure_objects.gd`. Metres; +Y up, -Z the back wall, +Z toward the preview camera.
 
 | Feature | Where |
 | --- | --- |
-| Floor | x -7.15 to 7.15, z -5.25 to 4.45 |
-| Floor height | the shell's floor tiles sit at y 0.008 (about 0.01; slab top 0). An earlier reading of 0.0425 came from an accidental editor offset on `RoomShellLounge/Floor` (y +0.033), since removed; the props test now fails if that offset returns. The rug (top 0.037 at scale 1.5) shows above the tiles at y 0. Free-standing furniture stays at y 0 |
-| Usable area | x -6.7 to 6.7, z -4.95 to 4.45 (inside the walls, pilasters and back wainscot; the props test uses the same box) |
+| Floor | x -7.15 to 7.15, z -5.25 to 4.45; tiles at y 0.008 |
+| Usable area | x -6.7 to 6.7, z -4.95 to 4.45 (the props test fails any collision box outside it; the check is strict, with no tolerance) |
 | Front edge | open toward the camera: only `WallsLounge_FrontBase` (y up to 0.06) at z 4.45 |
-| Main entrance | elevator in the left wall, opening z 0.1 to 1.7 at x -6.8 (doors y 0 to 2.15, threshold x -7.15 to -6.81). Call plate on the wall at z 1.95 to 2.15, y 1.02 to 1.38 |
-| Left wall gaps | **both are windows, not doors.** Rear gap z -1.3 to -0.5 (`LeftRear_Segment00` ends at -1.3, `Segment01` starts at -0.5): a solid `WindowBase00` from y 0 to 1.10, sill at 1.06 to 1.14, a hinged casement sash y 1.14 to 5.04. Front gap z 2.8 to 3.6: base to y 1.10, glass y 1.10 to 6.40 |
-| Right wall | a framed glass wall z -3.85 to 3.45 on a 1.0 m base (sill y 1.00 to 1.08); solid end segments z -5.2 to -3.85 and 3.45 to 4.25 |
-| Back wall | 4 high windows (glass y 5.70 to 7.00) at x -6.2 to -5.0, -4.6 to -3.4, 3.4 to 4.6, 5.0 to 6.2; pilasters at x -6.75, -3.1, 3.1, 6.75 |
-| Side door | **none.** Apart from the elevator, every wall gap is a window. No ENV-02 door model exists in the repository |
-| Back-wall decor | floor board x -2.15 to 2.15, y 1.73 to 4.28; company sign y 4.72 to 5.28; department banner x -6.2 to -3.8, y 2.30 to 2.80; clock x -5.36 to -4.64, y 2.94 to 3.66; chapter emblem x 4.20 to 5.64, y 2.28 to 3.72 |
-| Sconces | back x ±3.1 (y 2.6 to 3.05); left wall z -1.7 to -1.5; right wall z -4.17 to -3.94 and 3.55 to 3.78 |
-| Planters (pots, with leaf spread) | back left: corner fern x -6.84 to -5.95, z -4.94 to -4.11; bowl x -5.23 to -4.36, z -4.81 to -4.05; bush and trail x -3.56 to -2.41, z -4.94 to -4.06. Back right: snake x 2.67 to 3.21, z -4.94 to -4.43; bush x 5.04 to 5.95, z -5.03 to -4.29; fig x 5.66 to 6.69, z -4.94 to -3.99 (3.28 m tall). Right wall, all from x 5.65 to 6.72: trail z -4.06 to -3.40, tall bush z -2.84 to -1.85, snake z -1.36 to -0.80, bush z -0.85 to 0.13, trail z -0.22 to 0.37, angled z 1.18 to 2.75, small z 2.65 to 3.27, upright z 3.17 to 4.03. Left: snake x -6.78 to -6.42, z -0.48 to -0.12; trail x -6.84 to -6.23, z 2.65 to 3.24; palm x -6.84 to -5.18, z 2.50 to 4.19 (fronds from y 1.84) |
-| Living wall | left wall, x -6.87 to -6.62, z -5.02 to -2.80, y 0.32 to 3.13 |
-| Preview camera | at (0, 18.99, 9.9), pitched 60° down, fov 40°. A sight line to the floor board's bottom edge climbs 1.16 m per metre toward the camera (2.3 m at z -3, 5.2 m at z -2.5 for the emblem and banner), so nothing under 2.8 m in front of z -4 hides the back-wall decor |
+| Main entrance | elevator in the left wall, opening z 0.1 to 1.7 at x -6.8, two leaves (right z 0.10-0.89, left 0.90-1.69); call plate at z 1.95-2.15 |
+| Left wall | windows, not doors: rear gap z -1.3 to -0.5 (base to y 1.10), front gap z 2.8 to 3.6 (base to y 1.10). Pilaster foot x -7.02 to -6.72, z -1.85 to -1.35. Living wall x -6.87 to -6.62, z -5.02 to -2.80, y 0.32 to 3.13 |
+| Right wall | glass z -3.85 to 3.45 on a 1.0 m base; solid ends z -5.2 to -3.85 and 3.45 to 4.25 |
+| Back wall | wainscot face z -5.05; high windows (glass y 5.70-7.00) at x -6.2 to -5.0, -4.6 to -3.4, 3.4 to 4.6, 5.0 to 6.2; pilasters x ±6.75, ±3.1 |
+| Back-wall decor | lesson board x -2.15 to 2.15, y 1.73 to 4.28; company sign y 4.72-5.28; department banner x -6.2 to -3.8, y 2.30-2.80; clock x -5.36 to -4.64, y 2.94-3.66; chapter emblem x 4.20 to 5.64, y 2.28-3.72 |
+| Planters (with leaf spread) | back left: fern x -6.84 to -5.95, bowl -5.23 to -4.36, bush -3.56 to -2.41 (all z -4.94 to -4.05). Back right: snake x 2.67 to 3.21 (z -4.94 to -4.43), bush 5.04 to 5.95, fig 5.66 to 6.69. Right wall, all x 5.65 to 6.72, from z -4.06 to 4.03. Left: snake x -6.78 to -6.42, z -0.48 to -0.12; trail and palm x -6.84 to -5.18, z 2.50 to 4.19 |
+| Preview camera | (0, 18.99, 9.9), pitched 60° down, fov 40°. A sight line to a back-wall point at height h climbs 1.153 m per metre toward the camera, so a piece standing at depth z hides wall decor only if it is taller than h + 1.153 × (z + 5.07). About 60-66 px per metre at the overview; a vertical face is foreshortened to about half, a floor surface to about 0.87 |
 
 ### Object sizes
 
-Native sizes from `measure_objects.gd`. Floor 1 places every group at **scale 1.5** (see Decisions), so the second column is what stands in the room.
+Floor 1 places every group at scale 1.5.
 
-| Model | Native w × h × d | At 1.5 | Notes |
+| Model | Native w × h × d | Placed | Notes |
 | --- | --- | --- | --- |
-| `office_desk` | 1.46 × 0.90 × 0.74 | 2.19 × 1.34 × 1.11 | raised counter ledge on +Z: local x ±0.73, y 0.61 to 0.89, z 0.09 to 0.41; desk top y 0.63, z -0.33 to 0.09; counter anchor (0, 0.8825, 0.25) |
-| `office_chair` | 0.57 × 0.80 × 0.52 | 0.86 × 1.21 × 0.78 | teal seat on castors, backrest on -Z |
-| `visitor_chair` | 0.48 × 0.79 × 0.50 | 0.72 × 1.18 × 0.75 | terracotta seat, backrest on -Z |
-| `display_board` | 1.22 × 1.86 × 0.52 | 1.83 × 2.80 × 0.78 | label anchor y 1.06 |
-| `numeric_counter` | 0.58 × 0.38 × 0.22 | 0.86 × 0.56 × 0.32 | |
-| `number_token` | 0.17 × 0.17 × 0.03 | 0.26 × 0.26 × 0.05 | no longer used on floor 1 (revision 5); kept in the kit for other floors |
-| `guest_token` | 0.10 × 0.175 × 0.122 | 0.15 × 0.26 × 0.18 | standing figure on a round base; z -0.076 to 0.046 (the lean puts the head toward -Z) |
-| `badge_token` | 0.13 × 0.02 × 0.20 | 0.195 × 0.03 × 0.30 | flat ID card, clip toward -Z; height is at the clip |
-| `visitor_token` | 0.149 × 0.0064 × 0.149 | 0.22 × 0.01 × 0.22 | flat speech bubble (revision 6): x -0.0788 to 0.070, z -0.070 to 0.0788 (the tail reaches toward -X and +Z); cream top at y 0.006; brass band z -0.0625 to -0.0396 (top y 0.0063), `brass_dark` edge to z -0.0364; cream field z -0.036 to 0.066 (bubble radius about 0.0645); label anchor (0, 0.008, 0.010) |
-| `office_trolley` | 0.56 × 0.94 × 1.00 | 0.84 × 1.41 × 1.50 | handle on -Z |
-| `paper_tray` | 0.33 × 0.08 × 0.27 | 0.50 × 0.12 × 0.40 | contents anchor y 0.02 |
-| `paper_stack` | 0.23 × 0.05 × 0.19 | 0.35 × 0.08 × 0.29 | |
-| `cardboard_box` | 0.48 × 0.36 × 0.38 | 0.72 × 0.54 × 0.57 | yellow tape (`paper_highlight` #f5c842) |
+| `registration_desk` | 1.60 × 0.60 × 0.56 | 2.40 × 0.90 × 0.84 | used twice; flat top y 0.60 |
+| `registration_monitor` | 1.16 × 0.62 × 0.37 | 1.74 × 0.93 × 0.56 | screen tilted back 30°; top at y 1.82 in the room |
+| `registration_counter` | 0.42 × 0.27 × 0.17 | 0.63 × 0.41 × 0.26 | count module |
+| `badge_stand` / `visitor_sheet` | 0.48 × 0.205 × 0.29 / 0.48 × 0.122 × 0.29 | 0.72 × 0.31 × 0.44 / 0.72 × 0.18 × 0.43 | three drop spots each |
+| `guest_armchair` | 0.48 × 0.79 × 0.50 | 0.72 × 1.18 × 0.75 | collision 0.48 × 0.79 × 0.50 at (0, 0.39, -0.02): back edge 0.405, front edge 0.345 from the origin |
+| `rug` | 2.72 × 0.025 × 1.82 | 4.07 × 0.04 × 2.72 | no collision |
+| `low_table` / `side_table` | 0.92 × 0.32 × 0.52 / 0.42 cube | 1.38 × 0.48 × 0.78 / 0.62 | tops at y 0.30 / 0.40 native |
+| `floor_lamp` | 0.38 × 1.41 × 0.38 | 0.56 × 2.12 × 0.56 | sage shade y 1.0-1.4 native |
+| `refreshment_station` | 1.20 × 0.95 × 0.40 | 1.80 × 1.43 × 0.60 | top anchor (0, 0.60, 0.05); top x 0.30 to 0.60 clear for napkins |
+| `coat_stand` | 0.40 × 1.25 × 0.40 | 0.60 × 1.88 × 0.60 | collision 0.24 × 1.25 × 0.24 |
+| `brochure_stand` | 0.38 × 0.98 × 0.29 | 0.56 × 1.47 × 0.43 | collision 0.40 × 1.00 × 0.30 |
+| `storage_shelf` | 1.06 × 1.52 × 0.41 | 1.59 × 2.28 × 0.61 | shelf anchors y 0.117, 0.447, 0.777, 1.107 |
+| `file_folder` / `paper_stack` / `storage_bin` | 0.35 × 0.27 × 0.05 / 0.23 × 0.05 × 0.19 / 0.31 × 0.23 × 0.33 | ×1.5 | no collision |
+| `office_trolley` | 0.56 × 0.94 × 1.00 | 0.84 × 1.41 × 1.50 | |
+| `welcome_mat` (**new**) | 1.20 × 0.015 × 0.55 | 1.80 × 0.02 × 0.83 | see Missing |
+| `tower_model` (**new**) | 0.60 × 1.30 × 0.60 | 0.90 × 1.95 × 0.90 | see Missing |
+| `table_plant` (**new**) | 0.30 × 0.40 × 0.30 | 0.45 × 0.60 × 0.45 | see Missing |
 
 ## Top-down plan
 
-One character is 0.25 m. x runs from -7.15 (left) to 7.15 (right), and each row's z is printed on the right. Back wall at the top, camera side at the bottom. `:` outlines the four zones.
+**Updated for the amendment and fix rounds 1-3** (straight counter with badges left of the stand, lamps framing the station at x -5.85 and -3.15, the cloakroom centred in the back-left floor on a larger mat, plant tables centred on RUN at x -0.5, welcome mat at x -4.75, no Director). One character is 0.25 m; x from -7.15 (left) to 7.15, each row's z (its back edge) on the right. Back wall at the top, camera at the bottom. Dotted boxes are zones 1-4. Drawn from the Layout footprints.
 
 ```text
-####################FFFFFFFFFFFFFFFFFF####################  z -5.25
-#vppp   ppp   ppppp                    ppp      pppppppp #  z -5.00
-#vppp   ppp   ppppp                    ppp      pppppppp #  z -4.75
-#vppp   ppp   ppppp                    ppp      pppppppp #  z -4.50
-#vppp   ppp   ppppp                             pppppppp #  z -4.25
-#v                     ::::::::::::                 pppp g  z -4.00
-#v                     :   ssss   :                 pppp g  z -3.75
-#v                     :   ssss   :                 pppp g  z -3.50
-#v                     :   ssss   :                 pppp g  z -3.25
-#v                     :  [3]     :                 pppp g  z -3.00
-#     :::::::::::::    :          :                 pppp g  z -2.75
-#     :  BBBBBBBB :    :DDDDDDDDD :                 pppp g  z -2.50
-#     :rrBBBBBBBB :    :DDDDDDDDD :    :::::::::::: pppp g  z -2.25
-#     :rrBBBBBBBB :    :bbbnnnuuu :    :~~~~~~~~~~~ pppp g  z -2.00
-#     :[2]BBBBBBB :    :bbbnnnuuu :    :~~~~~~VVVV~ pppp g  z -1.75
-w     :::::::::::::    :bbbnnnuuu :    :~~~~~~VVVV~ pppp g  z -1.50
-w                      :          :    :~~~~~~VVVV~ pppp g  z -1.25
-w                      :          :    :~~~~~~~~~~~ pppp g  z -1.00
-w                      :          :    :~LLLL~VVVV~ pppp g  z -0.75
-#pp                    : KKKKKKK  :    :~LLLL~VVVV~ pppp g  z -0.50
-#pp::::::::::          : KKKKKKK  :    :~LLLL~VVVV~ppppp g  z -0.25
-E:          :          : KKKKKKK  :    :~LLLL~VVVV~ppppp g  z +0.00
-E:   [1]    :          : KKKKKKK  :    :~LLLL~VVVV~ppppp g  z +0.25
-E:          :          ::::::::::::    :~LLLL~VVVV~ppppp g  z +0.50
-E:          :                          :~~~~~~~~~~~ppppp g  z +0.75
-E:TTTTTTxxxx:                          :~~~~~~VVVV~ppppp g  z +1.00
-E:TTTTTTxxxx:                          :~~~~~~VVVV~ppppp g  z +1.25
-E:TTTTTTxxxx:                          :~~~~~~VVVV~ppppp g  z +1.50
-#:TTTTTT    :                          :~~~~~~~~~~~ppppp g  z +1.75
-#::::::::::::                          :  [4]  ** :ppppp g  z +2.00
-#                                      :       ** :ppppp g  z +2.25
-#pppp                                  :       ** :ppppp g  z +2.50
-wpppp                                  ::::::::::::ppppp g  z +2.75
-wpppp                                              ppppp g  z +3.00
-wpppp                                              ppppp g  z +3.25
-wpppp                                              ppppp #  z +3.50
-#pppp                                              ppppp #  z +3.75
-#                                                        #  z +4.00
-==========================================================  z +4.25
+####################FFFFFFFFFFFFFFFFF####################  z -5.25
+#vppp         ppppp     .KKKKKKK....   pp.SSSSSS.pppppp #  z -5.00
+#vppp   ppp   ppppp     .KKKKKkK nn.   pp SSSSSS pppppp #  z -4.75
+#vppp   ppp   ppppp     .KKKKKKK nn.   .  SSSSSS pppppp #  z -4.50
+#vppp   ppp   ppppp     ............   .          .pppp #  z -4.25
+#v.......................              .          .pppp #  z -4.00
+#v.   _________         .              .          .pppp g  z -3.75
+#v.   cc_______         .              .          .     g  z -3.50
+#v.   cc____hh_         .              .          .     g  z -3.25
+#v.   cc_______         .              .   YYYY   .     g  z -3.00
+# .   _________         .              .   YYYY   .pppp g  z -2.75
+# .                     .              .   YYYY   .pppp g  z -2.50
+# .                     .              ............pppp g  z -2.25
+# . **         **       .                          pppp g  z -2.00
+# . **         **       .                               g  z -1.75
+# .                     .                               g  z -1.50
+w .   rrMMMMCCCDDbbbuuuDD     ..................   pppp g  z -1.25
+w .   rrMMMMCCCDabbbuuuDi     .***777~tt~888***.   pppp g  z -1.00
+w .   rrMMMMCCCDDDDDDDDDD     .***777~tt~888***.   pppp g  z -0.75
+#pp                     .     .111777~tt~888333.   pppp g  z -0.50
+#pp                     .     .111~~~~~~~~~~333.   pppp g  z -0.25
+E .                     .     .111~~~~~~~~~~333.   pppp g  z +0.00
+E .   WWWWWWW           .     .~~~~~LLLLLL~~~~~.        g  z +0.25
+E .o  WWWWWWW           .     .222~~LmmLmL~~444.        g  z +0.50
+E .   WWWWWWW           .     .222~~LLLLLL~~444.        g  z +0.75
+E TTTTTT                .     .222~~~~~~~~~~444.        g  z +1.00
+E TTTTTT                .     .~~~~~~~~~~~~~~~~.   pppp g  z +1.25
+E TTTTTT                .     .555~~~~~~~~~~666.   pppp g  z +1.50
+# .   xxx               .     .555~~~~~~~~~~666.   pppp g  z +1.75
+# .   xxx               .     .~~~~~~~~~~~~~~~~.   pppp g  z +2.00
+# ....xxx................     ..................   pppp g  z +2.25
+#ppppppp     fff         RRR         fff           pppp g  z +2.50
+wppppppp     fff         RRR         fff           pppp g  z +2.75
+wppppppp     fff         RRR         fff           pppp g  z +3.00
+wppppppp                       P                   pppp g  z +3.25
+#ppppppp                                           pppp #  z +3.50
+#ppppppp                                           pppp #  z +3.75
+#ppppppp                                                #  z +4.00
+=========================================================  z +4.25
 ```
 
 | Mark | Meaning |
 | --- | --- |
 | `#` `=` | wall; open front edge toward the camera |
 | `E` | elevator opening (main entrance), z 0.1 to 1.7 |
-| `w` `g` | window in the left wall; glass wall on the right |
-| `F` | floor board on the back wall (wall decor, x -2.15 to 2.15) |
+| `w` `g` | windows in the left wall; glass wall on the right |
+| `F` | lesson board on the back wall |
 | `p` `v` | shell planters; living wall |
-| `[1]`-`[4]` | zones: 1 Arrival, 2 Register, 3 Reception, 4 Waiting |
-| `T` `x` | delivery trolley (OBS-02); delivery box with its note, on the room side of the trolley |
-| `B` `r` | register board (UI-01); sage side table with the empty guest tray (C1) |
-| `D` `n` `b` `u` `s` | reception desk (FUR-01); counter display (UI-02) on the ledge; the empty badge tray (C2) and visitor tray (C4) on the ledge on either side of it; staff office chair |
-| `K` | token supply table: guest figures, ID badges and visitor stickers (PRP-01) |
-| `~` `V` `L` `*` | sage rug; four visitor chairs (FUR-02); low table with two leaflet stacks; floor lamp |
+| `.` | zone outline: 1 arrival and registration (left), 2 lounge, 3 refreshment nook, 4 showcase |
+| (blank) | clear floor: routes, turning circles, queueing and briefing space |
+| `W` `o` | "WELCOME" entrance mat, new; the player's start on it |
+| `T` `x` | delivery trolley (OBS-02) across the left lift door; delivery box and note |
+| `r` `M` `C` | registration station: sage end, screen (C1, UI-01), count (UI-02) |
+| `D` `b` `a` `u` `i` | hand-out counter, now in line with the station; on it, left to right: badge supply, badge stand (C2), sign-in sheet (C4), sticker supply |
+| `*` | floor lamps: two framing registration (new), two at the lounge's back corners |
+| `_` `c` `h` | cloakroom mat (new); coat stand; brochure stand, both moved onto the mat's axis |
+| `~` `1`-`8` | lounge rug; chair spots `VisitorChair1`-`8` (guest armchairs; only `1` shows at the start) |
+| `t` `L` `m` | side table with leaflets; low table; magazine stacks |
+| `K` `k` `n` | refreshment station; napkins; recycling bin |
+| `S` `Y` | showcase: bookcase (new), ByteWorks tower model (new) |
+| `f` | plant tables (side table with a potted plant), new |
+| `R` `P` | RUN console; Pip |
+
+The wheelchair space is the open rug between spots 5 and 6, a 1.5 m circle at (2.6, 0, 1.8).
 
 ## Zones
 
 | Zone | Job | Anchor | Contents | Footprint |
 | --- | --- | --- | --- | --- |
-| 1 Arrival | where the player steps out of the lift; holds the obstacle | the elevator (wall feature) | delivery trolley parked across the front half of the doors, a delivery box set down at its room end with a note on top | x -6.7 to -4.1, z -0.2 to 2.0 |
-| 2 Register | C1: the visitor register the guide points to first | `DisplayBoard` "VISITOR REGISTER" | board, sage side table on its outer side holding the empty guest tray | x -5.6 to -2.6, z -2.6 to -1.35 |
-| 3 Reception | the focal point: the counter display shows every challenge's value; tokens are handed out here (supply) and dropped here (C2, C4) | `OfficeDesk` on the room's centre line, under the floor board | desk, staff chair behind, counter display flanked by the empty "B" and "V" trays, and the token supply table in front on the same centre line | x -1.35 to 1.35, z -4.0 to 0.6 |
-| 4 Waiting | C3: four visitor chairs to count | the sage rug | rug, four visitor chairs in one row facing the room, low table with two leaflet stacks, floor lamp at the front end | x 2.75 to 5.5, z -2.2 to 2.75 |
+| 1 Arrival and registration | step out onto the welcome mat, sign in, hang up a coat; C1, C2, C4 and the live count; holds the obstacle | the registration run (station and hand-out counter in one line), framed by two lamps | welcome mat, trolley, delivery box and note; registration screen with count, hand-out counter, badge stand and supply, sign-in sheet and supply; behind the run, the cloakroom on its mat (coat stand, brochure stand) | x -6.6 to -1.0, z -3.95 to 2.45 |
+| 2 Waiting lounge | C3: the chairs; where signed-in guests wait | the sage rug | 8 chair spots (1 shown at start), low table with two magazine stacks, side table with leaflets, two floor lamps, wheelchair space at the front | x 0.4 to 4.8, z -1.3 to 2.4 |
+| 3 Refreshment nook | self-serve coffee and tea; something at the lesson board's base | the refreshment station under the board | station, napkins, recycling bin | x -1.2 to 1.8, z -4.95 to -3.9 |
+| 4 Showcase (replaces the Director's corner) | shows guests the company they are visiting | the ByteWorks tower model, with the bookcase under the back window | tower model, bookcase with two report binders and leaflets | x 2.6 to 5.5, z -4.95 to -1.9 |
 
-Zones are at least 1.3 m apart (Register to Reception 1.79 m, Reception to Waiting 1.8 m, Arrival to Register 2.7 m, from the trolley at z 1.03 to the board front at z -1.67).
+**Front row, not a zone:** the RUN console with Pip, framed by a plant table on each side at the same depth (z 2.9). It is where the player runs the code, and the tables give the front of the room some weight without blocking it.
+
+**Open floor:** in front of the registration run and the lift (arriving, queueing, turning); between the counter and the lounge and past RUN (the 1.5 m routes); the back centre in front of the refreshments (briefing space, the walk to the coffee); the front edge beyond z 3.3 except the two low plant tables.
 
 ## Layout
 
-Every group is scaled 1.5 (`Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, x, y, z)`). Group positions are world positions. Child positions and turns are local to the group (multiply positions by 1.5 for world offsets). "World" gives the resulting centre. Turns are about +Y, counter-clockwise seen from above: 90° turns a piece's +Z front toward +X, and -90° turns it toward -X.
+Every group is scaled 1.5 (`Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, x, y, z)`). Group origins are world positions; child positions and turns are local (multiply positions by 1.5 for world offsets). Turns are about +Y, counter-clockwise from above: 90° turns +Z toward +X. **Status** says what revision 14 does: **keep**, **move**, **new** or **remove**.
 
-| Group (world origin) | Piece | Scene or model | Asset ID | Purpose | Local position | World centre | Turn | Faces | Collision |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `Reception` (0, 0, -2.0) | `OfficeDesk` | `office_desk.tscn` | FUR-01 | reception counter, focal point (C2) | (0, 0, 0) | (0, 0, -2.0) | 0° | counter ledge on +Z | yes |
-| | `OfficeChair` | `office_chair.tscn` | FUR-02 | staff seat behind the counter | (0, 0, -0.9) | (0, 0, -3.35) | 0° | +Z | yes |
-| | `NumericCounter` | `numeric_counter.tscn` | UI-02 | shows the variable's value | (0, 0.8825, 0.25), the desk's counter anchor | (0, 1.32, -1.63) | 0° | +Z | no |
-| | `BadgeTray` | `paper_tray.tscn` | drop spot (PRP-02 tray model; see Decisions) | C2: where the two badge tokens go, "by the counter"; starts empty. Floor-owned child `Label` (a `Label3D`) shows "B" laid flat on the tray floor. Drop positions: see "Drop positions" | (-0.5, 0.8915, 0.25) on the ledge's top surface | (-0.75, 1.34, -1.63); 0.07 m gap to the display, same on both sides | 0° | label edge on +Z | no |
-| | `VisitorTray` | `paper_tray.tscn` | drop spot (PRP-02 tray model; see Decisions) | C4: where the one visitor token goes; starts empty. Child `Label` shows "V" laid flat on the tray floor | (0.5, 0.8915, 0.25) | (0.75, 1.34, -1.63) | 0° | label edge on +Z | no |
-| `Register` (-3.8, 0, -2.0) | `DisplayBoard` | `display_board.tscn`, Editable Children on | UI-01 | C1 register board; `Text` reads "VISITOR\nREGISTER"; only the text is overridden (the earlier `Text` transform override was removed on purpose) | (0, 0, 0) | (-3.8, 0, -2.0) | 0° | +Z | yes |
-| | `SideTable` | `side_table.tscn` (new model) | decor | sign-in table beside the board; accent 3 | (-0.9, 0, 0) | (-5.15, 0, -2.0) | 0° | - | yes |
-| | `GuestTray` | `paper_tray.tscn` | drop spot (PRP-02 tray model; see Decisions) | C1: the spot "there" at the register board for guest tokens; starts and stays empty (C1 places zero). Child `Label` shows "G" laid flat on the tray floor. Replaces the old `SignInSheets` | (-0.9, 0.4, 0) on the side table's top anchor | (-5.15, 0.6, -2.0) | 0° | label edge on +Z | no |
-| `Seating` (4.25, 0, 0) | `Rug` | `rug.tscn` (new model) | decor | waiting-zone anchor; accent 1 | (0, 0, 0) | (4.25, 0, 0), top at y 0.037, above the tiles (y 0.008); covers x 2.9 to 5.6, z -2.03 to 2.03 | 90° (long side along z) | - | no |
-| | `VisitorChair1`-`4` | `visitor_chair.tscn` | FUR-02 | C3 counts these | (0.4, 0, -0.9), (0.4, 0, -0.3), (0.4, 0, 0.3), (0.4, 0, 0.9) | x 4.85; z -1.35, -0.45, 0.45, 1.35 | -90° | -X, toward the low table and the room (backs to the glass wall) | yes |
-| | `LowTable` | `low_table.tscn` (new model) | decor | leaflet table in front of the chairs | (-0.4, 0, 0) | (3.65, 0, 0); x 3.28 to 4.03, z -0.68 to 0.68 | 90° | - | yes |
-| | `LeafletStack1`, `LeafletStack2` | `paper_stack.tscn` (new scene) | decor | guest leaflets on the table | (-0.4, 0.3, -0.25), (-0.4, 0.3, 0.25) on the table top | (3.65, 0.45, -0.38), (3.65, 0.45, 0.38) | 0° | - | no |
-| | `FloorLamp` | `floor_lamp.tscn` (new model) | decor | marks the front end of the row; accent 2 | (0.4, 0, 1.6) | (4.85, 0, 2.4) | 0° | - | yes |
-| `Obstacle` (-5.9, 0, 1.45) | `OfficeTrolley` | `office_trolley.tscn` | OBS-02 | delivery trolley across the front half of the elevator doors | (0, 0, 0) | (-5.9, 0, 1.45); x -6.68 to -5.18, z 1.03 to 1.87 | 90° | handle on -X, toward the lift it was pushed out of | yes |
-| | `DeliveryBox` | `cardboard_box.tscn` (new scene) | decor | the delivery, set down at the trolley's room end | (0.8, 0, 0) | (-4.7, 0, 1.45); x -5.06 to -4.34, z 1.17 to 1.74 | 0° | label on +Z | yes |
-| | `DeliveryNote` | `paper_stack.tscn` (new scene) | decor | delivery note on the box | (0.8, 0.35, 0) on the box top | (-4.7, 0.52, 1.45) | 0° | - | no |
-| `TokenSupply` (0, 0, 0) | `TokenTable` | `low_table.tscn` | decor | the token supply on the centre line in front of the counter, where every token starts | (0, 0, 0) | (0, 0, 0); x -0.69 to 0.69, z -0.39 to 0.39, top y 0.45 | 0° (long side along x) | - | yes |
-| | `GuestToken1`-`3` | `guest_token.tscn` (new model and scene, revision 5) | PRP-01 | guest figures (C1 places none, but they show that guests exist) | (-0.35, 0.3, -0.18), (-0.35, 0.3, 0), (-0.35, 0.3, 0.18) on the table top | x -0.53; z -0.27, 0, 0.27; y 0.45 | 0°; the model's figure already leans back 30° on its base | +Z and up | no |
-| | `BadgeToken1`-`3` | `badge_token.tscn` (new model and scene, revision 5) | PRP-01 | ID badges (C2 uses two); no letter | (-0.15, 0.3, 0), (0, 0.3, 0), (0.15, 0.3, 0), lying flat in a row | x -0.23, 0, 0.23; z 0; y 0.45 | 0°; the model lies face-up with its clip toward -Z | up, toward the camera | no |
-| | `VisitorToken1`-`3` | `visitor_token.tscn` (speech bubble, revision 6) | PRP-01 | visitor stickers (C4 uses one) | (0.355, 0.3, -0.16), (0.355, 0.3, 0), (0.355, 0.3, 0.16), lying flat | x 0.53 (0.5325); z -0.24, 0, 0.24; y 0.45 | 0°; band toward -Z, tail toward -X and +Z | up | no |
+| Group (world origin) | Piece | Scene or model | Asset ID | Purpose | Local position | World centre and extent | Turn | Faces | Collision | Status |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `Register` (-4.5, 0, -0.95) **amended** | `RegistrationDesk` | `registration_desk.tscn` | FUR-01 variant | carries the station; sage end is an accent | (0, 0, 0) | x -5.7 to -3.3, z -1.37 to -0.53 | 0° | +Z | yes | **move** (amendment) |
+| | `GuestCounter` | `registration_monitor.tscn`, prompt "Registration"; no direct child named `Text` | UI-01 | C1 screen | (0.2, 0.6, 0) | (-4.2, 0.90, -0.95) | 0° | +Z, tilted back 30° | front panel only | moves with the group |
+| | `NumericCounter` | `registration_counter.tscn`, `Text` "--" | UI-02 | the live count | (0.5, 0.856, 0.044) | (-3.75, 1.28, -0.88) | 0° | +Z, tilted | no | moves with the group |
+| `Reception` (-2.1, 0, -0.95) **amended** | `OfficeDesk` | `registration_desk.tscn` | FUR-01 variant | hand-out counter, 0.90 m high, in line with the station | (0, 0, 0) | x -3.3 to -0.9, z -1.37 to -0.53 | **0°** | +Z | yes | **move and turn** (amendment) |
+| | `BadgeTray` | `badge_stand.tscn`, prompt "Badge Stand", floor-owned `Body` (`FrontCollision`) | drop spot | C2 | (-0.265, 0.602, 0) | (-2.4975, 0.903, -0.95) | 0° | +Z | front panel | **move** (amendment, fix round 2) |
+| | `VisitorTray` | `visitor_sheet.tscn`, prompt "Sign-in Sheet", floor-owned `Body` (two panels) | drop spot | C4 | (0.265, 0.60, 0) | (-1.7025, 0.90, -0.95) | 0° | +Z | front panel (amendment) | **move** |
+| `TokenSupply` (-2.1, 0, -0.95) **amended** | `BadgeToken` | `badge_token.tscn`, `endless_supply`, count plate, `Body` (`FrontCollision`) | PRP-01 | endless badges (C2 uses two) | (-0.665, 0.602, 0) | (-3.0975, 0.903, -0.95) | 0° | up | front panel | **move** (amendment, fix round 2) |
+| | `VisitorToken` | `visitor_token.tscn`, `endless_supply`, count plate, `Body` | PRP-01 | endless stickers (C4 uses one) | (0.665, 0.60, 0) | (-1.1025, 0.90, -0.95) | 0° | up | front and end panels (amendment) | **move** |
+| `RegisterLamps` (-4.5, 0, -1.7) **amended** | `LampLeft`, `LampRight` | `floor_lamp.tscn` | decor | frame the station symmetrically about x -4.5 (R2); sage shades repeat the accent | (-0.9, 0, 0), (0.9, 0, 0) | (-5.85, 0, -1.7) and (-3.15, 0, -1.7); x -6.135 to -5.565 and -3.435 to -2.865, z -1.985 to -1.415 | 0° | - | yes | **new**; left lamp moved in fix round 2, restored in fix round 3 |
+| `Welcome` (-4.75, 0, 0.55) **fix rounds 1-2** | `WelcomeMat` | `welcome_mat.tscn` | decor | the room's welcome, flat at the lift landing, just right of the player's start so the word is never under the player; its left edge lines up with the delivery box's (x -5.66) | (0, 0, 0) | x -5.65 to -3.85, z 0.13 to 0.97; clear of the trolley (z 0.98) and the run's front (z -0.53) | 0° | lettering up, reading from the camera | no | **new**; group **moves** from (-5.1, 0, -0.95), then off the spawn from (-5.7, 0, 0.55) |
+| | `WelcomeSign` | `welcome_sign.tscn` | decor | the A-frame, unreadable at the overview (R10) | - | - | - | - | - | **remove** |
+| `Cloakroom` (-4.6, 0, -3.1) **fix round 3** | `CloakMat` | `rug.tscn`, child scale (0.55, 1, 0.5), border override as the lounge rug | decor | anchors the cloakroom (R1, R6) | (0, 0, 0) | x -5.72 to -3.48, z -3.78 to -2.42 | 0° | - | no | **new**; moved and enlarged in fix round 3 |
+| | `CoatStand` | `coat_stand.tscn` | decor | coats, after signing in | (-0.5, 0, 0) | (-5.35, 0, -3.1); foot x -5.65 to -5.05; box x -5.53 to -5.17 | 0° | - | yes | **move** (fix round 3) |
+| | `BrochureStand` | `brochure_stand.tscn` | decor | visitor leaflets | (0.5, 0, 0) | (-3.85, 0, -3.1); x -4.13 to -3.57, box z -3.325 to -2.875 | 0° | +Z | yes | **move** (fix round 3) |
+| `Seating` (2.6, 0, 0.4) | `Rug` | `rug.tscn`, scale z 1.18; **border material override**: `paper_warm` surface to `kraft_body` #b98a52 | decor | lounge anchor | (0, 0, 0.15) | x 0.58 to 4.62, z -0.97 to 2.22 | 0° | - | no | keep, **recolour** |
+| | `VisitorChair1`, `2`, `5` | `guest_armchair.tscn`; `2` and `5` hidden, `spare_prop` | FUR-02 | C3 | (-1.05, 0, -0.3), (-1.05, 0, 0.3), (-1.05, 0, 0.9) | x 1.03; z -0.05, 0.85, 1.75 | 90° | +X | yes | keep |
+| | `VisitorChair3`, `4`, `6` | `guest_armchair.tscn`, hidden, `spare_prop` | FUR-02 | C3 | (1.05, 0, -0.3), (1.05, 0, 0.3), (1.05, 0, 0.9) | x 4.18; z -0.05, 0.85, 1.75 | -90° | -X | yes | keep |
+| | `VisitorChair7`, `8` | `guest_armchair.tscn`, hidden, `spare_prop` | FUR-02 | C3 | (-0.54, 0, -0.67), (0.54, 0, -0.67) | x 1.79, 3.41; z -0.605 | 0° | +Z | yes | keep |
+| | `SideTable`, `LeafletStack1` | `side_table.tscn`, `paper_stack.tscn` | decor | shared table at the back of the group | (0, 0, -0.65), (0, 0.4, -0.65) | (2.6, 0, -0.575) | 0° | - | table yes | keep |
+| | `FloorLamp`, `FloorLamp2` | `floor_lamp.tscn` | decor | the lounge's back corners | (1.1, 0, -0.8), (-1.1, 0, -0.8) | (4.25, 0, -0.8), (0.95, 0, -0.8) | 0° | - | yes | keep |
+| | `LowTable`, `MagazineStack1`, `MagazineStack2` | `low_table.tscn`, `paper_stack.tscn` ×2 | decor | centre table with magazines | (0, 0, 0.15), (∓0.2, 0.3, 0.15) | (2.6, 0, 0.625); x 1.91 to 3.29, z 0.235 to 1.015 | 0°; stack 2 at 90° | - | table yes | keep |
+| `Refreshments` (0, 0, -4.6) | `RefreshmentStation` | `refreshment_station.tscn` | decor | self-serve coffee under the board | (0, 0, 0) | x -0.9 to 0.9, z -4.9 to -4.3 | 0° | +Z | yes | keep |
+| | `NapkinStack` | `paper_stack.tscn` | decor | napkins on the clear end (x 0.30 to 0.60 native) | (0.42, 0.6, 0.05) | (0.63, 0.90, -4.525) | 0° | - | no | keep |
+| | `RecyclingBin` | `storage_bin.tscn` | decor | cup bin | (0.85, 0, 0) | (1.275, 0, -4.6) | 0° | +Z | no | keep |
+| `Showcase` (4.05, 0, -4.6) | `Bookcase` | `storage_shelf.tscn` | decor | company bookcase under back window 02, against the wall | (0, 0, 0) | x 3.255 to 4.845, z -4.91 to -4.29; 2.28 m tall | 0° | +Z | yes | **new** |
+| | `ReportBinder1`, `ReportBinder2` | `file_folder.tscn` | decor | annual reports, spines out on the third shelf | (-0.3, 0.777, 0), (-0.25, 0.777, 0) | (3.60, 1.17, -4.6), (3.675, 1.17, -4.6) | 90° | spine +Z | no | **new** |
+| | `ShelfLeaflets` | `paper_stack.tscn` | decor | leaflets on the second shelf | (0.2, 0.447, 0) | (4.35, 0.67, -4.6) | 0° | - | no | **new** |
+| | `TowerModel` | `tower_model.tscn` (**missing**) | decor | a scale model of the ByteWorks tower on a plinth: the building the player is about to climb | (0, 0, 1.3) | (4.05, 0, -2.65); x 3.6 to 4.5, z -3.1 to -2.2; 1.95 m tall | 0° | plaque on +Z | yes | **new** |
+| `FrontPlants` (-0.5, 0, 2.9) **fix round** | `SideTableLeft`, `SideTableRight` | `side_table.tscn` | decor | a low piece each side of the RUN console, centred on its axis x -0.5 (R3, R6 front) | (-2, 0, 0), (2, 0, 0) | (-3.5, 0, 2.9) and (2.5, 0, 2.9); x -3.81 to -3.19 and 2.19 to 2.81, z 2.59 to 3.21. 2.35 m from RUN each side; 1.13 m from the delivery box; 0.37 m from the rug | 0° | - | yes | **new** |
+| | `PlantLeft`, `PlantRight` | `table_plant.tscn` | decor | small potted plants on the tables | (-2, 0.4, 0), (2, 0.4, 0) | (-3.5, 0.60, 2.9) and (2.5, 0.60, 2.9) | 0° | - | no | **new** |
+| `Obstacle` (-5.9, 0, 1.40) | `OfficeTrolley`, `DeliveryBox`, `DeliveryNote` | `office_trolley.tscn`, `cardboard_box.tscn`, `paper_stack.tscn` | OBS-02, decor | trolley across the left lift door; the rest of the delivery | (0, 0, 0) turned 90°; (0.4, 0, 0.5); (0.4, 0.35, 0.5) | trolley x -6.68 to -5.18, z 0.98 to 1.82; box (-5.3, 0, 2.15) | 90°; 0° | handle -X | yes | keep |
+| `DirectorCubicle` (4.1, 0, -2.75) | `Desk`, `Chair`, `PartitionBack`, `PartitionSide`, `FileFolder`, `Laptop` | `office_desk`, `office_chair`, `cubicle_partition` ×2, `file_folder`, `laptop` | FUR-01, FUR-02 | the user: a guest area has no cubicle | - | - | - | - | - | **remove** the group |
+| floor root | `Director` | `director.tscn` | NPC | removed by the user (2026-12-27) | - | - | - | - | - | **remove** |
+| floor root | `Pip`, `OperationsManager` | as before | - | host; player | - | (0.72, 0, 3.4); (-6.2, 0, 0.5) | 0° | +Z | as before | keep |
+| `RoomShellLounge` | `RunConsole` | the shell's | - | RUN button, moved by the floor | - | (-0.5, 0, 2.9); x -0.84 to -0.16, z 2.58 to 3.22 | 0° | +Z | yes | keep |
 
-ENV-01 comes from the room shell. ENV-02 (door) is not placed: there is no door model and no doorway (see Decisions).
+`interactive_objects` does not change: the screen, count, both holders, both supplies and `VisitorChair1`-`8`.
 
-Counted props: exactly 4 `VisitorChair`s. Tokens: 9 (3 guests, 3 badges, 3 visitor stickers), all on the supply table at the start, none on a drop tray. No decor piece is a chair, stool, bench, figure, badge or sticker, and the only paper trays in the room are the three drop spots.
+Counted props: 8 `VisitorChair` nodes (`guest_armchair`), only `VisitorChair1` shown at the start; one endless `BadgeToken`, one endless `VisitorToken`; both holders empty. No other piece is a chair, stool, bench, sofa, footstool, badge, sticker, reader or screen. The removed office chair was the only other seat in the room, so the guest armchairs are now the only chairs on the floor.
 
-**Token supply.** Three of each kind gives the player a real choice at every step: place zero of three guests, two of three badges, one of three visitors. They are grouped by kind in the same left-to-right order as the room (guests, the register's variable, on the left; visitors on the right): a column of guest figures, three badges side by side, and a column of visitor stickers. The guest figures are 0.27 m apart in the room, so each head shows above the figure in front. The stickers have 0.02 m (native) between them, and every group has at least 0.06 m to the next.
+### Changes from revision 13
 
-**Token designs (revision 5).** Each kind is its own model, so it reads as what it is without a letter. Each has its own shape and its own accent colour from the palette. The shapes alone tell the kinds apart, so the colours are a second cue, not the only one (colour-blind safe). None of the three uses `number_token`.
+| Change | Piece | From | To |
+| --- | --- | --- | --- |
+| removed | `Props/DirectorCubicle` (desk, chair, two partitions, folder, laptop) | (4.1, 0, -2.75) | - |
+| removed | `Welcome/WelcomeSign` | (-5.1, 0, -0.95) | - |
+| moved, then removed | `Director` | (4.1, 0.12, -3.45), seated, typing | revision 14 planned (3.0, 0, -2.65), standing; the user then removed the character from the floor (2026-12-27) |
+| moved | `Welcome` group origin | (-5.1, 0, -0.95) | (-5.7, 0, 0.55) |
+| moved | `Cloakroom` group origin (children keep their world x: coat stand -6.35, brochure stand -5.15) | (-5.9, 0, -2.4), children at local -0.3 and 0.5 | (-5.75, 0, -2.4), children at local -0.4 and 0.4 |
+| added | `Welcome/WelcomeMat` | - | (-5.7, 0, 0.55) |
+| added | `Cloakroom/CloakMat` | - | (-5.75, 0, -2.4), child scale (0.5, 1, 0.4) |
+| added | `RegisterLamps/LampLeft`, `LampRight` | - | (-4.5, 0, -1.7), (-1.8, 0, -1.7) |
+| added | `Showcase/Bookcase`, `ReportBinder1`-`2`, `ShelfLeaflets`, `TowerModel` | - | bookcase (4.05, 0, -4.6); tower (4.05, 0, -2.65) |
+| added | `FrontPlants/SideTableLeft`, `SideTableRight`, `PlantLeft`, `PlantRight` | - | (-3.0, 0, 2.9), (3.0, 0, 2.9) |
+| recoloured | `Seating/Rug` (and the new `CloakMat`): the cream `paper_warm` border becomes `kraft_body` | - | material override on the instance |
+| unchanged | `Register`, `Reception`, `TokenSupply`, every `VisitorChair`, `Refreshments`, `Obstacle`, RUN, Pip, the player | - | - |
 
-| Kind | Variable | Model | Shape (what makes it read as that thing) | Accent | Rests |
-| --- | --- | --- | --- | --- | --- |
-| Guest | `guests` (C1) | `guest_token` | a small paper-doll figure: round cream face, dark green coat with a cream collar, on a round wooden base. A guest is a person, and the figure matches the game's paper-doll characters. It is the only **standing, upright** kind | `board_green` #3f5b4a, the same green as the register board where guests are counted | standing; the figure leans back 30° on its base so it faces the camera |
-| Badge | `badges` (C2) | `badge_token` | an ID card: cream **rectangle** with a brass clip, a teal header band, a photo square and name lines | `cloth_teal_deep` #2f716b, a deeper step of the "information" teal of the reception staff chair | flat, face up |
-| Visitor | `visitors` (C4) | `visitor_token` | a speech-bubble "HI" sticker (revision 6): a flat cream **bubble with a chunky tail** at its lower left, an ink hull all round, and one gold band over the top fifth. The bubble and tail are the silhouette; the word "HI" fills the cream field as one big glyph pair, so it reads as a greeting sticker, not a coin, coaster or fruit slice. "HI" is a fixed flat `Label3D` named `Hello` in the scene: Fredoka, ink #5a3217, `outline_size` 0, `font_size` 64, `pixel_size` 0.00165 (ink 0.084 m wide, 0.078 m tall native), at token-local (0, 0.008, 0.0025), turned -90° about X | `brass` #c9a24a gold, matching the counter display's brass trim, where visitors are counted | flat, face up |
+### How things are selected (revisions 10-14; the amendment above replaces the panel layout)
 
-How they tell apart at a glance:
+The game picks the interactive object whose collision the player faces, then the nearest within 0.5 m of its visible bounds. The screen owns a thin front panel 1.45 wide across the station's front. Each holder and supply owns a floor-scene `StaticBody3D` named `Body` with thin boxes 0.02 × 0.5 × 0.20-0.30 at local (±0.285, -0.32, 0), just outside the counter's long sides; the badge stand and badge supply have only the east one, because the station desk fills their west side. C2 is done from the east side of the counter. Placed tokens follow `DropSpot1`-`3` in the holder's scene: badge stand (-0.15 / 0 / 0.15, 0.1085, 0.0505), tilt 45°; sign-in sheet (-0.151 / 0 / 0.151, 0.047, 0.0582), tilt 17°; then they stack three deep, and after nine only the number goes up.
 
-- **Silhouette:** an upright person, a flat rectangle with a clip, a flat circle.
-- **Value:** a dark figure, a cream card with a mid-tone band, and a cream disc with a light band.
-- **Hue:** green, teal, gold.
+With the amendment, `LampRight` stands behind the joint of the two desks (x -3.15) and nothing stands behind the counter that the player needs: every piece is picked from the front.
 
-In the mock-up the figure is the strongest read. The badge and sticker are told apart by corners against roundness and by the clip, even in the full camera view where each is under 15 px. The three kinds carry no letter; the G / B / V letters stay on the trays.
+### Clearances (revision 14)
 
-**Tray labels.** Each drop tray gets a letter matching its tokens: "G" on `Register/GuestTray`, "B" on `Reception/BadgeTray`, "V" on `Reception/VisitorTray`. Each is a `Label3D` named `Label`, added as a child of the tray instance in the floor scene, not in the shared `paper_tray.tscn`, because other floors use the tray without letters.
+| Pair | Gap | Rule |
+| --- | --- | --- |
+| `LampLeft` / `LampRight` to the desks (z -1.37) | 0.045 m | part of the registration group (amendment positions) |
+| `LampLeft` (x -6.135 to -5.565) to the registration screen (x from -5.07) and the cloak mat (z to -2.42) | 0.495 m; 0.435 m | does not cover the board; off the mat (fix round 3) |
+| `WelcomeMat` to the trolley (z 0.98) and the station's left end (x -4.35) | 0.015 m and 0.45 m | flat, no collision |
+| `CoatStand` to the living wall (x -6.62) and the back-wall planters (z -4.05) | 1.09 m (box 1.27 m); 0.77 m (box) | free-standing, 0.3 m or more from walls (fix round 3) |
+| `CoatStand` to `BrochureStand` | 0.92 m (feet), 1.02 m (boxes) | one group, symmetric on the mat (fix round 3) |
+| `BrochureStand` to the registration desk (z -1.37) | 1.55 m | (fix round 3) |
+| `Bookcase` box to the usable edge (z -4.95), snake planter (x 3.21), bush planter (x 5.04) | 0.04, 0.045, 0.195 m | against the wall |
+| `TowerModel` to the bookcase, lounge lamp (z -1.085), chair spot 8 (z -1.01) | 1.19, 1.115, 1.19 m | 0.4 m between groups |
+| `TowerModel` to the recycling bin (x 1.51) | 2.09 m | open back floor between the nook and the showcase |
+| Plant tables to RUN (x -0.84), to Pip (x 0.72), and to the lounge rug edge (z 2.22) | 1.85 m, 1.97 m, 0.37 m | 1.5 m routes kept |
+| Route between the run's front (z -0.53) and RUN (z 2.58); run's right end (x -0.9) to chair spot 1 (x 0.62) | 3.1 m; 1.52 m | 1.5 m route (amendment) |
+| Every new collision box | inside x -6.7 to 6.7, z -4.95 to 4.45; overlaps no other box | props test |
 
-| Property | Value |
+### Routes and sight lines (expected; re-measure after the build)
+
+| Check | Expected result |
 | --- | --- |
-| Transform (tray-local) | position (0, 0.022, 0), on the tray floor just above its contents anchor (y 0.02); rotation -90° about X, so the letter lies face-up with its top toward -Z (the back wall) and reads upright from the camera |
-| Text | "G", "B" or "V" |
-| Font and colour | Fredoka, `modulate` #5a3217 ink, `outline_size` 0 (the settings the old lettered `number_token`s used) |
-| Size | `font_size` 64, `pixel_size` 0.0022: about 0.1 m tall native (0.15 m in the room) on the tray floor's 0.24 m depth |
-
-The letter lies flat instead of on the tray's +Z front edge. The edge is only 0.083 m tall native, so a letter there would be at most 0.06 m tall, about 3 px from the camera and seen almost edge-on. Lying flat, the camera sees it at about 30° off-axis, so the 0.1 m glyph keeps its full size. Dropped tokens cover part of the tray letter and identify themselves by their shape, so the spot stays identified when filled. Checked in the zoomed renders, both empty and filled.
-
-**Drop positions.** These are where placed tokens rest, for future puzzle logic. They are tray-local (the trays have no scale of their own; Reception and Register are scale 1.5). Guest figures stand on their base, and badges and stickers lie flat, all at 0°.
-
-| Challenge | Tray | Tokens | Tray-local position(s) | World position(s) |
-| --- | --- | --- | --- | --- |
-| C1 `guests = 0` | `Register/GuestTray` | none; the tray stays empty and shows its "G". It holds up to 3 guest figures side by side if a later challenge needs them | (-0.1, 0.02, 0.02), (0, 0.02, 0.02), (0.1, 0.02, 0.02); the first spot used is the centre | (-5.30, 0.63, -1.97), (-5.15, 0.63, -1.97), (-5.00, 0.63, -1.97) |
-| C2 `badges = 2` | `Reception/BadgeTray` | 2 badges, flat, side by side | (-0.075, 0.02, 0) and (0.075, 0.02, 0) | (-0.86, 1.37, -1.63) and (-0.64, 1.37, -1.63) |
-| C4 `visitors = 1` | `Reception/VisitorTray` | 1 sticker, flat, centred | (0, 0.02, 0) | (0.75, 1.37, -1.63) |
-
-Fit:
-
-- **Badges:** each is 0.13 m wide native, so two side by side with a 0.02 m gap take 0.28 m of the tray's 0.333 m width. They are 0.20 m long including the clip, inside the tray's 0.267 m depth.
-- **Guest figures:** the bases are 0.092 m round at 0.1 m centres, so three fit across the tray (outer edges at x ±0.146). They sit 0.02 m forward so the 30° lean stays over the tray.
-- **Visitor sticker:** the speech bubble's bounds are 0.149 × 0.149 m, centred in the tray (0.333 × 0.267).
-
-Placed tokens cover the tray's letter, which is fine: the tokens identify themselves. All three filled trays were checked in the zoomed renders.
-
-The rug lies at y 0; its top (0.037) is above the floor tiles (y 0.008), so it shows. The pieces on it (the four visitor chairs and the low table) stay at y 0, like all other furniture, and are not raised to the rug's top. Their feet sit under the rug surface, which reads as pile from the camera's distance of about 21 m. Keeping y 0 also leaves their collision boxes on the floor and lets the rug move or go without re-heighting anything. The floor lamp stands off the rug, also at y 0.
-
-## Routes and sight lines
-
-| Check | Result |
-| --- | --- |
-| Elevator opening | z 0.1 to 1.03 is clear (0.93 m, at least the 0.9 m R5 asks for); the trolley fills z 1.03 to 1.87. Behind the opening, the clear band widens to z -0.12 to 1.03 (1.15 m) between the left snake planter and the trolley, then to the whole open floor past x -5.18. The delivery box (z 1.17 to 1.74) sits beyond the trolley's room end and stays out of this band |
-| Elevator to Register | open floor; board front at z -1.67, more than 1.6 m from the trolley |
-| Elevator to Reception | open floor; desk front at z -1.39 |
-| Supply table to counter | 0.99 m clear between the table's back edge (z -0.39) and the desk front (z -1.39), so the player stands between them to take a token and drop it on the ledge. 2.21 m from the table's right edge (x 0.69) to the rug, 3.65 m from its left edge to the delivery box |
-| Supply table to register and chairs | open floor all round: the table is the room's only piece between z -1.39 and z 1.03 near the centre line, and the elevator-to-rug route passes in front of it (z 0.39 to 4.45) |
-| Elevator to Waiting | open floor to the rug; low table front edge at x 3.28 |
-| Behind the counter | 1.79 m between the board (x -2.89) and the desk (x -1.09); 1.81 m between the desk (x 1.09) and the rug (x 2.9); staff chair back at z -3.77, 0.28 m clear of the back planters' line (z -4.05) and 1.18 m from the wainscot |
-| Leg room | staff chair front (z -2.99) to desk back (z -2.50): 0.49 m. Visitor chair fronts (x 4.51) to low table (x 4.03): 0.48 m |
-| Gaps between pieces | board to side table 0.14 m (a pair), chair to chair 0.18 m, chair backs to the right planters at least 0.39 m, lamp to the front chair 0.47 m and to the angled planter 0.6 m, trolley to delivery box 0.12 m |
-| Rug | extends 0.34 m past the chair backs, 0.38 m past the low table and 0.32 m past the end chairs; floor lamp stands just off it (0.15 m) |
-| Focal point | the desk is on the centre line x = 0 under the floor board, between the matching back pilasters, sconces and planters at x ±3.1. Nothing stands between it and the camera |
-| Back-wall decor | board top 2.80 m at z -2.0: the camera's sight line to the department banner passes about 5.7 m up there, and the line to the floor board's bottom edge passes about 5.2 m up over the desk. The floor board, banner, clock and emblem stay fully visible (checked in the mock-up render) |
-| Labels | register board, counter display, trays and tokens all face the camera: the guest figures lean 30° back toward it, the badges and stickers lie face-up, and the tray letters lie flat on the tray floors. The badge and visitor trays sit on the ledge with nothing in front of them, 0.07 m from each side of the display. Their "B" and "V" read clearly in the zoomed counter render, empty and filled, and the display's "0" is unobstructed. The guest tray's "G" reads in the zoomed register render, and three guest figures fit in it (design5b). The supply shows a column of guest figures, three ID badges and a column of round stickers; each kind reads by its silhouette (design5b zoomed and camera renders). With the staff-side forms removed, nothing touches the visitor tray's top edge |
-| Supply table and the counter | the table and its tokens reach about 0.65 m. The camera's sight line to the ledge passes about 3.8 m up at z 0, so the supply hides nothing of the counter, trays or display |
-| Palm fronds | the front-left palm's fronds (from y 1.84) cover the floor near the left wall from about z 1.35 to 3 in the camera view. Nothing sits there except the trolley's handle end. The delivery box and its note stand at x -5.06 to -4.34, outside the fronds (x -6.84 to -5.18) |
-| Counting | the four chairs form one evenly spaced row on a plain rug, seen from the side with their seats showing (backrests are on the far side). The lamp's shade hides nothing of the front chair (its sight-line shadow ends at z 1.75; the chair ends at z 1.71) |
-| Planters and walls | no piece overlaps a planter, the living wall, a window base or the elevator. Every collision box stays inside x -6.7 to 6.7, z -4.95 to 4.45 (closest: trolley x -6.68) |
+| Lift opening | 0.82 m through the right door, unchanged |
+| Main routes | unchanged: the new pieces stand behind the station, in the freed back right, against walls, or on the front row outside the 1.5 m routes |
+| Count in view | from the lift, station, counter, RUN and every chair: the lamps stand behind the station, so nothing new is between the camera and the count |
+| Back-wall decor | the bookcase (2.28 m, front edge z -4.29) stays under the camera's line to the emblem's bottom (2.42 at its back edge, 3.12 at its front); the tower model's top (1.95 at z -2.2) is 4.8 m under that line. The coat stand and brochure stand are 5.4 m under the line to the banner. The board, banner, clock and emblem stay in full view |
+| What the tower hides | from the camera, the narrow tower body covers the bookcase's lowest 0.58 m in the middle; the binders (y 1.17) and leaflets stay visible |
+| Use of the floor | about 53% clear (57% before revision 13), still well over a third |
 
 ## Finishes
 
 | Piece | Finish |
 | --- | --- |
-| Existing props | keep their own materials: `wood_warm` #a86e3c, `wood_ink_trim`, `kraft_body`, brass, `cloth_terracotta` visitor seats, `cloth_teal` staff seat, `board_green` register. These are the guide's "warm desk and chair finishes", so no material overrides |
-| New decor | the accent sage #789278 (same value as the theme's `theme_trim`) on the rug field, the lamp shade and the side-table top; everything else from the existing palette (`wood_warm`, `wood_ink_trim`, `brass`, `brass_dark`, `paper_warm` #f4ecd8, `ink_outline` #5a3217) |
-| Accent meanings | the delivery box's yellow tape (#f5c842) sits by the obstacle, which fits yellow's attention meaning. Red appears nowhere; teal stays on the staff chair and the trolley's cloth |
+| Existing props | their own materials (`wood_warm`, `wood_ink_trim`, `kraft_body`, brass, `cloth_terracotta` cushions on the armchairs); no overrides except the rug border |
+| Rug border (lounge rug and cloak mat) | the `paper_warm` #f4ecd8 border surface overridden with `kraft_body` #b98a52 on these two instances only, so the brightest edge in the room no longer pulls the eye from registration. The sage field stays |
+| New models | inside the art direction's set: `wood_warm`, `wood_ink_trim`, `kraft_body`, `paper_warm`, `brass`, `cloth_sage` (see Missing). No new accent: no red; teal only as information (brochure bands); yellow only on the delivery box's tape |
 
 ## Style check
 
-| Rule | How the design meets it | Expected |
-| --- | --- | --- |
-| R1 Zones | four zones with one job each (arrival, register, reception, waiting), each anchored by the elevator, the board, the desk or the rug, with at least 1.3 m of clear floor between them | 5 |
-| R2 Focal point | the reception desk and its counter display sit on the centre line directly under the floor board, framed by the shell's matching pilasters, sconces and planters at x ±3.1; nothing tall is between it and the camera | 5 |
-| R3 Alignment | every turn is 0°, 90° or -90°, including the trolley. The desk, board and side table share the z -2.0 centre line. The chairs form one row 0.9 m apart, centred on the rug and the low table. Group origins sit on the 0.05 m grid | 5 |
-| R4 Groupings | seating: rug, low table, lamp at the end. Desk: staff chair, counter display between its two lettered trays; the supply table sits in front on the same axis. Board: side table with the guest tray beside it. Trolley: delivery box beside it | 5 |
-| R5 Clearance | walkways at least 0.93 m (the elevator opening is the narrowest); groups 1.3 m or more apart; leg room 0.48-0.49 m. The delivery box stands 0.12 m from the trolley's end, as a pair, and out of every walkway | 4 |
-| R6 Balance | the tall pieces sit on a diagonal: the 2.8 m register board at the back left and the 2.1 m lamp at the front right, with the shell's fig (back right) and palm (front left) completing the cross. The low wide lounge on the right balances the board, side table and trolley on the left. The low supply table on the centre line fills the middle of the room without adding height, and the front stays open play floor | 4 |
-| R7 Restraint | small decor: Arrival 2 (box, note), Register 1 (side table; its tray is a drop spot), Reception 1 (supply table; the staff-side forms were removed because they touched the visitor tray in the camera view), Waiting 3 (two leaflet stacks, lamp). No extra chairs. The 9 tokens are puzzle props gathered on one table, not loose decor, and no tray holds anything at the start. About 80% of the usable floor (126 m²) stays clear | 5 |
-| R8 Palette | warm wood, kraft, cream paper, brass and cloth only; sage #789278 repeats three times across the room | 4 |
-| R9 Storytelling | the room reads as a lounge ready for guests: register out with an empty guest tray, counter staffed with empty trays either side of its display, guest, badge and visitor tokens laid out on a welcome table, chairs around a table of leaflets. The trolley is plausibly abandoned where it came out of the lift, beside its delivery | 4 |
-| R10 Readability | register label, counter display, the three lettered trays (G, B, V) and the nine tokens face the camera and are unobstructed. Each token kind reads as what it is by silhouette alone: an upright paper-doll guest, a flat ID card with a clip, a flat speech bubble with a tail, printed "HI" across its cream field (fixed `Hello` label, 0.084 m wide native, 0.13 m in the room), so it reads as a greeting sticker, not a round label. The colours (green, teal, gold) are a second cue, not the only one. Every challenge spot is in the one camera view, and the trays are told apart by their letters, not only by their position. The delivery box and note sit outside the palm fronds. Floor board, banner, clock and emblem stay visible (checked in the mock-up renders) | 5 |
+The room-critic scored the revision 13 build at 3 on R2, R3, R6 and R10. Expected after revision 14:
+
+| Rule | How the design meets it | r13 | Expected |
+| --- | --- | --- | --- |
+| R1 Zones | four zones, each with one anchor: the framed L, the rug, the refreshment station, the tower model; the cloakroom now sits on its own mat inside zone 1 | 4 | 5 |
+| R2 Focal point | two matched lamps frame the station about its desk's centre line, the rug's cream border is toned to kraft, and the A-frame no longer competes beside it. Still left of the room's centre line, because it stays at the lift | 3 | 4 |
+| R3 Alignment | the coat stand and brochure stand share one axis (z -2.4) and sit symmetrically on their mat; the plant tables share RUN's axis (z 2.9) and mirror about x 0; the tower and bookcase share x 4.05; all turns 0° or 90° on the 0.05 m grid. `Reception` stays off-grid so the desks meet | 3 | 4 |
+| R4 Groupings | every piece belongs to a group: lamps with the station, mat with the cloakroom, bookcase with the tower, tables with RUN | 4 | 5 |
+| R5 Clearance | 1.5 m routes kept; the lift door 0.82 m by request; wall pieces 0.04-0.10 m off | 4 | 4 |
+| R6 Balance | back right now holds the tower and bookcase in place of the cubicle; the back left holds the cloakroom on a mat; the front holds two low plant tables either side of RUN. Tall pieces alternate across the view: lamps, coat stand, refreshments, lamps, bookcase, tower | 3 | 4 |
+| R7 Restraint | small decor per zone: zone 1 mat, box, note (3); lounge leaflets and two magazine stacks (3); nook napkins and bin (2); showcase two binders and leaflets (3); front two plants. No extra seating | 4 | 4 |
+| R8 Palette | warm wood, kraft, cream and brass; sage in three areas; the kraft rug border calms the lounge | 4 | 4 |
+| R9 Storytelling | one sentence from the render: a lobby opening for its first guests, with a welcome mat, a lamp-lit sign-in counter, a cloakroom, coffee, a lounge of armchairs, and a model of the tower | 4 | 5 |
+| R10 Readability | "WELCOME" lies flat on the mat, about 1.6 m wide with 0.25 m capitals; the floor is foreshortened far less than a standing face, so it reads at about 13-15 px instead of 8 (estimate). All other labels unchanged | 3 | 4 |
 
 ## Missing
 
-### Models (environment-artist)
+### Revision 14 models (environment-artist)
 
-Build each at the furniture kit's **native** scale (the desk is 0.9 m tall), so it matches the other objects and floor 1's 1.5 group scale. Origin at the centre of the base on the floor (y 0), front on +Z, long side along X. Low-poly storybook shapes with chunky bevels and the dark ink outline, matte. No lights in the models.
+Native scale like the rest of the kit (the floor places them at 1.5), origin at the base centre on the floor, front +Z, long side along X; low-poly storybook shapes, chunky bevels, dark ink outline, matte, no lights, **no text modelled** (words are `Label3D`s in the object scene, bold Fredoka 700, `outline_size` 0). Each gets an object scene in `features/world/scenes/objects/` with a child `Model`.
 
-| Model | Purpose | Native size (placed at 1.5) | Materials | Silhouette | Anchors and collision |
-| --- | --- | --- | --- | --- | --- |
-| `rug.glb` | anchors a seating or reception zone (kit piece, reusable on floors 2 and 29) | 2.7 × 1.8 m, 0.02 m thick (4.05 × 2.7 × 0.03 m) | field `cloth_sage` #789278; a 0.12 m border band in `paper_warm` #f4ecd8; thin `ink_outline` edge | flat rectangle with slightly rounded corners and a slight bevel, no fringe or pattern noise | none; the object scene has no collision |
-| `low_table.glb` | leaflet table in the middle of a seating group | 0.9 × 0.3 × 0.5 m (1.35 × 0.45 × 0.75 m) | top `wood_warm` #a86e3c with `wood_ink_trim` #5a3a22 edge; lower shelf `kraft_body` #b98a52 | a thin top slab overhanging four chunky square legs, with an open lower shelf at about 0.08 m. **Must read as a table, not a bench**: no cushion and no solid sides, legs clearly visible | `low_table_top_anchor` at (0, 0.30, 0); one box collision |
-| `side_table.glb` | small table beside a board, a desk or the end of a seat row | 0.4 m round × 0.4 m tall (0.6 × 0.6 m) | top `paint_sage_accent` #789278 (a new material: `paint_sage` already exists in `filing_cabinet` and `open_rack` as about #8a9878) with a `wood_ink_trim` rim; turned `wood_warm` pedestal; `wood_ink_trim` round foot | round top on a single pedestal and a round foot. **Must not read as a stool**: the top is wider than the foot and visibly thin | `side_table_top_anchor` at (0, 0.40, 0); one box collision |
-| `floor_lamp.glb` | marks a zone's corner or frames a focal point | 1.4 m tall, foot 0.3 m round, shade 0.36 m round (2.1 m tall, 0.54 m shade) | foot `brass_dark` #8a6a2c; pole `brass` #c9a24a, about 0.04 m thick; drum shade `cloth_sage` #789278 outside with a `paper_warm` inside rim | weighted round foot, straight pole, drum shade from y 1.0 to 1.4, tapering from 0.36 m at the bottom to 0.26 m at the top. Light comes from the floor's lighting scene | one box collision around the foot and pole (about 0.3 × 1.4 × 0.3 m) |
-| `guest_token.glb` (revision 5, **interactables-artist**: the player places it) | the C1 guest, a placeable token that reads as a person (a guest) at a glance | round base 0.092 × 0.016; figure 0.10 wide × about 0.16 tall × 0.012 thick, leaning back 30°; overall about 0.10 wide × 0.175 tall × 0.10 deep (at 1.5: 0.15 × 0.26 × 0.15 m) | base `wood_warm` #a86e3c with a `wood_ink_trim` #5a3a22 rim; coat `board_green` #3f5b4a with an `ink_outline` #5a3217 edge; face and collar `paper_warm` #f4ecd8; head outline `ink_outline`; optional hair cap `kraft_dark` #8e6438 and two ink dot eyes | **a flat paper-doll figure standing on a round wooden base, facing +Z, its flat body leaning back 30° so the camera sees its face.** Round head (0.084 across with the outline) over rounded shoulders and a body that narrows slightly to the base; a small V-shaped cream collar. Chunky, cut-out, no arms or legs. It must be the only upright token and must not look like a chess pawn or a peg: the big round cream head on a dark body is the read | pivot at bottom centre (0, 0, 0) of the base; `guest_token_label_anchor` on the coat front at about (0, 0.06, 0.01), for optional text later; no collision |
-| `badge_token.glb` (revision 5, **interactables-artist**: the player places it) | the C2 badge, a placeable token that reads as an ID or visitor badge at a glance | card 0.13 wide × 0.17 long × 0.012 thick; with the clip, 0.13 × 0.20 overall, 0.02 at the clip (at 1.5: 0.195 × 0.30 m) | card `paper_warm` #f4ecd8 with an `ink_outline` #5a3217 edge; header band `cloth_teal_deep` #2f716b (roughness 0.9), raised to y 0.0114-0.0127, level with the photo; photo square `kraft_body` #b98a52 with a `wood_ink_trim` #5a3a22 head-and-shoulders silhouette; two name lines `wood_ink_trim`; clip `brass` #c9a24a; slot `ink_outline` | **authored lying flat, face up (+Y), clip end toward -Z**, so it reads upright from the camera with no turn. A portrait card with softly rounded corners (about 0.012 radius) and a slight bevel. Teal band across the top 0.035; a dark slot (0.03 × 0.008) in the band; a brass clip (0.036 wide, 0.03 long, 0.018 tall) over the slot and past the card's top edge. Photo square 0.058 centred just below the band, with a simple round head and rounded shoulders. Two name lines (0.08 and 0.056 long, 0.01 thick) below the photo. Chunky but thin: no lanyard, so it stays a flat token and fits two to a tray. It must look nothing like the round `visitor_token` sticker or the standing `guest_token` | pivot at bottom centre (0, 0, 0) of the card's footprint, the card's centre at about (0, 0, 0.015); `badge_token_label_anchor` at (0, 0.013, 0.065) on the name lines, for optional text later; no collision |
-| `visitor_token.glb` (revision 6, **interactables-artist**: the player places it; built and reviewed) | the C4 visitor, a placeable token that reads as a "hi, I'm a visitor" greeting sticker | bounds x -0.0788 to 0.070, y 0 to 0.0064, z -0.070 to 0.0788 (at 1.5: about 0.22 × 0.01 × 0.22 m) | body `paper_warm` #f4ecd8 with an `ink_outline` #5a3217 hull all round; band `brass` #c9a24a with a `brass_dark` #8a6a2c edge | **authored lying flat, face up (+Y), band toward -Z**, so it reads upright from the camera with no turn. A round speech bubble (radius about 0.0645 inside the hull) with a chunky tail at the lower left, toward -X and +Z, its tip 0.102 from the centre. One brass band over the top 20 % (z -0.0625 to -0.0396) with a `brass_dark` edge to z -0.0364. No bottom strip, no name line, no peel lip: the cream field (z -0.036 to 0.066) is left clear for the scene's "HI". No text modelled. It must not look like a badge (no corners, no clip) | pivot at bottom centre (0, 0, 0); `visitor_token_label_anchor` at (0, 0.008, 0.010), the centre of the cream field; no collision |
+| Model | Need | Purpose | Native size (placed at 1.5) | Materials | Silhouette | Anchors and collision |
+| --- | --- | --- | --- | --- | --- | --- |
+| `welcome_mat.glb` | **essential** (R10 fix) | the entrance mat at the lift: the room's readable "WELCOME" | 1.20 × 0.015 × 0.55 (1.80 × 0.02 × 0.83) | field `kraft_body` #b98a52 (coir); a 0.04 border `wood_ink_trim` #5a3a22 (rubber edge); `ink_outline` #5a3217 | a flat rounded rectangle (corner radius 0.03) with a slight bevel, the border a touch thicker than the field, like a real doormat. No fringe, no texture noise | `welcome_mat_title_anchor` (0, 0.016, 0) at the field's centre. Object scene `welcome_mat.tscn`: `Model` and one `Label3D` `Title` "WELCOME", lying flat (rotated -90° about X, top of the word toward -Z), `modulate` `ink_outline` #5a3217, `pixel_size` chosen so the word is 1.08 native wide (1.62 placed, 0.06 margin each end), capitals about 0.17 native (0.25 placed). No collision |
+| `tower_model.glb` | **essential** (fills the freed back right; R9) | a scale model of the ByteWorks tower: the building the player climbs, floor by floor | 0.60 × 1.30 × 0.60 (0.90 × 1.95 × 0.90) | plinth `wood_warm` with `wood_ink_trim` base and top edges; plaque `brass` #c9a24a; tower body `paper_warm` #f4ecd8 with window bands `wood_ink_trim`; six chapter bands, each a thin `brass_dark` #8a6a2c ledge; a sage `cloth_sage` #789278 roof garden; `ink_outline` | a square plinth 0.60 wide × 0.60 tall with a brass plaque (0.24 × 0.08) on its +Z face. On top, a slim tower 0.28 × 0.70 × 0.28, stepped in twice toward the top, with rows of small dark windows and six thin ledges marking the chapters; a sage roof garden and a tiny brass spire. No glass case. Readable at the overview as "a model building on a plinth", not as a screen or a trophy | `tower_model_plaque_anchor` on the plaque (no label on floor 1). One box 0.60 × 1.30 × 0.60 at (0, 0.65, 0) |
+| `table_plant.glb` | **essential** (R6 front fix) | a small potted plant for a side-table top | 0.30 × 0.40 × 0.30 (0.45 × 0.60 × 0.45) | pot `cloth_terracotta` #b5623f with a `brass` rim; soil `Decor_PlanterSoil`; leaves `leaf_dark`, `leaf_mid`, `leaf_light` (the shell planters' set); `ink_outline` | a round pot 0.16 across and 0.12 tall, with a loose clump of broad low-poly leaves rising to 0.40 and spreading to 0.30. Same leaf language as the shell planters, smaller and rounder | origin at the pot's base centre; it sits on `side_table_top_anchor` (y 0.40). No collision |
 
-### Object scenes (set-dresser)
+The bookcase, binders, leaflets, lamps, cloak mat and plant tables use existing scenes.
 
-| Scene | From | Collision |
+### Built models (record)
+
+All placed and measured on the revision 13 build; their briefs are in this file's git history.
+
+| Model | Built in | Notes |
 | --- | --- | --- |
-| `rug.tscn`, `low_table.tscn`, `side_table.tscn`, `floor_lamp.tscn` | the new models above | rug none; the others one `BoxShape3D` each |
-| `paper_stack.tscn`, `paper_tray.tscn` | existing GLBs | none: they sit on furniture, like `numeric_counter` (a box here would overlap the desk's and fail the props test) |
-| `cardboard_box.tscn` | existing GLB | one `BoxShape3D` |
-| `guest_token.tscn`, `badge_token.tscn`, `visitor_token.tscn` (revision 5) | `guest_token.glb`, `badge_token.glb`, `visitor_token.glb` | none: they sit on furniture or in a tray, like `numeric_counter`. Three separate scenes, one per kind. `guest_token.tscn` and `badge_token.tscn` have children `Model` and an empty `Text` (`Label3D`, Fredoka, ink, `outline_size` 0) at the model's label anchor: on the badge laid flat (-90° about X) like the tray letters, on the guest figure tilted with the coat (-30° about X). Later logic can write a name or number; floor 1 leaves both empty. `visitor_token.tscn` (revision 6) has `Model` and one label only, a fixed `Label3D` named `Hello`: text "HI", Fredoka, `modulate` #5a3217, `outline_size` 0, `font_size` 64, `pixel_size` 0.00165, horizontal and vertical alignment centre, position (0, 0.008, 0.0025), rotation -90° about X (face up, top of the word toward -Z), `double_sided` off. Its empty `Text` is deleted, so nothing sits on top of "HI". Glyph extents: at size 64 the ink runs 51 px wide (H 4 to 41, I 48 to 55 of a 58 px advance) and 47 px tall, so 0.084 × 0.078 m native, spanning x -0.041 to 0.043 and z -0.033 to 0.045. Clearances: 0.0034 below the band's dark edge (z -0.0364), and at the lowest row (z 0.045) the bubble is 0.047 wide each side of the centre, 0.0037 past the right corner of the "I" (the tail adds room on the left). It sits 0.002 above the cream top (y 0.006), so it does not z-fight. It is 0.0075 toward -Z from the label anchor: centred on the anchor, the corners would cross the round edge unless the word shrank to about 0.075 m. A 0.09 m word does not fit with 0.003 clearance: the field is round, so the bottom corners would cross the hull |
+| `registration_desk`, `registration_monitor`, `registration_counter` | revision 9 | one `.blend`; the monitor's front panel is 1.45 wide; "REGISTRATION" and "COUNT" are `Label3D`s |
+| `badge_stand`, `visitor_sheet` | revision 10 | `Model` and `DropSpot1`-`3`, no collision |
+| `badge_token`, `visitor_token` | revision 9 | flat ID card with clip; round sticker |
+| `rug`, `low_table`, `side_table`, `floor_lamp` | revisions 1-3 | decor kit |
+| `refreshment_station`, `welcome_sign`, `guest_armchair`, `coat_stand`, `brochure_stand` | revision 13 | `welcome_sign` leaves floor 1 in revision 14; its scene stays in the kit |
 
-Name every decor node uniquely (as in Layout), because the props test keys collision boxes by node name.
+### Revision 14 build (set-dresser, after approval and the three models)
 
-Revisions 3 and 4 need no new models or object scenes: `paper_tray.tscn` and `low_table.tscn` already exist (the revision-3 tokens used `number_token.tscn`, replaced in revision 5). The trays and tokens have no collision; the supply `TokenTable` uses the low table's box. Name the new nodes as in Layout (`GuestTray`, `BadgeTray`, `VisitorTray`, `TokenTable`, `GuestToken1`-`3`, `BadgeToken1`-`3`, `VisitorToken1`-`3`); `TokenTable` must not reuse the name `LowTable`, because the props test keys collision boxes by node name.
-
-Revision 4 adds, in the floor scene only:
-
-- a `Label3D` child named `Label` under each of `Register/GuestTray`, `Reception/BadgeTray` and `Reception/VisitorTray` (settings in "Tray labels" under Layout);
-- the removal of `Reception/FormStack`.
-
-Revision 5 needs three new models and scenes: `guest_token`, `badge_token` and `visitor_token` (briefs above). In the floor scene it replaces all nine `number_token` instances under `TokenSupply`: `GuestToken1`-`3` with `guest_token` at local x -0.35, z -0.18 / 0 / 0.18; `BadgeToken1`-`3` with `badge_token` at local x -0.15 / 0 / 0.15, z 0; `VisitorToken1`-`3` with `visitor_token` at local x 0.35, z -0.16 / 0 / 0.16. All at local y 0.3, turned 0°, with no letter in `Text`. Node names stay the same, so nothing else changes. Floor 1 then uses no `number_token`; the scene stays in the kit for the number puzzles on other floors (PRP-01).
-
-Revision 6 changes only the visitor stickers: the built `visitor_token.glb` is now a speech bubble, `visitor_token.tscn` swaps "HELLO" for "HI" and drops its empty `Text` (scene row above), and in the floor scene `VisitorToken1`-`3` move to local x 0.355 (from 0.35). The bubble's tail reaches 0.0788 toward -X, so at x 0.35 the column came within 0.056 m of the badge row (badge edge x 0.215); at 0.355 the gap is 0.061 m, back above the 0.06 minimum. World x stays about 0.53 (0.5325). Nothing else moves.
+| File | Change |
+| --- | --- |
+| `welcome_mat`, `tower_model`, `table_plant` (`.blend`, `.glb`, `.tscn`) | new (environment-artist) |
+| `features/gameplay/scenes/levels/floor_01_guest_area.tscn` | apply "Changes from revision 13": delete `Props/DirectorCubicle`, `Props/Welcome/WelcomeSign` and the `Director` node (the user removed it); move `Welcome` and `Cloakroom`; add `WelcomeMat`, `CloakMat`, `RegisterLamps`, `Showcase` and `FrontPlants`; override the rug border on `Seating/Rug` and `Cloakroom/CloakMat`. Remove the now unused external resources (`office_desk`, `office_chair`, `cubicle_partition`, `laptop`, `welcome_sign`). `interactive_objects` does not change |
+| `features/world/tests/unit/objects/test_floor_01_props.gd` | `COUNTS`: `floor_lamp.tscn` 2 → **4**, `side_table.tscn` 1 → **3**, `welcome_sign.tscn` 1 → **0**; add `welcome_mat.tscn` **1**, `tower_model.tscn` **1**, `table_plant.tscn` **2**, `storage_shelf.tscn` **1**, `rug.tscn` **2**, `office_desk.tscn` **0**, `office_chair.tscn` **0**, `cubicle_partition.tscn` **0**. `ALLOWED_OVERLAPS`: remove `"DirectorCubicle/Desk+DirectorCubicle/Chair"`. `POSITIONS`: add `"Props/Welcome/WelcomeMat"` (now (-4.75, 0, 0.55), fix round 2) and no `Director` entry; the registration entries follow the amendment and fix round 2. Update the header comment from revision 9 to 14 |
+| `features/world/tests/unit/test_room_concept_actions.gd` | none |
+| `docs/design/floor-asset-guide.md` | floor 1 row (line ~46): mention `guest_armchair`, the decor and the showcase, and drop ENV-02 (no doorway); floor 1 `Props` table (line ~225): the new groups, no `DirectorCubicle`; the Director's row (line ~150): no longer on floor 1; the `refreshment_station` row already says x 0.30 to 0.60, which this spec now matches |
+| `docs/design/rooms/rooms.txt` | floor 1: "revision 14" (line 2 still says "revision 10 built") |
+| `features/world/scenes/objects/objects.txt` | the three new object scenes |
 
 ## Decisions and open questions
 
 | Item | Decision or question |
 | --- | --- |
-| **Side door (guides vs room)** | The challenge guide says the trolley "blocks the main entrance" and the player "enters through the marked side door". The asset guide lists ENV-02 (door and frame) but only says "OBS-02 trolley by the entrance". The lounge shell has no door: the left-wall gaps at z -1.3 to -0.5 and 2.8 to 3.6 are windows on a 1.1 m solid base, the right wall is glass on a 1.0 m base, the back windows start at 5.7 m and the front is open. No ENV-02 model exists. **This design follows the asset guide**: the trolley narrows the elevator to a 0.93 m opening, so the room can still be entered. **Recommendation:** have the shell owner add an ENV-02 door for floor 1 in the left-rear window bay (z -1.3 to -0.5, widened to about 1.0 m clear; the left snake planter at z -0.48 to -0.12 and the curtain at z -0.54 to 0.02 would need to move). It opens onto the clear arrival floor between the register and the elevator, and it does not affect this layout. Then turn the trolley to 0° to fill the elevator opening. Whether the player then starts outside that door rather than in the lift is a product decision, not a layout one |
-| Current saved trolley | In the saved scene the trolley (scale 1.5, 15°) covers z 0.29 to 1.95, which leaves only about 0.2 m of the elevator opening. That effectively blocks the only way in. This layout fixes it (0.93 m clear) |
-| Staff office chair (C3 risk) | Kept. A counter needs a seat behind it (R4), and it is clearly different from the visitor chairs: teal, on castors, behind the 1.34 m counter and away from the four terracotta chairs on the rug. C3 says "count four visitor chairs". **Recommendation:** keep it. If playtesting shows players counting 5, remove it rather than changing the visitor chairs |
-| Prop scale | The saved scene scales its groups (Register 1.4, the rest 1.5); native props looked doll-sized in the 14.3 × 9.7 m room. This spec uses **1.5 on every group**, so one kit scale applies to the furniture and the new decor. The register board grows from 2.61 to 2.80 m and still clears the emblem and banner. **Recommendation:** keep 1.5. If more floors need it, consider baking it into the object scenes later rather than repeating group scales |
-| Token starting state (revision 3) | All 9 tokens start on the supply table; every drop tray starts empty. The earlier B, B, V tokens on the counter ledge are removed, together with the `Props/Reception/Tokens` group, because they made C2 and C4 look solved before the player acted |
-| Drop spots | One tray per variable, so the room shows the lesson: each name (`guests`, `badges`, `visitors`) has its own place that holds a value. The guest tray is at the register board because C1 says "place zero guest tokens there"; the board itself has no ledge. The badge tray is on the counter ledge because C2 says "by the counter". The trays reuse the existing `paper_tray` model (PRP-02 in the asset guide, which does not list PRP-02 for floor 1). **Recommendation:** accept PRP-02 as a reused shape here, since no floor-1 asset gives a tray; record it in the floor's asset row if the guide owner agrees |
-| **C4 visitor spot (open question)** | The guide does not say where the visitor token goes. **Recommendation:** the `VisitorTray` on the counter ledge, right of the display. It mirrors the badge tray, so the display is framed by its two variables (R2), and the step "explain what the assignment stores and where" has its answer next to the display that shows the value. The register tray stays for guests only, so two variables never share a spot. Alternative: a second tray at the register, since the board reads "VISITOR REGISTER". That would put two different variables at one board, which blurs the one-place-per-variable idea |
-| Token count | 3 of each kind. C1 needs zero guest tokens but the player should see that they exist; C2 needs 2 of 3 badges and C4 1 of 3 visitors, so each step is a choice rather than "take everything". The puzzle may stage fewer per challenge; the room shows all three kinds from the start |
-| Tray labels (revision 4) | The room-critic found the badge and visitor trays could not be told apart (R10 = 3). Each tray now carries its letter, laid flat on the tray floor (see "Tray labels" under Layout). The brief asked for the +Z front edge, but that edge is only 0.083 m tall native, so a letter there would be about 3 px and seen nearly edge-on. Laid flat, the letter is the same 0.1 m glyph as on the tokens. The labels are floor-scene children of the tray instances, not part of the shared `paper_tray.tscn` |
-| PRP-02 for floor 1 (guide gap) | The three drop trays use the `paper_tray` model, which is PRP-02 in `floor-asset-guide.md`. Neither floor 1's row (line 46: ENV-01, ENV-02, FUR-01, FUR-02, PRP-01, UI-01, UI-02) nor PRP-02's own row (line 32: floors 5, 7-8, 14-15, 17, 19, 21, 24, 26, 28, 30) lists floor 1. **Recommendation:** the guide owner adds floor 1 to PRP-02, used as drop trays for the C1, C2 and C4 tokens. The spec does not edit the guide |
-| Companion for the supply table | Not added. The table is tied to the reception group by its axis: it stands on the same centre line, 0.99 m in front of the counter. Every existing piece that could join it either repeats the waiting zone (floor lamp, side table) or adds clutter near the tokens (boxes, bins, paper). Revisit only if the critic scores R4 or R6 below 4 |
-| Tray liner contrast | Skipped: the letters already separate the trays, and a contrasting liner would be a change to the `paper_tray` model |
-| Badge design (revision 5) | The user asked for badges that read as badges. `BadgeToken1`-`3` become a new `badge_token` model: a flat ID card with a clip, teal band, photo and name lines, built by the interactables-artist because the player places it. It is a new model, not a variant of `number_token`, because the token is a round standing disc and a badge needs a different silhouette, not just a different label. The guest and visitor tokens were redesigned afterwards (see "Three token kinds") |
-| **Badge letter (open question)** | The badge has no letter. The "B" stays on the badge tray so the three trays keep one G / B / V system. Alternative: a small badge icon on the tray instead of "B". **Recommendation:** keep "B". A Label3D can only draw text, so an icon would mean a tray model or decal change, and two different marking systems would be less consistent than three letters |
-| Badge header colour (resolved) | Darkened to `cloth_teal_deep` #2f716b (roughness 0.9), raised to y 0.0114-0.0127, level with the photo: `cloth_teal` #5f8c86 washed out under the golden light. It is still the "information" teal family, so the badge reads as issued by reception. The asset review passed it |
-| Three token kinds (revision 5) | The user asked for guest and visitor tokens that read as what they are, like the badge. Guests become a standing paper-doll figure (a person), visitors a flat round "hello" sticker, badges stay the ID card. Three separate scenes, not one scene with variants: each kind has its own model and anchor, there is no switching logic to write, and each is named for what it is. The first guest mock-up (a small terracotta peg) blended with the wood; the dark green coat and big cream head fixed that. `number_token` is no longer used on floor 1 |
-| Visitor sticker readability (resolved, revision 6) | The room-critic found the round sticker read only as "a round label", and "HELLO" was about 2 px tall at the fixed overview camera. The user chose a speech-bubble sticker printed "HI": the bubble with its tail is the silhouette, and "HI" is two large glyphs filling the cream field (0.13 m wide in the room). Checked in zoomed and full-camera mock renders with the built model |
-| Design note: token readability | At the fixed preview camera (about 21 m away), a token is 15-25 px, so each token must read by its silhouette plus at most one or two large glyphs. Small printed words, name lines and fine detail do not survive; use them only as texture, never as the cue |
-| **Guest and badge colours (open question)** | Green #3f5b4a and teal #2f716b are close for some colour-blind players. The shapes carry the difference (upright figure against flat card), and the values differ (dark coat against cream card). **Recommendation:** keep both; the green ties guests to the register board and the teal ties badges to reception. If the critic disagrees, change the coat to `cloth_terracotta` #b5623f, not the badge band |
-| **Sticker gold and the yellow "attention" accent (open question)** | Brass #c9a24a is the room's trim metal, not `paper_highlight` #f5c842, so it should not read as "attention". **Recommendation:** keep brass; reject anything close to #f5c842 in the model review |
-| **Guest lean (open question)** | The camera looks down at 60°, so a 30° backward lean turns the figure's face almost square to it, and each head shows above the figure in front. Upright, the face would be seen 60° off-axis. **Recommendation:** keep 30°, built into the model so the scenes need no turn |
-| **One supply pitch (suggestion, not adopted)** | The guest column is at 0.18 m pitch and the sticker column at 0.16 m (local). One pitch for both columns, for example 0.17 m, would make the supply look more ordered. Not adopted now: both columns fit and read, and the guest pitch keeps each head clear of the figure in front. Revisit if the critic flags R5 |
-| **Lighter guest coat (suggestion, not adopted)** | `board_green` #3f5b4a reads almost black under the golden light. One step lighter (toward the sage accent #789278) would show the coat's shape better. Not adopted now: the dark coat gives the strongest contrast with the cream head, which is what makes the figure read. Revisit with the interactables-artist if the critic finds the figure a dark blob |
-| **Tray letters** | Kept as G / B / V. Picture icons on the trays would match the new tokens, but a Label3D draws only text, and the letters already read and match the variable names. **Recommendation:** keep the letters |
-| Supply table companion | Unchanged by revision 5: the badges sit in the table's middle, so the table reads as a reception hand-out table |
-| Reading the counter | The fixed preview camera sees the display face-on after every step, including C3 at the chairs. Seen from the chairs inside the room the display would be about 71° off its axis. This matters only if a future camera follows the player; then a second display near the chairs would be a product decision |
-| Box beside the obstacle | One `cardboard_box` (OBS-01 shape) is used as decor at the trolley's room end, as the style guide's decor kit allows. It moved there from the wall corner because the palm fronds hid it and half its note from the camera. Dropping the box was the alternative, but it keeps R4's grouping and R9's story (a delivery being unloaded), and it stays out of the elevator walkway (z 0.10 to 1.03) |
-| R2 and accent colour | No layout change for R2: the tokens add contrast at the counter. If the critic still finds the pale rug pulling the eye from the desk, the fix belongs to the model, not the layout. Under golden light, sage #789278 can drift toward khaki. I recommend the environment-artist check the rug and lamp shade in the floor render and, if needed, deepen the rug field one step (for example toward #6b856b) while keeping the lamp shade and side table on #789278 |
-| Mock-up | Revision 1 was checked with a scratch mock-up (placeholder shapes for the then-missing models). Revision 3 was checked on the built scene with the changes applied in a scratch script: preview camera, top-down, and zoomed on the counter and on the register. Nothing in the repository was changed |
+| **Registration not moved (revision 14, open question)** | The user allowed moving the station, counter and trays. Every move tried breaks something: forward, the counter's front end closes the 1.55 m route past RUN; right, the counter's east side (where C2 is done) comes within 1.2 m of the chairs; left, the lift landing shrinks; back, the station gets smaller in the view and further from the lift. Centring it on the room's axis would mean moving the lounge too. **Recommendation: keep it** and fix R2 with the lamp frame and the toned rug. If the critic still scores R2 under 4, the next step is a centre-line layout that moves `Seating` as a whole (its local chair spots do not change), as a separate revision |
+| **Welcome mat instead of the A-frame (revision 14, needs the user)** | The user approved a "WELCOME" sign; the critic found it unreadable (8 px). A standing face is foreshortened to about half from the overview camera, so the A-frame would need a board about 1.5 m wide to read. A floor mat is seen almost square-on, sits exactly where guests arrive, and adds no collision or clutter. **Recommendation: the mat.** Fallback: the environment-artist reworks `welcome_sign` into a wide easel board (face 1.0 native wide, leaning back 35°), placed at the old spot |
+| The Director (revision 14, **resolved by the user**) | The spec proposed keeping the Director standing by the showcase; the user removed the character from floor 1 instead (2026-12-27). Pip now reads the Director's note for C3 and asks the C4 Explain question, as the challenge guide says. Nothing in the room depends on the character |
+| **Tower model content (revision 14, open question)** | It shows the ByteWorks tower with six chapter ledges and no floor numbers or text, so it never contradicts the level map. **Recommendation: accept**; an art pass may later add a tiny lit floor-1 window if the level map wants it |
+| **Rug border recolour (revision 14, check at review)** | Kraft instead of cream lowers the lounge's pull. **Recommendation: accept**, and have the critic compare R2 in the render. Fallback: also deepen the field to #6b856b |
+| **Badge stand from behind (revision 14)** | `LampRight` narrows the strip behind the counter's back end; C2 is still done from the east side, unchanged. **Recommendation: accept**; the floor-checker re-measures selection after the build |
+| Critic's optional ideas | A wall frame on the panel left of the lesson board: not added, because the panel is only 0.95 m between the pilaster and the board, and the board's frame and the department banner already fill that wall. Something near the armchairs: not added; the lounge already has a low table and a side table, and a footstool would read as seating |
+| No seating anywhere new (user rule) | No sofa, bench, stool or footstool: the player sets out the visitors' seats (C3). The removed office chair leaves the eight guest armchairs as the only chairs on the floor |
+| Cloakroom (revision 13, adjusted in revision 14 and fix round 3) | First kept behind registration on its own mat and one axis (R1, R3). The user then asked for more room around it, so fix round 3 centres it in the open back-left floor at (-4.6, 0, -3.1), with a bigger mat and the stands 0.92 m apart |
+| Accepted in revision 13 | Coffee station centred under the board; wheelchair space a 1.5 m circle at (2.6, 0, 1.8); recycling bin without collision; guest armchairs as a floor-1-only model (`visitor_chair` is shared with floors 2, 3, 6, 8, 9 and 10) |
+| Blank start | The count starts as "--" and becomes "0" when the player uses the screen with empty hands: a blank is not a count, zero is |
+| One count display | The count lives in the registration screen only; a second display would drift and look redundant |
+| Lift door width | 0.82 m at the right door with the trolley across the left one (user decision, revision 9) |
+| Prop scale | 1.5 on every group, so one kit scale covers furniture and decor |

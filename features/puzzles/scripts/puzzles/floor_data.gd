@@ -12,3 +12,5 @@ const FloorSnippets = preload("res://features/puzzles/scripts/puzzles/floor_snip
 @export var python: FloorSnippets
 @export var javascript: FloorSnippets
 @export var typescript: FloorSnippets
+## Pip's closing line once the last challenge is done.
+@export_multiline var ending: String

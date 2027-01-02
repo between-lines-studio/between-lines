@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://dqywkfcfey0nw"]
+
+[ext_resource type="PackedScene" uid="uid://byofx7qv1xtbt" path="res://features/world/assets/objects/chair_dolly.glb" id="1_model"]
+[ext_resource type="PackedScene" uid="uid://bv0ciqysedmw6" path="res://features/world/scenes/objects/registration_counter.tscn" id="2_count_plate"]
+[ext_resource type="FontFile" uid="uid://dp60b7s3umfia" path="res://features/ui/assets/fonts/fredoka.ttf" id="3_fredoka"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_dolly"]
+size = Vector3(0.6, 0.95, 0.8)
+
+[node name="ChairDolly" type="Node3D" unique_id=773121301]
+
+[node name="Model" parent="." unique_id=773121302 instance=ExtResource("1_model")]
+
+[node name="Body" type="StaticBody3D" parent="." unique_id=773121303]
+
+[node name="Collision" type="CollisionShape3D" parent="Body" unique_id=773121304]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.475, 0)
+shape = SubResource("BoxShape3D_dolly")
+
+[node name="CountPlate" parent="." unique_id=773121305 instance=ExtResource("2_count_plate")]
+transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, 0, 0.79, -0.29)
+
+[node name="Caption" type="Label3D" parent="." unique_id=773121306]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.995, -0.364)
+pixel_size = 0.0012
+modulate = Color(0.353, 0.196, 0.09, 1)
+text = "SET OUT"
+font = ExtResource("3_fredoka")
+font_size = 64
+outline_size = 0

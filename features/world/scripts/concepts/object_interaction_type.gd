@@ -25,6 +25,14 @@ static func classify(object_id: StringName, prop_node: Node3D = null) -> int:
 
 	if id_lower == "run_console" or scene_file == "run_console.tscn":
 		return InteractionType.RUN_TRIGGER
+	if prop_node != null:
+		if (
+			prop_node.has_meta(RoomConceptActions.HOLDS_META)
+			or prop_node.has_meta(RoomPropStock.SPARES_META)
+		):
+			return InteractionType.CHECK_AND_CONTAIN
+		if prop_node.has_meta(RoomConceptActions.TOKEN_KIND_META):
+			return InteractionType.REMOVABLE
 	if id_lower == "numeric_counter":
 		return InteractionType.CHECK_ONLY
 	if id_lower.contains("counter") or scene_file == "numeric_counter.tscn":

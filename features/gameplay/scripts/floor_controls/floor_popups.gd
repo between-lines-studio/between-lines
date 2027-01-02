@@ -8,14 +8,20 @@ extends RefCounted
 signal counter_value_confirmed(object_id: StringName, raw_value: String)
 signal counter_value_cleared(object_id: StringName)
 signal counter_input_closed
+signal section_chosen(section_id: StringName)
 signal result_modal_retry
 signal result_modal_quit
+signal result_modal_next
 
 const INPUT_DIALOG_PATH := "res://features/ui/scenes/ui/components/prediction_input_dialog.tscn"
 const CONFIRM_MEMO_PATH := "res://features/ui/scenes/ui/dialogs/office_confirm_memo.tscn"
 
 var _counter_input_dialog: PredictionInputDialog = null
 var _result_modal: OfficeConfirmMemo = null
+# shortcut: untyped and never mounted until the section picker scene exists; type it then.
+var _section_picker = null
+var _hold_ring: HoldProgressRing = null
+var _offers_next := false
 var _thought_bubble_root: Node3D = null
 var _thought_bubble_label: Label3D = null
 
@@ -37,6 +43,9 @@ func mount_on(host: Node) -> void:
 	_counter_input_dialog.prediction_cleared.connect(_on_input_cleared)
 	_counter_input_dialog.dialog_cancelled.connect(_on_input_cancelled)
 	input_layer.add_child(_counter_input_dialog)
+	_hold_ring = HoldProgressRing.new()
+	_hold_ring.name = "HoldProgressRing"
+	input_layer.add_child(_hold_ring)
 
 	var result_layer := CanvasLayer.new()
 	result_layer.name = "TraceResultModalLayer"
@@ -51,7 +60,7 @@ func mount_on(host: Node) -> void:
 			_result_modal.cancel_text = "RETRY"
 			_result_modal.confirm_text = "QUIT"
 			_result_modal.cancelled.connect(result_modal_retry.emit)
-			_result_modal.confirmed.connect(result_modal_quit.emit)
+			_result_modal.confirmed.connect(_on_result_confirmed)
 			result_layer.add_child(_result_modal)
 
 
@@ -67,6 +76,22 @@ func is_any_open() -> bool:
 	return is_input_open() or is_result_open()
 
 
+func show_hold_progress(screen_position: Vector2, ratio: float) -> void:
+	if _hold_ring != null:
+		_hold_ring.show_at(screen_position, ratio)
+
+
+func confirm_hold_progress() -> void:
+	if _hold_ring != null:
+		var settings := _hold_ring.get_node_or_null(^"/root/UserSettings")
+		_hold_ring.play_confirmed(settings != null and bool(settings.get(&"reduce_motion")))
+
+
+func hide_hold_progress() -> void:
+	if _hold_ring != null:
+		_hold_ring.visible = false
+
+
 func open_input(
 	object_id: StringName,
 	object_label: String,
@@ -79,6 +104,11 @@ func open_input(
 		)
 
 
+func open_picker(object_id: StringName, sections: Array) -> void:
+	if _section_picker != null:
+		_section_picker.open_for(object_id, sections)
+
+
 func close_input() -> void:
 	if _counter_input_dialog != null:
 		_counter_input_dialog.close_dialog()
@@ -86,18 +116,48 @@ func close_input() -> void:
 
 
 func show_result(
-	all_matched: bool, expected_steps: Array[TraceExecutionStep], first_mismatch_step: int
+	all_matched: bool,
+	expected_steps: Array[TraceExecutionStep],
+	first_mismatch_step: int,
+	offer_next: bool = false,
+	pip_line: String = "",
+	explain_question: String = ""
 ) -> void:
 	if _result_modal == null:
 		return
+	# A right run goes on: to the Explain question's reflection, the next challenge or the end.
+	_offers_next = all_matched and (offer_next or not explain_question.is_empty())
+	var confirm := "QUIT"
+	if all_matched and not explain_question.is_empty():
+		confirm = "CONTINUE"
+	elif offer_next:
+		confirm = "NEXT"
+	_result_modal.set_buttons("RETRY", confirm)
+	var said := 'Pip: "%s"' % pip_line if not pip_line.is_empty() else ""
 	if all_matched:
-		_result_modal.set_message(
-			"CORRECT!", "No tracing errors found. Your prediction matched the code."
+		var body := (
+			said
+			if not said.is_empty()
+			else "No tracing errors found. Your prediction matched the code."
 		)
+		if not explain_question.is_empty():
+			body += '\n\nPip asks: "%s"\nThink it over, then continue.' % explain_question
+		_result_modal.set_message("CORRECT!", body)
 	else:
+		var hint := _format_expected_feedback(expected_steps, first_mismatch_step)
 		_result_modal.set_message(
-			"NOT QUITE!", _format_expected_feedback(expected_steps, first_mismatch_step)
+			"NOT QUITE!", said + "\n\n" + hint if not said.is_empty() else hint
 		)
+	_result_modal.open()
+
+
+## The card after a floor's last challenge: Pip's closing line, then back to the map.
+func show_ending(ending: String) -> void:
+	if _result_modal == null:
+		return
+	_offers_next = false
+	_result_modal.set_buttons("RETRY", "QUIT")
+	_result_modal.set_message("FLOOR COMPLETE", 'Pip: "%s"' % ending)
 	_result_modal.open()
 
 
@@ -177,3 +237,10 @@ func _on_input_cleared(object_id: StringName) -> void:
 
 func _on_input_cancelled() -> void:
 	counter_input_closed.emit()
+
+
+func _on_result_confirmed() -> void:
+	if _offers_next:
+		result_modal_next.emit()
+	else:
+		result_modal_quit.emit()
